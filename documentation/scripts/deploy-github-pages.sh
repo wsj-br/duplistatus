@@ -1,6 +1,20 @@
 #!/usr/bin/env bash
 # Trigger the "Deploy documentation" GitHub Actions workflow and wait for it.
+# Pass --no-watch to trigger the workflow without waiting for it to finish.
 set -euo pipefail
+
+no_watch="false"
+for arg in "$@"; do
+  case "$arg" in
+    --no-watch)
+      no_watch="true"
+      ;;
+    *)
+      echo "Unknown argument: $arg" >&2
+      exit 1
+      ;;
+  esac
+done
 
 git_root="$(git rev-parse --show-toplevel)"
 cd "$git_root"
@@ -33,6 +47,11 @@ fi
 
 echo "Triggering Deploy documentation workflow on $branch ($local_sha)..."
 gh workflow run deploy-docs.yml --ref "$branch"
+
+if [[ "$no_watch" == "true" ]]; then
+  echo "Workflow triggered (not watching). See https://github.com/wsj-br/duplistatus/actions"
+  exit 0
+fi
 
 run_id=""
 for _ in $(seq 1 30); do

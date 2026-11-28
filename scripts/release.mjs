@@ -300,13 +300,13 @@ const docsDir = path.join(root, "documentation");
 
 function deployDocumentation() {
   if (dryRun) {
-    console.log("[dry-run] Would deploy Docusaurus docs: pnpm run deploy (documentation/, GitHub Actions)");
+    console.log("[dry-run] Would deploy Docusaurus docs: pnpm run deploy --no-watch (documentation/, GitHub Actions)");
     return;
   }
 
   console.log("Deploying Docusaurus documentation to GitHub Pages...");
-  run("pnpm", ["run", "deploy"], { inherit: true, cwd: docsDir });
-  console.log("Documentation deployed: https://wsj-br.github.io/duplistatus/");
+  run("pnpm", ["run", "deploy", "--no-watch"], { inherit: true, cwd: docsDir });
+  console.log("Documentation deploy workflow triggered: https://wsj-br.github.io/duplistatus/");
 }
 
 if (dryRun) {
