@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+## [1.5.3] - 2026-11-28
+
 ### Fixed
 - **Collect no longer resets the server name**: Collecting backup logs used to overwrite the stored server name with the name reported by the Duplicati server, which is often the OS hostname (for example a Docker container id). Collection now keeps the existing name and only uses the reported name when it creates a new server. The server name follows `--machine-name` from backup logs instead: uploads update it when it changes, and when two servers report the same name the later one is stored with a numbered suffix such as `oc-micro (2)`. The **Alias** remains the way to change the displayed name (`src/app/api/backups/collect/route.ts`, `src/app/api/upload/route.ts`, `src/lib/server-name.ts`, `src/lib/db.ts`).
 - **Dashboard table metrics ignore the selected period**: The table-view Metrics charts always plotted the full history; only the bar width changed when picking 1W/2W/1M/3M. The panel now fetches `/api/chart-data/aggregated` with the selected date range, the same way the overview side panel and server detail views do, and refreshes itself on global refresh (issue #87) (`src/components/dashboard/dashboard-layout.tsx`, `src/components/metrics-charts-panel.tsx`).

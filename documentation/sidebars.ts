@@ -142,6 +142,7 @@ const sidebars: SidebarsConfig = {
         icon: 'history',
       },
       items: [
+        'release-notes/1.5.3',
         'release-notes/1.5.2',
         'release-notes/1.5.1',
         'release-notes/1.5.0',
