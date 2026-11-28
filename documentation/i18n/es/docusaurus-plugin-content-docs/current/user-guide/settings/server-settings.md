@@ -6,7 +6,7 @@ Puede configurar un nombre alternativo (alias) para sus servidores, una nota par
 
 | Configuración                   | Descripción                                                                                                                                                                                  |
 |:--------------------------------|:---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **Nombre del servidor**         | Nombre del servidor configurado en el servidor Duplicati. Aparecerá un <IIcon2 icon="lucide:key-round" color="#42A5F5"/> si se establece una contraseña para el servidor.                                         |
+| **Nombre del servidor**         | Nombre del servidor configurado en el servidor duplicati. Aparecerá una <IIcon2 icon="lucide:key-round" color="#42A5F5"/> si se ha establecido una contraseña para el servidor. El nombre sigue al `--machine-name` que aparece en los registros de la Copia de seguridad y se actualiza cuando cambia en duplicati; [recopilar registros de copia de seguridad](../collect-backup-logs.md#how-the-collection-process-works) no cambia el nombre de un servidor existente. Cuándo dos servidores informan el mismo nombre, el posterior se almacena con un sufijo numerado (por ejemplo, `oc-micro (2)`). Utilice el **Alias** para cambiar cómo se muestra el servidor. |
 | **Alias**                       | Un apodo o nombre legible por humanos de su servidor. Al pasar el cursor sobre un alias se mostrará su nombre; en algunos casos, para dejarlo claro, se mostrará el alias y el nombre entre paréntesis. |
 | **Nota**                        | Texto libre para describir la funcionalidad del servidor, lugar de instalación o cualquier otra información. Cuando esté configurado, se mostrará junto al nombre o alias del servidor.                 |
 | **Versión**                     | La versión de Duplicati del último registro de copia de seguridad, con el mismo color y descripción emergente que el [panel de control](../dashboard.md#duplicati-server-version). El texto atenuado indica actual o no disponible; el amarillo de advertencia indica obsoleto. |
@@ -15,7 +15,6 @@ Puede configurar un nombre alternativo (alias) para sus servidores, una nota par
 | **Acciones**                    | Puede probar, abrir la interfaz de Duplicati, recopilar registros y establecer una contraseña; consulte más detalles a continuación.                                                                                         |
 
 <br/>
-
 :::note
 Si la Dirección de Interfaz Web (URL) no está configurada, el botón <SvgIcon svgFilename="duplicati_logo.svg" /> 
 estará desactivado en todas las páginas y el servidor no se mostrará en la lista [Configuración de Duplicati](../duplicati-configuration.md) <SvgButton svgFilename="duplicati_logo.svg" href="../duplicati-configuration"/>.

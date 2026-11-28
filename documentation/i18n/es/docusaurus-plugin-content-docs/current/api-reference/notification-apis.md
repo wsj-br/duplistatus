@@ -102,10 +102,10 @@ El contenido del correo de prueba muestra:
 - **Descripción**: Representa una plantilla de notificación con el procesador Markdown de producción sin enviar. El cuerpo incluye `kind` (`success`, `warning`, `overdueBackup` o `dailySummaryEmail`) y la plantilla que se está editando. Las vistas previas de Resumen Diario utilizan la instantánea real actual; otros tipos utilizan valores de ejemplo deterministas. El HTML del correo electrónico está destinado a un iframe aislado. Éxito, Advertencia/Error y Vencida también devuelven la carga útil de NTFY (`ntfyMessage`);  se omite cualquier encabezado de tabla GFM y las filas del cuerpo son texto plano.
 - **Autenticación**: Requiere sesión válida y token CSRF
 
-## Comprobar copias de seguridad vencidas - `/api/notifications/check-overdue` {/* #check-overdue-backups---apinotificationscheck-overdue */}
-- **Punto final**: `/api/notifications/check-overdue`
-- **Método**: POST
-- **Descripción**: Activa manualmente la comprobación de copia de seguridad vencida y envía notificaciones.
+## Comprobar Copias de seguridad pendientes - `/api/notifications/check-overdue` {/* #check-overdue-backups---apinotificationscheck-overdue */}
+- **Endpoint**: `/api/notifications/check-overdue`
+- **Method**: POST
+- **Description**: Activa manualmente la comprobación de copias de seguridad pendientes y envía Notificaciones.
 - **Autenticación**: Requiere sesión válida y token CSRF
 - **Respuesta**:
 

@@ -565,7 +565,7 @@ Avec erreurs :
   - La suppression d'utilisateur est enregistrée dans le journal d'audit
   - Les sessions associées sont automatiquement supprimées (en cascade)
 
-## Audit Log Management {/* #audit-log-management */}
+## Gestion du Journal d'audit {/* #audit-log-management */}
 
 ### List Audit Logs - `/api/audit-log` {/* #list-audit-logs---apiaudit-log */}
 - **Endpoint** : `/api/audit-log`
@@ -623,10 +623,10 @@ Avec erreurs :
   - Le champ `details` contient du JSON analysé avec un contexte supplémentaire
   - Toutes les requêtes de journal d'audit sont enregistrées
 
-### Get Audit Log Filter Values - `/api/audit-log/filters` {/* #get-audit-log-filter-values---apiaudit-logfilters */}
+### Obtenir les valeurs de filtre du Journal d'audit - `/api/audit-log/filters` {/* #get-audit-log-filter-values---apiaudit-logfilters */}
 - **Endpoint** : `/api/audit-log/filters`
-- **Method** : GET
-- **Description** : Récupère les valeurs de filtre uniques disponibles pour filtrer les journaux d'audit. Renvoie toutes les actions, catégories et tous les statuts distincts qui existent dans la base de données des journaux d'audit. Utile pour alimenter les listes déroulantes de filtres dans l'interface utilisateur.
+- **Méthode** : GET
+- **Description** : Récupère les valeurs de filtre uniques disponibles pour filtrer les journaux d'audit. Renvoie Tout les Actions, catégories et statuts distincts qui existent dans la base de données du journal d'audit. Utile pour remplir les menus déroulants de filtre dans l'interface utilisateur.
 - **Authentication** : Nécessite une session valide et un jeton CSRF (utilisateur connecté requis)
 - **Response** :
 

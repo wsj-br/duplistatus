@@ -47,9 +47,10 @@ _右键单击_ 应用程序工具栏中的 <IconButton icon="lucide:download" />
 - 它检索备份历史、日志信息和备份设置（用于备份监控）。
 - 跳过 **duplistatus** 数据库中已存在的任何日志。
 - 新数据经过处理并存储在本地数据库中，包括每个备份日志中报告的 Duplicati 版本。[仪表板版本](dashboard.md#duplicati-server-version) 来自最新的存储日志 — **duplistatus** 不读取当前在服务器上运行的版本。Duplicati 升级后，收集或等待新的备份，以便仪表板显示新版本。
-- 使用的 URL（带检测到的协议）将存储或更新到本地数据库中。
-- 如果选择了下载选项，将在从 Duplicati 服务器接收到任何数据时下载收集的 JSON 数据 — 即使日志验证失败或无法导入数据库。文件名格式为：`[serverName]_collected_[Timestamp].json`。时间戳使用 ISO 8601 日期格式（YYYY-MM-DDTHH:MM:SS）。
-- 仪表板更新以反映新信息。
+- 所使用的 URL（包含检测到的协议）将存储或更新在本地数据库中。
+- **服务器命名**：现有的服务器将保留其存储的名称——即使 duplicati 报告了不同的机器名称（duplicati 通常会报告操作系统主机名，例如 Docker 容器 ID），集合也不会对其重命名。当创建新服务器时，将使用 duplicati 报告的名称；如果已有其他服务器使用了该名称，则会添加一个带编号的后缀（例如 `oc-micro (2)`）。该名称遵循备份日志中报告的 `--machine-name`；请使用 [服务器设置](settings/server-settings.md) 中的 **别名** 来更改服务器的显示方式。
+- 如果选择了下载选项，则每当从 duplicati 服务器接收到任何数据时，它都会下载所收集的 JSON 数据——即使日志验证失败或无法导入数据库。文件名的格式将为：`[serverName]_collected_[Timestamp].json`。时间戳使用 ISO 8601 日期格式 (YYYY-MM-DDTHH:MM:SS)。
+- 仪表板会进行更新以反映新信息。
 
 :::note 收集后看到重复的服务器？
 如果收集备份日志后（或 Duplicati 重新安装/升级后）同一服务器出现多次，通常是由 `machine_id` 更改或 Duplicati API 错误导致的，该错误混合了 `identity` id 和 `machine_id`。修复方法是在 Duplicati 服务器上对齐 id（编辑 `identity.txt`/`machineid.txt` 或设置 **Duplicati → 设置 → 高级选项 → 机器 ID**），重启 Duplicati，然后通过 [设置 → 数据库维护 → 合并重复服务器](settings/database-maintenance.md#merge-duplicate-servers) 在 **duplistatus** 中合并条目。请参阅 [仪表板上的重复服务器](troubleshooting.md#duplicate-servers-on-the-dashboard) 了解完整步骤。

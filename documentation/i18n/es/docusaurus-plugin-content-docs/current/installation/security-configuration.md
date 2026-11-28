@@ -41,7 +41,7 @@ El límite de tamaño de subida y los límites de tasa por IP en la misma págin
 - **APIs externas** — `/api/upload`, `/api/summary` y `/api/lastbackup*`
 - **Estado y ping** — `/api/health` y `/api/ping` permanecen públicos mientras ambas listas estén desactivadas. Cuando alguna lista está activa, aceptan bucle invertido más CIDRs de la lista de administrador **o** externa, y los clientes no locales tienen límite de tasa. Los límites a nivel de aplicación no detienen una inundación masiva de conexiones; añade `limit_req` / Caddy `rate_limit` en el proxy inverso si la instancia está orientada a internet.
 
-Antes de activar alguna lista, comprueba **IP detectada** en **Configuración → Lista de IPs permitidas** y compara la **IP del par** con la **IP permitida**. Usa **Añadir IP actual** o las sugerencias de IP recientes para no bloquearte a ti mismo. Los pasos de recuperación están en [Bloqueado por lista de IPs permitidas](../user-guide/troubleshooting.md#locked-out-by-ip-allowlist).
+Antes de activar cualquiera de las listas, compruebe la **IP detectada** en **Configuración → Lista de IPs permitidas** y compare la **IP del par** con la **Permitir IP**. Utilice **Añadir IP actual** o las sugerencias de IP recientes para no bloquearse a sí mismo. Los pasos de recuperación se encuentran en [Locked Out by IP Allowlist](../user-guide/troubleshooting.md#locked-out-by-ip-allowlist).
 
 Si **duplistatus** está detrás de un proxy inverso, configura primero **Proxies de confianza** (ver [Proxies de confianza para listas de IPs permitidas](#trusted-proxies-for-ip-allowlists) a continuación). Sin ello, las decisiones de lista permitida se hacen contra la dirección del proxy en lugar de la del cliente.
 
@@ -169,9 +169,9 @@ Enlace **duplistatus** a localhost o a una red privada para que el proxy inverso
 
 Cuando las [listas de IPs permitidas](../user-guide/settings/ip-allowlist-settings.md) están habilitadas, incluya el proxy en **Proxies de confianza** (o configure `IP_TRUSTED_PROXIES`). La aplicación respeta `X-Forwarded-For` y `X-Real-IP` solo cuando la dirección de conexión es un proxy de confianza; de lo contrario, las ignora.
 
-- Configure el proxy para **sobrescribir** esos encabezados con la dirección del cliente conectado, como en el ejemplo de Nginx anterior. No agregue.
-- Cuando el proxy se ejecuta en el host y **duplistatus** se ejecuta en un contenedor, la **IP del par** suele ser la puerta de enlace del puente Docker (por ejemplo `172.17.0.1`). Coloque esa dirección o CIDR en **Proxies de confianza**, y coloque los CIDR reales del cliente en la lista de IPs permitidas del administrador o externa.
-- Antes de habilitar una lista de IPs permitidas, abra **Configuración → Lista de IPs permitidas** y compruebe la **IP detectada**: la **IP del par** debería ser el proxy (o la puerta de enlace del puente) y la **IP permitida** debería ser el cliente. Si la IP permitida aún muestra el proxy, la configuración de proxy de confianza aún no es correcta.
+- Configure el proxy para **sobrescribir** esas cabeceras con la dirección del cliente que se conecta, como en el ejemplo de Nginx anterior. No añada al final.
+- Cuándo el proxy se ejecuta en el host y **duplistatus** se ejecuta en un contenedor, la **IP del par** suele ser la pasarela del puente de Docker (por ejemplo `172.17.0.1`). Introduzca esa dirección o CIDR en **Proxies de confianza** y coloque los CIDR reales del cliente en la lista de permitidos del Administrador o externa.
+- Antes de activar una lista de permitidos, abra **Configuración → Lista de IPs permitidas** y compruebe la **IP detectada**: la **IP del par** debería ser el proxy (o la pasarela del puente) y la **Permitir IP** debería ser el cliente. Si la Permitir IP sigue mostrando el proxy, la configuración de los proxies de confianza aún no es correcta.
 
 ### Después de habilitar HTTPS {/* #after-enabling-https */}
 

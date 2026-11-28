@@ -15,7 +15,7 @@ Lorsque le **Résumé quotidien** est activé, la détection des retards continu
 
 Cela permet de localiser rapidement des serveurs ou des sauvegardes spécifiques dans les paramètres de surveillance lors de la gestion de nombreux systèmes.
 
-## Configurer les paramètres de surveillance par sauvegarde {/* #configure-per-backup-monitoring-settings */}
+## Configurer les paramètres de Surveillance des sauvegardes {/* #configure-per-backup-monitoring-settings */}
 
 -  **Nom du serveur** : Le nom du serveur à surveiller pour les sauvegardes en retard. 
    - Cliquez sur <SvgIcon svgFilename="duplicati_logo.svg" height="18"/> pour ouvrir l'interface web du serveur Duplicati

@@ -91,15 +91,15 @@ Das Tabellenlayout listet die zuletzt empfangenen Sicherungsprotokolle für alle
 
 ![Dashboard-Tabellenmodus](../assets/screen-main-dashboard-table-mode.png)
 
-- **Servername**: Der Name des Duplicati-Servers (oder Alias)
-  - Unter dem Namen befindet sich die Servernotiz
-- **Sicherungsname**: Der Name der Sicherung im Duplicati-Server.
-- **Version**: Die Duplicati-Version aus dem neuesten Sicherungsprotokoll für diesen Sicherungsauftrag. Siehe [Duplicati-Serverversion](#duplicati-server-version).
-- **Verfügbare Versionen**: Die Anzahl der auf dem Sicherungsziel gespeicherten Sicherungsversionen. Wenn das Symbol ausgegraut ist, wurden keine detaillierten Informationen im Protokoll empfangen. Weitere Informationen finden Sie in den [Duplicati-Konfigurationsanweisungen](../installation/duplicati-server-configuration.md).
-- **Sicherungsanzahl**: Die Anzahl der vom Duplicati-Server gemeldeten Sicherungen.
-- **Datum der letzten Sicherung**: Der Zeitstempel des zuletzt empfangenen Sicherungsprotokolls und die seit der letzten Bildschirmaktualisierung vergangene Zeit.
-- **Status der letzten Sicherung**: Der Status der zuletzt empfangenen Sicherung (Erfolgreich, Warnung, Fehler, Fatal).
-- **Dauer**: Die Dauer der Sicherung im Format HH:MM:SS.
+- **Servername**: Der Name des duplicati-Servers (oder Alias)
+  - Unter dem Namen befindet sich die Notiz zum Server
+- **Backup-Name**: Der Name des Backups auf dem duplicati-Server.
+- **Version**: Die duplicati-Version aus dem letzten Backup-Protokoll für diesen Backup-Job. Siehe [Duplicati Server Version](#duplicati-server-version).
+- **Verfügbare Versionen**: Die Anzahl der auf dem Backup-Ziel gespeicherten Backup-Versionen. Wenn das Symbol ausgegraut ist, wurden im Protokoll keine detaillierten Informationen empfangen. Siehe die [Duplicati-Konfiguration-Anweisungen](../installation/duplicati-server-configuration.md) für Details.
+- **Backup-Anzahl**: Die Anzahl der vom duplicati-Server gemeldeten Backups.
+- **Datum des letzten Backups**: Der Zeitstempel des letzten empfangenen Backup-Protokolls und die verstrichene Zeit seit der letzten Aktualisierung des Bildschirms.
+- **Status des letzten Backups**: Der Status des letzten empfangenen Backups (Erfolgreich, Warnung, Fehler, Fatal).
+- **Dauer**: Die Dauer des Backups in HH:MM:SS.
 - **Warnungen/Fehler**: Die Anzahl der im Sicherungsprotokoll gemeldeten Warnungen und Fehler, angezeigt als `warnings/errors` (zum Beispiel `0/0`).
 - **Einstellungen**:
   - **Benachrichtigung**: Ein Symbol, das die konfigurierte Benachrichtigungseinstellung für neue Sicherungsprotokolle anzeigt.

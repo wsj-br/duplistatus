@@ -4,7 +4,7 @@
 
 ![सर्वर विवरण](../assets/screen-server-backup-list.png)
 
-## सर्वर/बैकअप आँकड़े {/* #serverbackup-statistics */}
+## सर्वर/बैकअप सांख्यिकी {/* #serverbackup-statistics */}
 
 यह अनुभाग या तो सर्वर पर सभी बैकअप के लिए या एकल चयनित बैकअप के लिए आँकड़े दिखाता है।
 

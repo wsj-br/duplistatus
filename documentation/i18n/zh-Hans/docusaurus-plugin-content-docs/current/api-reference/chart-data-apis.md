@@ -26,11 +26,12 @@
 
 - **错误响应**：
   - `400`：无效日期参数
-  - `500`：获取图表数据时服务器错误
-- **注意事项**：
-  - 支持使用 startDate 和 endDate 参数进行时间范围过滤
+  - `500`：获取图表数据时发生服务器错误
+- **说明**：
+  - 支持使用 startDate 和 endDate 参数进行时间范围筛选
+  - 当省略 startDate 和 endDate 时，将返回最近 3 个月的数据（仪表板图表支持的最长范围）
   - 在处理前验证日期格式
-  - 返回所有服务器的聚合数据
+  - 返回跨所有服务器的聚合数据
 
 ## 获取服务器图表数据 - `/api/chart-data/server/:serverId` {/* #get-server-chart-data---apichart-dataserverserverid */}
 - **端点**：`/api/chart-data/server/:serverId`

@@ -407,7 +407,6 @@ export interface ChartDataPoint {
 export interface DashboardData {
   serversSummary: ServerSummary[];
   overallSummary: OverallSummary;
-  allServersChartData: ChartDataPoint[];
 }
 
 export interface ServerAddress {

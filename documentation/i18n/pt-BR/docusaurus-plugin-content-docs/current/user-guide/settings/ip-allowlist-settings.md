@@ -4,7 +4,7 @@ Os administradores podem restringir quem acessa a interface de administração e
 
 ![Lista de permissões de IP](../../assets/screen-settings-ip-allowlist.png)
 
-O aplicativo lê o endereço do par TCP a partir de um cabeçalho interno definido pelo `scripts/peer-ip.cjs`. Um cliente não pode falsificar esse cabeçalho. O **IP detectado** mostra o **IP do par** TCP e o **IP permitido** usado para decisões de acesso (eles coincidem, a menos que os cabeçalhos de proxy confiáveis sejam aplicados).
+O aplicativo lê o endereço de par TCP de um cabeçalho interno definido por `scripts/peer-ip.cjs`. Um cliente não pode falsificar esse cabeçalho. **IP detectado** mostra o **IP do par** TCP e o **Permitir IP** usado para decisões de acesso (eles correspondem, a menos que cabeçalhos de proxy confiáveis sejam aplicados).
 
 Solicitações negadas retornam HTTP 403 (`IP_NOT_ALLOWED` em caminhos da API). Elas não são gravadas no log de auditoria. Uma linha `console.warn` com limite de taxa é emitida para o stdout do aplicativo (por exemplo, `docker logs`) — no máximo um log por IP de cliente e superfície (admin, externo ou verificação) por minuto e dez por hora — para que scanners não possam inundar os logs.
 
@@ -14,7 +14,7 @@ Ative **Confiar em cabeçalhos de proxy reverso** somente quando o duplistatus n
 
 ## Interface de administração {/* #admin-interface */}
 
-Quando ativada, páginas, login, CSRF e APIs de sessão aceitam apenas CIDRs listados. Adicione entradas com **Adicionar**; seu **IP permitido** atual é marcado como **IP atual** quando estiver na lista. **127.0.0.1** e **::1** são incluídos por padrão e não podem ser removidos. **Adicionar IP atual** e **IPs de login de administrador recentes** (do log de auditoria) oferecem sugestões rápidas. Você não pode ativar esta lista a menos que seu IP atual já esteja incluído (ou você esteja conectado a partir do loopback). Um bloqueio pode ser recuperado com:
+Quando habilitado, páginas, login, CSRF e APIs de sessão aceitam apenas CIDRs listados. Adicione entradas com **Adicionar**; seu **Permitir IP** atual é marcado como **IP atual** quando está na lista. **127.0.0.1** e **::1** são incluídos por padrão e não podem ser removidos. **Adicionar IP atual** e **IPs de login de administrador recentes** (do Log de Auditoria) oferecem sugestões rápidas. Você não pode habilitar esta lista a menos que seu IP atual já esteja incluído (ou você esteja se conectando via loopback). Um bloqueio pode ser recuperado com:
 
 ```bash
 ADMIN_IP_ALLOWLIST_ENABLED=false

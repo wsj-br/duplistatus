@@ -269,7 +269,7 @@
   "File Size": "Dateigröße",
   "Storage Size": "Speichergröße",
   "Error loading chart data": "Fehler beim Laden der Diagrammdaten",
-  "(all backups)": "(alle Sicherungen)",
+  " (all backups)": " (alle Backups)",
   "All Servers & Backups": "Alle Server & Sicherungen",
   "Loading chart data...": "Diagrammdaten werden geladen...",
   "No data available": "Keine Daten verfügbar",

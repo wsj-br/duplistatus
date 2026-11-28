@@ -6,7 +6,7 @@ import { useConfig } from './config-context';
 import { useConfiguration } from './configuration-context';
 import { useConnectivityError, isNetworkError } from '@/components/ui/connectivity-error-modal';
 import { authenticatedRequestWithRecovery } from '@/lib/client-session-csrf';
-import type { ServerSummary, OverallSummary, ChartDataPoint } from '@/lib/types';
+import type { ServerSummary, OverallSummary } from '@/lib/types';
 
 type PageType = 'dashboard' | 'detail' | 'none';
 
@@ -30,7 +30,6 @@ interface GlobalRefreshState {
   dashboardData: {
     serversSummary: ServerSummary[];
     overallSummary: OverallSummary;
-    allServersChartData: ChartDataPoint[];
   } | null;
   // Persist scroll position across data refreshes
   visibleCardIndex: number;
@@ -117,14 +116,13 @@ export const GlobalRefreshProvider = ({ children }: { children: React.ReactNode 
       const dashboardData = await dashboardResponse.json();
 
       // Validate that we got valid data
-      if (!dashboardData || !dashboardData.serversSummary || !dashboardData.overallSummary || !Array.isArray(dashboardData.chartData)) {
+      if (!dashboardData || !dashboardData.serversSummary || !dashboardData.overallSummary) {
         throw new Error('Invalid data received from API');
       }
 
       // Extract individual data components for backward compatibility
       const serversData = dashboardData.serversSummary;
       const summaryData = dashboardData.overallSummary;
-      const chartData = dashboardData.chartData;
 
       const totalTime = Date.now() - refreshStartTime;
 
@@ -138,7 +136,6 @@ export const GlobalRefreshProvider = ({ children }: { children: React.ReactNode 
         dashboardData: {
           serversSummary: serversData,
           overallSummary: summaryData,
-          allServersChartData: chartData,
         },
       }));
     } catch (error) {

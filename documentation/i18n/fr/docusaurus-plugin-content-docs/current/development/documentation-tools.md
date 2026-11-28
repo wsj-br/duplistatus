@@ -154,18 +154,19 @@ Ce script :
 - Convertit les chemins d'accès aux images de `/img/` en `documentation/static/img/` pour la compatibilité avec GitHub
 - Supprime les ancres d'en-tête Docusaurus (`{#id}` et `{/* #id */}`) afin que GitHub puisse générer ses propres identifiants
 - Supprime le bloc IMPORTANT de migration et ajoute une section Informations sur la migration avec un lien vers la documentation Docusaurus
-- Génère une table des matières à l'aide de `doctoc`
-- Génère `README_dockerhub.md` avec un formatage compatible Docker Hub (convertit les images et les liens en URL absolues, convertit les alertes GitHub au format basé sur des émojis)
-- Génère les notes de version GitHub (`RELEASE_NOTES_github_VERSION.md`) à partir de `documentation/docs/release-notes/VERSION.md` (convertit les liens et les images en URL absolues)
+- Génère une table des matières en utilisant `doctoc`
+- Génère `README_dockerhub.md` avec un formatage compatible avec Docker Hub (supprime le badge de version, convertit les images et les liens en URL absolues, convertit les alertes GitHub au format basé sur des émojis)
+- Génère des notes de version GitHub (`RELEASE_NOTES_github_VERSION.md`) à partir de `documentation/docs/release-notes/VERSION.md` (convertit les liens et les images en URL absolues)
 
 ## Mettre à jour le README pour Docker Hub {/* #update-readme-for-docker-hub */}
 
-Le script `generate-readme-from-intro.sh` génère automatiquement `README_dockerhub.md` avec un formatage compatible Docker Hub. Il :
+Le script `generate-readme-from-intro.sh` génère automatiquement `README_dockerhub.md` avec un formatage compatible avec Docker Hub. Il :
 - Copie `README.md` vers `README_dockerhub.md`
-- Convertit les chemins d'images relatifs en URLs brutes GitHub absolues
-- Convertit les liens de documents relatifs en URLs blob GitHub absolues
-- Convertit les alertes de style GitHub (`[!NOTE]`, `[!WARNING]`, etc.) en format basé sur les emojis pour une meilleure compatibilité Docker Hub
-- S'assure que toutes les images et tous les liens fonctionnent correctement sur Docker Hub
+- Supprime le badge de version (`![version](https://img.shields.io/badge/version-…)`). Le badge du dépôt GitHub est conservé
+- Convertit les chemins d'image Relatif en URL brutes GitHub absolues
+- Convertit les liens de document Relatif en URL blob GitHub absolues
+- Convertit les alertes de style GitHub (`[!NOTE]`, `[!WARNING]`, etc.) au format basé sur des émojis pour une meilleure compatibilité avec Docker Hub
+- Garantit que Tout les images et liens fonctionnent correctement sur Docker Hub
 
 ## Générer les notes de version GitHub {/* #generate-github-release-notes */}
 

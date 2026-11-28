@@ -8,9 +8,9 @@ L'instantané est le statut **actuel** au moment de l'envoi (le dernier résulta
 
 ## Exigences {/* #requirements */}
 
-- SMTP doit être configuré. Le courrier électronique est envoyé une fois, au **remplacement du destinataire SMTP** s'il est enregistré, sinon au destinataire SMTP provenant des [paramètres de messagerie](/user-guide/settings/email-settings).
-- Vérifiez votre configuration SMTP et assurez-vous qu'elle fonctionne avant de vous fier au résumé quotidien.
-- La livraison planifiée nécessite le service cron. L'expéditeur s'exécute une fois par jour à l'heure d'envoi UTC enregistrée.
+- Le protocole SMTP doit être configuré. L'e-mail est envoyé une fois, au **Remplacer le destinataire SMTP** si celui-ci est enregistré, sinon au destinataire SMTP défini dans les [Paramètres de messagerie](/user-guide/settings/email-settings).
+- Vérifier votre configuration SMTP et assurez-vous qu'elle fonctionne avant de vous fier au Résumé quotidien.
+- La distribution planifiée nécessite le service cron. Le répartiteur se déclenche une fois par jour à l'Heure d'envoi UTC enregistrée.
 
 ## Ce qui est inclus {/* #what-is-included */}
 
@@ -33,7 +33,7 @@ Lorsque `DUPLISTATUS_PUBLIC_URL` est défini dans l'environnement, il remplace l
 
 ## Remplacer le destinataire SMTP {/* #override-smtp-recipient */}
 
-Le **remplacement du destinataire SMTP** facultatif envoie le résumé quotidien à une adresse différente de celle du destinataire dans les paramètres de messagerie. Laissez vide pour continuer à utiliser celui par défaut. La valeur est stockée dans la clé de configuration `daily_summary` (`smtpRecipient`) et est utilisée pour les envois planifiés, **Envoyer le résumé maintenant** et les tentatives ultérieures. Les API d'envoi n'acceptent toujours pas de destinataire dans la requête.
+Le **Remplacer le destinataire SMTP** facultatif envoie le Résumé quotidien à une adresse différente de celle du destinataire dans les Paramètres de messagerie. Laissez ce champ vide pour continuer à utiliser la valeur Par défaut. La valeur est stockée dans la clé de configuration `daily_summary` (`smtpRecipient`) et est utilisée pour les envois planifiés, le **Envoyer le résumé maintenant** et les tentatives. Les API d'envoi n'acceptent toujours pas de destinataire dans la requête.
 
 ## Comportement de remplacement {/* #replacement-behaviour */}
 

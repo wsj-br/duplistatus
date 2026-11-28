@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getServersSummary, getOverallSummaryFromServers, getAggregatedChartData, clearRequestCache, invalidateDataCache } from '@/lib/db-utils';
+import { getServersSummary, getOverallSummaryFromServers, clearRequestCache, invalidateDataCache } from '@/lib/db-utils';
 import { withCSRF } from '@/lib/csrf-middleware';
 import { requireServerAccess } from '@/lib/server-access-http';
 
@@ -22,13 +22,10 @@ export const GET = withCSRF(async (request: NextRequest) => {
     
     // Fetch dashboard data efficiently - get serversSummary first, then use it for overallSummary
     const serversSummary = await Promise.resolve(getServersSummary(access));
-    const [overallSummary, chartData] = await Promise.all([
-      Promise.resolve(getOverallSummaryFromServers(serversSummary)),
-      Promise.resolve(getAggregatedChartData(access))
-    ]);
+    const overallSummary = await Promise.resolve(getOverallSummaryFromServers(serversSummary));
 
     // Validate that we got valid data
-    if (!serversSummary || !overallSummary || !Array.isArray(chartData)) {
+    if (!serversSummary || !overallSummary) {
       throw new Error('Invalid data received from database functions');
     }
 
@@ -66,8 +63,7 @@ export const GET = withCSRF(async (request: NextRequest) => {
 
     const response = {
       serversSummary,
-      overallSummary: enhancedOverallSummary,
-      chartData
+      overallSummary: enhancedOverallSummary
     };
 
     return NextResponse.json(response, {

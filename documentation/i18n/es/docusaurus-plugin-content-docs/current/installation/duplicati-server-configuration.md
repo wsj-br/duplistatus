@@ -42,7 +42,7 @@ Duplicati no puede establecer encabezados HTTP personalizados. El parámetro de 
 
 `--send-http-max-log-lines=500` mantiene el informe JSON bien por debajo del límite predeterminado de 5 MB para el tamaño de subida. `--send-http-max-log-lines=0` (ilimitado) puede exceder ese límite y devolver HTTP 413. Aumente el límite en Configuración → Claves de API si necesita informes más grandes.
 
-### Versiones antiguas de Duplicati {/* #older-duplicati-versions */}
+### Versiones de Duplicati anteriores {/* #older-duplicati-versions */}
 
 Si su servidor Duplicati es anterior a la versión 2.0.9.106, utilice la opción de URL heredada y configure el formato de resultado como JSON:
 

@@ -279,7 +279,7 @@
   "File Size": "Tamaño de Archivo",
   "Storage Size": "Tamaño de Almacenamiento",
   "Error loading chart data": "Error al cargar los datos del gráfico",
-  "(all backups)": "(todas las copias de seguridad)",
+  " (all backups)": " (todas las copias de seguridad)",
   "All Servers & Backups": "Todos los Servidores y Copias de Seguridad",
   "Loading chart data...": "Cargando datos del gráfico...",
   "No data available": "No hay datos disponibles",

@@ -119,7 +119,7 @@
 
 如果浏览器显示 **访问被拒绝**（HTTP 403）且在登录前出现，这是 [IP 白名单锁定](#locked-out-by-ip-allowlist)，而不是忘记密码。管理员恢复脚本无法绕过此问题。
 
-### 被 IP 白名单锁定 {/* #locked-out-by-ip-allowlist */}
+### 被 IP白名单 锁定 {/* #locked-out-by-ip-allowlist */}
 
 如果设置 → [IP 白名单](settings/ip-allowlist-settings.md) 启用但缺少或错误的 CIDR，代理会在身份验证前拒绝请求。典型症状：
 
@@ -159,7 +159,7 @@ ADMIN_IP_ALLOWLIST=203.0.113.10/32
 1. 登录并在设置→IP白名单中修复CIDR和受信任的代理。
 2. 移除环境覆盖，使设置再次成为真实来源。
 
-**外部API**白名单（`/api/upload`、`/api/summary`、`/api/lastbackup*`）不会锁定仪表板。使用`EXTERNAL_API_IP_ALLOWLIST_ENABLED=false`或`EXTERNAL_API_IP_ALLOWLIST`以相同方式恢复。如果启用该列表后Duplicati上传失败并出现HTTP 403，请参见[新备份未显示](#new-backups-not-showing)。受信任代理恢复使用`IP_TRUSTED_PROXIES`（非空值也意味着信任代理）。
+**外部 API** 白名单 (`/api/upload`, `/api/summary`, `/api/lastbackup*`) 不会锁定仪表板。请使用 `EXTERNAL_API_IP_ALLOWLIST_ENABLED=false` 或 `EXTERNAL_API_IP_ALLOWLIST` 以相同方式恢复。如果在启用该列表后 duplicati 上传失败并出现 HTTP 403 错误，请参阅 [新备份未显示](#new-backups-not-showing)。受信任代理恢复使用 `IP_TRUSTED_PROXIES`（非空值也意味着启用受信任代理）。
 
 请参见[IP白名单](settings/ip-allowlist-settings.md#environment-overrides)和[环境变量](../installation/environment-variables.md)。
 

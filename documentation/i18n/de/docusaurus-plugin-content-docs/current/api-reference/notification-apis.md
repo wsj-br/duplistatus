@@ -1,9 +1,9 @@
 # Benachrichtigungssystem {/* #notification-system */}
 
-## Testbenachrichtigung - `/api/notifications/test` {/* #test-notification---apinotificationstest */}
+## Test-Benachrichtigung - `/api/notifications/test` {/* #test-notification---apinotificationstest */}
 - **Endpoint**: `/api/notifications/test`
-- **Methode**: POST
-- **Beschreibung**: Sendet Testbenachrichtigungen (einfach, vorlagenbasiert oder E-Mail), um die Benachrichtigungskonfiguration zu überprüfen.
+- **Method**: POST
+- **Beschreibung**: Senden Sie Test-Benachrichtigungen (einfach, vorlagenbasiert oder E-Mail), um die Konfiguration der Benachrichtigungen zu überprüfen.
 - **Authentifizierung**: Erfordert eine Administratorensitzung und ein CSRF-Token
 - **Anforderungstext**:
   Für einfache Tests:

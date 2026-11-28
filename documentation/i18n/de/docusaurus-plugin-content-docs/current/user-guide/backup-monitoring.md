@@ -13,9 +13,9 @@ In der Benutzeroberfläche werden überfällige Backups mit einem Warndreieck an
 | **Schritt** | **Wert**                   | **Beschreibung**                                  | **Beispiel**       |
 |:------------:|:---------------------------|:--------------------------------------------------|:-------------------|
 |      1       | **Letzte Sicherung**       | Der Zeitstempel der letzten erfolgreichen Sicherung. | `2024-01-01 08:00` |
-|      2       | **Erwartetes Intervall**   | Die konfigurierte Backup-Häufigkeit.              | `1 day`            |
-|      3       | **Berechnete nächste Sicherung** | `Last Backup` + `Expected Interval`               | `2024-01-02 08:00` |
-|      4       | **Toleranz**               | Die konfigurierte Karenzzeit (zusätzliche erlaubte Zeit). | `1 hour`           |
+|    2     | **Erwartetes Intervall**      | Die konfigurierte Häufigkeit der Sicherung.                  | `1 day`            |
+|    3     | **Berechnete nächste Sicherung** | `Last Backup` + `Expected Interval`               | `2024-01-02 08:00` |
+|    4     | **Toleranz**              | Der konfigurierte Kulanzzeitraum (zusätzlich erlaubte Zeit). | `1 hour`           |
 |      5       | **Erwartete nächste Sicherung** | `Calculated Next Backup` + `Tolerance`            | `2024-01-02 09:00` |
 
 Ein Backup wird als **überfällig** betrachtet, wenn die aktuelle Zeit später ist als die `Expected Next Backup` Zeit.

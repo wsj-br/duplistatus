@@ -837,10 +837,10 @@
 - **描述**：启用或禁用密钥。
 - **身份验证**: 需要管理员权限、有效会话和CSRF令牌
 
-### 删除 API 密钥 - `/api/api-keys/:id` {/* #delete-api-key---apiapi-keysid */}
-- **端点**：`/api/api-keys/:id`
-- **方法**：DELETE
-- **描述**：删除密钥。使用该密钥的现有客户端立即失去访问权限。
+### 删除API密钥 - `/api/api-keys/:id` {/* #delete-api-key---apiapi-keysid */}
+- **端点**: `/api/api-keys/:id`
+- **方法**: DELETE
+- **描述**: 删除一个密钥。使用该密钥的现有客户端将立即失去访问权限。
 - **身份验证**: 需要管理员权限、有效会话和CSRF令牌
 
 ## 数据库管理 {/* #database-management */}

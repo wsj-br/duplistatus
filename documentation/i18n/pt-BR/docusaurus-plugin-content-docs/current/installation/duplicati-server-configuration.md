@@ -42,7 +42,7 @@ O Duplicati não pode definir cabeçalhos HTTP personalizados. O parâmetro de c
 
 `--send-http-max-log-lines=500` mantém o relatório JSON bem abaixo do limite de tamanho de carregamento padrão de 5 MB. `--send-http-max-log-lines=0` (ilimitado) pode exceder esse limite e retornar HTTP 413. Aumente o limite em Configurações → Chaves de API se precisar de relatórios maiores.
 
-### Versões antigas do Duplicati {/* #older-duplicati-versions */}
+### Versões do Duplicati mais antigas {/* #older-duplicati-versions */}
 
 Se seu servidor Duplicati for anterior à versão 2.0.9.106, use a opção de URL herdada e defina o formato de resultado como JSON:
 

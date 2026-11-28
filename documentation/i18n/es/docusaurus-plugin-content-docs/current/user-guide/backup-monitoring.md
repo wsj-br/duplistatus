@@ -13,9 +13,9 @@ En la interfaz de usuario, las copias de seguridad vencidas se muestran con un i
 | **Paso** | **Valor**                  | **Descripción**                                   | **Ejemplo**        |
 |:--------:|:---------------------------|:--------------------------------------------------|:-------------------|
 |    1     | **Última Copia de Seguridad**            | La marca de tiempo de la última copia de seguridad correcta.      | `2024-01-01 08:00` |
-|    2     | **Intervalo esperado**      | La frecuencia configurada de la copia de seguridad.                  | `1 day`            |
-|    3     | **Próxima copia de seguridad calculada** | `Last Backup` + `Expected Interval`               | `2024-01-02 08:00` |
-|    4     | **Tolerancia**              | El período de gracia configurado (tiempo adicional permitido). | `1 hour`           |
+|    2     | **Intervalo esperado**      | La frecuencia de copia de seguridad configurada.                  | `1 day`            |
+|    3     | **Copia de seguridad siguiente calculada** | `Last Backup` + `Expected Interval`               | `2024-01-02 08:00` |
+|    4     | **Tolerancia**              | El periodo de gracia configurado (hora adicional permitida). | `1 hour`           |
 |    5     | **Próxima copia de seguridad prevista**   | `Calculated Next Backup` + `Tolerance`            | `2024-01-02 09:00` |
 
 Una copia de seguridad se considera **vencida** si la hora actual es posterior a la hora de `Expected Next Backup`.

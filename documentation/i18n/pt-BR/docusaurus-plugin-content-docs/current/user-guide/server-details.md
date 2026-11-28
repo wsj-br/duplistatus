@@ -4,7 +4,7 @@ Clicar em um servidor no painel abre uma página com uma lista de backups para e
 
 ![Detalhes do Servidor](../assets/screen-server-backup-list.png)
 
-## Estatísticas do Servidor/Backup {/* #serverbackup-statistics */}
+## Servidor/Estatísticas do Backup {/* #serverbackup-statistics */}
 
 Esta seção mostra estatísticas para todos os backups no servidor ou para um único backup selecionado.
 

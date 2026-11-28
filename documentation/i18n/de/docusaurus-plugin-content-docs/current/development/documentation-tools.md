@@ -155,16 +155,17 @@ Dieses Skript:
 - Entfernt Docusaurus-Überschriftenanker (`{#id}` und `{/* #id */}`), damit GitHub eigene IDs generieren kann
 - Entfernt den WICHTIG-Block zur Migration und fügt einen Abschnitt „Migrationsinformationen“ mit einem Link zur Docusaurus-Dokumentation hinzu
 - Erstellt ein Inhaltsverzeichnis mithilfe von `doctoc`
-- Erstellt `README_dockerhub.md` mit Docker Hub-kompatibler Formatierung (konvertiert Bilder und Links in absolute URLs, konvertiert GitHub-Hinweise in ein Emoji-basiertes Format)
-- Generiert GitHub-Release-Notes (`RELEASE_NOTES_github_VERSION.md`) aus `documentation/docs/release-notes/VERSION.md` (konvertiert Links und Bilder in absolute URLs)
+- Erstellt `README_dockerhub.md` mit Docker-Hub-kompativer Formatierung (entfernt das Versions-Badge, konvertiert Bilder und Links in absolute URLs, konvertiert GitHub-Alerts in ein Emoji-basiertes Format)
+- Erstellt GitHub-Release-Notes (`RELEASE_NOTES_github_VERSION.md`) aus `documentation/docs/release-notes/VERSION.md` (konvertiert Links und Bilder in absolute URLs)
 
 ## README für Docker Hub aktualisieren {/* #update-readme-for-docker-hub */}
 
-Das `generate-readme-from-intro.sh`-Skript generiert automatisch `README_dockerhub.md` mit Docker Hub-kompatibler Formatierung. Es:
+Das `generate-readme-from-intro.sh`-Skript generiert automatisch `README_dockerhub.md` mit Docker-Hub-kompativer Formatierung. Es:
 - Kopiert `README.md` nach `README_dockerhub.md`
-- Konvertiert relative Bildpfade in absolute GitHub-Roh-URLs
-- Konvertiert relative Dokumentenlinks in absolute GitHub-Blob-URLs
-- Konvertiert GitHub-Stil-Alerts (`[!NOTE]`, `[!WARNING]`, usw.) in emoji-basierte Formate für eine bessere Docker Hub-Kompatibilität
+- Entfernt das Versions-Badge (`![version](https://img.shields.io/badge/version-…)`). Das GitHub-Repository-Badge bleibt erhalten
+- Konvertiert relative Bildpfade in absolute GitHub-Raw-URLs
+- Konvertiert relative Dokumentlinks in absolute GitHub-Blob-URLs
+- Konvertiert GitHub-Alerts (`[!NOTE]`, `[!WARNING]`, etc.) in ein Emoji-basiertes Format für eine bessere Docker-Hub-Kompatibilität
 - Stellt sicher, dass alle Bilder und Links auf Docker Hub korrekt funktionieren
 
 ## GitHub Release-Notizen generieren {/* #generate-github-release-notes */}

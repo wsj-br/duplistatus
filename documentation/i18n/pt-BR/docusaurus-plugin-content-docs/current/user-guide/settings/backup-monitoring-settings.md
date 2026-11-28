@@ -15,7 +15,7 @@ Quando o **Resumo Diário** está ativado, a detecção de atrasos continua, mas
 
 Isso facilita localizar rapidamente servidores ou backups específicos nas configurações de monitoramento ao gerenciar muitos sistemas.
 
-## Configurar Configurações de Monitoramento Por-Backup {/* #configure-per-backup-monitoring-settings */}
+## Configurar Configurações de Monitoramento de Backup {/* #configure-per-backup-monitoring-settings */}
 
 -  **Nome do Servidor**: O nome do servidor a ser monitorado quanto a backups atrasados. 
    - Clique em <SvgIcon svgFilename="duplicati_logo.svg" height="18"/> para abrir a interface web do servidor Duplicati

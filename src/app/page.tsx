@@ -1,4 +1,4 @@
-import { getServersSummary, getOverallSummaryFromServers, getAggregatedChartData, clearRequestCache } from "@/lib/db-utils";
+import { getServersSummary, getOverallSummaryFromServers, clearRequestCache } from "@/lib/db-utils";
 import { DashboardAutoRefresh } from "@/components/dashboard/dashboard-auto-refresh";
 import { requireServerAuth } from "@/lib/auth-server";
 import { getServerAccess } from "@/lib/server-access";
@@ -32,12 +32,10 @@ export default async function DashboardPage() {
   // Note: getServersSummary() already calls getConfigBackupSettings() internally, so we don't need to call it separately
   const serversSummary = await getServersSummary(access);
   const overallSummary = await getOverallSummaryFromServers(serversSummary);
-  const allServersChartData = await getAggregatedChartData(access);
 
   const initialData = {
     serversSummary,
-    overallSummary,
-    allServersChartData,
+    overallSummary
   };
 
   return <DashboardAutoRefresh initialData={initialData} />;

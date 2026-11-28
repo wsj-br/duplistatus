@@ -12,7 +12,7 @@
 
 <br/>
 
-侧边栏中 **NTFY** 旁边的 <IIcon2 icon="lucide:message-square" color="green"/> 绿色图标表示您的设置有效。如果图标是 <IIcon2 icon="lucide:message-square" color="yellow"/> 黄色的，则表示您的设置无效。
+侧边栏中 **NTFY** 旁边的 <IIcon2 icon="lucide:message-square" color="green"/> 绿色图标表示您的设置有效。如果图标为 <IIcon2 icon="lucide:message-square" color="yellow"/> 黄色，则说明您的设置无效。
 当配置无效时，[`Backup Notifications`](backup-notifications-settings.md) 选项卡中的 NTFY 复选框也将变为灰色。
 
 ## 可用操作 {/* #available-actions */}

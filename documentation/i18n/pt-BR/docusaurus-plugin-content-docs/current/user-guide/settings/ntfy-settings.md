@@ -13,7 +13,7 @@
 <br/>
 
 Um ícone verde <IIcon2 icon="lucide:message-square" color="green"/> ao lado de **NTFY** na barra lateral significa que suas configurações são válidas. Se o ícone estiver amarelo <IIcon2 icon="lucide:message-square" color="yellow"/>, suas configurações não são válidas.
-Quando a configuração não é válida, as caixas de seleção NTFY na aba [`Backup Notifications`](backup-notifications-settings.md) também serão desativadas.
+Quando a configuração não é válida, as caixas de seleção do NTFY na guia [`Backup Notifications`](backup-notifications-settings.md) também ficarão desativadas.
 
 ## Ações Disponíveis {/* #available-actions */}
 

@@ -51,9 +51,9 @@ DNS सर्वर और खोज डोमेन निर्दिष्ट
 
 ![backup-detail](assets/screen-backup-detail.png)
 
-### अतिदेय बैकअप {/* #overdue-backups */}
+### बकाया बैकअप {/* #overdue-backups */}
 
-![overdue backups](assets/screen-overdue-backup-hover-card.png)
+![बकाया बैकअप](assets/screen-overdue-backup-hover-card.png)
 
 ### आपके फ़ोन पर अतिदेय सूचनाएं {/* #overdue-notifications-on-your-phone */}
 

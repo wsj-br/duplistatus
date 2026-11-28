@@ -13,9 +13,9 @@ Na interface do usuário, os backups atrasados são exibidos com um ícone de av
 | **Etapa** | **Valor**                  | **Descrição**                                   | **Exemplo**        |
 |:---------:|:---------------------------|:------------------------------------------------|:-------------------|
 |     1     | **Último Backup**          | O timestamp do último backup bem-sucedido.      | `2024-01-01 08:00` |
-|     2     | **Intervalo Esperado**     | A frequência configurada do backup.             | `1 day`            |
-|     3     | **Próximo Backup Calculado** | `Last Backup` + `Expected Interval`               | `2024-01-02 08:00` |
-|     4     | **Tolerância**             | O período de carência configurado (tempo extra permitido). | `1 hour`           |
+|    2     | **Intervalo Esperado**      | A frequência de backup configurada.                  | `1 day`            |
+|    3     | **Próximo Backup Calculado** | `Last Backup` + `Expected Interval`               | `2024-01-02 08:00` |
+|    4     | **Tolerância**              | O período de carência configurado (hora extra permitida). | `1 hour`           |
 |     5     | **Próximo Backup Esperado**| `Calculated Next Backup` + `Tolerance`            | `2024-01-02 09:00` |
 
 Um backup é considerado **atrasado** se a hora atual for posterior à hora do `Expected Next Backup`.

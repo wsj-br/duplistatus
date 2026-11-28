@@ -837,10 +837,10 @@ Con errores:
 - **Descripción**: Habilita o deshabilita una clave.
 - **Autenticación**: Requiere privilegios de administrador, sesión válida y token CSRF
 
-### Eliminar clave de API - `/api/api-keys/:id` {/* #delete-api-key---apiapi-keysid */}
+### Eliminar clave API - `/api/api-keys/:id` {/* #delete-api-key---apiapi-keysid */}
 - **Endpoint**: `/api/api-keys/:id`
-- **Método**: DELETE
-- **Descripción**: Elimina una clave. Los clientes existentes que usen ese secreto pierden acceso inmediatamente.
+- **Method**: DELETE
+- **Description**: Elimina una clave. Los clientes existentes que utilicen ese secreto pierden el acceso inmediatamente.
 - **Autenticación**: Requiere privilegios de administrador, sesión válida y token CSRF
 
 ## Gestión de base de datos {/* #database-management */}

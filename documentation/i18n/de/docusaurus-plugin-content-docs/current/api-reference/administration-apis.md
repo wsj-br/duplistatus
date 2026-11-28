@@ -908,10 +908,10 @@ Mit Fehlern:
 
 ## Sicherungs-Zeitstempel {/* #backup-timestamps */}
 
-### Zeitstempel der letzten Sicherung abrufen - `/api/backups/last-timestamps` {/* #get-last-backup-timestamps---apibackupslast-timestamps */}
-- **Endpunkt**: `/api/backups/last-timestamps`
-- **Methode**: GET
-- **Beschreibung**: Ruft den Zeitstempel der letzten Sicherung für jede Server-Sicherungs-Kombination ab. Gibt eine Map für ein einfaches Nachschlagen zurück.
+### Letzte Sicherung Zeitstempel abrufen - `/api/backups/last-timestamps` {/* #get-last-backup-timestamps---apibackupslast-timestamps */}
+- **Endpoint**: `/api/backups/last-timestamps`
+- **Method**: GET
+- **Beschreibung**: Ruft den Zeitstempel der letzten Sicherung für jede Server-Sicherungs-Kombination ab. Gibt eine Map für den einfachen Zugriff zurück.
 - **Authentifizierung**: Erfordert eine gültige Sitzung und ein CSRF-Token
 - **Antwort**:
 

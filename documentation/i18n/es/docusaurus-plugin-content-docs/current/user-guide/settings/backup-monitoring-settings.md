@@ -15,7 +15,7 @@ Cuando **Resumen Diario** está habilitado, la detección de vencimientos contin
 
 Esto facilita localizar rápidamente servidores o copias de seguridad específicas en la configuración de monitoreo cuando se gestionan muchos sistemas.
 
-## Configurar ajustes de monitoreo por copia de seguridad {/* #configure-per-backup-monitoring-settings */}
+## Configurar la configuración de monitoreo de copias de seguridad {/* #configure-per-backup-monitoring-settings */}
 
 -  **Nombre del servidor**: El nombre del servidor que se monitoreará para detectar copias de seguridad vencidas.
    - Haga clic en <SvgIcon svgFilename="duplicati_logo.svg" height="18"/> para abrir la interfaz web del servidor Duplicati

@@ -15,7 +15,7 @@
 
 这使得在管理多个系统时，可以轻松地在监控设置中快速定位特定服务器或备份。
 
-## 配置每个备份的监控设置 {/* #configure-per-backup-monitoring-settings */}
+## 配置备份监控设置 {/* #configure-per-backup-monitoring-settings */}
 
 -  **服务器名称**：要监控过期备份的服务器名称。
    - 单击<SvgIcon svgFilename="duplicati_logo.svg" height="18"/>打开 Duplicati 服务器的 Web 界面

@@ -51,7 +51,7 @@ Das Skript weist Duplicati-Versionen **pro Server** zu (derselbe Berichtsstring 
 
 ## Überprüfungen auf überfällige Aufgaben und Cron-Konnektivität (Entwicklung) {/* #overdue-checks-and-cron-connectivity-development */}
 
-### Eine Überprüfung auf überfällige Backups ausführen {/* #run-an-overdue-backup-check */}
+### Prüfen auf eine überfällige Sicherung {/* #run-an-overdue-backup-check */}
 
 Während die Anwendung läuft:
 
@@ -267,7 +267,7 @@ pnpm test-entrypoint
 - Testen des ordnungsgemäßen Herunterfahrens und Signalbehandlung
 - Debuggen des Verhaltens des Einstiegsskripts in einer lokalen Umgebung
 
-## Validierung der täglichen Zusammenfassung {/* #daily-summary-validation */}
+## Validierung der Täglichen Zusammenfassung {/* #daily-summary-validation */}
 
 ```bash
 pnpm validate-daily-summary

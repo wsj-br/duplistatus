@@ -51,9 +51,9 @@ Consulte la [Guía de Usuario](user-guide/overview.md) para instrucciones detall
 
 ![detalle-de-copia-de-seguridad](assets/screen-backup-detail.png)
 
-### Copias de seguridad vencidas {/* #overdue-backups */}
+### Copias de seguridad pendientes {/* #overdue-backups */}
 
-![copias de seguridad vencidas](assets/screen-overdue-backup-hover-card.png)
+![Copias de seguridad pendientes](assets/screen-overdue-backup-hover-card.png)
 
 ### Notificaciones vencidas en tu teléfono {/* #overdue-notifications-on-your-phone */}
 

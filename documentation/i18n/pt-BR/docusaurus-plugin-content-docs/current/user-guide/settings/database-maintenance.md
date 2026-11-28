@@ -111,7 +111,7 @@ Selecionar a opção "Excluir todos os dados" irá **remover permanentemente tod
 
 <br/>
 
-## Excluir Dados de Tarefa de Backup {/* #delete-backup-job-data */}
+## Excluir Dados da Tarefa de Backup {/* #delete-backup-job-data */}
 
 Remover dados de uma tarefa de backup específica (tipo).
 

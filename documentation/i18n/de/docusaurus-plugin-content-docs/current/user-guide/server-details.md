@@ -4,17 +4,17 @@ Wenn Sie auf einen Server im Dashboard klicken, öffnet sich eine Seite mit eine
 
 ![Server-Details](../assets/screen-server-backup-list.png)
 
-## Server/Sicherungsstatistiken {/* #serverbackup-statistics */}
+## Server/Backup-Statistiken {/* #serverbackup-statistics */}
 
 Dieser Abschnitt zeigt Statistiken entweder für alle Sicherungen auf dem Server oder für eine einzelne ausgewählte Sicherung.
 
-- **GESAMTE SICHERUNGSJOBS**: Gesamtzahl der auf diesem Server konfigurierten Sicherungsjobs.
-- **GESAMTE SICHERUNGSLÄUFE**: Gesamtzahl der ausgeführten Sicherungsläufe (wie vom Duplicati-Server gemeldet).
-- **VERFÜGBARE VERSIONEN**: Anzahl der verfügbaren Versionen (wie vom Duplicati-Server gemeldet).
-- **DURCHSCHNITTLICHE DAUER**: Durchschnittliche (mittlere) Dauer der in der **duplistatus**-Datenbank aufgezeichneten Sicherungen.
-- **GRÖSSE DER LETZTEN SICHERUNG**: Größe der Quelldateien aus dem letzten empfangenen Sicherungsprotokoll.
-- **GESAMTER GENUTZTER SPEICHER**: Auf dem Sicherungsziel genutzter Speicherplatz, wie im letzten Sicherungsprotokoll angegeben.
-- **INSGESAMT HOCHGELADEN**: Summe aller in der **duplistatus**-Datenbank aufgezeichneten hochgeladenen Daten.
+- **Gesamte Backup-Jobs**: Gesamtzahl der auf diesem Server konfigurierten Backup-Jobs.
+- **Gesamte Backup-Läufe**: Gesamtzahl der ausgeführten Backup-Läufe (wie vom duplicati-Server gemeldet).
+- **Verfügbare Versionen**: Anzahl der verfügbaren Versionen (wie vom duplicati-Server gemeldet).
+- **Durchschnittliche Dauer**: Durchschnittliche (arithmetisches Mittel) Dauer der Sicherungen, die in der **duplistatus**-Datenbank aufgezeichnet wurden.
+- **Größe der letzten Sicherung**: Größe der Quelldateien aus dem letzten empfangenen Sicherungsprotokoll.
+- **Gesamter genutzter Speicher**: Speicherplatz, der am Sicherungsziel verwendet wird, wie im letzten Sicherungsprotokoll gemeldet.
+- **Insgesamt hochgeladen**: Summe aller hochgeladenen Daten, die in der **duplistatus**-Datenbank aufgezeichnet wurden.
 
 Wenn diese Sicherung oder eine der Sicherungen auf dem Server (wenn **Alle Sicherungen** ausgewählt ist) überfällig ist, erscheint unterhalb der Zusammenfassung eine Meldung.
 
@@ -30,10 +30,10 @@ Diese Tabelle listet die Sicherungsprotokolle für den ausgewählten Server auf.
 
 ![Sicherungsverlauf](../assets/screen-backup-history.png)
 
-- **Sicherungsname**: Der Name der Sicherung im Duplicati-Server.
-- **Datum**: Der Zeitstempel der Sicherung und die vergangene Zeit seit der letzten Bildschirmaktualisierung.
+- **Backup-Name**: Der Name des Backups im duplicati-Server.
+- **Datum**: Der Zeitstempel der Sicherung und die verstrichene Zeit seit der letzten Bildschirmaktualisierung.
 - **Status**: Der Status der Sicherung (Erfolgreich, Warnung, Fehler, Fatal).
-- **Warnungen/Fehler**: Die Anzahl der in dem Sicherungsprotokoll gemeldeten Warnungen/-fehler.
+- **Warnungen/Fehler**: Die Anzahl der im Sicherungsprotokoll gemeldeten Warnungen/Fehler.
 - **Verfügbare Versionen**: Die Anzahl der verfügbaren Sicherungsversionen am Sicherungsziel. Wenn das Symbol ausgegraut ist, wurden keine detaillierten Informationen empfangen.
 - **Anzahl der Dateien, Dateigröße, Hochgeladene Größe, Dauer, Speichergröße**: Werte wie vom Duplicati-Server gemeldet.
 

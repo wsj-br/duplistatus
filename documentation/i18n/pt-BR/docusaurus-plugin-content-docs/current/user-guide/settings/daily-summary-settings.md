@@ -27,7 +27,7 @@ Escolha um horário `HH:mm` exato em seu **fuso horário do navegador**. O dupli
 
 ## URL do painel público {/* #public-dashboard-url */}
 
-URL opcional do **painel público** nesta página alimenta o espaço reservado `{duplistatus_link}` nos e-mails de Resumo Diário. Use uma URL `http://` ou `https://` sem barra final. Deixe vazio para omitir o link.
+A **URL do painel público** opcional nesta Página alimenta o espaço reservado `{duplistatus_link}` nos e-mails de Resumo Diário. Use uma URL `http://` ou `https://` sem uma barra final. Deixe em branco para omitir o link.
 
 Quando `DUPLISTATUS_PUBLIC_URL` está definido no ambiente, substitui a configuração salva (veja [Variáveis de Ambiente](/installation/environment-variables)).
 

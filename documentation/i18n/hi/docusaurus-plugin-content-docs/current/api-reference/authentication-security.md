@@ -218,10 +218,10 @@ const response = await fetch('/api/servers/server-id', {
   - पासवर्ड परिवर्तन को ऑडिट लॉग में लॉग किया जाता है
   - नया पासवर्ड वर्तमान पासवर्ड से अलग होना चाहिए
 
-### एडमिन पासवर्ड बदलना चाहिए जांचें - `/api/auth/admin-must-change-password` {/* #check-admin-must-change-password---apiauthadmin-must-change-password */}
-- **एंडपॉइंट**: `/api/auth/admin-must-change-password`
-- **विधि**: GET
-- **विवरण**: जांचता है कि क्या व्यवस्थापक उपयोगकर्ता को अपना पासवर्ड बदलना चाहिए। यह एंडपॉइंट सार्वजनिक है (प्रमाणीकरण की आवश्यकता नहीं है) क्योंकि यह केवल एक बूलियन फ्लैग लौटाता है।
+### एडमिन पासवर्ड बदलना आवश्यक है की जांचें - `/api/auth/admin-must-change-password` {/* #check-admin-must-change-password---apiauthadmin-must-change-password */}
+- **Endpoint**: `/api/auth/admin-must-change-password`
+- **Method**: GET
+- **Description**: यह जांचता है कि क्या व्यवस्थापक उपयोगकर्ता को अपना पासवर्ड बदलना आवश्यक है। यह एंडपॉइंट सार्वजनिक है (किसी प्रमाणीकरण की आवश्यकता नहीं है) क्योंकि यह केवल एक बूलियन फ्लैग लौटाता है।
 - **प्रतिक्रिया**:
 
   ```json

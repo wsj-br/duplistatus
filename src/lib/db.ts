@@ -1066,6 +1066,12 @@ function createDbOps() {
     ON CONFLICT(id) DO NOTHING
   `, 'insertServerIfNotExistsWithDefaults'),
 
+  updateServerName: safePrepare(`
+    UPDATE servers
+    SET name = @name
+    WHERE id = @id
+  `, 'updateServerName'),
+
   updateServerServerUrl: safePrepare(`
     UPDATE servers 
     SET server_url = @server_url 
@@ -1303,20 +1309,6 @@ function createDbOps() {
     ORDER BY s.name, b.backup_name
   `, 'getLastBackupTimestamps'),
 
-  getAggregatedChartData: safePrepare(`
-    SELECT 
-      strftime('%d/%m/%Y', DATE(b.date)) as date,
-      b.date as isoDate,
-      COALESCE(b.uploaded_size, 0) as uploadedSize,
-      CAST(b.duration_seconds / 60 AS INTEGER) as duration,
-      COALESCE(b.examined_files, 0) as fileCount,
-      COALESCE(b.size, 0) as fileSize,
-      COALESCE(b.known_file_size, 0) as storageSize,
-      COALESCE(b.backup_list_count, 0) as backupVersions
-    FROM backups b
-    ORDER BY b.date
-  `, 'getAggregatedChartData'),
-
   checkDuplicateBackup: safePrepare(`
     SELECT COUNT(*) as count
     FROM backups
@@ -1463,30 +1455,13 @@ function createDbOps() {
     ORDER BY s.name, COALESCE(b.backup_name, '')
   `, 'getServersSummary'),
 
-  // Query to get all servers chart data grouped by date and server
-  getAllServersChartData: safePrepare(`
-    SELECT
-      strftime('%Y-%m-%d', DATE(b.date)) AS date,
-      b.date AS isoDate,
-      b.server_id AS serverId,
-      SUM(COALESCE(b.uploaded_size, 0)) AS uploadedSize,
-      SUM(COALESCE(b.duration_seconds, 0)) AS duration,
-      CAST(ROUND(SUM(COALESCE(b.examined_files, 0))) AS INTEGER) AS fileCount,
-      SUM(COALESCE(b.size, 0)) AS fileSize,
-      SUM(COALESCE(b.known_file_size, 0)) AS storageSize,
-      CAST(ROUND(SUM(COALESCE(b.backup_list_count, 0))) AS INTEGER) AS backupVersions
-    FROM backups b
-    GROUP BY b.date, b.server_id
-    ORDER BY b.date
-  `, 'getAllServersChartData'),
-
   // New query for aggregated chart data with time range filtering
   getAggregatedChartDataWithTimeRange: safePrepare(`
     SELECT
       strftime('%Y-%m-%d', DATE(b.date)) AS date,
       b.date AS isoDate,
       SUM(COALESCE(b.uploaded_size, 0)) AS uploadedSize,
-      SUM(COALESCE(b.duration_seconds, 0)) AS duration,
+      SUM(COALESCE(b.duration_seconds, 0)) / 60.0 AS duration,
       CAST(ROUND(SUM(COALESCE(b.examined_files, 0))) AS INTEGER) AS fileCount,
       SUM(COALESCE(b.size, 0)) AS fileSize,
       SUM(COALESCE(b.known_file_size, 0)) AS storageSize,
@@ -1503,7 +1478,7 @@ function createDbOps() {
       strftime('%Y-%m-%d', DATE(b.date)) AS date,
       b.date AS isoDate,
       SUM(COALESCE(b.uploaded_size, 0)) AS uploadedSize,
-      SUM(COALESCE(b.duration_seconds, 0)) AS duration,
+      SUM(COALESCE(b.duration_seconds, 0)) / 60.0 AS duration,
       CAST(ROUND(SUM(COALESCE(b.examined_files, 0))) AS INTEGER) AS fileCount,
       SUM(COALESCE(b.size, 0)) AS fileSize,
       SUM(COALESCE(b.known_file_size, 0)) AS storageSize,
@@ -1520,7 +1495,7 @@ function createDbOps() {
       strftime('%Y-%m-%d', DATE(b.date)) AS date,
       b.date AS isoDate,
       SUM(COALESCE(b.uploaded_size, 0)) AS uploadedSize,
-      SUM(COALESCE(b.duration_seconds, 0)) AS duration,
+      SUM(COALESCE(b.duration_seconds, 0)) / 60.0 AS duration,
       CAST(ROUND(SUM(COALESCE(b.examined_files, 0))) AS INTEGER) AS fileCount,
       SUM(COALESCE(b.size, 0)) AS fileSize,
       SUM(COALESCE(b.known_file_size, 0)) AS storageSize,
@@ -1538,7 +1513,7 @@ function createDbOps() {
       strftime('%Y-%m-%d', DATE(b.date)) AS date,
       b.date AS isoDate,
       SUM(COALESCE(b.uploaded_size, 0)) AS uploadedSize,
-      SUM(COALESCE(b.duration_seconds, 0)) AS duration,
+      SUM(COALESCE(b.duration_seconds, 0)) / 60.0 AS duration,
       CAST(ROUND(SUM(COALESCE(b.examined_files, 0))) AS INTEGER) AS fileCount,
       SUM(COALESCE(b.size, 0)) AS fileSize,
       SUM(COALESCE(b.known_file_size, 0)) AS storageSize,
@@ -1556,7 +1531,7 @@ function createDbOps() {
       strftime('%Y-%m-%d', DATE(b.date)) AS date,
       b.date AS isoDate,
       SUM(COALESCE(b.uploaded_size, 0)) AS uploadedSize,
-      SUM(COALESCE(b.duration_seconds, 0)) AS duration,
+      SUM(COALESCE(b.duration_seconds, 0)) / 60.0 AS duration,
       CAST(ROUND(SUM(COALESCE(b.examined_files, 0))) AS INTEGER) AS fileCount,
       SUM(COALESCE(b.size, 0)) AS fileSize,
       SUM(COALESCE(b.known_file_size, 0)) AS storageSize,

@@ -33,15 +33,15 @@ Duplicati 无法在其请求中包含自定义标头，因此您必须通过在�
 
 上传大小限制和同一设置页面上的每 IP 速率限制即使在密钥可选时也适用。API 密钥仅保护外部数据 API；它们不限制管理界面，管理界面由登录保护，以及可选的管理 IP 白名单保护。
 
-### IP 白名单 {/* #ip-allowlist */}
+### IP白名单 {/* #ip-allowlist */}
 
 [IP 白名单](../user-guide/settings/ip-allowlist-settings.md) 提供两个独立的 CIDR 列表，默认都是关闭的：
 
 - **管理界面** — 页面、登录、CSRF 和会话 API
-- **外部 API** — `/api/upload`, `/api/summary` 和 `/api/lastbackup*`
-- **健康检查和 ping** — 当两个列表都关闭时，`/api/health` 和 `/api/ping` 保持公开。当任一列表开启时，它们接受回环加上管理员 **或** 外部列表的 CIDR，并且非回环客户端受到速率限制。应用级限制无法阻止大量连接洪水；如果实例面向互联网，请在反向代理上添加 `limit_req` / Caddy `rate_limit`。
+- **外部API** — `/api/upload`、`/api/summary` 和 `/api/lastbackup*`
+- **健康检查和 ping** — 当两个列表都关闭时，`/api/health` 和 `/api/ping` 保持公开。当任一列表开启时，它们接受回环地址以及来自管理员 **或** 外部列表的 CIDR，且非回环客户端将受到速率限制。应用层限制无法阻止容量连接泛洪；如果实例面向互联网，请在反向代理上添加 `limit_req` / Caddy `rate_limit`。
 
-在启用任一列表之前，请检查 **设置 → IP 白名单** 上的 **检测到的 IP**，并将 **对等 IP** 与 **白名单 IP** 进行比较。使用 **添加当前IP** 或最近 IP 建议，以免将自己锁定。恢复步骤请参见 [被 IP 白名单锁定](../user-guide/troubleshooting.md#locked-out-by-ip-allowlist)。
+在启用任一列表之前，请检查 **设置 → IP白名单** 上的 **检测到的 IP**，并将 **对等 IP** 与 **允许列表 IP** 进行比较。使用 **添加当前IP** 或最近 IP 建议，以免将自己锁定在外。恢复步骤位于 [Locked Out by IP Allowlist](../user-guide/troubleshooting.md#locked-out-by-ip-allowlist) 中。
 
 如果 **duplistatus** 位于反向代理后面，请先配置 **受信任的代理**（参见下面的 [IP 白名单的受信任代理](#trusted-proxies-for-ip-allowlists)）。没有它，白名单决策将针对代理地址而不是客户端地址做出。
 
@@ -163,7 +163,7 @@ Caddy 在首次提供站点服务时获取证书，并在到期前续订。
 - [Caddy 文档](https://caddyserver.com/docs/)
 - [Caddy 反向代理指南](https://caddyserver.com/docs/caddyfile/directives/reverse_proxy)
 
-### IP 允许列表的受信任代理 {/* #trusted-proxies-for-ip-allowlists */}
+### 用于 IP 白名单的受信任的代理 {/* #trusted-proxies-for-ip-allowlists */}
 
 将 **duplistatus** 绑定到本地主机或私有网络，以便反向代理是唯一的公共监听器。端口 `9666` 永远不应能从互联网访问。
 

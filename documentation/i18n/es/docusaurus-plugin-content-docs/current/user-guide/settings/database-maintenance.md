@@ -111,7 +111,7 @@ Se recomienda encarecidamente crear una copia de seguridad de la base de datos a
 
 <br/>
 
-## Eliminar datos de trabajo de copia de seguridad {/* #delete-backup-job-data */}
+## Eliminar datos del trabajo de copia de seguridad {/* #delete-backup-job-data */}
 
 Eliminar datos de un trabajo de copia de seguridad específico (tipo).
 

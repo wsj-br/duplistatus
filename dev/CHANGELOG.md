@@ -9,6 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+### Fixed
+- **Collect no longer resets the server name**: Collecting backup logs used to overwrite the stored server name with the name reported by the Duplicati server, which is often the OS hostname (for example a Docker container id). Collection now keeps the existing name and only uses the reported name when it creates a new server. The server name follows `--machine-name` from backup logs instead: uploads update it when it changes, and when two servers report the same name the later one is stored with a numbered suffix such as `oc-micro (2)`. The **Alias** remains the way to change the displayed name (`src/app/api/backups/collect/route.ts`, `src/app/api/upload/route.ts`, `src/lib/server-name.ts`, `src/lib/db.ts`).
+- **Dashboard table metrics ignore the selected period**: The table-view Metrics charts always plotted the full history; only the bar width changed when picking 1W/2W/1M/3M. The panel now fetches `/api/chart-data/aggregated` with the selected date range, the same way the overview side panel and server detail views do, and refreshes itself on global refresh (issue #87) (`src/components/dashboard/dashboard-layout.tsx`, `src/components/metrics-charts-panel.tsx`).
+- **Chart duration units**: Time-range chart queries returned `duration` in seconds while the charts format minutes, making durations read about 60x too long on those charts. All chart queries now return minutes (`src/lib/db.ts`).
+- The unused full-history dashboard chart payload was removed: `/api/dashboard` and the dashboard page no longer ship `allServersChartData`, and the `/api/chart-data/aggregated` fallback without date parameters now returns the last 3 months instead of all history (`src/app/page.tsx`, `src/app/api/dashboard/route.ts`, `src/app/api/chart-data/aggregated/route.ts`, `src/lib/db-utils.ts`, `src/lib/db.ts`, `src/lib/types.ts`, `src/contexts/global-refresh-context.tsx`).
+
 ### Changed
 - **Docker Hub README**: Generation drops the version badge so `README_dockerhub.md` does not show a stale version between releases. The GitHub repository badge stays (`scripts/generate-readme-from-intro.sh`, `documentation/docs/development/documentation-tools.md`).
 

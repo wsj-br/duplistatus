@@ -25,12 +25,13 @@
   ```
 
 - **Fehlerantworten**:
-  - `400`: Ungültige Datumsparameter
-  - `500`: Serverfehler beim Abrufen der Diagrammdaten
+  - `400`: Ungültiges Datum bei Parametern
+  - `500`: Server-Fehler beim Abrufen von Diagrammdaten
 - **Hinweise**:
-  - Unterstützt Zeitbereichsfilterung mit startDate- und endDate-Parametern
-  - Überprüft das Datumsformat vor der Verarbeitung
-  - Gibt aggregierte Daten über alle Server zurück
+  - Unterstützt Zeitbereichsfilterung mit den Parametern startDate und endDate
+  - Wann startDate und endDate weggelassen werden, werden die Letzte 3 Monate zurückgegeben (der größte Dashboard-Diagrammbereich)
+  - Validiert das Datumsformat vor der Verarbeitung
+  - Gibt aggregierte Daten über Alle Server hinweg zurück
 
 ## Server-Diagrammdaten abrufen - `/api/chart-data/server/:serverId` {/* #get-server-chart-data---apichart-dataserverserverid */}
 - **Endpunkt**: `/api/chart-data/server/:serverId`

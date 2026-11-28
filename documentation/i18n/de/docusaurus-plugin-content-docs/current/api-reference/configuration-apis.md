@@ -471,10 +471,10 @@ Für Benachrichtigungshäufigkeit:
 - **Beschreibung**: Wiederholt fehlgeschlagene Kanäle aus der persistenten Nutzlast. Optionaler Text `{ "occurrenceKey": "..." }`; andernfalls wird die letzte fehlgeschlagene E-Mail-Zustellung wiederholt.
 - **Authentifizierung**: Erfordert eine Administratorsitzung und ein CSRF-Token
 
-## Vorschau der täglichen Zusammenfassung - `/api/configuration/daily-summary/preview` {/* #preview-daily-summary---apiconfigurationdaily-summarypreview */}
-- **Endpunkt**: `/api/configuration/daily-summary/preview`
-- **Methode**: POST
-- **Beschreibung**: Rendert den aktuellen Snapshot ohne Versand und ohne Schreiben von Zustellungs-Ledger-Zeilen.
+## Vorschau Tägliche Zusammenfassung - `/api/configuration/daily-summary/preview` {/* #preview-daily-summary---apiconfigurationdaily-summarypreview */}
+- **Endpoint**: `/api/configuration/daily-summary/preview`
+- **Method**: POST
+- **Description**: Rendert den aktuellen Snapshot, ohne ihn zu senden und ohne Zeilen in das Delivery-Ledger zu schreiben.
 - **Authentifizierung**: Erfordert eine gültige Sitzung und ein CSRF-Token
 
 ## Überfälligkeitstoleranz abrufen - `/api/configuration/overdue-tolerance` {/* #get-overdue-tolerance---apiconfigurationoverdue-tolerance */}

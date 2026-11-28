@@ -29,6 +29,7 @@
   - `500`: Server error fetching chart data
 - **Notes**:
   - Supports time range filtering with startDate and endDate parameters
+  - When startDate and endDate are omitted, the last 3 months are returned (the widest dashboard chart range)
   - Validates date format before processing
   - Returns aggregated data across all servers
 

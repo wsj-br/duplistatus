@@ -84,7 +84,7 @@ Se as notificações de backup atrasado não estiverem sendo enviadas:
 - **Verificar Frequência de Notificação**: Se definido como **Uma vez**, os alertas são enviados apenas uma vez por evento de atraso.
 - **Verificar Serviço Cron**: Certifique-se de que o serviço cron que monitora backups atrasados esteja funcionando corretamente. Verifique os logs do aplicativo em busca de erros. Verifique se o serviço cron é acessível na porta configurada (padrão: `8667`).
 
-### Coleta de Logs de Backup Não Funcionando {/* #collect-backup-logs-not-working */}
+### Coletar Logs de Backup não está funcionando {/* #collect-backup-logs-not-working */}
 
 Se a coleta manual de logs de backup falhar:
 
@@ -163,7 +163,7 @@ A lista de permissões da **API externa** (`/api/upload`, `/api/summary`, `/api/
 
 Consulte [Lista de permissões de IP](settings/ip-allowlist-settings.md#environment-overrides) e [Variáveis de Ambiente](../installation/environment-variables.md).
 
-### Backup e Migração do Banco de Dados {/* #database-backup-and-migration */}
+### Backup do Banco de Dados e Migração {/* #database-backup-and-migration */}
 
 Ao migrar de versões anteriores ou criar um backup do banco de dados:
 

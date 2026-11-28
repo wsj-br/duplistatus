@@ -84,7 +84,7 @@ Wenn Benachrichtigungen über überfällige Sicherungen nicht gesendet werden:
 - **Benachrichtigungshäufigkeit prüfen**: Wenn auf **Einmalig** eingestellt, werden Warnungen nur einmal pro überfälligem Ereignis gesendet.
 - **Cron-Dienst prüfen**: Stellen Sie sicher, dass der Cron-Dienst, der überfällige Sicherungen überwacht, korrekt läuft. Prüfen Sie die Anwendungsprotokolle auf Fehler. Vergewissern Sie sich, dass der Cron-Dienst über den konfigurierten Port erreichbar ist (Standard: `8667`).
 
-### Sicherungsprotokolle sammeln funktioniert nicht {/* #collect-backup-logs-not-working */}
+### Backup-Protokolle sammeln funktioniert nicht {/* #collect-backup-logs-not-working */}
 
 Wenn die manuelle Sicherung des Sicherungsprotokolls fehlschlägt:
 

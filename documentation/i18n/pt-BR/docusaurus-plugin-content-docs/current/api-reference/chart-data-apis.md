@@ -24,13 +24,14 @@
   ]
   ```
 
-- **Respostas de Erro**:
-  - `400`: Parâmetros de data inválidos
-  - `500`: Erro de servidor ao buscar dados do gráfico
+- **Respostas de erro**:
+  - `400`: Parâmetros de Data Inválida
+  - `500`: Erro do Servidor ao buscar dados do gráfico
 - **Notas**:
-  - Suporta filtragem por intervalo de tempo com parâmetros startDate e endDate
-  - Valida formato de data antes do processamento
-  - Retorna dados agregados em todos os servidores
+  - Suporta filtragem de intervalo de tempo com os parâmetros startDate e endDate
+  - Quando startDate e endDate são omitidos, os últimos 3 meses são retornados (o intervalo mais amplo do gráfico do painel)
+  - Valida o formato da Data antes do processamento
+  - Retorna dados agregados em Todos os servidores
 
 ## Obter Dados do Gráfico do Servidor - `/api/chart-data/server/:serverId` {/* #get-server-chart-data---apichart-dataserverserverid */}
 - **Endpoint**: `/api/chart-data/server/:serverId`

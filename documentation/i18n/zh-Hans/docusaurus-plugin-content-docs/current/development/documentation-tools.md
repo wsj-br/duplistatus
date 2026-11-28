@@ -155,17 +155,18 @@ pnpm serve
 - 移除 Docusaurus 标题锚点（`{#id}` 和 `{/* #id */}`），以便 GitHub 可以生成自己的 ID
 - 移除迁移 IMPORTANT 块，并添加包含 Docusaurus 文档链接的 Migration Information 章节
 - 使用 `doctoc` 生成目录
-- 生成具有 Docker Hub 兼容格式的 `README_dockerhub.md`（将图片和链接转换为绝对 URL，将 GitHub 警示框转换为基于表情符号的格式）
-- 从 `documentation/docs/release-notes/VERSION.md` 生成 GitHub 发行说明（`RELEASE_NOTES_github_VERSION.md`）（将链接和图片转换为绝对 URL）
+- 生成与 Docker Hub 兼容格式的 `README_dockerhub.md`（移除版本徽章，将图像和链接转换为绝对 URL，将 GitHub 提醒转换为基于表情符号的格式）
+- 从 `documentation/docs/release-notes/VERSION.md` 生成 GitHub 发行说明（`RELEASE_NOTES_github_VERSION.md`）（将链接和图像转换为绝对 URL）
 
 ## 更新 Docker Hub 的 README {/* #update-readme-for-docker-hub */}
 
-脚本 `generate-readme-from-intro.sh` 自动使用 Docker Hub 兼容格式生成 `README_dockerhub.md`。它：
+`generate-readme-from-intro.sh` 脚本会自动生成具有 Docker Hub 兼容格式的 `README_dockerhub.md`。它：
 - 将 `README.md` 复制到 `README_dockerhub.md`
+- 移除版本徽章（`![version](https://img.shields.io/badge/version-…)`）。保留 GitHub 仓库徽章
 - 将相对图像路径转换为绝对 GitHub 原始 URL
 - 将相对文档链接转换为绝对 GitHub blob URL
-- 将 GitHub 风格的警报（`[!NOTE]`、`[!WARNING]` 等）转换为基于表情符号的格式，以更好地兼容 Docker Hub
-- 确保所有图像和链接在 Docker Hub 上正常工作
+- 将 GitHub 风格的提醒（`[!NOTE]`、`[!WARNING]` 等）转换为基于表情符号的格式，以实现更好的 Docker Hub 兼容性
+- 确保所有图像和链接在 Docker Hub 上均能正常工作
 
 ## 生成 GitHub 发布说明 {/* #generate-github-release-notes */}
 

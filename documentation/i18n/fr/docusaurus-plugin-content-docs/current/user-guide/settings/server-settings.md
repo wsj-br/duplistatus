@@ -6,7 +6,7 @@ Vous pouvez configurer un nom alternatif (alias) pour vos serveurs, une note dé
 
 | Paramètre                       | Description                                                                                                                                                                                  |
 |:--------------------------------|:---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **Nom du serveur**              | Nom du serveur configuré dans le serveur Duplicati. Un <IIcon2 icon="lucide:key-round" color="#42A5F5"/> apparaîtra si un mot de passe est défini pour le serveur.                                         |
+| **Nom du serveur**              | Nom du serveur configuré dans le serveur duplicati. Une <IIcon2 icon="lucide:key-round" color="#42A5F5"/> apparaîtra si un mot de passe est défini pour le serveur. Le nom suit le `--machine-name` rapporté dans les journaux de sauvegarde et est mis à jour quand il change dans duplicati ; [collecting backup logs](../collect-backup-logs.md#how-the-collection-process-works) ne renomme pas un serveur existant. Quand deux serveurs rapportent le même nom, le plus récent est stocké avec un suffixe numéroté (par exemple `oc-micro (2)`). Utilisez l'**Alias** pour modifier la façon dont le serveur est affiché. |
 | **Alias**                       | Un surnom ou un nom lisible par l'humain pour votre serveur. Lorsque vous survolez un alias, son nom s'affichera ; dans certains cas, pour plus de clarté, l'alias et le nom entre parenthèses seront affichés. |
 | **Note**                        | Texte libre pour décrire la fonctionnalité du serveur, l'endroit d'installation ou toute autre information. Une fois configuré, il sera affiché à côté du nom ou de l'alias du serveur.                 |
 | **Version**                     | La version de Duplicati issue du dernier journal de sauvegarde, avec la même couleur et infobulle que le [tableau de bord](../dashboard.md#duplicati-server-version). Le texte grisé indique actuel ou indisponible ; le jaune d'avertissement signifie obsolète. |
@@ -15,7 +15,6 @@ Vous pouvez configurer un nom alternatif (alias) pour vos serveurs, une note dé
 | **Actions**                     | Vous pouvez tester, ouvrir l'interface Duplicati, collecter les journaux et définir un mot de passe, voir ci-dessous pour plus de détails.                                                                                         |
 
 <br/>
-
 :::note
 Si l'adresse de l'interface web (URL) n'est pas configurée, le bouton <SvgIcon svgFilename="duplicati_logo.svg" /> 
 sera désactivé sur toutes les pages et le serveur ne sera pas affiché dans la liste [Configuration de Duplicati](../duplicati-configuration.md) <SvgButton svgFilename="duplicati_logo.svg" href="../duplicati-configuration"/> .

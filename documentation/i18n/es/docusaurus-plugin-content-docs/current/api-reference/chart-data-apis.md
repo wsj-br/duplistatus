@@ -25,12 +25,13 @@
   ```
 
 - **Respuestas de error**:
-  - `400`: Parámetros de fecha no válidos
-  - `500`: Error del servidor al obtener datos del gráfico
+  - `400`: Parámetros de Fecha no válida
+  - `500`: Error del Servidor al recuperar los datos del gráfico
 - **Notas**:
-  - Admite filtrado de rango de tiempo con parámetros startDate y endDate
-  - Valida el formato de fecha antes del procesamiento
-  - Devuelve datos agregados en todos los servidores
+  - Admite el filtrado por rango de tiempo con los parámetros startDate y endDate
+  - Cuándo se omiten startDate y endDate, se devuelven los últimos 3 meses (el rango de gráfico de panel más amplio)
+  - Valida el formato de Fecha antes de procesar
+  - Devuelve datos agregados de Todos los servidores
 
 ## Obtener datos del gráfico del servidor - `/api/chart-data/server/:serverId` {/* #get-server-chart-data---apichart-dataserverserverid */}
 - **Endpoint**: `/api/chart-data/server/:serverId`

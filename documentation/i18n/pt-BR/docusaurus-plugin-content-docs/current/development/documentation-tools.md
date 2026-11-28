@@ -155,17 +155,18 @@ Este script:
 - Remove âncoras de títulos do Docusaurus (`{#id}` e `{/* #id */}`) para que o GitHub possa gerar seus próprios IDs
 - Remove o bloco IMPORTANTE de migração e adiciona uma seção Informações de migração com um link para a documentação do Docusaurus
 - Gera um sumário usando `doctoc`
-- Gera `README_dockerhub.md` com formatação compatível com o Docker Hub (converte imagens e links em URLs absolutas, converte alertas do GitHub para o formato baseado em emojis)
-- Gera notas de versão do GitHub (`RELEASE_NOTES_github_VERSION.md`) a partir de `documentation/docs/release-notes/VERSION.md` (converte links e imagens em URLs absolutas)
+- Gera `README_dockerhub.md` com formatação compatível com o Docker Hub (remove o selo de Versão, converte imagens e links para URLs absolutas, converte alertas do GitHub para um formato baseado em emojis)
+- Gera notas de lançamento do GitHub (`RELEASE_NOTES_github_VERSION.md`) a partir de `documentation/docs/release-notes/VERSION.md` (converte links e imagens para URLs absolutas)
 
 ## Atualizar README para Docker Hub {/* #update-readme-for-docker-hub */}
 
-O script `generate-readme-from-intro.sh` gera automaticamente `README_dockerhub.md` com formatação compatível com Docker Hub. Ele:
+O script `generate-readme-from-intro.sh` gera automaticamente `README_dockerhub.md` com formatação compatível com o Docker Hub. Ele:
 - Copia `README.md` para `README_dockerhub.md`
-- Converte caminhos de imagem relativos para URLs brutas absolutas do GitHub
-- Converte links de documento relativos para URLs blob absolutas do GitHub
-- Converte alertas no estilo GitHub (`[!NOTE]`, `[!WARNING]`, etc.) para formato baseado em emoji para melhor compatibilidade com Docker Hub
-- Garante que todas as imagens e links funcionem corretamente no Docker Hub
+- Remove o selo de Versão (`![version](https://img.shields.io/badge/version-…)`). O selo do repositório GitHub permanece
+- Converte caminhos de imagem Relativo para URLs raw absolutas do GitHub
+- Converte links de documentos Relativo para URLs blob absolutas do GitHub
+- Converte alertas no estilo GitHub (`[!NOTE]`, `[!WARNING]`, etc.) para um formato baseado em emojis para melhor compatibilidade com o Docker Hub
+- Garante que Todos os links e imagens funcionem corretamente no Docker Hub
 
 ## Gerar Notas de Lançamento do GitHub {/* #generate-github-release-notes */}
 

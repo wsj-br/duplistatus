@@ -12,8 +12,8 @@
 
 <br/>
 
-Une icône <IIcon2 icon="lucide:message-square" color="green"/> verte à côté de **NTFY** dans la barre latérale signifie que vos paramètres sont valides. Si l'icône est <IIcon2 icon="lucide:message-square" color="yellow"/> jaune, vos paramètres ne sont pas valides.
-Lorsque la configuration n'est pas valide, les cases à cocher NTFY dans l'onglet [`Backup Notifications`](backup-notifications-settings.md) seront également grisées.
+Une icône verte <IIcon2 icon="lucide:message-square" color="green"/> à côté de **NTFY** dans la barre latérale signifie que vos paramètres sont valides. Si l'icône est jaune <IIcon2 icon="lucide:message-square" color="yellow"/>, vos paramètres ne sont pas valides.
+Quand la configuration n'est pas valide, les cases à cocher NTFY dans l'onglet [`Backup Notifications`](backup-notifications-settings.md) seront également grisées.
 
 ## Actions disponibles {/* #available-actions */}
 

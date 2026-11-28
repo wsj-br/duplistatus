@@ -525,10 +525,10 @@
   - 影响备份何时被视为过期
   - 由过期备份检查器使用
 
-## 外部API安全 - `/api/configuration/external-api-security` {/* #external-api-security---apiconfigurationexternal-api-security */}
-- **端点**：`/api/configuration/external-api-security`
-- **方法**：GET、PATCH
-- **描述**：读取或更新外部API是否需要密钥，以及`/api/upload`大小和速率限制。
+## 外部 API 安全性 - `/api/configuration/external-api-security` {/* #external-api-security---apiconfigurationexternal-api-security */}
+- **端点**: `/api/configuration/external-api-security`
+- **方法**: GET, PATCH
+- **描述**: 读取或更新外部API是否需要密钥，以及 `/api/upload` 大小和速率限制。
 - **身份验证**：需要管理员权限、有效会话和CSRF令牌
 - **PATCH请求体**：
 

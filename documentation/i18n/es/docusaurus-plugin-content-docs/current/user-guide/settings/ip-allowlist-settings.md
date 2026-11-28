@@ -4,7 +4,7 @@ Los administradores pueden restringir quién accede a la interfaz de administrac
 
 ![Lista de IPs permitidas](../../assets/screen-settings-ip-allowlist.png)
 
-La aplicación lee la dirección del par TCP desde una cabecera interna establecida por `scripts/peer-ip.cjs`. Un cliente no puede suplantar esa cabecera. **IP detectada** muestra la **IP del par** y la **IP permitida** utilizada para tomar decisiones de acceso (coinciden a menos que se apliquen cabeceras de proxy de confianza).
+La aplicación lee la dirección del par TCP desde una cabecera interna establecida por `scripts/peer-ip.cjs`. Un cliente no puede suplantar esa cabecera. **IP detectada** muestra la **IP del par** TCP y la **Permitir IP** utilizada para las decisiones de acceso (coinciden a menos que se apliquen cabeceras de proxy de confianza).
 
 Las solicitudes denegadas devuelven HTTP 403 (`IP_NOT_ALLOWED` en rutas de API). No se escriben en el registro de auditoría. Se emite una línea de `console.warn` con limitación de tasa a la salida estándar de la aplicación (por ejemplo `docker logs`) — como máximo un registro por IP de cliente y superficie (administrador, externo o sonda) por minuto, y diez por hora — para que los escáneres no inunden los registros.
 
@@ -14,7 +14,7 @@ Active **Confiar en las cabeceras del proxy inverso** solo cuando duplistatus no
 
 ## Interfaz de administración {/* #admin-interface */}
 
-Cuando está activada, las páginas, inicio de sesión, CSRF y las APIs de sesión aceptan solo CIDRs incluidos en la lista. Añada entradas con **Añadir**; su **IP permitida** actual se etiqueta como **IP actual** cuando está en la lista. **127.0.0.1** y **::1** se incluyen por defecto y no se pueden eliminar. **Añadir IP actual** y **IPs de inicio de sesión recientes de administrador** (del registro de auditoría) ofrecen sugerencias rápidas. No puede activar esta lista a menos que su IP actual ya esté incluida (o esté conectándose desde loopback). Se puede recuperar un bloqueo con:
+Cuando está habilitado, las páginas, el inicio de sesión, CSRF y las API de sesión solo aceptan los CIDR enumerados. Añada entradas con **Añadir**; su **Permitir IP** actual se etiqueta como **IP actual** cuando está en la lista. **127.0.0.1** y **::1** se incluyen de forma Predeterminada y no se pueden eliminar. **Añadir IP actual** y **IPs de inicio de sesión recientes de administrador** (del Registro de auditoría) ofrecen sugerencias rápidas. No puede habilitar esta lista a menos que su IP actual ya esté incluida (o se esté conectando desde loopback). Un bloqueo se puede recuperar con:
 
 ```bash
 ADMIN_IP_ALLOWLIST_ENABLED=false

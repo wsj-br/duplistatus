@@ -1196,108 +1196,6 @@ export function getServerById(serverId: string) {
   });
 }
 
-export async function getAggregatedChartData(access?: ServerAccess) {
-  // Wait for database initialization before accessing operations
-  await waitForDatabaseReady();
-  
-  try {
-    return withDb(() => {
-      if (access && !access.unrestricted) {
-        const perServer = safeDbOperation(() => dbOps.getAllServersChartData.all(), 'getAllServersChartData', []) as Array<{
-          date: string;
-          isoDate: string;
-          serverId: string;
-          uploadedSize: number;
-          duration: number;
-          fileCount: number;
-          fileSize: number;
-          storageSize: number;
-          backupVersions: number;
-        }>;
-        const byDate = new Map<string, {
-          date: string;
-          isoDate: string;
-          uploadedSize: number;
-          duration: number;
-          fileCount: number;
-          fileSize: number;
-          storageSize: number;
-          backupVersions: number;
-        }>();
-        for (const row of perServer) {
-          if (!access.serverIds.has(row.serverId)) {
-            continue;
-          }
-          const existing = byDate.get(row.date);
-          if (!existing) {
-            byDate.set(row.date, {
-              date: row.date,
-              isoDate: row.isoDate,
-              uploadedSize: Number(row.uploadedSize) || 0,
-              duration: Number(row.duration) || 0,
-              fileCount: Number(row.fileCount) || 0,
-              fileSize: Number(row.fileSize) || 0,
-              storageSize: Number(row.storageSize) || 0,
-              backupVersions: Number(row.backupVersions) || 0,
-            });
-          } else {
-            existing.uploadedSize += Number(row.uploadedSize) || 0;
-            existing.duration += Number(row.duration) || 0;
-            existing.fileCount += Number(row.fileCount) || 0;
-            existing.fileSize += Number(row.fileSize) || 0;
-            existing.storageSize += Number(row.storageSize) || 0;
-            existing.backupVersions += Number(row.backupVersions) || 0;
-          }
-        }
-        return [...byDate.values()];
-      }
-
-      const result = safeDbOperation(() => dbOps.getAggregatedChartData.all(), 'getAggregatedChartData', []) as {
-        date: string;
-        isoDate: string;
-        uploadedSize: number;
-        duration: number;
-        fileCount: number;
-        fileSize: number;
-        storageSize: number;
-        backupVersions: number;
-      }[];
-      
-      // Ensure we always return an array, even if empty
-      return result || [];
-    });
-  } catch (error) {
-    console.error('[getAggregatedChartData] Error:', error instanceof Error ? error.message : String(error));
-    // Return empty array as fallback
-    return [];
-  }
-}
-
-export function getAllServersChartData() {
-  try {
-    return withDb(() => {
-      const result = safeDbOperation(() => dbOps.getAllServersChartData.all(), 'getAllServersChartData', []) as {
-        date: string;
-        isoDate: string;
-        serverId: string;
-        uploadedSize: number;
-        duration: number;
-        fileCount: number;
-        fileSize: number;
-        storageSize: number;
-        backupVersions: number;
-      }[];
-      
-      // Ensure we always return an array, even if empty
-      return result || [];
-    });
-  } catch (error) {
-    console.error('[getAllServersChartData] Error:', error instanceof Error ? error.message : String(error));
-    // Return empty array as fallback
-    return [];
-  }
-}
-
 // New function to get aggregated chart data with time range filtering
 export function getAggregatedChartDataWithTimeRange(startDate: Date, endDate: Date) {
   try {
@@ -1714,9 +1612,7 @@ export const dbUtils = {
   getAllServers: (access?: ServerAccess) => getAllServers(access),
   getOverallSummary: () => getOverallSummary(),
   getLatestBackupDate: () => withDb(() => safeDbOperation(() => dbOps.getLatestBackupDate.get(), 'getLatestBackupDate')),
-  getAggregatedChartData: (access?: ServerAccess) => getAggregatedChartData(access),
   getAggregatedChartDataWithTimeRange: (startDate: Date, endDate: Date) => getAggregatedChartDataWithTimeRange(startDate, endDate),
-  getAllServersChartData: () => getAllServersChartData(),
   getServerChartData: (serverId: string) => getServerChartData(serverId),
   getServerChartDataWithTimeRange: (serverId: string, startDate: Date, endDate: Date) => 
     getServerChartDataWithTimeRange(serverId, startDate, endDate),

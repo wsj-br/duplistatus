@@ -6963,7 +6963,7 @@
       },
       {
         "file": "src/components/metrics-charts-panel.tsx",
-        "line": 106
+        "line": 104
       },
       {
         "file": "src/components/server-details/server-backup-table.tsx",
@@ -7095,7 +7095,7 @@
       },
       {
         "file": "src/components/metrics-charts-panel.tsx",
-        "line": 82
+        "line": 80
       },
       {
         "file": "src/components/server-details/server-backup-table.tsx",
@@ -8148,7 +8148,7 @@
       },
       {
         "file": "src/components/metrics-charts-panel.tsx",
-        "line": 94
+        "line": 92
       },
       {
         "file": "src/components/server-details/server-backup-table.tsx",
@@ -8187,7 +8187,7 @@
       },
       {
         "file": "src/components/metrics-charts-panel.tsx",
-        "line": 100
+        "line": 98
       },
       {
         "file": "src/components/server-details/server-backup-table.tsx",
@@ -8230,32 +8230,30 @@
       },
       {
         "file": "src/components/metrics-charts-panel.tsx",
-        "line": 446
+        "line": 442
       },
       {
         "file": "src/components/metrics-charts-panel.tsx",
-        "line": 554
+        "line": 528
       }
     ]
   },
-  "e8deb2c9": {
-    "source": "(all backups)",
+  "d09a9aa4": {
+    "source": " (all backups)",
     "translated": {
-      "pt-BR": "(todos os backups)",
-      "fr": "(toutes les sauvegardes)",
-      "de": "(alle Sicherungen)",
-      "es": "(todas las copias de seguridad)",
-      "zh-CN": "（全部备份）",
-      "zh-Hans": "(所有备份)",
-      "hi": "(सभी बैकअप)"
+      "de": " (alle Backups)",
+      "fr": " (toutes les sauvegardes)",
+      "pt-BR": " (todos os backups)",
+      "es": " (todas las copias de seguridad)",
+      "zh-Hans": " （所有备份）",
+      "hi": " (सभी बैकअप)"
     },
     "models": {
-      "pt-BR": "anthropic/claude-3.5-haiku",
-      "fr": "anthropic/claude-3.5-haiku",
-      "de": "anthropic/claude-3.5-haiku",
-      "es": "anthropic/claude-3.5-haiku",
-      "zh-CN": "manual",
-      "zh-Hans": "meta-llama/llama-3.3-70b-instruct",
+      "de": "~anthropic/claude-sonnet-latest",
+      "fr": "~anthropic/claude-sonnet-latest",
+      "pt-BR": "~anthropic/claude-sonnet-latest",
+      "es": "~anthropic/claude-sonnet-latest",
+      "zh-Hans": "~anthropic/claude-sonnet-latest",
       "hi": "~anthropic/claude-sonnet-latest"
     },
     "locations": [
@@ -8265,7 +8263,7 @@
       },
       {
         "file": "src/components/metrics-charts-panel.tsx",
-        "line": 521
+        "line": 495
       }
     ]
   },
@@ -8296,7 +8294,7 @@
       },
       {
         "file": "src/components/metrics-charts-panel.tsx",
-        "line": 524
+        "line": 498
       }
     ]
   },
@@ -8327,7 +8325,7 @@
       },
       {
         "file": "src/components/metrics-charts-panel.tsx",
-        "line": 544
+        "line": 518
       }
     ]
   },
@@ -8358,7 +8356,7 @@
       },
       {
         "file": "src/components/metrics-charts-panel.tsx",
-        "line": 582
+        "line": 556
       }
     ]
   },
@@ -8389,7 +8387,7 @@
       },
       {
         "file": "src/components/metrics-charts-panel.tsx",
-        "line": 633
+        "line": 595
       }
     ]
   },
@@ -9006,7 +9004,7 @@
     "locations": [
       {
         "file": "src/components/metrics-charts-panel.tsx",
-        "line": 76
+        "line": 74
       },
       {
         "file": "src/components/server-details/server-backup-table.tsx",
@@ -9041,7 +9039,7 @@
     "locations": [
       {
         "file": "src/components/metrics-charts-panel.tsx",
-        "line": 88
+        "line": 86
       },
       {
         "file": "src/components/server-details/server-backup-table.tsx",
@@ -23758,11 +23756,13 @@
         "other": "Erfolgreich {{count}} Server zusammengeführt"
       },
       "fr": {
-        "one": "Serveur fusionné avec succès",
+        "one": "{{count}} serveur fusionné avec succès",
+        "many": "{{count}} de serveurs fusionnés avec succès",
         "other": "{{count}} serveurs fusionnés avec succès"
       },
       "pt-BR": {
-        "one": "Servidor mesclado com sucesso",
+        "one": "{{count}} servidor mesclado com sucesso",
+        "many": "{{count}} de servidores mesclados com sucesso",
         "other": "{{count}} servidores mesclados com sucesso"
       },
       "zh-Hans": {
@@ -23780,8 +23780,8 @@
     "models": {
       "en-GB": "qwen/qwen-2.5-72b-instruct",
       "de": "mistralai/codestral-2508",
-      "fr": "mistralai/codestral-2508",
-      "pt-BR": "mistralai/codestral-2508",
+      "fr": "~anthropic/claude-sonnet-latest",
+      "pt-BR": "~anthropic/claude-sonnet-latest",
       "zh-Hans": "mistralai/codestral-2508",
       "es": "openai/gpt-4o-mini",
       "hi": "qwen/qwen-2.5-72b-instruct"

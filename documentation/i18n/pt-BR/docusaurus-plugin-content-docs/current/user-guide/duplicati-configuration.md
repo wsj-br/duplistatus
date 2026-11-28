@@ -7,9 +7,9 @@ Você pode selecionar um servidor da lista suspensa. Se você já tiver selecion
 ![Configuração do Duplicati](../assets/screen-duplicati-configuration.png)
 
 - A lista de servidores mostrará o `server name` ou `server alias (server name)`.
-- Os endereços dos servidores são configurados em [Configurações → Servidor](settings/server-settings.md).
-- O aplicativo salva automaticamente a URL de um servidor quando você usa o recurso [Coletar Logs de Backup](collect-backup-logs.md) <IconButton icon="lucide:download" height="16" href="collect-backup-logs" />.
-- Os servidores não aparecerão na lista de servidores se seu endereço não tiver sido configurado.
+- Os Endereços do Servidor são configurados em [Configurações → Servidor](settings/server-settings.md).
+- O aplicativo salva automaticamente a URL de um servidor quando você usa o recurso <IconButton icon="lucide:download" height="16" href="collect-backup-logs" /> [Coletar Logs de Backup](collect-backup-logs.md).
+- Os Servidores não aparecerão na lista de servidores se o endereço deles não tiver sido configurado.
 
 ## Acessando a Antiga Interface do Duplicati {/* #accessing-the-old-duplicati-ui */}
 

@@ -31,8 +31,6 @@ import { ChartTimeRangeSelector } from "@/components/chart-time-range-selector";
 interface MetricsChartsPanelProps {
   serverId?: string;
   backupName?: string;
-  // Add chartData prop to receive data directly from parent
-  chartData?: ChartDataPoint[];
 }
 
 type MetricsChartsPanelCoreProps = MetricsChartsPanelProps & { t: TFunction };
@@ -307,13 +305,11 @@ function MetricsChartsPanelCore({
   t,
   serverId,
   backupName,
-  chartData: externalChartData, // Use external chart data if provided
 }: MetricsChartsPanelCoreProps) {
   const { chartTimeRange, chartStyle, setChartTimeRange } = useConfig();
   const { state: globalRefreshState } = useGlobalRefresh();
   const effectiveLocale = useEffectiveFormatLocale();
-  // If externalChartData is provided, use it instead of fetching
-  const [chartData, setChartData] = useState<ChartDataPoint[]>(externalChartData || []);
+  const [chartData, setChartData] = useState<ChartDataPoint[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const { toast } = useToast();
@@ -454,23 +450,10 @@ function MetricsChartsPanelCore({
     }
   }, [serverId, backupName, startDate, endDate, toast, t]);
 
-  // Fetch data only when API parameters actually change and no external data is provided
+  // Fetch data when API parameters change
   useEffect(() => {
-    // Only fetch if no external data is provided
-    if (!externalChartData) {
-      fetchChartData();
-    } else {
-      // If external data is provided, compare before updating state
-      const newDataString = JSON.stringify(externalChartData);
-      const currentDataString = lastChartDataRef.current;
-      
-      if (newDataString !== currentDataString) {
-        setChartData(externalChartData);
-        lastChartDataRef.current = newDataString;
-      }
-      setIsLoading(false);
-    }
-  }, [serverId, backupName, startDate, endDate, externalChartData, fetchChartData]);
+    fetchChartData();
+  }, [serverId, backupName, startDate, endDate, fetchChartData]);
 
   // Clear selected server name when no server is selected
   useEffect(() => {
@@ -481,9 +464,6 @@ function MetricsChartsPanelCore({
 
   // Listen for global refresh events and refetch data when refresh completes
   useEffect(() => {
-    // Skip if external chart data is provided
-    if (externalChartData) return;
-    
     // Only refetch if we're not currently loading and a refresh just completed
     if (!globalRefreshState.isRefreshing && 
         !globalRefreshState.pageSpecificLoading.dashboard && 
@@ -496,17 +476,11 @@ function MetricsChartsPanelCore({
           lastGlobalRefreshTime.current.getTime() !== currentRefreshTime.getTime()) {
         lastGlobalRefreshTime.current = currentRefreshTime;
         
-        // For server-specific data, we still need to fetch it since global refresh
-        // only provides aggregated data. But we can optimize this by checking if
-        // the data has actually changed before triggering a re-render.
-        if (serverId) {
-          fetchChartData(true); // Skip loading state for background refresh
-        }
-        // For aggregated data (no serverId), the parent component handles the data
-        // and passes it via externalChartData prop, so no need to fetch here.
+        // Always fetch to apply time range filtering server-side
+        fetchChartData(true); // Skip loading state for background refresh
       }
     }
-  }, [globalRefreshState.isRefreshing, globalRefreshState.pageSpecificLoading.dashboard, globalRefreshState.lastRefresh, externalChartData, serverId, fetchChartData]);
+  }, [globalRefreshState.isRefreshing, globalRefreshState.pageSpecificLoading.dashboard, globalRefreshState.lastRefresh, serverId, fetchChartData]);
   
   // Get selection info for display
   const selectionInfo = (() => {
@@ -590,7 +564,7 @@ function MetricsChartsPanelCore({
 // Memoized core charts component (without refresh time display)
 const MemoizedChartsCore = memo(MetricsChartsPanelCore, (prevProps, nextProps) => {
   // Custom comparison function for React.memo
-  // Only re-render if there are actual changes in the data we care about
+  // Only re-render if there are actual changes in the props we care about
   
   // Compare basic props
   if (prevProps.t !== nextProps.t ||
@@ -599,27 +573,15 @@ const MemoizedChartsCore = memo(MetricsChartsPanelCore, (prevProps, nextProps) =
     return false; // Props changed, re-render
   }
   
-  // Compare chart data using JSON.stringify (same approach as dashboard-auto-refresh)
-  const prevChartData = prevProps.chartData || [];
-  const nextChartData = nextProps.chartData || [];
-  
-  // If lengths are different, definitely re-render
-  if (prevChartData.length !== nextChartData.length) {
-    return false;
-  }
-  
-  // Deep comparison using JSON.stringify
-  const chartDataChanged = JSON.stringify(prevChartData) !== JSON.stringify(nextChartData);
-  
-  // Return true to prevent re-render if data is the same
-  return !chartDataChanged;
+  // Props are the same, prevent re-render
+  // The internal component handles data fetching and time range changes
+  return true;
 });
 
 // Main wrapper component that combines charts with refresh time display
 export const MetricsChartsPanel = ({
   serverId,
-  backupName,
-  chartData
+  backupName
 }: MetricsChartsPanelProps) => {
   const { t } = useTranslation();
   const { chartTimeRange, setChartTimeRange, chartStyle, setChartStyle } = useConfig();
@@ -647,7 +609,6 @@ export const MetricsChartsPanel = ({
         t={t}
         serverId={serverId}
         backupName={backupName}
-        chartData={chartData}
       />
     </div>
   );

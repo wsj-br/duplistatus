@@ -4,7 +4,7 @@ Al hacer clic en un servidor desde el panel de control se abre una página con u
 
 ![Detalles del Servidor](../assets/screen-server-backup-list.png)
 
-## Estadísticas de Servidor/Copia de Seguridad {/* #serverbackup-statistics */}
+## Servidor/Estadísticas de Copia de Seguridad {/* #serverbackup-statistics */}
 
 Esta sección muestra estadísticas ya sea para todas las copias de seguridad en el servidor o para una copia de seguridad seleccionada individual.
 

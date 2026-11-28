@@ -44,7 +44,7 @@ Ce widget affiche les statistiques de sauvegarde générales sur votre tableau d
 
 ![Widget récapitulatif Homepage](/img/homepage-summary.png)
 
-## Widget Informations de dernière sauvegarde {/* #last-backup-information-widget */}
+## Widget Informations de sauvegarde N° {/* #last-backup-information-widget */}
 
 Ce widget affiche les dernières informations de sauvegarde pour une machine spécifique.
 

@@ -84,7 +84,7 @@ Si las notificaciones de copia de seguridad vencida no se están enviando:
 - **Comprobar frecuencia de notificación**: Si está configurado como **Una vez**, las alertas solo se envían una vez por evento vencido.
 - **Comprobar servicio Cron**: Asegúrese de que el servicio cron que monitorea las copias de seguridad vencidas se esté ejecutando correctamente. Compruebe los registros de la aplicación en busca de errores. Verifique que el servicio cron sea accesible en el puerto configurado (predeterminado: `8667`).
 
-### Recolección de registros de copia de seguridad no funciona {/* #collect-backup-logs-not-working */}
+### Recopilar registros de copias de seguridad no funciona {/* #collect-backup-logs-not-working */}
 
 Si falla la recolección manual de registros de copia de seguridad:
 
@@ -163,7 +163,7 @@ La lista de IPs permitidas de la **API externa** (`/api/upload`, `/api/summary`,
 
 Vea [Lista de IPs permitidas](settings/ip-allowlist-settings.md#environment-overrides) y [Variables de entorno](../installation/environment-variables.md).
 
-### Copia de seguridad y migración de base de datos {/* #database-backup-and-migration */}
+### Copia de seguridad de base de datos y migración {/* #database-backup-and-migration */}
 
 Al migrar desde versiones anteriores o crear una copia de seguridad de base de datos:
 

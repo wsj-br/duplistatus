@@ -44,7 +44,7 @@ Este widget muestra las estadísticas generales de copia de seguridad en su pane
 
 ![Widget de Resumen de Homepage](/img/homepage-summary.png)
 
-## Widget de Información de Última Copia de Seguridad {/* #last-backup-information-widget */}
+## Widget de Información de Copia de Seguridad {/* #last-backup-information-widget */}
 
 Este widget muestra la información más reciente de la copia de seguridad para una máquina específica.
 

@@ -2,7 +2,7 @@
 
 Verwalten Sie Ihre Sicherungsdaten und optimieren Sie die Leistung durch Datenbankwartungsoperationen.
 
-![Datenbankwartung](../../assets/screen-settings-database-maintenance.png)
+![Datenbankverwaltung](../../assets/screen-settings-database-maintenance.png)
 
 <br/>
 
@@ -111,7 +111,7 @@ Es wird dringend empfohlen, vor Ausführung dieser Aktion eine Datenbanksicherun
 
 <br/>
 
-## Sicherungsauftragsdaten löschen {/* #delete-backup-job-data */}
+## Sicherungsauftrag löschen {/* #delete-backup-job-data */}
 
 Entfernen Sie Daten eines bestimmten Sicherungsauftrags (Typ).
 

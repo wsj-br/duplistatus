@@ -44,7 +44,7 @@ Este widget exibe estatísticas gerais de backup no seu painel da Página Inicia
 
 ![Widget de Resumo da Página Inicial](/img/homepage-summary.png)
 
-## Widget de Informações do Último Backup {/* #last-backup-information-widget */}
+## Widget de Informações do Backup {/* #last-backup-information-widget */}
 
 Este widget exibe as informações do último backup para uma máquina específica.
 

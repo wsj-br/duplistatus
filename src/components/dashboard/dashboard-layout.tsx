@@ -240,7 +240,6 @@ export function DashboardLayout({
               } p-0`}>
                 <MetricsChartsPanel
                   serverId={selectedServerId || undefined}
-                  chartData={selectedServerId ? undefined : data.allServersChartData}
                 />
               </CardContent>
             </Card>

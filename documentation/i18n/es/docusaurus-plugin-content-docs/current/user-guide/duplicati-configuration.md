@@ -7,9 +7,9 @@ Puede seleccionar un servidor de la lista desplegable. Si ya ha seleccionado un 
 ![Configuración de Duplicati](../assets/screen-duplicati-configuration.png)
 
 - La lista de servidores mostrará `server name` o `server alias (server name)`.
-- Las direcciones de los servidores se configuran en [Configuración → Servidor](settings/server-settings.md).
+- Las Direcciones de Servidores se configuran en [Configuración → Servidor](settings/server-settings.md).
 - La aplicación guarda automáticamente la URL de un servidor cuando utiliza la función <IconButton icon="lucide:download" height="16" href="collect-backup-logs" /> [Recopilar registros de copias de seguridad](collect-backup-logs.md).
-- Los servidores no aparecerán en la lista de servidores si su dirección no ha sido configurada.
+- Los Servidores no aparecerán en la lista de servidores si su dirección no se ha configurado.
 
 ## Accediendo a la antigua interfaz de usuario de Duplicati {/* #accessing-the-old-duplicati-ui */}
 

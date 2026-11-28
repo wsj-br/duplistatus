@@ -84,7 +84,7 @@ Si les notifications de sauvegarde en retard ne sont pas envoyées :
 - **Vérifier la fréquence des notifications** : Si réglé sur **Une fois**, les alertes ne sont envoyées qu'une seule fois par événement de retard.
 - **Vérifier le service Cron** : Assurez-vous que le service cron qui surveille les sauvegardes en retard fonctionne correctement. Consultez les journaux de l'application pour détecter les erreurs. Vérifiez que le service cron est accessible sur le port configuré (par défaut : `8667`).
 
-### La collecte des journaux de sauvegarde ne fonctionne pas {/* #collect-backup-logs-not-working */}
+### Collecter les journaux de sauvegarde ne fonctionne pas {/* #collect-backup-logs-not-working */}
 
 Si la collecte manuelle des journaux de sauvegarde échoue :
 
@@ -163,7 +163,7 @@ La liste d'autorisation de l'**API externe** (`/api/upload`, `/api/summary`, `/a
 
 Voir [Liste d'adresses IP autorisées](settings/ip-allowlist-settings.md#environment-overrides) et [Variables d'environnement](../installation/environment-variables.md).
 
-### Sauvegarde et migration de base de données {/* #database-backup-and-migration */}
+### Sauvegarde de la base de données et migration {/* #database-backup-and-migration */}
 
 Lors de la migration depuis des versions antérieures ou de la création d'une sauvegarde de base de données :
 

@@ -13,6 +13,7 @@ import { requireAuth } from '@/lib/auth-middleware';
 import { getServerAccess, serverAllowed } from '@/lib/server-access';
 import { getClientIpAddress } from '@/lib/ip-utils';
 import { AuditLogger } from '@/lib/audit-logger';
+import { getUniqueServerName, stripCollisionSuffix } from '@/lib/server-name';
 import {
   DUPLICATI_SERVERSETTINGS_ENDPOINT,
   getDuplicatiMachineNameFromSystemInfo,
@@ -631,18 +632,33 @@ export const POST = withCSRF(requireAuth(async (request: NextRequest, authContex
     // Resolve the effective server id by matching the MachineName against existing
     // servers, falling back to the Duplicati machine-id when no name match exists.
     // This keeps backup history attached to the same server record even if the
-    // Duplicati machine-id changes. When multiple servers share the name, the most
-    // recently created record wins.
+    // Duplicati machine-id changes. Names may carry a " (N)" collision suffix
+    // (see src/lib/server-name.ts), so candidates are compared without it and a
+    // candidate whose id matches the Duplicati machine-id wins; otherwise the
+    // most recently created record wins.
     let effectiveServerId: string | undefined;
+    let allServers: Array<{
+      id: string;
+      name: string;
+      created_at: string;
+    }> = [];
     if (!importError && detectedServerName) {
-      const matchingServers = dbOps.getAllServersByName.all(detectedServerName) as Array<{
+      allServers = dbOps.getAllServers.all() as Array<{
         id: string;
         name: string;
         created_at: string;
       }>;
-      effectiveServerId = matchingServers.length > 0
-        ? [...matchingServers].sort((a, b) => b.created_at.localeCompare(a.created_at))[0].id
-        : detectedServerId ?? providedServerId;
+      const matchingServers = allServers.filter(
+        (server) => stripCollisionSuffix(server.name) === detectedServerName
+      );
+      const machineIdMatch = detectedServerId
+        ? matchingServers.find((server) => server.id === detectedServerId)
+        : undefined;
+      effectiveServerId = machineIdMatch
+        ? machineIdMatch.id
+        : matchingServers.length > 0
+          ? [...matchingServers].sort((a, b) => b.created_at.localeCompare(a.created_at))[0].id
+          : detectedServerId ?? providedServerId;
 
       if (!effectiveServerId) {
         console.error('Could not determine Duplicati machine-id from systeminfo or serversettings');
@@ -667,20 +683,28 @@ export const POST = withCSRF(requireAuth(async (request: NextRequest, authContex
       }
 
       if (existingServer) {
-        // Server exists - update server_url and password, preserve alias and note
+        // Server exists - update server_url and password, preserve name, alias and
+        // note. The Duplicati MachineName can be the OS hostname (for example a
+        // Docker container id), so the last known name is kept; uploads carry the
+        // configured --machine-name and are the ones allowed to rename the server.
         dbOps.upsertServer.run({
           id: effectiveServerId,
-          name: detectedServerName,
+          name: existingServer.name,
           server_url: baseUrl,
           server_password: encryptData(finalPassword),
           alias: existingServer.alias,  // Preserve existing alias
           note: existingServer.note     // Preserve existing note
         });
       } else {
-        // Server doesn't exist - create new server with empty alias and note
+        // Server doesn't exist - create new server with empty alias and note.
+        // Keep servers.name unique when another server already reports the same
+        // name (see src/lib/server-name.ts).
+        const otherNames = allServers
+          .filter((server) => server.id !== effectiveServerId)
+          .map((server) => server.name);
         dbOps.upsertServer.run({
           id: effectiveServerId,
-          name: detectedServerName,
+          name: getUniqueServerName(detectedServerName, otherNames),
           server_url: baseUrl,
           server_password: encryptData(finalPassword),
           alias: '',

@@ -24,13 +24,14 @@
   ]
   ```
 
-- **Réponses d'erreur** :
-  - `400` : Paramètres de date invalides
-  - `500` : Erreur serveur lors de la récupération des données du graphique
-- **Notes** :
+- **Erreur** :
+  - `400` : Date invalide dans les paramètres
+  - `500` : Erreur lors de la récupération des données du graphique sur le Serveur
+- **Notes** :
   - Prend en charge le filtrage par plage horaire avec les paramètres startDate et endDate
-  - Valide le format de date avant le traitement
-  - Retourne les données agrégées pour tous les serveurs
+  - Quand startDate et endDate sont omis, les 3 derniers mois sont renvoyés (la plage la plus large du graphique du tableau de bord)
+  - Valide le format de la Date avant le traitement
+  - Renvoie des données agrégées sur Tous les serveurs
 
 ## Obtenir les données de graphique du serveur - `/api/chart-data/server/:serverId` {/* #get-server-chart-data---apichart-dataserverserverid */}
 - **Point de terminaison** : `/api/chart-data/server/:serverId`

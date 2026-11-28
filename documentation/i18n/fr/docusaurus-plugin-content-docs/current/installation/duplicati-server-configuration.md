@@ -42,7 +42,7 @@ Duplicati ne peut pas définir d'en-têtes HTTP personnalisés. Le paramètre de
 
 `--send-http-max-log-lines=500` maintient le rapport JSON bien en dessous de la limite de taille de téléchargement par défaut de 5 Mo. `--send-http-max-log-lines=0` (illimité) peut dépasser cette limite et renvoyer HTTP 413. Augmentez la limite dans Paramètres → Clés API si vous avez besoin de rapports plus volumineux.
 
-### Versions anciennes de Duplicati {/* #older-duplicati-versions */}
+### N° des anciennes versions de Duplicati {/* #older-duplicati-versions */}
 
 Si votre serveur Duplicati est antérieur à 2.0.9.106, utilisez l'option URL héritée et définissez le format de résultat sur JSON :
 

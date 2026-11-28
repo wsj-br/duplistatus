@@ -4,7 +4,7 @@ Cliquer sur un serveur depuis le tableau de bord ouvre une page avec une liste d
 
 ![Détails du serveur](../assets/screen-server-backup-list.png)
 
-## Statistiques du serveur/de la sauvegarde {/* #serverbackup-statistics */}
+## N° Serveur/Statistiques de sauvegarde {/* #serverbackup-statistics */}
 
 Cette section affiche les statistiques pour l'ensemble des sauvegardes sur le serveur ou pour une seule sauvegarde sélectionnée.
 

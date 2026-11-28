@@ -5,13 +5,12 @@ import { DashboardLayout } from './dashboard-layout';
 import { useGlobalRefresh } from '@/contexts/global-refresh-context';
 import { useConnectivityError, isNetworkError } from '@/components/ui/connectivity-error-modal';
 import { authenticatedRequestWithRecovery } from '@/lib/client-session-csrf';
-import type { ServerSummary, OverallSummary, ChartDataPoint } from '@/lib/types';
+import type { ServerSummary, OverallSummary } from '@/lib/types';
 
 interface DashboardAutoRefreshProps {
   initialData: {
     serversSummary: ServerSummary[];
     overallSummary: OverallSummary;
-    allServersChartData: ChartDataPoint[];
   };
 }
 
@@ -21,7 +20,6 @@ export function DashboardAutoRefresh({ initialData }: DashboardAutoRefreshProps)
   // State for data
   const [serversSummary, setServersSummary] = useState<ServerSummary[]>(initialData.serversSummary);
   const [overallSummary, setOverallSummary] = useState<OverallSummary>(initialData.overallSummary);
-  const [allServersChartData, setAllServersChartData] = useState<ChartDataPoint[]>(initialData.allServersChartData);
   
   // State for selection
   const [selectedServerId, setSelectedServerId] = useState<string | null>(null);
@@ -60,12 +58,10 @@ export function DashboardAutoRefresh({ initialData }: DashboardAutoRefreshProps)
       // Extract individual data components for backward compatibility
       const machinesData = dashboardData.serversSummary;
       const summaryData = dashboardData.overallSummary;
-      const chartData = dashboardData.chartData;
 
       // Update state with new data
       setServersSummary(machinesData);
       setOverallSummary(summaryData);
-      setAllServersChartData(chartData);
       setLastRefreshTime(new Date());
     } catch (error) {
       console.error('Error refreshing dashboard data:', error);
@@ -85,24 +81,22 @@ export function DashboardAutoRefresh({ initialData }: DashboardAutoRefreshProps)
     // instead of making duplicate API calls
     if (state.lastRefresh && !state.isRefreshing && !state.pageSpecificLoading.dashboard && state.dashboardData) {
       // Use the data from global refresh context to avoid duplicate API calls
-      const { serversSummary: newServersSummary, overallSummary: newOverallSummary, allServersChartData: newAllServersChartData } = state.dashboardData;
+      const { serversSummary: newServersSummary, overallSummary: newOverallSummary } = state.dashboardData;
       
       // Compare data before updating to prevent unnecessary re-renders
       const serversChanged = JSON.stringify(newServersSummary) !== JSON.stringify(serversSummary);
       const summaryChanged = JSON.stringify(newOverallSummary) !== JSON.stringify(overallSummary);
-      const chartDataChanged = JSON.stringify(newAllServersChartData) !== JSON.stringify(allServersChartData);
       
       // Only update if there are actual changes
-      if (serversChanged || summaryChanged || chartDataChanged) {
+      if (serversChanged || summaryChanged) {
         if (serversChanged) setServersSummary(newServersSummary);
         if (summaryChanged) setOverallSummary(newOverallSummary);
-        if (chartDataChanged) setAllServersChartData(newAllServersChartData);
       }
       
       // Always update refresh time for the UI
       setLastRefreshTime(new Date());
     }
-  }, [state.lastRefresh, state.isRefreshing, state.pageSpecificLoading.dashboard, state.dashboardData, serversSummary, overallSummary, allServersChartData]);
+  }, [state.lastRefresh, state.isRefreshing, state.pageSpecificLoading.dashboard, state.dashboardData, serversSummary, overallSummary]);
 
   // Handle server selection
   const handleServerSelect = useCallback((serverId: string | null) => {
@@ -135,8 +129,7 @@ export function DashboardAutoRefresh({ initialData }: DashboardAutoRefreshProps)
     <DashboardLayout
       data={{
         serversSummary,
-        overallSummary,
-        allServersChartData
+        overallSummary
       }}
       selectedServerId={selectedServerId}
       selectedServer={selectedServer}

@@ -13,7 +13,7 @@
 | **Nome de Usuário SMTP**| Seu endereço de e-mail ou nome de usuário (obrigatório quando a autenticação está ativada). |
 | **Senha SMTP**          | Sua senha de e-mail ou senha específica do aplicativo (obrigatória quando a autenticação está ativada). |
 | **Nome do Remetente**   | Nome de exibição mostrado como remetente nas notificações por e-mail (opcional, o padrão é "duplistatus"). |
-| **Endereço de Origem**  | Endereço de e-mail mostrado como remetente. Obrigatório para conexões SMTP Simples ou quando a autenticação está desativada. O padrão é o nome de usuário SMTP quando a autenticação está ativada. Observe que alguns provedores de e-mail substituirão o `From Address` pelo `SMTP Server Username`. |
+| **Endereço de Origem** | Endereço de e-mail exibido como remetente. Necessário para conexões SMTP Simples ou quando a autenticação está desativada. O padrão é o nome de usuário SMTP quando a autenticação está habilitada. Nota: alguns provedores de e-mail substituirão o `From Address` pelo `SMTP Server Username`. |
 | **E-mail do Destinatário** | O endereço de e-mail para receber notificações. Deve estar em formato válido de endereço de e-mail. |
 
 Um ícone <IIcon2 icon="lucide:mail" color="green"/> verde ao lado de **E-mail** na barra lateral significa que suas configurações são válidas. Se o ícone estiver <IIcon2 icon="lucide:mail" color="yellow"/> amarelo, suas configurações não são válidas ou não estão configuradas.

@@ -259,7 +259,7 @@
   "File Size": "文件大小",
   "Storage Size": "存储大小",
   "Error loading chart data": "加载图表数据出错",
-  "(all backups)": "(所有备份)",
+  " (all backups)": " （所有备份）",
   "All Servers & Backups": "所有服务器和备份",
   "Loading chart data...": "正在加载图表数据...",
   "No data available": "无可用数据",

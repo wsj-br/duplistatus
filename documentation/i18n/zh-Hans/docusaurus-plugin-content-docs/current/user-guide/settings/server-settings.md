@@ -4,9 +4,9 @@
 
 ![服务器设置](../../assets/screen-settings-server.png)
 
-| 设置                         | 描述                                                                                                                                                                                  |
+| 设置 | 说明 |
 |:--------------------------------|:---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **服务器名称**                 | 在 Duplicati 服务器中配置的服务器名称。如果服务器设置了密码，将显示一个 <IIcon2 icon="lucide:key-round" color="#42A5F5"/>。                                         |
+| **服务器名称** | 在 duplicati 服务器中配置的服务器名称。如果为服务器设置了密码，则会出现 <IIcon2 icon="lucide:key-round" color="#42A5F5"/>。该名称遵循备份日志中报告的 `--machine-name`，并在 duplicati 中更改时进行更新；[收集备份日志](../collect-backup-logs.md#how-the-collection-process-works) 不会重命名现有服务器。当两台服务器报告相同的名称时，后一个服务器将以带编号的后缀（例如 `oc-micro (2)`）存储。使用 **别名** 来更改服务器的显示方式。 |
 | **别名**                       | 您服务器的昵称或可读名称。当悬停在别名上时，将显示其名称；在某些情况下，为了明确起见，将显示别名和括号中的名称。 |
 | **注释**                        | 用于描述服务器功能、安装位置或任何其他信息的自由文本。配置后，它将显示在服务器名称或别名旁边。                 |
 | **版本**                     | 来自最新备份日志的 Duplicati 版本，具有与[仪表板](../dashboard.md#duplicati-server-version)相同的颜色和工具提示。灰色文本表示当前或不可用；黄色警告表示已过期。 |
@@ -15,7 +15,6 @@
 | **操作**                     | 您可以测试、打开 Duplicati 界面、收集日志并设置密码，详情请参见下文。                                                                                         |
 
 <br/>
-
 :::note
 如果未配置 Web 接口地址（URL），则 <SvgIcon svgFilename="duplicati_logo.svg" /> 按钮 
 将在所有页面中被禁用，并且服务器不会显示在 [Duplicati 配置](../duplicati-configuration.md) <SvgButton svgFilename="duplicati_logo.svg" href="../duplicati-configuration"/> 列表中。

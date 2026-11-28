@@ -13,7 +13,7 @@
 | **SMTP-Benutzername**   | Ihre E-Mail-Adresse oder Ihr Benutzername (erforderlich, wenn Authentifizierung aktiviert ist). |
 | **SMTP-Passwort**       | Ihr E-Mail-Passwort oder ein passwortspezifisches App-Passwort (erforderlich, wenn Authentifizierung aktiviert ist). |
 | **Absendername**        | Anzeigename, der als Absender in E-Mail-Benachrichtigungen erscheint (optional, Standard ist „duplistatus“). |
-| **Absenderadresse**     | E-Mail-Adresse, die als Absender angezeigt wird. Erforderlich für einfache SMTP-Verbindungen oder wenn die Authentifizierung deaktiviert ist. Standardmäßig wird der SMTP-Benutzername verwendet, wenn die Authentifizierung aktiviert ist. Beachten Sie, dass einige E-Mail-Anbieter die `From Address` mit der `SMTP Server Username` überschreiben. |
+| **Absenderadresse**        | E-Mail-Adresse, die als Absender angezeigt wird. Erforderlich für Einfaches SMTP-Verbindungen oder wenn die Authentifizierung Deaktiviert ist. Standardmäßig wird der SMTP-Benutzername verwendet, wenn die Authentifizierung Aktiviert ist. Notiz: Einige E-Mail-Anbieter überschreiben die `From Address` mit der `SMTP Server Username`. |
 | **Empfänger-E-Mail**    | Die E-Mail-Adresse, die Benachrichtigungen empfangen soll. Muss ein gültiges E-Mail-Format aufweisen. |
 
 Ein <IIcon2 icon="lucide:mail" color="green"/> grünes Symbol neben **E-Mail** in der Seitenleiste bedeutet, dass Ihre Einstellungen gültig sind. Ist das Symbol <IIcon2 icon="lucide:mail" color="yellow"/> gelb, sind Ihre Einstellungen ungültig oder nicht konfiguriert.

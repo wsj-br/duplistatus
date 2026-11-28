@@ -2,7 +2,7 @@
 
 **duplistatus** kann Backup-Protokolle direkt von Duplicati-Servern abrufen, um die Datenbank zu füllen oder fehlende Protokolldaten wiederherzustellen. Die Anwendung überspringt automatisch alle doppelten Protokolle, die bereits in der Datenbank vorhanden sind.
 
-## Schritte zum Sammeln von Backup-Protokollen {/* #steps-to-collect-backup-logs */}
+## Backup-Protokolle sammeln {/* #steps-to-collect-backup-logs */}
 
 ### Manuelle Sammlung {/* #manual-collection */}
 
@@ -48,7 +48,8 @@ Sie können auch die <IconButton icon="lucide:import" label="Alle sammeln"/>-Sch
 - Alle Protokolle, die bereits in der **duplistatus**-Datenbank vorhanden sind, werden übersprungen.
 - Neue Daten werden verarbeitet und in der lokalen Datenbank gespeichert, einschließlich der in jedem Backup-Protokoll gemeldeten Duplicati-Version. Die [Dashboard-Version](dashboard.md#duplicati-server-version) wird aus dem neuesten gespeicherten Protokoll genommen — **duplistatus** liest nicht die Version, die aktuell auf dem Server läuft. Nach einem Duplicati-Upgrade sammeln Sie oder warten Sie auf ein neues Backup, damit das Dashboard die neue Version anzeigen kann.
 - Die verwendete URL (mit dem erkannten Protokoll) wird in der lokalen Datenbank gespeichert oder aktualisiert.
-- Wenn die Download-Option ausgewählt ist, werden die gesammelten JSON-Daten heruntergeladen, sobald Daten vom Duplicati-Server empfangen werden — auch wenn die Protokolle bei der Validierung fehlschlagen oder nicht in die Datenbank importiert werden können. Der Dateiname hat dieses Format: `[serverName]_collected_[Timestamp].json`. Der Zeitstempel verwendet das ISO 8601-Datumsformat (JJJJ-MM-TTTHH:MM:SS).
+- **Server-Benennung**: Ein bestehender Server behält seinen gespeicherten Namen bei – die Sammlung benennt ihn nicht um, selbst wenn duplicati einen anderen Maschinennamen meldet (duplicati meldet häufig den OS-Hostname, zum Beispiel eine Docker-Container-ID). Ein neuer Server wird mit dem Namen erstellt, den duplicati meldet; wenn ein anderer Server diesen Namen bereits verwendet, wird ein nummeriertes Suffix hinzugefügt (zum Beispiel `oc-micro (2)`). Der Name folgt dem in den Sicherungsprotokollen gemeldeten `--machine-name`; verwenden Sie den **Alias** in [Server-Einstellungen](settings/server-settings.md), um die Anzeige des Servers zu ändern.
+- Wenn die Option zum Herunterladen ausgewählt ist, werden die gesammelten JSON-Daten heruntergeladen, wann immer Daten vom duplicati-Server empfangen werden – selbst wenn die Protokolle die Validierung nicht bestehen oder nicht in die Datenbank importiert werden können. Der Dateiname hat folgendes Format: `[serverName]_collected_[Timestamp].json`. Der Zeitstempel verwendet das ISO 8601-Datum-Format (YYYY-MM-DDTHH:MM:SS).
 - Das Dashboard wird aktualisiert, um die neuen Informationen widerzuspiegeln.
 
 :::note Doppelte Server nach der Sammlung gesehen?

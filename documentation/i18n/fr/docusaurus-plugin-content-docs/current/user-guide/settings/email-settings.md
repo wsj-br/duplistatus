@@ -13,7 +13,7 @@
 | **Nom d'utilisateur SMTP**       | Votre adresse e-mail ou nom d'utilisateur (requis lorsque l'authentification est activée). |
 | **Mot de passe SMTP**       | Votre mot de passe e-mail ou mot de passe spécifique à l'application (requis lorsque l'authentification est activée). |
 | **Nom de l'expéditeur**         | Nom d'affichage indiqué comme expéditeur dans les notifications par e-mail (facultatif, la valeur par défaut est "duplistatus"). |
-| **Adresse d'expéditeur**        | Adresse e-mail affichée comme expéditeur. Requise pour les connexions SMTP simples ou lorsque l'authentification est désactivée. La valeur par défaut est le nom d'utilisateur SMTP lorsque l'authentification est activée. Notez que certains fournisseurs de messagerie remplaceront le `From Address` par le `SMTP Server Username`. |
+| **Adresse d'expéditeur** | Adresse e-mail affichée comme expéditeur. Requise pour les connexions SMTP simple ou quand l'authentification est désactivée. Par défaut, correspond au nom d'utilisateur SMTP quand l'authentification est activée. Notez que certains fournisseurs d'e-mails remplaceront le `From Address` par le `SMTP Server Username`. |
 | **E-mail du destinataire**     | L'adresse e-mail qui recevra les notifications. Doit être au format d'adresse e-mail valide. |
 
 Une icône <IIcon2 icon="lucide:mail" color="green"/> verte à côté de **E-mail** dans la barre latérale signifie que vos paramètres sont valides. Si l'icône est <IIcon2 icon="lucide:mail" color="yellow"/> jaune, vos paramètres ne sont pas valides ou ne sont pas configurés.

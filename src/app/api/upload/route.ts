@@ -15,6 +15,7 @@ import { getDataDir } from '@/lib/paths';
 import { authenticateExternalApiKey, getUploadLimitsConfig } from '@/lib/api-key-auth';
 import { checkRateLimit } from '@/lib/rate-limit';
 import { readBoundedJson, RequestBodyTooLargeError } from '@/lib/request-body';
+import { getUniqueServerName, stripCollisionSuffix } from '@/lib/server-name';
 
 interface DuplicatiBackendStatistics {
   BytesUploaded?: number;
@@ -250,11 +251,31 @@ export async function POST(request: NextRequest) {
 
     // Start a transaction
     const transaction = db.transaction(() => {
-      // Insert server information only if it doesn't exist
-      dbOps.insertServerIfNotExistsWithDefaults.run({
-        id: extraFields['machine-id'], // Note: Duplicati API uses 'machine-id' field name
-        name: extraFields['machine-name'] // Note: Duplicati API uses 'machine-name' field name
-      });
+      // The reported machine-name is the source of truth for the server name:
+      // create the server with a collision-free name and rename it when the
+      // name changes in Duplicati. Alias, note, URL and password stay untouched.
+      const machineId = extraFields['machine-id'];
+      const machineName = extraFields['machine-name'];
+      const existingServer = dbOps.getServerById.get(machineId) as { id: string; name: string } | undefined;
+      if (!existingServer) {
+        const otherNames = (dbOps.getAllServers.all() as Array<{ name: string }>).map((server) => server.name);
+        dbOps.insertServerIfNotExistsWithDefaults.run({
+          id: machineId, // Note: Duplicati API uses 'machine-id' field name
+          name: getUniqueServerName(machineName, otherNames)
+        });
+      } else if (stripCollisionSuffix(existingServer.name) !== stripCollisionSuffix(machineName)) {
+        // The reported name changed (or the stored name carries a collision
+        // suffix from another server with the same base name). Compare the
+        // names without the " (N)" suffix so a stored "oc-micro (2)" is not
+        // renamed again on every upload that reports "oc-micro".
+        const otherNames = (dbOps.getAllServers.all() as Array<{ id: string; name: string }>)
+          .filter((server) => server.id !== machineId)
+          .map((server) => server.name);
+        dbOps.updateServerName.run({
+          id: machineId,
+          name: getUniqueServerName(machineName, otherNames)
+        });
+      }
 
       // Map backup status
       status = parsedResult;
@@ -394,7 +415,10 @@ export async function POST(request: NextRequest) {
     // Send notification after successful backup insertion
     try {
       const serverId = extraFields['machine-id']; // Note: Duplicati API uses 'machine-id' field name
-      const serverName = extraFields['machine-name']; // Note: Duplicati API uses 'machine-name' field name
+      // Use the stored server name so notifications match the dashboard even
+      // when the stored name carries a " (N)" collision suffix.
+      const storedServer = dbOps.getServerById.get(serverId) as { name: string } | undefined;
+      const serverName = storedServer?.name ?? extraFields['machine-name']; // Note: Duplicati API uses 'machine-name' field name
       const backupName = extraFields['backup-name'];
       
       // Create backup object for notification service

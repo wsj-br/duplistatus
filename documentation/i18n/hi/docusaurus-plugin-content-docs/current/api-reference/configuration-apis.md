@@ -263,10 +263,10 @@
   - ईमेल कॉन्फ़िगरेशन में `hasPassword` फ़ील्ड शामिल है लेकिन वास्तविक पासवर्ड नहीं
   - बेहतर प्रदर्शन के लिए सभी डेटा को समानांतर में प्राप्त करता है
 
-## एनटीएफाई कॉन्फ़िगरेशन प्राप्त करें - `/api/configuration/ntfy` {/* #get-ntfy-configuration---apiconfigurationntfy */}
-- **एंडपॉइंट**: `/api/configuration/ntfy`
-- **विधि**: GET
-- **विवरण**: वर्तमान एनटीएफाई कॉन्फ़िगरेशन सेटिंग्स पुनः प्राप्त करता है।
+## NTFY कॉन्फ़िगरेशन प्राप्त करें - `/api/configuration/ntfy` {/* #get-ntfy-configuration---apiconfigurationntfy */}
+- **Endpoint**: `/api/configuration/ntfy`
+- **Method**: GET
+- **Description**: वर्तमान NTFY कॉन्फ़िगरेशन सेटिंग्स को पुनः प्राप्त करता है।
 - **प्रमाणीकरण**: वैध सत्र और CSRF टोकन की आवश्यकता है
 - **प्रतिक्रिया**:
 
@@ -525,10 +525,10 @@
   - जब बैकअप अतिदेय माने जाते हैं तो प्रभावित करता है
   - अतिदेय बैकअप चेकर द्वारा उपयोग किया जाता है
 
-## बाहरी एपीआई सुरक्षा - `/api/configuration/external-api-security` {/* #external-api-security---apiconfigurationexternal-api-security */}
-- **एंडपॉइंट**: `/api/configuration/external-api-security`
-- **विधियां**: GET, PATCH
-- **विवरण**: पढ़ता है या अद्यतन करता है कि क्या बाहरी एपीआई को एक कुंजी की आवश्यकता है, प्लस `/api/upload` आकार और दर सीमाएं।
+## बाहरी API सुरक्षा - `/api/configuration/external-api-security` {/* #external-api-security---apiconfigurationexternal-api-security */}
+- **Endpoint**: `/api/configuration/external-api-security`
+- **Methods**: GET, PATCH
+- **Description**: यह पढ़ता या अपडेट करता है कि क्या बाहरी API को एक कुंजी की आवश्यकता है, साथ ही `/api/upload` आकार और दर सीमाएं।
 - **प्रमाणीकरण**: एडमिन अधिकार, वैध सत्र और CSRF टोकन की आवश्यकता होती है
 - **PATCH शरीर**:
 
@@ -544,8 +544,8 @@
   }
   ```
 
-## आईपी अनुमति सूची - `/api/configuration/ip-allowlist` {/* #ip-allowlist---apiconfigurationip-allowlist */}
-- **एंडपॉइंट**: `/api/configuration/ip-allowlist`
-- **विधियां**: GET, PATCH
-- **विवरण**: विश्वसनीय प्रॉक्सी और एडमिन / बाहरी-एपीआई सीआईडीआर अनुमति सूची को पढ़ता है या अद्यतन करता है। एडमिन सूची सक्षम करना विफल हो जाता है जब तक कि वर्तमान क्लाइंट आईपी पहले से सूचीबद्ध न हो (लूपबैक छूट प्राप्त है)।
+## IP अनुमति सूची - `/api/configuration/ip-allowlist` {/* #ip-allowlist---apiconfigurationip-allowlist */}
+- **Endpoint**: `/api/configuration/ip-allowlist`
+- **Methods**: GET, PATCH
+- **Description**: विश्वसनीय प्रॉक्सी और एडमिन / बाहरी API CIDR अनुमति सूचियों को पढ़ता या अपडेट करता है। एडमिन सूची को सक्षम करना तब तक विफल हो जाता है जब तक कि वर्तमान क्लाइंट IP पहले से सूचीबद्ध न हो (लूपबैक छूट प्राप्त है)।
 - **प्रमाणीकरण**: एडमिन विशेषाधिकार, मान्य सत्र और CSRF टोकन की आवश्यकता है

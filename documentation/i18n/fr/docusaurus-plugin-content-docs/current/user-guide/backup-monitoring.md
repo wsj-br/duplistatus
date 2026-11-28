@@ -13,9 +13,9 @@ Dans l'interface utilisateur, les sauvegardes en retard sont affichées avec une
 | **Étape** | **Valeur**                  | **Description**                                   | **Exemple**        |
 |:---------:|:----------------------------|:--------------------------------------------------|:-------------------|
 |     1     | **Dernière sauvegarde**     | L'horodatage de la dernière sauvegarde réussie.   | `2024-01-01 08:00` |
-|     2     | **Intervalle attendu**      | La fréquence configurée de la sauvegarde.         | `1 day`            |
-|     3     | **Prochaine sauvegarde calculée** | `Last Backup` + `Expected Interval`               | `2024-01-02 08:00` |
-|     4     | **Tolérance**               | La période de grâce configurée (temps supplémentaire autorisé). | `1 hour`           |
+|    2     | **Intervalle attendu**      | La fréquence de sauvegarde configurée.                  | `1 day`            |
+|    3     | **Sauvegarde suivante calculée** | `Last Backup` + `Expected Interval`               | `2024-01-02 08:00` |
+|    4     | **Tolérance**              | La période de grâce configurée (Heure supplémentaire autorisée). | `1 hour`           |
 |     5     | **Prochaine sauvegarde attendue** | `Calculated Next Backup` + `Tolerance`            | `2024-01-02 09:00` |
 
 Une sauvegarde est considérée comme **en retard** si l'heure actuelle est postérieure à l'heure `Expected Next Backup`.
