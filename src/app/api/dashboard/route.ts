@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getServersSummary, getOverallSummaryFromServers, clearRequestCache, invalidateDataCache } from '@/lib/db-utils';
 import { withCSRF } from '@/lib/csrf-middleware';
 import { requireServerAccess } from '@/lib/server-access-http';
+import { resolveDashboardGroupScope } from '@/lib/dashboard-group-scope';
 
 // Force dynamic rendering and disable all caching in production
 export const dynamic = 'force-dynamic';
@@ -15,13 +16,19 @@ export const GET = withCSRF(async (request: NextRequest) => {
       return accessResult;
     }
     const { access } = accessResult;
+    const groupScope = resolveDashboardGroupScope(access, request.nextUrl.searchParams.get('group'));
     // Clear and invalidate all caches to ensure fresh data on each request
     // This is especially important in production mode where module-level cache might persist
     invalidateDataCache();
     clearRequestCache();
     
     // Fetch dashboard data efficiently - get serversSummary first, then use it for overallSummary
-    const serversSummary = await Promise.resolve(getServersSummary(access));
+    const serversSummary = groupScope.status === 'unavailable'
+      ? []
+      : await Promise.resolve(getServersSummary(access, {
+          kind: groupScope.status === 'group' ? 'group' : groupScope.status,
+          groupId: groupScope.groupId ?? undefined,
+        }));
     const overallSummary = await Promise.resolve(getOverallSummaryFromServers(serversSummary));
 
     // Validate that we got valid data
@@ -32,7 +39,7 @@ export const GET = withCSRF(async (request: NextRequest) => {
     // Get the latest backup date across all servers for secondsSinceLastBackup calculation
     let latestBackup: { last_backup_date: string | null } | null = null;
     try {
-      if (!access.unrestricted) {
+      if (!access.unrestricted || groupScope.status !== 'all') {
         let latestIso: string | null = null;
         for (const server of serversSummary as Array<{ lastBackupDate?: string }>) {
           const candidate = server.lastBackupDate;
@@ -63,7 +70,8 @@ export const GET = withCSRF(async (request: NextRequest) => {
 
     const response = {
       serversSummary,
-      overallSummary: enhancedOverallSummary
+      overallSummary: enhancedOverallSummary,
+      groupScope,
     };
 
     return NextResponse.json(response, {

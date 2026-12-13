@@ -234,7 +234,7 @@ export interface DailySummaryConfig {
   effectiveFromIso: string;
   /** Public dashboard URL for `{duplistatus_link}` (no trailing slash). Empty omits the link unless env overrides. */
   publicUrl: string;
-  /** Optional Daily Summary email recipient. Empty uses the SMTP `mailto` from Email settings. */
+  /** Optional Daily Summary recipients. Empty uses the SMTP `mailto` from Email settings. A comma-separated list replaces that recipient; each address receives the same summary. */
   smtpRecipient: string;
 }
 
@@ -415,6 +415,8 @@ export interface ServerAddress {
   server_url: string;
   alias: string;
   note: string;
+  groupId?: string | null;
+  groupName?: string | null;
   hasPassword: boolean;
   duplicatiVersion?: DuplicatiVersionStatus;
 }

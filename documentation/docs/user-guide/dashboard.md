@@ -4,7 +4,7 @@
 
 ## Dashboard Summary {/* #dashboard-summary */}
 
-This section displays aggregated statistics for the servers the signed-in user can see. Administrators see every server. A non-admin user sees every server unless an administrator limits that account in [Users](settings/user-management-settings.md#server-visibility).
+This section displays aggregated statistics for the servers the signed-in user can see. Administrators see every server. A non-admin user sees every server unless an administrator limits that account in [Users](settings/user-management-settings.md#server-visibility). A group filter further limits the totals, cards, table, and charts to that group.
 
 ![Dashboard summary - overview](../assets/screen-dashboard-summary.png)
 ![Dashboard summary - table](../assets/screen-dashboard-summary-table.png)
@@ -24,7 +24,7 @@ If the same server appears more than once on the dashboard, use [Settings → Da
 
 ## Server Filtering {/* #server-filtering */}
 
-You can filter the servers and backups displayed on the dashboard using the search field in the application toolbar. Click the filter icon <IconButton icon="lucide:search" /> to reveal the search field.
+You can filter the servers and backups displayed on the dashboard using the search field in the application toolbar. Click the filter icon <IconButton icon="lucide:search" /> to reveal the search field. Next to it, **Group** limits the dashboard to **All visible servers**, one [server group](settings/server-settings.md#server-groups), or **Ungrouped**. The choice stays in the page address, so it survives refresh and switching between cards and table. Search still narrows the servers inside that group. Totals and charts follow the same scope. A group that is missing or not visible shows an unavailable notice and **Clear filter**; it does not fall back to every server. An account limited to one group sees that group as a label instead of the selector.
 
 **Filter Matches:**
 - Server ID

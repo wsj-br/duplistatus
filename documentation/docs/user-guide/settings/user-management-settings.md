@@ -60,7 +60,13 @@ You can access the User Management section in two ways:
 
 ## Server visibility {/* #server-visibility */}
 
-Administrators always see every server. In the user list, **All servers** is a switch. Leave it on for every current and future server. Turn it off to expand a row and choose servers. The header checkbox selects or clears the visible rows. Save shows each selected server as alias (name), with an edit icon to change the list. A new server stays hidden until it is checked. Checking none means the user sees no servers. The dashboard, server detail, backup history, charts, and settings lists then include only those servers. A direct link or API request for another server is treated as not found. External API keys are not limited by this grant.
+Administrators always see every server and cannot be limited. For each other account, **Server access** is one of three choices:
+
+- **All servers** includes every current and future server.
+- **Selected servers** expands a checklist. The header checkbox selects or clears the visible rows. Save shows each selected server as alias (name), with an edit icon to change the list. A new server stays hidden until it is checked. Checking none means the user sees no servers.
+- **One group** limits the account to the servers currently in that [group](server-settings.md#server-groups). The row shows the group name and how many servers are in it now. Servers added to the group later become visible on the next request, and servers moved out disappear. Assigning the group does not send email. If the group is deleted, the account keeps a restricted grant and sees no servers until you choose access again.
+
+The dashboard, server detail, backup history, charts, and settings lists then include only those servers. A direct link or API request for another server is treated as not found. External API keys are not limited by this grant.
 
 ## Account Lockout {/* #account-lockout */}
 

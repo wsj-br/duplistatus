@@ -22,7 +22,6 @@ updates:
     open-pull-requests-limit: 0
     ignore:
       - dependency-name: browserslist
-      - dependency-name: dompurify
       - dependency-name: fast-uri
       - dependency-name: js-yaml
       - dependency-name: nanoid

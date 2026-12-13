@@ -38,6 +38,7 @@ import { authenticatedRequestWithRecovery } from '@/lib/client-session-csrf';
 import { TogglePasswordInput } from '@/components/ui/toggle-password-input';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Switch } from '@/components/ui/switch';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Plus, Edit, Trash2, KeyRound, Search, Copy, Check, X, UserCog, Server, Info } from 'lucide-react';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { formatRelativeTime } from '@/lib/utils';
@@ -205,6 +206,9 @@ interface User {
   isAdmin: boolean;
   mustChangePassword: boolean;
   accessAllServers?: boolean;
+  accessMode?: 'all' | 'servers' | 'group';
+  accessGroupId?: string | null;
+  accessGroupName?: string | null;
   serverIds?: string[];
   createdAt: string;
   updatedAt: string;
@@ -255,6 +259,9 @@ export function UserManagementForm({ currentUserId }: UserManagementFormProps) {
   const [serverAccessEditorUserId, setServerAccessEditorUserId] = useState<string | null>(null);
   const [draftServerIds, setDraftServerIds] = useState<Set<string>>(new Set());
   const [serverAccessSaving, setServerAccessSaving] = useState(false);
+  const [accessEditorMode, setAccessEditorMode] = useState<'servers' | 'group'>('servers');
+  const [draftGroupId, setDraftGroupId] = useState('');
+  const [serverGroups, setServerGroups] = useState<Array<{ id: string; name: string; serverCount: number }>>([]);
 
   // Load users - wrapped in useCallback to avoid recreating on each render
   const loadUsers = useCallback(async () => {
@@ -304,17 +311,53 @@ export function UserManagementForm({ currentUserId }: UserManagementFormProps) {
     };
   }, []);
 
-  const openServerAccessEditor = (user: User) => {
-    setServerAccessEditorUserId(user.id);
-    setDraftServerIds(new Set(user.accessAllServers === false ? (user.serverIds ?? []) : []));
+  useEffect(() => {
+    let cancelled = false;
+    void authenticatedRequestWithRecovery('/api/server-groups')
+      .then(async (response) => {
+        if (!response.ok) {
+          return;
+        }
+        const body = await response.json() as { groups?: Array<{ id: string; name: string; serverCount: number }> };
+        if (!cancelled) {
+          setServerGroups(body.groups ?? []);
+        }
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const accessModeOf = (account: User): 'all' | 'servers' | 'group' => {
+    if (account.isAdmin || account.accessMode === 'all' || account.accessAllServers !== false) {
+      return 'all';
+    }
+    if (account.accessMode === 'group' || account.accessGroupId) {
+      return 'group';
+    }
+    return 'servers';
   };
 
-  const saveServerAccess = async (user: User, accessAllServers: boolean, serverIds: string[]) => {
+  const openServerAccessEditor = (account: User, mode: 'servers' | 'group' = 'servers') => {
+    setServerAccessEditorUserId(account.id);
+    setAccessEditorMode(mode);
+    setDraftServerIds(new Set(account.accessAllServers === false ? (account.serverIds ?? []) : []));
+    setDraftGroupId(account.accessGroupId ?? serverGroups[0]?.id ?? '');
+  };
+
+  const saveServerAccess = async (
+    account: User,
+    accessAllServers: boolean,
+    serverIds: string[],
+    accessMode: 'all' | 'servers' | 'group' = accessAllServers ? 'all' : 'servers',
+    accessGroupId: string | null = null
+  ) => {
     setServerAccessSaving(true);
     try {
-      const response = await authenticatedRequestWithRecovery(`/api/users/${user.id}`, {
+      const response = await authenticatedRequestWithRecovery(`/api/users/${account.id}`, {
         method: 'PATCH',
-        body: JSON.stringify({ accessAllServers, serverIds }),
+        body: JSON.stringify({ accessAllServers, serverIds, accessMode, accessGroupId }),
       });
       if (!response.ok) {
         const error = await response.json();
@@ -772,7 +815,7 @@ export function UserManagementForm({ currentUserId }: UserManagementFormProps) {
                 >
                   {t("Role")}
                 </SortableTableHead>
-                <TableHead className="bg-muted">{t("All servers")}</TableHead>
+                <TableHead className="bg-muted">{t("Server access")}</TableHead>
                 <SortableTableHead 
                   column="lastLoginAt" 
                   sortConfig={sortConfig} 
@@ -810,8 +853,8 @@ export function UserManagementForm({ currentUserId }: UserManagementFormProps) {
             </TableHeader>
             <TableBody>
               {sortedUsers.map((user) => {
-                const allServersOn = user.isAdmin || (user.accessAllServers !== false && serverAccessEditorUserId !== user.id);
-                const showServerAccess = !user.isAdmin && (user.accessAllServers === false || serverAccessEditorUserId === user.id);
+                const mode = accessModeOf(user);
+                const showServerAccess = !user.isAdmin && (mode !== 'all' || serverAccessEditorUserId === user.id);
                 return (
                 <Fragment key={user.id}>
                 <TableRow>
@@ -828,19 +871,29 @@ export function UserManagementForm({ currentUserId }: UserManagementFormProps) {
                     )}
                   </TableCell>
                   <TableCell>
-                    <Switch
-                      checked={allServersOn}
-                      onCheckedChange={(checked) => {
-                        if (checked) {
+                          <Select
+                            value={user.isAdmin ? 'all' : (serverAccessEditorUserId === user.id ? accessEditorMode : mode)}
+                      onValueChange={(value) => {
+                        if (value === 'all') {
                           setServerAccessEditorUserId(null);
-                          void saveServerAccess(user, true, []);
+                          void saveServerAccess(user, true, [], 'all', null);
+                        } else if (value === 'servers') {
+                          openServerAccessEditor(user, 'servers');
                         } else {
-                          openServerAccessEditor(user);
+                          openServerAccessEditor(user, 'group');
                         }
                       }}
                       disabled={user.isAdmin || serverAccessSaving}
-                      aria-label={t("All servers")}
-                    />
+                    >
+                      <SelectTrigger className="h-8 w-[9.5rem]" aria-label={t("Server access")}>
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="all">{t("All servers")}</SelectItem>
+                        <SelectItem value="servers">{t("Selected servers")}</SelectItem>
+                        <SelectItem value="group">{t("One group")}</SelectItem>
+                      </SelectContent>
+                    </Select>
                   </TableCell>
                   <TableCell>
                     {user.lastLoginAt ? (
@@ -925,12 +978,34 @@ export function UserManagementForm({ currentUserId }: UserManagementFormProps) {
                     <TableCell colSpan={8} className={serverAccessRowClass}>
                       {serverAccessEditorUserId === user.id ? (
                         <div className="space-y-3 py-2">
+                          {accessEditorMode === 'group' ? (
+                            <div className="space-y-2">
+                              <Label>{t("One group")}</Label>
+                              <Select value={draftGroupId} onValueChange={setDraftGroupId}>
+                                <SelectTrigger aria-label={t("Server group")}>
+                                  <SelectValue placeholder={t("Choose a group")} />
+                                </SelectTrigger>
+                                <SelectContent>
+                                  {serverGroups.map((group) => (
+                                    <SelectItem key={group.id} value={group.id}>{group.name}</SelectItem>
+                                  ))}
+                                </SelectContent>
+                              </Select>
+                              <p className="text-xs text-muted-foreground">
+                                {t("Future servers added to this group become visible automatically. Moving a server out hides it on the next request.")}
+                              </p>
+                              <p className="text-sm text-muted-foreground">
+                                {t("{{count}} servers in this group now", { plurals: true, count: serverGroups.find((group) => group.id === draftGroupId)?.serverCount ?? 0 })}
+                              </p>
+                            </div>
+                          ) : (
                           <ServerAccessPicker
                             servers={availableServers}
                             selectedIds={draftServerIds}
                             onChange={setDraftServerIds}
                             disabled={serverAccessSaving}
                           />
+                          )}
                           <div className="flex justify-end gap-2">
                             <Button
                               variant="outline"
@@ -943,8 +1018,10 @@ export function UserManagementForm({ currentUserId }: UserManagementFormProps) {
                             <Button
                               variant="gradient"
                               size="sm"
-                              onClick={() => void saveServerAccess(user, false, [...draftServerIds])}
-                              disabled={serverAccessSaving}
+                              onClick={() => void (accessEditorMode === 'group'
+                                ? saveServerAccess(user, false, [], 'group', draftGroupId)
+                                : saveServerAccess(user, false, [...draftServerIds], 'servers', null))}
+                              disabled={serverAccessSaving || (accessEditorMode === 'group' && draftGroupId === '')}
                             >
                               {serverAccessSaving ? t("Saving...") : t("Save Changes")}
                             </Button>
@@ -956,21 +1033,29 @@ export function UserManagementForm({ currentUserId }: UserManagementFormProps) {
                             <div>
                               <div className="flex items-center gap-2 text-sm font-medium">
                                 <Server className="h-4 w-4" />
-                                {t("Visible servers")}
+                                {accessModeOf(user) === 'group'
+                                  ? t('Group: {{groupName}}', { groupName: serverGroups.find((group) => group.id === user.accessGroupId)?.name ?? t('Unavailable') })
+                                  : t("Visible servers")}
                                 <TooltipProvider>
                                   <Tooltip>
                                     <TooltipTrigger asChild>
                                       <Info className="h-3.5 w-3.5 text-muted-foreground" />
                                     </TooltipTrigger>
                                     <TooltipContent side="top" className="max-w-sm">
-                                      <p>{t("Servers added later stay hidden until they are selected. Click on the button on the right to edit the server list.")}</p>
+                                      <p>{accessModeOf(user) === 'group'
+                                        ? t("Future servers added to this group become visible automatically. Moving a server out hides it on the next request.")
+                                        : t("Servers added later stay hidden until they are selected. Click on the button on the right to edit the server list.")}</p>
                                     </TooltipContent>
                                   </Tooltip>
                                 </TooltipProvider>
                               </div>
                             </div>
                             <div className="flex flex-wrap gap-2">
-                              {selectedServerLabels(user).length === 0 ? (
+                              {accessModeOf(user) === 'group' ? (
+                                <span className="text-sm text-muted-foreground">
+                                  {t("{{count}} servers in this group now", { plurals: true, count: serverGroups.find((group) => group.id === user.accessGroupId)?.serverCount ?? 0 })}
+                                </span>
+                              ) : selectedServerLabels(user).length === 0 ? (
                                 <span className="text-sm text-muted-foreground">{t("No servers")}</span>
                               ) : selectedServerLabels(user).map((server) => (
                                 <span key={server.id} className="rounded-md border border-border bg-background/80 px-2 py-1 text-sm dark:bg-white/5">
@@ -982,7 +1067,7 @@ export function UserManagementForm({ currentUserId }: UserManagementFormProps) {
                           <Button
                             variant="ghost"
                             size="icon"
-                            onClick={() => openServerAccessEditor(user)}
+                            onClick={() => openServerAccessEditor(user, accessModeOf(user) === 'group' ? 'group' : 'servers')}
                             title={t("Edit servers")}
                             disabled={serverAccessSaving}
                           >
@@ -1019,21 +1104,30 @@ export function UserManagementForm({ currentUserId }: UserManagementFormProps) {
                             User
                           </span>
                         )}
-                        <div className="mt-2 flex items-center gap-2">
-                          <Switch
-                            checked={user.isAdmin || (user.accessAllServers !== false && serverAccessEditorUserId !== user.id)}
-                            onCheckedChange={(checked) => {
-                              if (checked) {
+                        <div className="mt-2">
+                          <Select
+                            value={user.isAdmin ? 'all' : (serverAccessEditorUserId === user.id ? accessEditorMode : accessModeOf(user))}
+                            onValueChange={(value) => {
+                              if (value === 'all') {
                                 setServerAccessEditorUserId(null);
-                                void saveServerAccess(user, true, []);
+                                void saveServerAccess(user, true, [], 'all', null);
+                              } else if (value === 'servers') {
+                                openServerAccessEditor(user, 'servers');
                               } else {
-                                openServerAccessEditor(user);
+                                openServerAccessEditor(user, 'group');
                               }
                             }}
                             disabled={user.isAdmin || serverAccessSaving}
-                            aria-label={t("All servers")}
-                          />
-                          <span className="text-xs text-muted-foreground">{t("All servers")}</span>
+                          >
+                            <SelectTrigger className="h-8 w-[9.5rem]" aria-label={t("Server access")}>
+                              <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent>
+                              <SelectItem value="all">{t("All servers")}</SelectItem>
+                              <SelectItem value="servers">{t("Selected servers")}</SelectItem>
+                              <SelectItem value="group">{t("One group")}</SelectItem>
+                            </SelectContent>
+                          </Select>
                         </div>
                       </div>
                     </div>
@@ -1136,21 +1230,41 @@ export function UserManagementForm({ currentUserId }: UserManagementFormProps) {
                       </div>
                     </div>
                   </div>
-                  {!user.isAdmin && serversReady && (user.accessAllServers === false || serverAccessEditorUserId === user.id) && (
+                  {!user.isAdmin && serversReady && (accessModeOf(user) !== 'all' || serverAccessEditorUserId === user.id) && (
                     <div className={`border-t pt-3 ${serverAccessRowClass}`}>
                       {serverAccessEditorUserId === user.id ? (
                         <div className="space-y-3">
+                          {accessEditorMode === 'group' ? (
+                            <div className="space-y-2">
+                              <Select value={draftGroupId} onValueChange={setDraftGroupId}>
+                                <SelectTrigger aria-label={t("Server group")}>
+                                  <SelectValue placeholder={t("Choose a group")} />
+                                </SelectTrigger>
+                                <SelectContent>
+                                  {serverGroups.map((group) => (
+                                    <SelectItem key={group.id} value={group.id}>{group.name}</SelectItem>
+                                  ))}
+                                </SelectContent>
+                              </Select>
+                              <p className="text-xs text-muted-foreground">
+                                {t("Future servers added to this group become visible automatically. Moving a server out hides it on the next request.")}
+                              </p>
+                            </div>
+                          ) : (
                           <ServerAccessPicker
                             servers={availableServers}
                             selectedIds={draftServerIds}
                             onChange={setDraftServerIds}
                             disabled={serverAccessSaving}
                           />
+                          )}
                           <div className="flex justify-end gap-2">
                             <Button variant="outline" size="sm" onClick={() => setServerAccessEditorUserId(null)} disabled={serverAccessSaving}>
                               {t("Cancel")}
                             </Button>
-                            <Button variant="gradient" size="sm" onClick={() => void saveServerAccess(user, false, [...draftServerIds])} disabled={serverAccessSaving}>
+                            <Button variant="gradient" size="sm" onClick={() => void (accessEditorMode === 'group'
+                              ? saveServerAccess(user, false, [], 'group', draftGroupId)
+                              : saveServerAccess(user, false, [...draftServerIds], 'servers', null))} disabled={serverAccessSaving || (accessEditorMode === 'group' && draftGroupId === '')}>
                               {serverAccessSaving ? t("Saving...") : t("Save Changes")}
                             </Button>
                           </div>
@@ -1161,21 +1275,29 @@ export function UserManagementForm({ currentUserId }: UserManagementFormProps) {
                             <div>
                               <div className="flex items-center gap-2 text-sm font-medium">
                                 <Server className="h-4 w-4" />
-                                {t("Visible servers")}
+                                {accessModeOf(user) === 'group'
+                                  ? t('Group: {{groupName}}', { groupName: serverGroups.find((group) => group.id === user.accessGroupId)?.name ?? t('Unavailable') })
+                                  : t("Visible servers")}
                                 <TooltipProvider>
                                   <Tooltip>
                                     <TooltipTrigger asChild>
                                       <Info className="h-3.5 w-3.5 text-muted-foreground" />
                                     </TooltipTrigger>
                                     <TooltipContent side="top" className="max-w-sm">
-                                      <p>{t("Each entry is the alias followed by the server name. Servers added later stay hidden until they are selected.")}</p>
+                                      <p>{accessModeOf(user) === 'group'
+                                        ? t("Future servers added to this group become visible automatically. Moving a server out hides it on the next request.")
+                                        : t("Each entry is the alias followed by the server name. Servers added later stay hidden until they are selected.")}</p>
                                     </TooltipContent>
                                   </Tooltip>
                                 </TooltipProvider>
                               </div>
                             </div>
                             <div className="flex flex-wrap gap-2">
-                              {selectedServerLabels(user).length === 0 ? (
+                              {accessModeOf(user) === 'group' ? (
+                                <span className="text-sm text-muted-foreground">
+                                  {t("{{count}} servers in this group now", { plurals: true, count: serverGroups.find((group) => group.id === user.accessGroupId)?.serverCount ?? 0 })}
+                                </span>
+                              ) : selectedServerLabels(user).length === 0 ? (
                                 <span className="text-sm text-muted-foreground">{t("No servers")}</span>
                               ) : selectedServerLabels(user).map((server) => (
                                 <span key={server.id} className="rounded-md border border-border bg-background/80 px-2 py-1 text-sm dark:bg-white/5">
@@ -1184,7 +1306,7 @@ export function UserManagementForm({ currentUserId }: UserManagementFormProps) {
                               ))}
                             </div>
                           </div>
-                          <Button variant="ghost" size="icon" onClick={() => openServerAccessEditor(user)} title={t("Edit servers")} disabled={serverAccessSaving}>
+                          <Button variant="ghost" size="icon" onClick={() => openServerAccessEditor(user, accessModeOf(user) === 'group' ? 'group' : 'servers')} title={t("Edit servers")} disabled={serverAccessSaving}>
                             <Edit className="h-4 w-4" />
                           </Button>
                         </div>

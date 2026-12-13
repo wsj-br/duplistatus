@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import Database from 'better-sqlite3';
-import { DatabaseMigrator, DAILY_SUMMARY_DELIVERIES_SCHEMA, LATEST_SCHEMA_VERSION } from '../src/lib/db-migrations';
+import { DatabaseMigrator, DAILY_SUMMARY_DELIVERIES_SCHEMA, GROUP_SUMMARY_SCHEMA, LATEST_SCHEMA_VERSION } from '../src/lib/db-migrations';
 import {
   buildDailySummaryDispatchCronExpression,
   findNextOccurrence,
@@ -16,8 +16,10 @@ import { buildDailySummarySnapshot } from '../src/lib/daily-summary-aggregate';
 import { pruneConfigurationRecord } from '../src/lib/orphaned-configuration';
 import { pruneOrphanedBackupAndServerRows } from '../src/lib/orphaned-table-rows';
 import {
+  blockGroupReportRetries,
   claimDelivery,
   ensureDeliveryRows,
+  ensureGroupDelivery,
   finalizeDeliveryFailure,
   finalizeDeliverySuccess,
   getLatestSuccessAt,
@@ -151,7 +153,52 @@ function testSnapshot(): void {
     overdueToleranceMinutes: 0,
   });
   assert.equal(empty.jobCount, 0);
-  pass('latest backup jobs only, leftover settings ignored, empty install');
+  const scoped = buildDailySummarySnapshot({
+    generatedAt,
+    timeZone: 'UTC',
+    servers: [{ id: 's1', name: 'fileserver', alias: 'Files', note: '', server_url: 'http://example.invalid' }],
+    latestResults: [{
+      last_backup_id: 'b1',
+      server_id: 's1',
+      backup_name: 'Documents',
+      last_backup_date: '2026-03-30T08:00:00.000Z',
+      last_backup_status: 'Success',
+      duration_seconds: 12,
+      uploaded_size: 100,
+      source_size: 200,
+      storage_size: 300,
+      examined_files: 4,
+      warnings: 0,
+      errors: 0,
+      server_name: 'fileserver',
+      server_alias: 'Files',
+      server_note: '',
+      server_url: 'http://example.invalid',
+    }, {
+      last_backup_id: 'b2',
+      server_id: 's2',
+      backup_name: 'Secret',
+      last_backup_date: '2026-03-31T08:00:00.000Z',
+      last_backup_status: 'Error',
+      duration_seconds: 12,
+      uploaded_size: 999,
+      source_size: 999,
+      storage_size: 999,
+      examined_files: 9,
+      warnings: 0,
+      errors: 4,
+      server_name: 'other',
+      server_alias: 'Other',
+      server_note: 'hidden',
+      server_url: 'http://hidden.invalid',
+    }],
+    backupSettings: settings,
+    overdueToleranceMinutes: 0,
+  });
+  assert.equal(scoped.jobCount, 1);
+  assert.equal(scoped.errorCount, 0);
+  assert.equal(scoped.jobs.some((job) => job.backupName === 'Secret' || job.serverName === 'other'), false);
+  pass('latest backup jobs only, leftover settings ignored, empty install, out-of-scope rows dropped');
 }
 
 function testRenderer(): void {
@@ -261,7 +308,44 @@ function testLedger(): void {
     payload,
   });
   assert.equal(getLatestSuccessAt(database, 'email'), latestSuccess);
-  pass('claim isolation, success, and schedule-change key');
+
+  database.exec(GROUP_SUMMARY_SCHEMA);
+  const groupPayload: DailySummaryRenderedPayload = {
+    subject: 'Site — s',
+    emailHtml: '<p>group</p>',
+    emailText: 'group only',
+  };
+  const groupDelivery = ensureGroupDelivery(database, {
+    occurrenceKey: 'scheduled:UTC:2026-04-01:08:00:group:report-1',
+    summaryDate: '2026-04-01',
+    timeZone: 'UTC',
+    payload: groupPayload,
+    reportId: 'report-1',
+    groupId: 'group-1',
+    groupName: 'Site',
+    serverIds: ['s1'],
+    fingerprint: 'members-v1',
+    recipients: ['owner@example.com', 'other@example.com'],
+    trigger: 'scheduled',
+  });
+  assert.equal(groupDelivery.recipients.length, 2);
+  assert.equal(getLatestSuccessAt(database, 'email'), latestSuccess);
+  const claimedGroup = claimDelivery(database, groupDelivery.delivery.occurrenceKey, 'email');
+  assert.ok(claimedGroup);
+  assert.equal(claimedGroup.reportKind, 'group');
+  finalizeDeliveryFailure(database, claimedGroup.id, 'one recipient failed');
+  blockGroupReportRetries(database, 'group-1', 'membership changed');
+  const blocked = claimDelivery(database, groupDelivery.delivery.occurrenceKey, 'email', new Date('2999-01-01T00:00:00.000Z'));
+  assert.equal(blocked, null);
+  const fullStillLatest = getLatestSuccessAt(database, 'email');
+  assert.equal(fullStillLatest, latestSuccess);
+  const stored = database.prepare(
+    'SELECT scope_json, audience_fingerprint, retry_blocked FROM daily_summary_deliveries WHERE id = ?'
+  ).get(claimedGroup.id) as { scope_json: string; audience_fingerprint: string; retry_blocked: number };
+  assert.equal(stored.audience_fingerprint, 'members-v1');
+  assert.equal(JSON.parse(stored.scope_json).includes('s2'), false);
+  assert.equal(stored.retry_blocked, 1);
+  pass('claim isolation, success, schedule-change key, and group delivery isolation');
 }
 
 function testMigration(): void {
@@ -297,6 +381,15 @@ function testMigration(): void {
   const stored = database.prepare('SELECT value FROM configurations WHERE key = ?').get('notification_templates') as { value: string };
   const parsed = JSON.parse(stored.value) as { success: { message: string } };
   assert.equal(parsed.success.message, 'keep');
+  const groups = database.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name='server_groups'").get();
+  const reports = database.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name='daily_summary_group_reports'").get();
+  const recipients = database.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name='daily_summary_delivery_recipients'").get();
+  assert.ok(groups);
+  assert.ok(reports);
+  assert.ok(recipients);
+  const reportKind = database.prepare('PRAGMA table_info(daily_summary_deliveries)').all() as Array<{ name: string }>;
+  assert.equal(reportKind.some((column) => column.name === 'report_kind'), true);
+  assert.equal(reportKind.some((column) => column.name === 'audience_fingerprint'), true);
   database.close();
   fs.rmSync(dir, { recursive: true, force: true });
   pass('upgrade from 4.1 preserves customized templates');

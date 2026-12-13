@@ -16,7 +16,7 @@ export const PATCH = withCSRF(requireAdmin(async (request: NextRequest, authCont
     const userId = pathname.split('/').pop() || '';
 
     const body = await request.json();
-    const { username, isAdmin, requirePasswordChange, resetPassword, password, accessAllServers, serverIds } = body;
+    const { username, isAdmin, requirePasswordChange, resetPassword, password, accessAllServers, serverIds, accessMode, accessGroupId } = body;
 
     // Get existing user
     const existingUser = dbOps.getUserById.get(userId) as {
@@ -25,6 +25,7 @@ export const PATCH = withCSRF(requireAdmin(async (request: NextRequest, authCont
       is_admin: number;
       must_change_password: number;
       access_all_servers: number;
+      access_group_id: string | null;
     } | undefined;
 
     if (!existingUser) {
@@ -53,14 +54,21 @@ export const PATCH = withCSRF(requireAdmin(async (request: NextRequest, authCont
     }
 
     const nextIsAdmin = isAdmin !== undefined ? Boolean(isAdmin) : existingUser.is_admin === 1;
-    const grantTouched = isAdmin !== undefined || accessAllServers !== undefined || serverIds !== undefined;
+    const grantTouched = isAdmin !== undefined || accessAllServers !== undefined || serverIds !== undefined || accessMode !== undefined || accessGroupId !== undefined;
     let savedGrant = readUserServerGrant(
       userId,
       existingUser.is_admin === 1,
-      existingUser.access_all_servers ?? 1
+      existingUser.access_all_servers ?? 1,
+      existingUser.access_group_id ?? null
     );
     if (grantTouched) {
-      const parsedGrant = parseServerGrantInput(nextIsAdmin, nextIsAdmin ? true : accessAllServers, serverIds);
+      const parsedGrant = parseServerGrantInput(
+        nextIsAdmin,
+        nextIsAdmin ? true : accessAllServers,
+        serverIds,
+        nextIsAdmin ? 'all' : accessMode,
+        nextIsAdmin ? null : accessGroupId
+      );
       if ('error' in parsedGrant) {
         return NextResponse.json({ error: parsedGrant.error }, { status: 400 });
       }
@@ -70,6 +78,9 @@ export const PATCH = withCSRF(requireAdmin(async (request: NextRequest, authCont
       } catch (error) {
         if (error instanceof Error && error.message === 'UNKNOWN_SERVER') {
           return NextResponse.json({ error: 'One or more servers were not found' }, { status: 400 });
+        }
+        if (error instanceof Error && error.message === 'UNKNOWN_GROUP') {
+          return NextResponse.json({ error: 'Server group not found' }, { status: 400 });
         }
         throw error;
       }
@@ -171,6 +182,8 @@ export const PATCH = withCSRF(requireAdmin(async (request: NextRequest, authCont
           isAdmin: boolean;
           mustChangePassword: boolean;
           accessAllServers: boolean;
+          accessMode: 'all' | 'servers' | 'group';
+          accessGroupId: string | null;
           serverIds: string[];
         };
         temporaryPassword?: string;
@@ -181,6 +194,8 @@ export const PATCH = withCSRF(requireAdmin(async (request: NextRequest, authCont
           isAdmin: updatedUser!.is_admin === 1,
           mustChangePassword: updatedUser!.must_change_password === 1,
           accessAllServers: savedGrant.accessAllServers,
+          accessMode: savedGrant.accessMode,
+          accessGroupId: savedGrant.accessGroupId,
           serverIds: savedGrant.serverIds,
         },
       };
@@ -238,6 +253,8 @@ export const PATCH = withCSRF(requireAdmin(async (request: NextRequest, authCont
         isAdmin: updatedUser!.is_admin === 1,
         mustChangePassword: updatedUser!.must_change_password === 1,
         accessAllServers: savedGrant.accessAllServers,
+        accessMode: savedGrant.accessMode,
+        accessGroupId: savedGrant.accessGroupId,
         serverIds: savedGrant.serverIds,
       },
     });

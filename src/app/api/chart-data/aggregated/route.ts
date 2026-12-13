@@ -3,6 +3,7 @@ import { dbUtils } from '@/lib/db-utils';
 import { withCSRF } from '@/lib/csrf-middleware';
 import { requireServerAccess } from '@/lib/server-access-http';
 import type { ChartDataPoint } from '@/lib/types';
+import { resolveDashboardGroupScope, scopeServerIds } from '@/lib/dashboard-group-scope';
 
 function sumChartPoints(points: ChartDataPoint[]): ChartDataPoint[] {
   const byDate = new Map<string, ChartDataPoint>();
@@ -42,6 +43,18 @@ export const GET = withCSRF(async (request: NextRequest) => {
       return NextResponse.json({ error: 'Invalid date parameters' }, { status: 400 });
     }
 
+    const groupScope = resolveDashboardGroupScope(access, searchParams.get('group'));
+    const scopedIds = scopeServerIds(access, groupScope);
+    if (groupScope.status === 'unavailable' || scopedIds?.length === 0) {
+      return NextResponse.json([]);
+    }
+    if (scopedIds) {
+      const points: ChartDataPoint[] = [];
+      for (const serverId of scopedIds) {
+        points.push(...await dbUtils.getServerChartDataWithTimeRange(serverId, startDate, endDate));
+      }
+      return NextResponse.json(sumChartPoints(points));
+    }
     if (!access.unrestricted) {
       const points: ChartDataPoint[] = [];
       for (const serverId of access.serverIds) {

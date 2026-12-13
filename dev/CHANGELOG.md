@@ -9,6 +9,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+### Added
+- **Server groups**: Each server can belong to one named group or stay ungrouped. Settings → Servers lists groups and moves one server at a time, and shows who gains or loses access before a move or deletion. The dashboard group control limits cards, the table, totals, and charts to that group. A missing group shows an unavailable state instead of every server. A non-admin account can be limited to one group; membership changes apply on the next request, and deleting the group leaves that account with no servers. Settings → Daily Summary can send a separate summary per group to explicit recipients at the same time as the full summary, including when the full summary is off. Group mail does not pause per-job email. Retries resend the stored message only to recipients who missed it, and stop when the group or recipients change. Schema 4.4 adds the group tables (`src/lib/db.ts`, `src/lib/db-migrations.ts`, `src/components/settings/server-groups-settings.tsx`, `src/components/dashboard/dashboard-group-filter.tsx`, `src/components/settings/user-management-form.tsx`, `src/components/settings/daily-summary-group-reports.tsx`).
+
+### Changed
+- **Daily Summary layout**: Group summaries sit beside the full summary on Settings → Daily Summary, in the first row, so the section is visible without scrolling past the rest of the page (`src/components/settings/daily-summary-form.tsx`).
+- **Daily Summary SMTP recipient**: Settings → Daily Summary → **Override SMTP recipient** explains that a comma-separated list replaces the Email settings recipient and that each address receives the same full summary. The field accepts plain text so a list can be entered (`src/components/settings/daily-summary-form.tsx`, `documentation/docs/user-guide/settings/daily-summary-settings.md`).
+- **node-cron types**: Removed the deprecated `@types/node-cron` stub. `node-cron` 4 ships its own type definitions (`package.json`).
+- **pnpm 13 peer settings**: `peerDependencyRules` is replaced by `:peer` overrides that widen the ESLint peer range of `eslint-plugin-import`, `eslint-plugin-jsx-a11y`, and `eslint-plugin-react` to include ESLint 10. pnpm 12 warns that pnpm 13 will ignore `peerDependencyRules` (`pnpm-workspace.yaml`).
+- **pnpm overrides**: Security floors are one rule per package that still has a parent range below the patched release. Selectors that matched nothing are removed. `allowedDeprecatedVersions` keeps `whatwg-encoding@3.1.1` (still deprecated, and `encoding-sniffer` requires it) and drops `prebuild-install`, which is no longer installed. The `express: 5.2.1` pin is removed so the declared `express@5.3.0` is installed (`pnpm-workspace.yaml`, `.pnpmfile.cjs`).
+- **i18next 27**: Delivery-error translation takes i18next's `TFunction`, which lets the app use i18next 27. `react-i18next` 18 requires that range (`src/components/notification-channel-alert-button.tsx`, `package.json`).
+
 ## [1.5.3] - 2026-11-28
 
 ### Fixed

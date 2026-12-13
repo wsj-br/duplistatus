@@ -5,16 +5,22 @@ import { DashboardLayout } from './dashboard-layout';
 import { useGlobalRefresh } from '@/contexts/global-refresh-context';
 import { useConnectivityError, isNetworkError } from '@/components/ui/connectivity-error-modal';
 import { authenticatedRequestWithRecovery } from '@/lib/client-session-csrf';
+import { withDashboardGroup } from '@/lib/dashboard-group-query';
+import type { DashboardGroupScope } from '@/lib/dashboard-group-scope';
 import type { ServerSummary, OverallSummary } from '@/lib/types';
+import { useTranslation } from 'react-i18next';
+import Link from 'next/link';
 
 interface DashboardAutoRefreshProps {
   initialData: {
     serversSummary: ServerSummary[];
     overallSummary: OverallSummary;
   };
+  groupScope: DashboardGroupScope;
 }
 
-export function DashboardAutoRefresh({ initialData }: DashboardAutoRefreshProps) {
+export function DashboardAutoRefresh({ initialData, groupScope }: DashboardAutoRefreshProps) {
+  const { t } = useTranslation();
   const { state } = useGlobalRefresh();
   
   // State for data
@@ -33,6 +39,18 @@ export function DashboardAutoRefresh({ initialData }: DashboardAutoRefreshProps)
   });
 
   const { showConnectivityError } = useConnectivityError();
+  const groupScopeKey = `${groupScope.status}:${groupScope.groupId ?? ''}`;
+
+  useEffect(() => {
+    setServersSummary(initialData.serversSummary);
+    setOverallSummary(initialData.overallSummary);
+  }, [groupScopeKey, initialData]);
+
+  useEffect(() => {
+    if (selectedServerId && !serversSummary.some((server) => server.id === selectedServerId)) {
+      setSelectedServerId(null);
+    }
+  }, [serversSummary, selectedServerId]);
 
   // Set the actual refresh time after component mounts
   useEffect(() => {
@@ -47,7 +65,7 @@ export function DashboardAutoRefresh({ initialData }: DashboardAutoRefreshProps)
       setIsLoading(true);
       
       // Fetch consolidated dashboard data
-      const dashboardResponse = await authenticatedRequestWithRecovery('/api/dashboard');
+      const dashboardResponse = await authenticatedRequestWithRecovery(withDashboardGroup('/api/dashboard'));
 
       if (!dashboardResponse.ok) {
         throw new Error('Failed to fetch dashboard data');
@@ -125,7 +143,26 @@ export function DashboardAutoRefresh({ initialData }: DashboardAutoRefreshProps)
     return [];
   }, [selectedServer]);
 
+  const assignedLabel = groupScope.status === 'group'
+    ? t('Totals and charts include {{groupName}}', { groupName: groupScope.groupName ?? t('this group') })
+    : groupScope.status === 'ungrouped'
+      ? t('Totals and charts include ungrouped servers')
+      : groupScope.status === 'all' && groupScope.groupName
+        ? t('Showing {{groupName}}', { groupName: groupScope.groupName })
+        : null;
+
   return (
+    <div className="flex flex-col">
+      {groupScope.status === 'unavailable' && (
+        <div className="mx-2 mb-2 rounded-md border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm">
+          <span>{t('That server group is unavailable.')}</span>
+          {' '}
+          <Link href="/" className="font-medium underline">{t('Clear filter')}</Link>
+        </div>
+      )}
+      {assignedLabel && groupScope.status !== 'unavailable' && (
+        <p className="px-2 pb-1 text-sm text-muted-foreground">{assignedLabel}</p>
+      )}
     <DashboardLayout
       data={{
         serversSummary,
@@ -139,5 +176,6 @@ export function DashboardAutoRefresh({ initialData }: DashboardAutoRefreshProps)
       onServerSelect={handleServerSelect}
       onRefresh={refreshData}
     />
+    </div>
   );
 }

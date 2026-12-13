@@ -49,7 +49,6 @@ none
 --machine-name=oc-micro
 ```
 
-- check if make sense to group servers in a hierarchy
 
   
 

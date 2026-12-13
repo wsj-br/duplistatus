@@ -59,7 +59,7 @@ This file documents essential information for AI agents working in the duplistat
 - **Location**: `data/backups.db`
 - **Security key**: `data/.duplistatus.key` (must have 0400 permissions)
 - **Migrations**: Handled automatically in `src/lib/db-migrations.ts`
-- **Security schema**: Fresh databases create the `api_keys` and `daily_summary_deliveries` tables in `src/lib/db.ts`; upgrades create them through migrations `4.1` and `4.2`.
+- **Security schema**: Fresh databases create the `api_keys`, `daily_summary_deliveries`, `server_groups`, and group-summary tables in `src/lib/db.ts`; upgrades create them through migrations `4.1`, `4.2`, and `4.4`. Migration `4.3` adds per-user server access. Schema `4.4` adds flat server groups (`servers.group_id`), one-group user access (`users.access_group_id`), and group Daily Summary reports.
 - **Configuration**: JSON configuration and caches are stored in the `configurations` table, including API-key, IP-allowlist, upload-limit, and Duplicati-version settings.
 
 
@@ -258,7 +258,7 @@ ai-i18n-tools.config.json   # i18n tooling (UI + docs + SVG)
 - Runs as separate process, not within Next.js
 - Communicates via REST API on dedicated port
 - Base configuration is stored under `cron_service`; the Duplicati version task is always enabled and receives its schedule from `duplicati_version_check`
-- Daily summary dispatch is always enabled and receives its cron expression from `daily_summary.utcTime` (`minute hour * * *` UTC; default 01:00). Reload the service with `POST /reload-config` after changing the Daily Summary send time
+- Daily summary dispatch is always enabled and receives its cron expression from `daily_summary.utcTime` (`minute hour * * *` UTC; default 01:00). The same run sends enabled group summaries after the full summary. Group reports use that clock and do not pause per-job email. Reload the service with `POST /reload-config` after changing the Daily Summary send time
 - The `database-compact` task is always enabled weekly (Sunday 04:00 UTC). It removes backup rows whose server is missing, server rows with no backups, leftover notification settings, and vacuums SQLite
 - Reload the service with `POST /reload-config` after changing the Duplicati version schedule
 
@@ -468,3 +468,11 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

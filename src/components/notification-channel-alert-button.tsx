@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
 import { Bell, Mail, Settings, Siren } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -29,8 +30,6 @@ interface NotificationChannelAlert {
 }
 
 const ORIGINAL_ERROR_MARKER = '\n\nOriginal error: ';
-
-type DeliveryErrorTranslator = (key: string, options?: Record<string, string>) => string;
 
 type DeliveryErrorMessage =
   | { kind: 'smtp-auth' }
@@ -159,7 +158,7 @@ function classifyDeliveryError(summary: string): DeliveryErrorMessage {
   return { kind: 'unknown' };
 }
 
-function translateDeliveryError(summary: string, t: DeliveryErrorTranslator): string {
+function translateDeliveryError(summary: string, t: TFunction): string {
   const message = classifyDeliveryError(summary);
   switch (message.kind) {
     case 'smtp-auth':

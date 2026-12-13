@@ -27,6 +27,7 @@ import { useState } from 'react';
 import { ChangePasswordModal } from '@/components/change-password-modal';
 import { useCurrentUser } from '@/hooks/use-current-user';
 import { ServerFilterInput } from '@/components/ui/server-filter-input';
+import { DashboardGroupFilter } from '@/components/dashboard/dashboard-group-filter';
 import { getHelpUrl } from '@/lib/helpMapper';
 import { useLocale } from '@/contexts/locale-context';
 import { useDashboardServerFilter } from '@/contexts/dashboard-server-filter-context';
@@ -148,6 +149,9 @@ export function AppHeader() {
         )}
         
         <div className="flex flex-1 items-center justify-end flex-wrap gap-2 self-start">
+          {isHomeDashboard && (
+            <DashboardGroupFilter />
+          )}
           {isHomeDashboard && (
             <ServerFilterInput
               variant="collapsible"

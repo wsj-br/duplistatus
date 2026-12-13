@@ -328,6 +328,17 @@
 
 ## User Management {/* #user-management */}
 
+### Server groups - `/api/server-groups` {/* #server-groups---apiserver-groups */}
+- **Endpoint**: `/api/server-groups`
+- **Method**: GET, POST
+- **Description**: GET returns the groups visible to the signed-in user, including member counts. POST creates a group. The name is 1–80 characters and unique ignoring case. A server belongs to one group or none.
+- **Authentication**: GET requires a valid session and CSRF token. POST requires an administrator session and CSRF token
+- **Related routes**:
+  - `GET`, `PATCH`, and `DELETE` `/api/server-groups/:id` read deletion impact, rename, or delete. Deleting ungroups the servers, clears user group access without restoring all-server access, and retires that group's summary. Servers, backups, and delivery history remain
+  - `POST /api/server-groups/impact` with `{ "serverId", "groupId" }` previews who gains or loses access
+  - `PATCH /api/servers/:serverId/group` with `{ "groupId" }` (or `null` for ungrouped) moves one server. This is separate from the server metadata update, which still clears omitted URL, alias, and note fields
+  - Merging servers fails when the target and sources belong to more than one named group
+
 ### List Users - `/api/users` {/* #list-users---apiusers */}
 - **Endpoint**: `/api/users`
 - **Method**: GET
@@ -346,6 +357,8 @@
         "username": "admin",
         "isAdmin": true,
         "accessAllServers": true,
+        "accessMode": "all",
+        "accessGroupId": null,
         "serverIds": [],
         "mustChangePassword": false,
         "createdAt": "2024-01-01T00:00:00Z",
@@ -393,8 +406,10 @@
   - `password`: Optional, if not provided a secure temporary password is generated
   - `isAdmin`: Optional, default false. Admin users always receive every server
   - `requirePasswordChange`: Optional, default true
-  - `accessAllServers`: Optional, default true. When false, `serverIds` is the only set of servers that user can see
-  - `serverIds`: Optional array of existing server ids. Unknown ids are rejected. Ignored when the user is an admin or `accessAllServers` is not false
+  - `accessAllServers`: Optional, default true. When false, `serverIds` is the only set of servers that user can see. Omit `accessMode` to keep this legacy behaviour
+  - `accessMode`: Optional `all`, `servers`, or `group`. The modes are mutually exclusive. Administrators are always stored as `all`
+  - `accessGroupId`: Required when `accessMode` is `group`. Unknown groups are rejected. Group access stores no `serverIds` and follows current membership on each request
+  - `serverIds`: Optional array of existing server ids. Unknown ids are rejected. Ignored when the user is an admin or access is `all`. Rejected together with a group
 - **Response**:
   ```json
   {
@@ -443,7 +458,7 @@
   }
   ```
   - All fields are optional
-  - `accessAllServers` and `serverIds`: Same rules as create. Promoting a user to admin stores all-server access. Demoting an admin starts again at all servers unless a custom list is sent in the same request
+  - `accessAllServers`, `accessMode`, `accessGroupId`, and `serverIds`: Same rules as create. Promoting a user to admin stores all-server access. Demoting an admin starts again at all servers unless a custom list or group is sent in the same request. Deleting a group clears `accessGroupId` and leaves that user with no servers
   - `resetPassword`: If true, sets a new password. `password`, when provided, is used after policy checks. When `password` is omitted, a temporary password is generated
   - `requirePasswordChange`: With `resetPassword`, defaults to true. Send `false` to clear the must-change-password flag
 - **Response** (with password reset):

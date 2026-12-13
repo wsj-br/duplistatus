@@ -173,6 +173,7 @@ This can occur when Duplicati's `machine-id` changes after an upgrade or reinsta
 **Merge Process:**
 
 - All old server IDs are merged into the target server (newest by creation date)
+- If the servers being merged belong to more than one named [server group](server-settings.md#server-groups), the merge stops until they share one group or are all ungrouped. A single group is kept on the surviving server
 - All backup records and configurations are transferred to the target server
 - Duplicate `backup_id` values for the same backup name are consolidated to a single ID (most recent backup row wins)
 - The old server entries are deleted

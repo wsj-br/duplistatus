@@ -8,7 +8,7 @@ The snapshot is the **current** status at send time (the latest result for each 
 
 ## Requirements {/* #requirements */}
 
-- SMTP must be configured. Email is sent once, to the **Override SMTP recipient** if one is saved, otherwise to the SMTP recipient from [Email settings](/user-guide/settings/email-settings).
+- SMTP must be configured. Email is sent once, to the **Override SMTP recipient** if one is saved, otherwise to the SMTP recipient from [Email settings](/user-guide/settings/email-settings). The override may be a comma-separated list. Each address receives the same full summary, and the list replaces the default recipient.
 - Check your SMTP configuration and ensure it is working before relying on Daily Summary.
 - Scheduled delivery requires the cron service. The dispatcher fires once per day at the stored UTC send time.
 
@@ -33,7 +33,7 @@ When `DUPLISTATUS_PUBLIC_URL` is set in the environment, it overrides the saved 
 
 ## Override SMTP recipient {/* #override-smtp-recipient */}
 
-Optional **Override SMTP recipient** sends the Daily Summary to a different address than the recipient in Email settings. Leave it empty to keep using that default. The value is stored in the `daily_summary` configuration key (`smtpRecipient`) and is used for scheduled sends, **Send summary now**, and retries. The send APIs still do not accept a recipient in the request.
+Optional **Override SMTP recipient** sends the Daily Summary to a different address than the recipient in Email settings. Leave it empty to keep using that default. You can also enter comma-separated addresses. Each address receives the same full summary. The list replaces the default recipient, so include your own address if you want to keep getting it. The value is stored in the `daily_summary` configuration key (`smtpRecipient`) and is used for scheduled sends, **Send summary now**, and retries. The send APIs still do not accept a recipient in the request.
 
 ## Replacement behaviour {/* #replacement-behaviour */}
 
@@ -46,6 +46,12 @@ When Daily Summary is on:
 - template preview, transport tests, and **Send summary now** still work
 
 **Send summary now** is an extra delivery. It does not consume the next scheduled occurrence.
+
+## Group summaries {/* #group-summaries */}
+
+Beside the full summary, **Group summaries** can send a separate email for one server group. Each group has at most one report. It uses the same UTC send time as the full summary, and it can be enabled while the full summary is off. It does not pause per-job email and it does not replace the administrator's full summary.
+
+Add a report by choosing the group, entering one or more email addresses, and saving. Addresses are checked individually, and each recipient gets their own copy. The subject starts with the group name. The body uses the same Daily Summary template, with counts and tables limited to that group's jobs. An empty group, or a group with no backup jobs yet, is skipped and the reason is shown on the report. **Preview** shows the current scope. **Send now** confirms the group, the recipients, and the server count before sending. **Retry failed** resends the stored message only to recipients who did not receive it. Changing membership or recipients, or disabling or deleting the report, stops a pending retry instead of sending the old scope.
 
 Scheduled, **Send summary now**, and retry deliveries are recorded in the [audit log](audit-logs-viewer.md) as `daily_summary_sent` (System Operations). Saving settings is `daily_summary_updated` (Configuration).
 

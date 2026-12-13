@@ -7,6 +7,7 @@ import { CronServiceStatus, TaskExecutionResult, CronServiceConfig, DAILY_SUMMAR
 import { getCronConfig } from '@/lib/db-utils';
 import { refreshDuplicatiVersions } from '@/lib/duplicati-version-service';
 import { dispatchScheduledDailySummary } from '@/lib/daily-summary';
+import { dispatchDueGroupReports } from '@/lib/daily-summary-groups';
 import { compactDatabase } from '@/lib/database-compact';
 
 const timestamp = () => new Date().toLocaleString(undefined, { hour12: false, timeZoneName: 'short' }).replace(',', '');
@@ -224,18 +225,27 @@ class CronService {
         };
       }
       case 'daily-summary-dispatch': {
-        const result = await dispatchScheduledDailySummary();
+        let result: Awaited<ReturnType<typeof dispatchScheduledDailySummary>>;
+        try {
+          result = await dispatchScheduledDailySummary();
+        } catch (error) {
+          const detail = error instanceof Error ? error.message : String(error);
+          console.error(`[CronService] ${timestamp()}: Full daily summary failed: ${detail}`);
+          result = { occurrenceKey: null, attempted: ['email'], succeeded: [], failed: [{ channel: 'email', error: detail }] };
+        }
+        const groupResults = await dispatchDueGroupReports();
         this.lastRunTimes[taskName] = new Date().toISOString();
         delete this.errors[taskName];
-        const message = result.skippedReason
+        const groupFailures = groupResults.filter((entry) => entry.outcome === 'failed' || entry.outcome === 'partial');
+        const message = result.skippedReason && groupResults.length === 0
           ? `Daily summary dispatch skipped (${result.skippedReason})`
-          : `Daily summary dispatch completed (succeeded: ${result.succeeded.join(',') || 'none'})`;
-        if (result.succeeded.length > 0 || result.failed.length > 0) {
+          : `Daily summary dispatch completed (succeeded: ${result.succeeded.join(',') || 'none'}; group reports: ${groupResults.length}, group failures: ${groupFailures.length})`;
+        if (result.succeeded.length > 0 || result.failed.length > 0 || groupResults.length > 0) {
           console.log(`[CronService] ${timestamp()}: ${message}`);
         }
         return {
           taskName,
-          success: result.failed.length === 0,
+          success: result.failed.length === 0 && groupFailures.length === 0,
           message,
           statistics: {
             attempted: result.attempted,

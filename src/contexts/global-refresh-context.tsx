@@ -6,6 +6,7 @@ import { useConfig } from './config-context';
 import { useConfiguration } from './configuration-context';
 import { useConnectivityError, isNetworkError } from '@/components/ui/connectivity-error-modal';
 import { authenticatedRequestWithRecovery } from '@/lib/client-session-csrf';
+import { withDashboardGroup } from '@/lib/dashboard-group-query';
 import type { ServerSummary, OverallSummary } from '@/lib/types';
 
 type PageType = 'dashboard' | 'detail' | 'none';
@@ -102,7 +103,7 @@ export const GlobalRefreshProvider = ({ children }: { children: React.ReactNode 
 
       // Fetch consolidated dashboard data and configuration in parallel
       const [dashboardResponse] = await Promise.all([
-        authenticatedRequestWithRecovery('/api/dashboard'),
+        authenticatedRequestWithRecovery(withDashboardGroup('/api/dashboard')),
         refreshConfigSilently() // Refresh configuration silently
       ]);
       

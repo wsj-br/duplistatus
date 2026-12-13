@@ -1,0 +1,16 @@
+import { NextRequest, NextResponse } from 'next/server';
+import { withCSRF } from '@/lib/csrf-middleware';
+import { requireAdmin } from '@/lib/auth-middleware';
+import { retryGroupSummary } from '@/lib/daily-summary-groups';
+
+export const POST = withCSRF(requireAdmin(async (request: NextRequest) => {
+  try {
+    const parts = request.nextUrl.pathname.split('/');
+    const id = parts[parts.indexOf('group-reports') + 1] || '';
+    const result = await retryGroupSummary(id);
+    return NextResponse.json(result);
+  } catch (error) {
+    const message = error instanceof Error ? error.message : 'Failed to retry the group summary';
+    return NextResponse.json({ error: message }, { status: 400 });
+  }
+}));

@@ -31,6 +31,7 @@ export const GET = withCSRF(requireAdmin(async (request: NextRequest, authContex
       failed_login_attempts: number;
       locked_until: string | null;
       access_all_servers: number;
+      access_group_id: string | null;
     }>;
 
     // Filter by search term if provided
@@ -54,7 +55,8 @@ export const GET = withCSRF(requireAdmin(async (request: NextRequest, authContex
       const grant = grantFromList(
         user.is_admin === 1,
         user.access_all_servers,
-        serverGrants.get(user.id) ?? []
+        serverGrants.get(user.id) ?? [],
+        user.access_group_id
       );
       return {
       id: user.id,
@@ -62,6 +64,8 @@ export const GET = withCSRF(requireAdmin(async (request: NextRequest, authContex
       isAdmin: user.is_admin === 1,
       mustChangePassword: user.must_change_password === 1,
       accessAllServers: grant.accessAllServers,
+      accessMode: grant.accessMode,
+      accessGroupId: grant.accessGroupId,
       serverIds: grant.serverIds,
       createdAt: user.created_at,
       updatedAt: user.updated_at,
@@ -98,8 +102,8 @@ export const POST = withCSRF(requireAdmin(async (request: NextRequest, authConte
     await ensureDatabaseInitialized();
 
     const body = await request.json();
-    const { username, password, isAdmin = false, requirePasswordChange = true, accessAllServers, serverIds } = body;
-    const parsedGrant = parseServerGrantInput(Boolean(isAdmin), accessAllServers, serverIds);
+    const { username, password, isAdmin = false, requirePasswordChange = true, accessAllServers, serverIds, accessMode, accessGroupId } = body;
+    const parsedGrant = parseServerGrantInput(Boolean(isAdmin), accessAllServers, serverIds, accessMode, accessGroupId);
     if ('error' in parsedGrant) {
       return NextResponse.json({ error: parsedGrant.error }, { status: 400 });
     }
@@ -174,6 +178,9 @@ export const POST = withCSRF(requireAdmin(async (request: NextRequest, authConte
       if (error instanceof Error && error.message === 'UNKNOWN_SERVER') {
         return NextResponse.json({ error: 'One or more servers were not found' }, { status: 400 });
       }
+      if (error instanceof Error && error.message === 'UNKNOWN_GROUP') {
+        return NextResponse.json({ error: 'Server group not found' }, { status: 400 });
+      }
       throw error;
     }
 
@@ -220,6 +227,8 @@ export const POST = withCSRF(requireAdmin(async (request: NextRequest, authConte
         isAdmin: boolean;
         mustChangePassword: boolean;
         accessAllServers: boolean;
+        accessMode: 'all' | 'servers' | 'group';
+        accessGroupId: string | null;
         serverIds: string[];
       };
       temporaryPassword?: string;
@@ -230,6 +239,8 @@ export const POST = withCSRF(requireAdmin(async (request: NextRequest, authConte
         isAdmin: newUser.is_admin === 1,
         mustChangePassword: newUser.must_change_password === 1,
         accessAllServers: parsedGrant.grant.accessAllServers,
+        accessMode: parsedGrant.grant.accessMode,
+        accessGroupId: parsedGrant.grant.accessGroupId,
         serverIds: parsedGrant.grant.serverIds,
       },
     };

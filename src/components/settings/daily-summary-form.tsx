@@ -13,6 +13,7 @@ import { Switch } from '@/components/ui/switch';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { EmailPreviewDialog } from '@/components/settings/email-preview-dialog';
+import { DailySummaryGroupReports } from '@/components/settings/daily-summary-group-reports';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -374,16 +375,15 @@ export function DailySummaryForm() {
                   <Label htmlFor="daily-summary-smtp-recipient">{t('Override SMTP recipient')}</Label>
                   <Input
                     id="daily-summary-smtp-recipient"
-                    type="email"
-                    inputMode="email"
-                    autoComplete="email"
+                    type="text"
+                    autoComplete="off"
                     placeholder={config?.email?.mailto || t('recipient@example.com')}
                     value={smtpRecipient}
                     disabled={!isAdmin}
                     onChange={(event) => setSmtpRecipient(event.target.value)}
                   />
                   <p className="text-xs text-muted-foreground">
-                    {t('Leave empty to send the Daily Summary to the SMTP recipient configured in Email settings.')}
+                    {t('Leave empty to use the SMTP recipient from Email settings. You can also enter comma-separated addresses. Each address receives the same full summary. The list replaces the default recipient, so include your own address to keep receiving it.')}
                   </p>
                   {smtpRecipient.trim() !== '' && !smtpRecipient.includes('@') && (
                     <p className="text-xs text-destructive">
@@ -412,7 +412,11 @@ export function DailySummaryForm() {
               </CardContent>
             </Card>
 
-            <Card>
+            <DailySummaryGroupReports />
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <Card className="h-full">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-base">
                   <ColoredIcon icon={Mail} color="orange" size="sm" />
@@ -446,10 +450,43 @@ export function DailySummaryForm() {
                 )}
               </CardContent>
             </Card>
-          </div>
+            <Card className="h-full">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2 text-base">
+                  <ColoredIcon icon={Clock} color="green" size="sm" />
+                  {t('Schedule and delivery')}
+                </CardTitle>
+                <CardDescription>
+                  {t('Choose the exact local time in your browser timezone. The schedule is stored in UTC.')}
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="space-y-2">
+                  <Label htmlFor="daily-summary-time">
+                    {t('Send at ({{timeZone}})', { timeZone: viewerZone })}
+                  </Label>
+                  <Input
+                    id="daily-summary-time"
+                    type="time"
+                    value={sendAtLocal}
+                    disabled={!isAdmin}
+                    onChange={(event) => setSendAtLocal(event.target.value)}
+                    className="relative w-[9.25rem] max-w-full pl-3 pr-8 [&::-webkit-calendar-picker-indicator]:absolute [&::-webkit-calendar-picker-indicator]:inset-y-0 [&::-webkit-calendar-picker-indicator]:right-2 [&::-webkit-calendar-picker-indicator]:my-auto [&::-webkit-calendar-picker-indicator]:cursor-pointer"
+                  />
+                  <p className="text-xs text-muted-foreground">
+                    {t('Stored as {{time}} UTC. Runs at {{localTime}}.', {
+                      time: storedUtcTime,
+                      localTime: sendAtLocal,
+                    })}
+                  </p>
+                </div>
+                <p className="text-sm text-muted-foreground">
+                  {t('Next delivery')}: {nextInLocalZone}
+                </p>
+              </CardContent>
+            </Card>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <Card>
+            <Card className="h-full md:col-span-2">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-base">
                   <ColoredIcon icon={Globe} color="blue" size="sm" />
@@ -485,42 +522,6 @@ export function DailySummaryForm() {
                     {t('Effective URL')}: {status.publicUrlEffective}
                   </p>
                 )}
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-base">
-                  <ColoredIcon icon={Clock} color="green" size="sm" />
-                  {t('Schedule and delivery')}
-                </CardTitle>
-                <CardDescription>
-                  {t('Choose the exact local time in your browser timezone. The schedule is stored in UTC.')}
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="space-y-2">
-                  <Label htmlFor="daily-summary-time">
-                    {t('Send at ({{timeZone}})', { timeZone: viewerZone })}
-                  </Label>
-                  <Input
-                    id="daily-summary-time"
-                    type="time"
-                    value={sendAtLocal}
-                    disabled={!isAdmin}
-                    onChange={(event) => setSendAtLocal(event.target.value)}
-                    className="relative w-[9.25rem] max-w-full pl-3 pr-8 [&::-webkit-calendar-picker-indicator]:absolute [&::-webkit-calendar-picker-indicator]:inset-y-0 [&::-webkit-calendar-picker-indicator]:right-2 [&::-webkit-calendar-picker-indicator]:my-auto [&::-webkit-calendar-picker-indicator]:cursor-pointer"
-                  />
-                  <p className="text-xs text-muted-foreground">
-                    {t('Stored as {{time}} UTC. Runs at {{localTime}}.', {
-                      time: storedUtcTime,
-                      localTime: sendAtLocal,
-                    })}
-                  </p>
-                </div>
-                <p className="text-sm text-muted-foreground">
-                  {t('Next delivery')}: {nextInLocalZone}
-                </p>
               </CardContent>
             </Card>
           </div>

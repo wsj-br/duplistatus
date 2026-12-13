@@ -417,7 +417,7 @@
 ## Daily Summary - `/api/configuration/daily-summary` {/* #daily-summary---apiconfigurationdaily-summary */}
 - **Endpoint**: `/api/configuration/daily-summary`
 - **Method**: GET, POST
-- **Description**: Reads or updates Daily Summary mode. GET returns sanitized settings, dispatcher health, next occurrence, and email delivery status. POST saves `enabled`, `utcTime` (`HH:mm` UTC), `timeZone` (browser IANA timezone from the last save), optional `publicUrl`, and optional `smtpRecipient` (empty uses the Email settings SMTP recipient). Enabling requires valid SMTP. Changing `utcTime` updates `daily-summary-dispatch` to `minute hour * * *` UTC and reloads the cron service. Changing the schedule sets the next **future** occurrence.
+- **Description**: Reads or updates Daily Summary mode. GET returns sanitized settings, dispatcher health, next occurrence, and email delivery status. POST saves `enabled`, `utcTime` (`HH:mm` UTC), `timeZone` (browser IANA timezone from the last save), optional `publicUrl`, and optional `smtpRecipient` (empty uses the Email settings SMTP recipient; a comma-separated list replaces that recipient and each address receives the same summary). Enabling requires valid SMTP. Changing `utcTime` updates `daily-summary-dispatch` to `minute hour * * *` UTC and reloads the cron service. Changing the schedule sets the next **future** occurrence.
 - **Authentication**: GET requires a valid session and CSRF token. POST requires an administrator session and CSRF token.
 - **Error Responses**:
   - `400`: Invalid time/timezone, invalid public URL, invalid SMTP recipient, or missing SMTP
@@ -427,7 +427,7 @@
 ## Send Daily Summary - `/api/configuration/daily-summary/send` {/* #send-daily-summary---apiconfigurationdaily-summarysend */}
 - **Endpoint**: `/api/configuration/daily-summary/send`
 - **Method**: POST
-- **Description**: Sends an extra current-status snapshot immediately. Does not consume the next scheduled occurrence. Uses stored SMTP. Sends to `daily_summary.smtpRecipient` when set, otherwise the Email settings recipient. Does not accept recipient addresses in the request. Records `daily_summary_sent` in the audit log (system).
+- **Description**: Sends an extra current-status snapshot immediately. Does not consume the next scheduled occurrence. Uses stored SMTP. Sends to `daily_summary.smtpRecipient` when set (a comma-separated list replaces the Email settings recipient; each address receives the same summary), otherwise the Email settings recipient. Does not accept recipient addresses in the request. Records `daily_summary_sent` in the audit log (system).
 - **Authentication**: Requires administrator session and CSRF token
 
 ## Retry Daily Summary - `/api/configuration/daily-summary/retry` {/* #retry-daily-summary---apiconfigurationdaily-summaryretry */}
@@ -435,6 +435,17 @@
 - **Method**: POST
 - **Description**: Retries failed channels from the persisted payload. Optional body `{ "occurrenceKey": "..." }`; otherwise retries the latest failed email delivery.
 - **Authentication**: Requires administrator session and CSRF token
+
+## Group summaries - `/api/configuration/daily-summary/group-reports` {/* #group-summaries---apiconfigurationdaily-summarygroup-reports */}
+- **Endpoint**: `/api/configuration/daily-summary/group-reports`
+- **Method**: GET, POST
+- **Description**: Lists or creates one Daily Summary report per server group. POST body is `{ "groupId", "enabled", "recipients" }`. `recipients` is a comma, semicolon, or newline separated list of email addresses. Each address is validated. The report uses the full summary's UTC send time, includes only that group's jobs, and can run while the full summary is off. It does not pause per-job email.
+- **Authentication**: Requires an administrator session and CSRF token
+- **Related routes**:
+  - `PATCH` and `DELETE` `/api/configuration/daily-summary/group-reports/:id` update recipients and the enabled flag, or retire the report
+  - `POST` `.../:id/preview` renders the current group scope without sending
+  - `POST` `.../:id/send` sends one copy to each saved recipient
+  - `POST` `.../:id/retry` resends the stored payload to recipients who were not sent. A changed group membership, changed recipient list, or a disabled or deleted report blocks that retry
 
 ## Preview Daily Summary - `/api/configuration/daily-summary/preview` {/* #preview-daily-summary---apiconfigurationdaily-summarypreview */}
 - **Endpoint**: `/api/configuration/daily-summary/preview`

@@ -26,8 +26,10 @@ The following are historical migration versions that brought the database to its
 - **Schema v4.0** (Application v0.9.x / v1.0.x): Added User Access Control (users, sessions, audit_log tables)
 - **Schema v4.1** (Application v1.5.x): Added `api_keys` and default configuration keys for optional API-key authentication, IP allowlists, and upload limits
 - **Schema v4.2** (Application v1.5.x): Added `daily_summary_deliveries` ledger and default `daily_summary` configuration for optional daily summary notifications
+- **Schema v4.3** (Application v1.5.x): Added `users.access_all_servers` and `user_servers` for per-user server access
+- **Schema v4.4** (Application v1.5.x): Added `server_groups`, `servers.group_id`, `users.access_group_id`, group Daily Summary reports, and per-recipient delivery rows
 
-Current application version (v1.5.x) uses **Schema v4.2** as the latest database schema version.
+Current application version (v1.5.x) uses **Schema v4.4** as the latest database schema version.
 
 ### Migration Process {/* #migration-process */}
 
@@ -52,6 +54,7 @@ Stores information about Duplicati servers being monitored.
 | `alias`           | TEXT             | User-defined friendly name         |
 | `note`            | TEXT             | User-defined notes/description     |
 | `server_password` | TEXT             | Server password for authentication |
+| `group_id`        | TEXT             | Optional server group; null means ungrouped. Deleting the group clears this value |
 | `created_at`      | DATETIME         | Server creation timestamp          |
 
 ### Backups Table {/* #backups-table */}
@@ -165,7 +168,7 @@ Stores application configuration settings.
 - `ntfy_config`: NTFY notification settings
 - `overdue_tolerance`: Overdue backup tolerance settings
 - `notification_templates`: Notification message templates
-- `daily_summary`: Daily Summary mode, schedule, timezone, optional public dashboard URL, and optional SMTP recipient override (`smtpRecipient`; empty uses Email settings)
+- `daily_summary`: Daily Summary mode, schedule, timezone, optional public dashboard URL, and optional SMTP recipient override (`smtpRecipient`; empty uses Email settings; a comma-separated list replaces that recipient and each address receives the same summary)
 - `cron_service`: Cron task schedules, including `daily-summary-dispatch` (`minute hour * * *` from `daily_summary.utcTime`)
 - `audit_retention_days`: Audit log retention period (default: 90 days)
 
@@ -192,6 +195,8 @@ Stores user account information for authentication and access control.
 | `username`              | TEXT UNIQUE NOT NULL | Username for login                  |
 | `password_hash`         | TEXT NOT NULL        | Bcrypt hashed password              |
 | `is_admin`              | BOOLEAN NOT NULL     | Whether user has admin privileges   |
+| `access_all_servers`    | INTEGER NOT NULL     | `1` when the user sees every current and future server. Administrators stay at `1` |
+| `access_group_id`       | TEXT                 | When `access_all_servers` is `0`, the single group this user can see. Null with no `user_servers` rows means no servers. Deleting the group clears this value and does not restore all-server access |
 | `must_change_password`  | BOOLEAN              | Whether password change is required |
 | `created_at`            | DATETIME             | Account creation timestamp          |
 | `updated_at`            | DATETIME             | Last update timestamp               |
@@ -289,8 +294,17 @@ If the process dies after a provider accepts a message but before success is rec
 | `created_at`       | DATETIME         | Row creation timestamp                                                      |
 | `updated_at`       | DATETIME         | Last update timestamp                                                       |
 | `sent_at`          | DATETIME         | Success timestamp                                                           |
+| `report_kind`      | TEXT NOT NULL    | `full` for the administrator summary, `group` for a group summary          |
+| `group_report_id`  | TEXT             | Group report that produced a group row                                     |
+| `group_id`         | TEXT             | Group id captured when the group row was created                           |
+| `group_name`       | TEXT             | Group name captured when the group row was created                         |
+| `scope_json`       | TEXT             | Server ids included in a group snapshot                                    |
+| `audience_fingerprint` | TEXT         | Hash of those server ids and recipients. A retry stops when it no longer matches |
+| `retry_blocked`    | INTEGER NOT NULL | `1` when a pending group retry must not be sent                            |
 
-A unique index on `(occurrence_key, channel)` prevents duplicate sends of the same occurrence on the same channel.
+A unique index on `(occurrence_key, channel)` prevents duplicate sends of the same occurrence on the same channel. Group occurrence keys append `:group:{reportId}`, so a group report does not replace the full-summary row for the same minute.
+
+`server_groups` stores the group id and unique name. `daily_summary_group_reports` stores one report per group (`recipients_json`, enabled flag, and the last outcome). `daily_summary_delivery_recipients` stores each recipient result for a group delivery. Deleting a group clears server and user references and removes the report row. Delivery rows stay.
 
 ## Session Management {/* #session-management */}
 

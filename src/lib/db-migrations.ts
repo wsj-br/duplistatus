@@ -985,7 +985,10 @@ const migrations: Migration[] = [
         throw new Error('MIGRATION_ALREADY_COMPLETED');
       }
 
-      if (!hasAccessColumn) {
+      const usersExist = db.prepare(
+        "SELECT name FROM sqlite_master WHERE type='table' AND name='users'"
+      ).get();
+      if (usersExist && !hasAccessColumn) {
         db.exec('ALTER TABLE users ADD COLUMN access_all_servers INTEGER NOT NULL DEFAULT 1');
       }
 
@@ -1002,10 +1005,99 @@ const migrations: Migration[] = [
         `);
       }
     }
+  },
+  {
+    version: '4.4',
+    description: 'Add flat server groups, group access, and group Daily Summary reports',
+    up: (db: Database.Database) => {
+      const groupsExist = db.prepare(
+        "SELECT name FROM sqlite_master WHERE type='table' AND name='server_groups'"
+      ).get();
+      if (groupsExist) {
+        throw new Error('MIGRATION_ALREADY_COMPLETED');
+      }
+
+      db.exec(SERVER_GROUPS_SCHEMA);
+
+      const tables = new Set(
+        (db.prepare("SELECT name FROM sqlite_master WHERE type='table'").all() as Array<{ name: string }>)
+          .map((row) => row.name)
+      );
+      if (tables.has('servers')) {
+        addColumnIfMissing(db, 'servers', 'group_id', 'group_id TEXT REFERENCES server_groups(id) ON DELETE SET NULL');
+        db.exec('CREATE INDEX IF NOT EXISTS idx_servers_group_id ON servers(group_id)');
+      }
+      if (tables.has('users')) {
+        addColumnIfMissing(db, 'users', 'access_group_id', 'access_group_id TEXT REFERENCES server_groups(id) ON DELETE SET NULL');
+        db.exec('CREATE INDEX IF NOT EXISTS idx_users_access_group_id ON users(access_group_id)');
+      }
+      if (tables.has('daily_summary_deliveries')) {
+        addColumnIfMissing(db, 'daily_summary_deliveries', 'report_kind', "report_kind TEXT NOT NULL DEFAULT 'full'");
+        addColumnIfMissing(db, 'daily_summary_deliveries', 'group_report_id', 'group_report_id TEXT');
+        addColumnIfMissing(db, 'daily_summary_deliveries', 'group_id', 'group_id TEXT');
+        addColumnIfMissing(db, 'daily_summary_deliveries', 'group_name', 'group_name TEXT');
+        addColumnIfMissing(db, 'daily_summary_deliveries', 'scope_json', 'scope_json TEXT');
+        addColumnIfMissing(db, 'daily_summary_deliveries', 'audience_fingerprint', 'audience_fingerprint TEXT');
+        addColumnIfMissing(db, 'daily_summary_deliveries', 'retry_blocked', 'retry_blocked INTEGER NOT NULL DEFAULT 0');
+      }
+      db.exec(GROUP_SUMMARY_SCHEMA);
+    }
   }
 ];
 
-export const LATEST_SCHEMA_VERSION = '4.3';
+export const LATEST_SCHEMA_VERSION = '4.4';
+
+function addColumnIfMissing(
+  db: Database.Database,
+  table: string,
+  column: string,
+  definition: string
+): void {
+  const columns = db.prepare(`PRAGMA table_info(${table})`).all() as Array<{ name: string }>;
+  if (!columns.some((entry) => entry.name === column)) {
+    db.exec(`ALTER TABLE ${table} ADD COLUMN ${definition}`);
+  }
+}
+
+export const SERVER_GROUPS_SCHEMA = `
+        CREATE TABLE IF NOT EXISTS server_groups (
+          id TEXT PRIMARY KEY,
+          name TEXT NOT NULL,
+          created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+          updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+        );
+        CREATE UNIQUE INDEX IF NOT EXISTS idx_server_groups_name
+          ON server_groups(name COLLATE NOCASE);
+`;
+
+export const GROUP_SUMMARY_SCHEMA = `
+        CREATE TABLE IF NOT EXISTS daily_summary_group_reports (
+          id TEXT PRIMARY KEY,
+          group_id TEXT NOT NULL UNIQUE,
+          enabled INTEGER NOT NULL DEFAULT 0,
+          recipients_json TEXT NOT NULL DEFAULT '[]',
+          last_outcome TEXT,
+          last_outcome_detail TEXT,
+          last_outcome_at DATETIME,
+          created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+          updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+          FOREIGN KEY (group_id) REFERENCES server_groups(id) ON DELETE CASCADE
+        );
+
+        CREATE TABLE IF NOT EXISTS daily_summary_delivery_recipients (
+          id TEXT PRIMARY KEY,
+          delivery_id TEXT NOT NULL,
+          recipient TEXT NOT NULL,
+          state TEXT NOT NULL CHECK (state IN ('pending', 'sent', 'failed')),
+          error TEXT,
+          sent_at DATETIME,
+          updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+          UNIQUE (delivery_id, recipient),
+          FOREIGN KEY (delivery_id) REFERENCES daily_summary_deliveries(id) ON DELETE CASCADE
+        );
+        CREATE INDEX IF NOT EXISTS idx_daily_summary_delivery_recipients_delivery
+          ON daily_summary_delivery_recipients(delivery_id, state);
+`;
 
 export const DAILY_SUMMARY_DELIVERIES_SCHEMA = `
         CREATE TABLE IF NOT EXISTS daily_summary_deliveries (
@@ -1024,6 +1116,13 @@ export const DAILY_SUMMARY_DELIVERIES_SCHEMA = `
           created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
           updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
           sent_at DATETIME,
+          report_kind TEXT NOT NULL DEFAULT 'full',
+          group_report_id TEXT,
+          group_id TEXT,
+          group_name TEXT,
+          scope_json TEXT,
+          audience_fingerprint TEXT,
+          retry_blocked INTEGER NOT NULL DEFAULT 0,
           UNIQUE (occurrence_key, channel)
         );
 

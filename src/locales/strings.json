@@ -26,7 +26,7 @@
       },
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 128
+        "line": 129
       }
     ]
   },
@@ -147,6 +147,16 @@
       {
         "file": "src/components/settings/database-maintenance-form.tsx",
         "line": 840
+      }
+    ]
+  },
+  "16233364": {
+    "source": "Edit group summary",
+    "translated": {},
+    "locations": [
+      {
+        "file": "src/components/settings/daily-summary-group-reports.tsx",
+        "line": 213
       }
     ]
   },
@@ -289,6 +299,16 @@
       }
     ]
   },
+  "32628495": {
+    "source": "Moving a server changes who can see it and which Daily Summary includes it.",
+    "translated": {},
+    "locations": [
+      {
+        "file": "src/components/settings/server-groups-settings.tsx",
+        "line": 261
+      }
+    ]
+  },
   "33616605": {
     "source": "Collection Complete!",
     "translated": {
@@ -364,7 +384,7 @@
     "locations": [
       {
         "file": "src/components/settings/daily-summary-form.tsx",
-        "line": 319
+        "line": 320
       }
     ]
   },
@@ -675,7 +695,7 @@
     "locations": [
       {
         "file": "src/components/notification-channel-alert-button.tsx",
-        "line": 192
+        "line": 191
       }
     ]
   },
@@ -727,7 +747,7 @@
     "locations": [
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 1506
+        "line": 1616
       }
     ]
   },
@@ -935,11 +955,11 @@
     "locations": [
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 986
+        "line": 1065
       },
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 1187
+        "line": 1297
       }
     ]
   },
@@ -2155,11 +2175,11 @@
       },
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 765
+        "line": 808
       },
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 1214
+        "line": 1324
       }
     ]
   },
@@ -2221,7 +2241,7 @@
       },
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 1427
+        "line": 1537
       }
     ]
   },
@@ -2430,7 +2450,7 @@
     "locations": [
       {
         "file": "src/components/app-header.tsx",
-        "line": 74
+        "line": 75
       }
     ]
   },
@@ -2457,7 +2477,7 @@
     "locations": [
       {
         "file": "src/components/app-header.tsx",
-        "line": 75
+        "line": 76
       }
     ]
   },
@@ -2484,7 +2504,7 @@
     "locations": [
       {
         "file": "src/components/app-header.tsx",
-        "line": 134
+        "line": 135
       }
     ]
   },
@@ -2511,7 +2531,7 @@
     "locations": [
       {
         "file": "src/components/app-header.tsx",
-        "line": 144
+        "line": 145
       },
       {
         "file": "src/components/ui/back-button.tsx",
@@ -2542,7 +2562,7 @@
     "locations": [
       {
         "file": "src/components/app-header.tsx",
-        "line": 156
+        "line": 160
       }
     ]
   },
@@ -2569,7 +2589,7 @@
     "locations": [
       {
         "file": "src/components/app-header.tsx",
-        "line": 166
+        "line": 170
       },
       {
         "file": "src/components/dashboard/dashboard-table.tsx",
@@ -2604,11 +2624,11 @@
     "locations": [
       {
         "file": "src/components/app-header.tsx",
-        "line": 196
+        "line": 200
       },
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 822
+        "line": 865
       }
     ]
   },
@@ -2635,7 +2655,7 @@
     "locations": [
       {
         "file": "src/components/app-header.tsx",
-        "line": 205
+        "line": 209
       },
       {
         "file": "src/components/change-password-modal.tsx",
@@ -2651,11 +2671,11 @@
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 972
+        "line": 981
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1123
+        "line": 1139
       }
     ]
   },
@@ -2682,7 +2702,7 @@
     "locations": [
       {
         "file": "src/components/app-header.tsx",
-        "line": 212
+        "line": 216
       },
       {
         "file": "src/components/settings/settings-page-client.tsx",
@@ -2717,7 +2737,7 @@
     "locations": [
       {
         "file": "src/components/app-header.tsx",
-        "line": 219
+        "line": 223
       },
       {
         "file": "src/components/settings/settings-page-client.tsx",
@@ -2752,7 +2772,7 @@
     "locations": [
       {
         "file": "src/components/app-header.tsx",
-        "line": 225
+        "line": 229
       }
     ]
   },
@@ -2779,7 +2799,7 @@
     "locations": [
       {
         "file": "src/components/app-header.tsx",
-        "line": 240
+        "line": 244
       }
     ]
   },
@@ -3018,67 +3038,67 @@
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 286
+        "line": 287
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 296
+        "line": 297
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 446
+        "line": 447
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 518
+        "line": 519
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 574
+        "line": 575
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 586
+        "line": 587
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 597
+        "line": 598
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 682
+        "line": 683
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 690
+        "line": 691
       },
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 270
+        "line": 277
       },
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 327
+        "line": 370
       },
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 489
+        "line": 532
       },
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 498
+        "line": 541
       },
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 578
+        "line": 621
       },
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 636
+        "line": 679
       },
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 669
+        "line": 712
       },
       {
         "file": "src/components/status-badge.tsx",
@@ -3218,7 +3238,7 @@
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 332
+        "line": 333
       }
     ]
   },
@@ -4175,23 +4195,23 @@
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 511
+        "line": 512
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 620
+        "line": 621
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 668
+        "line": 669
       },
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 570
+        "line": 613
       },
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 664
+        "line": 707
       },
       {
         "file": "src/components/status-badge.tsx",
@@ -4230,15 +4250,19 @@
       },
       {
         "file": "src/components/settings/daily-summary-form.tsx",
-        "line": 307
+        "line": 308
+      },
+      {
+        "file": "src/components/settings/daily-summary-group-reports.tsx",
+        "line": 152
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 922
+        "line": 931
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1088
+        "line": 1104
       }
     ]
   },
@@ -4273,11 +4297,11 @@
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 924
+        "line": 933
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1090
+        "line": 1106
       },
       {
         "file": "src/components/ui/collect-all-button.tsx",
@@ -4309,6 +4333,10 @@
       {
         "file": "src/components/backup-collect-menu.tsx",
         "line": 871
+      },
+      {
+        "file": "src/components/settings/daily-summary-group-reports.tsx",
+        "line": 156
       }
     ]
   },
@@ -5406,11 +5434,19 @@
       },
       {
         "file": "src/components/settings/daily-summary-form.tsx",
-        "line": 562
+        "line": 564
       },
       {
         "file": "src/components/settings/daily-summary-form.tsx",
-        "line": 579
+        "line": 581
+      },
+      {
+        "file": "src/components/settings/daily-summary-group-reports.tsx",
+        "line": 240
+      },
+      {
+        "file": "src/components/settings/daily-summary-group-reports.tsx",
+        "line": 261
       },
       {
         "file": "src/components/settings/database-maintenance-form.tsx",
@@ -5449,28 +5485,40 @@
         "line": 1079
       },
       {
+        "file": "src/components/settings/server-groups-settings.tsx",
+        "line": 143
+      },
+      {
+        "file": "src/components/settings/server-groups-settings.tsx",
+        "line": 178
+      },
+      {
+        "file": "src/components/settings/server-groups-settings.tsx",
+        "line": 292
+      },
+      {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1299
-      },
-      {
-        "file": "src/components/settings/user-management-form.tsx",
-        "line": 941
-      },
-      {
-        "file": "src/components/settings/user-management-form.tsx",
-        "line": 1151
-      },
-      {
-        "file": "src/components/settings/user-management-form.tsx",
         "line": 1315
       },
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 1402
+        "line": 1016
       },
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 1520
+        "line": 1257
+      },
+      {
+        "file": "src/components/settings/user-management-form.tsx",
+        "line": 1425
+      },
+      {
+        "file": "src/components/settings/user-management-form.tsx",
+        "line": 1512
+      },
+      {
+        "file": "src/components/settings/user-management-form.tsx",
+        "line": 1630
       }
     ]
   },
@@ -5505,7 +5553,7 @@
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1197
+        "line": 1213
       }
     ]
   },
@@ -5540,7 +5588,7 @@
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1198
+        "line": 1214
       }
     ]
   },
@@ -5645,15 +5693,15 @@
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 829
+        "line": 831
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1079
+        "line": 1095
       },
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 806
+        "line": 849
       }
     ]
   },
@@ -5709,7 +5757,7 @@
       },
       {
         "file": "src/components/notification-channel-alert-button.tsx",
-        "line": 479
+        "line": 478
       },
       {
         "file": "src/components/settings/api-keys-form.tsx",
@@ -5717,7 +5765,7 @@
       },
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 1587
+        "line": 1697
       }
     ]
   },
@@ -6022,7 +6070,7 @@
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1238
+        "line": 1254
       }
     ]
   },
@@ -6057,7 +6105,7 @@
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1245
+        "line": 1261
       }
     ]
   },
@@ -6119,7 +6167,7 @@
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1258
+        "line": 1274
       }
     ]
   },
@@ -6150,11 +6198,11 @@
       },
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 1250
+        "line": 1360
       },
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 1466
+        "line": 1576
       }
     ]
   },
@@ -6185,7 +6233,7 @@
       },
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 457
+        "line": 500
       }
     ]
   },
@@ -6216,7 +6264,7 @@
       },
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 458
+        "line": 501
       }
     ]
   },
@@ -6247,7 +6295,7 @@
       },
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 459
+        "line": 502
       }
     ]
   },
@@ -6278,7 +6326,7 @@
       },
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 460
+        "line": 503
       }
     ]
   },
@@ -6468,6 +6516,218 @@
       {
         "file": "src/components/chart-time-range-selector.tsx",
         "line": 79
+      }
+    ]
+  },
+  "1d96754f": {
+    "source": "Totals and charts include {{groupName}}",
+    "translated": {},
+    "locations": [
+      {
+        "file": "src/components/dashboard/dashboard-auto-refresh.tsx",
+        "line": 147
+      }
+    ]
+  },
+  "b43d805b": {
+    "source": "this group",
+    "translated": {},
+    "locations": [
+      {
+        "file": "src/components/dashboard/dashboard-auto-refresh.tsx",
+        "line": 147
+      }
+    ]
+  },
+  "86bff092": {
+    "source": "Totals and charts include ungrouped servers",
+    "translated": {},
+    "locations": [
+      {
+        "file": "src/components/dashboard/dashboard-auto-refresh.tsx",
+        "line": 149
+      }
+    ]
+  },
+  "dfda1c66": {
+    "source": "Showing {{groupName}}",
+    "translated": {},
+    "locations": [
+      {
+        "file": "src/components/dashboard/dashboard-auto-refresh.tsx",
+        "line": 151
+      }
+    ]
+  },
+  "b42e7f05": {
+    "source": "That server group is unavailable.",
+    "translated": {},
+    "locations": [
+      {
+        "file": "src/components/dashboard/dashboard-auto-refresh.tsx",
+        "line": 158
+      }
+    ]
+  },
+  "f53b6f6b": {
+    "source": "Clear filter",
+    "translated": {
+      "de": "Filter löschen",
+      "pt-BR": "Limpar filtro",
+      "fr": "Effacer le filtre",
+      "es": "Limpiar filtro",
+      "zh-CN": "清除筛选",
+      "zh-Hans": "清除过滤",
+      "hi": "फ़िल्टर साफ़ करें"
+    },
+    "models": {
+      "de": "anthropic/claude-3.5-haiku",
+      "pt-BR": "anthropic/claude-3.5-haiku",
+      "fr": "anthropic/claude-3.5-haiku",
+      "es": "anthropic/claude-3.5-haiku",
+      "zh-CN": "manual",
+      "zh-Hans": "meta-llama/llama-3.3-70b-instruct",
+      "hi": "~anthropic/claude-sonnet-latest"
+    },
+    "locations": [
+      {
+        "file": "src/components/dashboard/dashboard-auto-refresh.tsx",
+        "line": 160
+      },
+      {
+        "file": "src/components/settings/backup-notifications-form.tsx",
+        "line": 2408
+      },
+      {
+        "file": "src/components/settings/user-management-form.tsx",
+        "line": 146
+      },
+      {
+        "file": "src/components/ui/server-filter-input.tsx",
+        "line": 136
+      }
+    ]
+  },
+  "c4a702df": {
+    "source": "Group: {{groupName}}",
+    "translated": {},
+    "locations": [
+      {
+        "file": "src/components/dashboard/dashboard-group-filter.tsx",
+        "line": 56
+      },
+      {
+        "file": "src/components/settings/user-management-form.tsx",
+        "line": 1037
+      },
+      {
+        "file": "src/components/settings/user-management-form.tsx",
+        "line": 1273
+      }
+    ]
+  },
+  "453e6aa3": {
+    "source": "Unavailable",
+    "translated": {
+      "de": "Nicht verfügbar",
+      "pt-BR": "Indisponível",
+      "es": "No disponible",
+      "fr": "Indisponible",
+      "zh-Hans": "不可用",
+      "hi": "अनुपलब्ध"
+    },
+    "models": {
+      "de": "mistralai/codestral-2508",
+      "pt-BR": "mistralai/codestral-2508",
+      "es": "mistralai/codestral-2508",
+      "fr": "mistralai/codestral-2508",
+      "zh-Hans": "mistralai/codestral-2508",
+      "hi": "~anthropic/claude-sonnet-latest"
+    },
+    "locations": [
+      {
+        "file": "src/components/dashboard/dashboard-group-filter.tsx",
+        "line": 56
+      },
+      {
+        "file": "src/components/settings/duplicati-version-settings-form.tsx",
+        "line": 298
+      },
+      {
+        "file": "src/components/settings/user-management-form.tsx",
+        "line": 1037
+      },
+      {
+        "file": "src/components/settings/user-management-form.tsx",
+        "line": 1273
+      }
+    ]
+  },
+  "5f564192": {
+    "source": "Server group",
+    "translated": {},
+    "locations": [
+      {
+        "file": "src/components/dashboard/dashboard-group-filter.tsx",
+        "line": 78
+      },
+      {
+        "file": "src/components/settings/daily-summary-group-reports.tsx",
+        "line": 217
+      },
+      {
+        "file": "src/components/settings/server-groups-settings.tsx",
+        "line": 265
+      },
+      {
+        "file": "src/components/settings/user-management-form.tsx",
+        "line": 985
+      },
+      {
+        "file": "src/components/settings/user-management-form.tsx",
+        "line": 1234
+      }
+    ]
+  },
+  "e0744241": {
+    "source": "All visible servers",
+    "translated": {},
+    "locations": [
+      {
+        "file": "src/components/dashboard/dashboard-group-filter.tsx",
+        "line": 79
+      },
+      {
+        "file": "src/components/dashboard/dashboard-group-filter.tsx",
+        "line": 82
+      }
+    ]
+  },
+  "dfd56aef": {
+    "source": "{{groupName}} ({{count}})",
+    "translated": {},
+    "locations": [
+      {
+        "file": "src/components/dashboard/dashboard-group-filter.tsx",
+        "line": 85
+      }
+    ]
+  },
+  "31e90020": {
+    "source": "Ungrouped",
+    "translated": {},
+    "locations": [
+      {
+        "file": "src/components/dashboard/dashboard-group-filter.tsx",
+        "line": 89
+      },
+      {
+        "file": "src/components/settings/server-groups-settings.tsx",
+        "line": 250
+      },
+      {
+        "file": "src/components/settings/server-groups-settings.tsx",
+        "line": 271
       }
     ]
   },
@@ -6792,7 +7052,7 @@
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 789
+        "line": 791
       }
     ]
   },
@@ -6920,11 +7180,11 @@
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 813
+        "line": 815
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1040
+        "line": 1056
       },
       {
         "file": "src/components/ui/available-backups-modal.tsx",
@@ -6963,7 +7223,7 @@
       },
       {
         "file": "src/components/metrics-charts-panel.tsx",
-        "line": 104
+        "line": 106
       },
       {
         "file": "src/components/server-details/server-backup-table.tsx",
@@ -7095,7 +7355,7 @@
       },
       {
         "file": "src/components/metrics-charts-panel.tsx",
-        "line": 80
+        "line": 82
       },
       {
         "file": "src/components/server-details/server-backup-table.tsx",
@@ -7202,11 +7462,11 @@
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 743
+        "line": 744
       },
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 171
+        "line": 172
       }
     ]
   },
@@ -7816,11 +8076,11 @@
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 355
+        "line": 356
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1094
+        "line": 1110
       },
       {
         "file": "src/components/status-badge.tsx",
@@ -8117,7 +8377,7 @@
     "locations": [
       {
         "file": "src/components/dashboard/overview-charts-panel.tsx",
-        "line": 278
+        "line": 281
       }
     ]
   },
@@ -8144,11 +8404,11 @@
     "locations": [
       {
         "file": "src/components/dashboard/overview-charts-panel.tsx",
-        "line": 284
+        "line": 287
       },
       {
         "file": "src/components/metrics-charts-panel.tsx",
-        "line": 92
+        "line": 94
       },
       {
         "file": "src/components/server-details/server-backup-table.tsx",
@@ -8183,11 +8443,11 @@
     "locations": [
       {
         "file": "src/components/dashboard/overview-charts-panel.tsx",
-        "line": 289
+        "line": 292
       },
       {
         "file": "src/components/metrics-charts-panel.tsx",
-        "line": 98
+        "line": 100
       },
       {
         "file": "src/components/server-details/server-backup-table.tsx",
@@ -8222,19 +8482,19 @@
     "locations": [
       {
         "file": "src/components/dashboard/overview-charts-panel.tsx",
-        "line": 402
+        "line": 405
       },
       {
         "file": "src/components/dashboard/overview-charts-panel.tsx",
-        "line": 488
+        "line": 491
       },
       {
         "file": "src/components/metrics-charts-panel.tsx",
-        "line": 442
+        "line": 445
       },
       {
         "file": "src/components/metrics-charts-panel.tsx",
-        "line": 528
+        "line": 531
       }
     ]
   },
@@ -8259,11 +8519,11 @@
     "locations": [
       {
         "file": "src/components/dashboard/overview-charts-panel.tsx",
-        "line": 455
+        "line": 458
       },
       {
         "file": "src/components/metrics-charts-panel.tsx",
-        "line": 495
+        "line": 498
       }
     ]
   },
@@ -8290,11 +8550,11 @@
     "locations": [
       {
         "file": "src/components/dashboard/overview-charts-panel.tsx",
-        "line": 458
+        "line": 461
       },
       {
         "file": "src/components/metrics-charts-panel.tsx",
-        "line": 498
+        "line": 501
       }
     ]
   },
@@ -8321,11 +8581,11 @@
     "locations": [
       {
         "file": "src/components/dashboard/overview-charts-panel.tsx",
-        "line": 478
+        "line": 481
       },
       {
         "file": "src/components/metrics-charts-panel.tsx",
-        "line": 518
+        "line": 521
       }
     ]
   },
@@ -8352,11 +8612,11 @@
     "locations": [
       {
         "file": "src/components/dashboard/overview-charts-panel.tsx",
-        "line": 517
+        "line": 520
       },
       {
         "file": "src/components/metrics-charts-panel.tsx",
-        "line": 556
+        "line": 559
       }
     ]
   },
@@ -8383,11 +8643,11 @@
     "locations": [
       {
         "file": "src/components/dashboard/overview-charts-panel.tsx",
-        "line": 557
+        "line": 560
       },
       {
         "file": "src/components/metrics-charts-panel.tsx",
-        "line": 595
+        "line": 598
       }
     ]
   },
@@ -9004,7 +9264,7 @@
     "locations": [
       {
         "file": "src/components/metrics-charts-panel.tsx",
-        "line": 74
+        "line": 76
       },
       {
         "file": "src/components/server-details/server-backup-table.tsx",
@@ -9039,7 +9299,7 @@
     "locations": [
       {
         "file": "src/components/metrics-charts-panel.tsx",
-        "line": 86
+        "line": 88
       },
       {
         "file": "src/components/server-details/server-backup-table.tsx",
@@ -9072,7 +9332,7 @@
     "locations": [
       {
         "file": "src/components/notification-channel-alert-button.tsx",
-        "line": 166
+        "line": 165
       }
     ]
   },
@@ -9097,7 +9357,7 @@
     "locations": [
       {
         "file": "src/components/notification-channel-alert-button.tsx",
-        "line": 168
+        "line": 167
       }
     ]
   },
@@ -9122,7 +9382,7 @@
     "locations": [
       {
         "file": "src/components/notification-channel-alert-button.tsx",
-        "line": 170
+        "line": 169
       }
     ]
   },
@@ -9147,7 +9407,7 @@
     "locations": [
       {
         "file": "src/components/notification-channel-alert-button.tsx",
-        "line": 172
+        "line": 171
       }
     ]
   },
@@ -9172,7 +9432,7 @@
     "locations": [
       {
         "file": "src/components/notification-channel-alert-button.tsx",
-        "line": 174
+        "line": 173
       }
     ]
   },
@@ -9197,7 +9457,7 @@
     "locations": [
       {
         "file": "src/components/notification-channel-alert-button.tsx",
-        "line": 176
+        "line": 175
       }
     ]
   },
@@ -9222,7 +9482,7 @@
     "locations": [
       {
         "file": "src/components/notification-channel-alert-button.tsx",
-        "line": 178
+        "line": 177
       }
     ]
   },
@@ -9247,7 +9507,7 @@
     "locations": [
       {
         "file": "src/components/notification-channel-alert-button.tsx",
-        "line": 180
+        "line": 179
       }
     ]
   },
@@ -9272,7 +9532,7 @@
     "locations": [
       {
         "file": "src/components/notification-channel-alert-button.tsx",
-        "line": 182
+        "line": 181
       }
     ]
   },
@@ -9297,7 +9557,7 @@
     "locations": [
       {
         "file": "src/components/notification-channel-alert-button.tsx",
-        "line": 184
+        "line": 183
       }
     ]
   },
@@ -9322,7 +9582,7 @@
     "locations": [
       {
         "file": "src/components/notification-channel-alert-button.tsx",
-        "line": 186
+        "line": 185
       }
     ]
   },
@@ -9347,7 +9607,7 @@
     "locations": [
       {
         "file": "src/components/notification-channel-alert-button.tsx",
-        "line": 188
+        "line": 187
       }
     ]
   },
@@ -9372,7 +9632,7 @@
     "locations": [
       {
         "file": "src/components/notification-channel-alert-button.tsx",
-        "line": 190
+        "line": 189
       }
     ]
   },
@@ -9397,7 +9657,7 @@
     "locations": [
       {
         "file": "src/components/notification-channel-alert-button.tsx",
-        "line": 194
+        "line": 193
       }
     ]
   },
@@ -9422,7 +9682,7 @@
     "locations": [
       {
         "file": "src/components/notification-channel-alert-button.tsx",
-        "line": 196
+        "line": 195
       }
     ]
   },
@@ -9447,7 +9707,7 @@
     "locations": [
       {
         "file": "src/components/notification-channel-alert-button.tsx",
-        "line": 198
+        "line": 197
       }
     ]
   },
@@ -9472,7 +9732,7 @@
     "locations": [
       {
         "file": "src/components/notification-channel-alert-button.tsx",
-        "line": 200
+        "line": 199
       }
     ]
   },
@@ -9497,7 +9757,7 @@
     "locations": [
       {
         "file": "src/components/notification-channel-alert-button.tsx",
-        "line": 202
+        "line": 201
       }
     ]
   },
@@ -9522,7 +9782,7 @@
     "locations": [
       {
         "file": "src/components/notification-channel-alert-button.tsx",
-        "line": 204
+        "line": 203
       }
     ]
   },
@@ -9547,7 +9807,7 @@
     "locations": [
       {
         "file": "src/components/notification-channel-alert-button.tsx",
-        "line": 206
+        "line": 205
       }
     ]
   },
@@ -9572,7 +9832,7 @@
     "locations": [
       {
         "file": "src/components/notification-channel-alert-button.tsx",
-        "line": 208
+        "line": 207
       }
     ]
   },
@@ -9597,11 +9857,11 @@
     "locations": [
       {
         "file": "src/components/notification-channel-alert-button.tsx",
-        "line": 352
+        "line": 351
       },
       {
         "file": "src/components/notification-channel-alert-button.tsx",
-        "line": 366
+        "line": 365
       }
     ]
   },
@@ -9626,11 +9886,11 @@
     "locations": [
       {
         "file": "src/components/notification-channel-alert-button.tsx",
-        "line": 353
+        "line": 352
       },
       {
         "file": "src/components/notification-channel-alert-button.tsx",
-        "line": 367
+        "line": 366
       }
     ]
   },
@@ -9655,15 +9915,15 @@
     "locations": [
       {
         "file": "src/components/notification-channel-alert-button.tsx",
+        "line": 386
+      },
+      {
+        "file": "src/components/notification-channel-alert-button.tsx",
         "line": 387
       },
       {
         "file": "src/components/notification-channel-alert-button.tsx",
-        "line": 388
-      },
-      {
-        "file": "src/components/notification-channel-alert-button.tsx",
-        "line": 400
+        "line": 399
       }
     ]
   },
@@ -9688,7 +9948,7 @@
     "locations": [
       {
         "file": "src/components/notification-channel-alert-button.tsx",
-        "line": 407
+        "line": 406
       }
     ]
   },
@@ -9713,7 +9973,7 @@
     "locations": [
       {
         "file": "src/components/notification-channel-alert-button.tsx",
-        "line": 407
+        "line": 406
       }
     ]
   },
@@ -9738,7 +9998,7 @@
     "locations": [
       {
         "file": "src/components/notification-channel-alert-button.tsx",
-        "line": 417
+        "line": 416
       },
       {
         "file": "src/components/settings/daily-summary-form.tsx",
@@ -9775,7 +10035,7 @@
     "locations": [
       {
         "file": "src/components/notification-channel-alert-button.tsx",
-        "line": 417
+        "line": 416
       },
       {
         "file": "src/components/settings/email-preview-dialog.tsx",
@@ -9812,7 +10072,7 @@
     "locations": [
       {
         "file": "src/components/notification-channel-alert-button.tsx",
-        "line": 432
+        "line": 431
       }
     ]
   },
@@ -9837,7 +10097,7 @@
     "locations": [
       {
         "file": "src/components/notification-channel-alert-button.tsx",
-        "line": 452
+        "line": 451
       }
     ]
   },
@@ -9862,7 +10122,7 @@
     "locations": [
       {
         "file": "src/components/notification-channel-alert-button.tsx",
-        "line": 458
+        "line": 457
       }
     ]
   },
@@ -9887,7 +10147,7 @@
     "locations": [
       {
         "file": "src/components/notification-channel-alert-button.tsx",
-        "line": 463
+        "line": 462
       }
     ]
   },
@@ -9934,7 +10194,7 @@
     "locations": [
       {
         "file": "src/components/notification-channel-alert-button.tsx",
-        "line": 467
+        "line": 466
       }
     ]
   },
@@ -9959,7 +10219,7 @@
     "locations": [
       {
         "file": "src/components/notification-channel-alert-button.tsx",
-        "line": 489
+        "line": 488
       },
       {
         "file": "src/components/settings/backup-notifications-form.tsx",
@@ -9988,7 +10248,7 @@
     "locations": [
       {
         "file": "src/components/notification-channel-alert-button.tsx",
-        "line": 493
+        "line": 492
       }
     ]
   },
@@ -11392,6 +11652,10 @@
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
         "line": 1142
+      },
+      {
+        "file": "src/components/settings/daily-summary-group-reports.tsx",
+        "line": 236
       }
     ]
   },
@@ -11685,7 +11949,7 @@
       },
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 798
+        "line": 841
       },
       {
         "file": "src/components/ui/available-backups-modal.tsx",
@@ -11799,15 +12063,15 @@
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 832
+        "line": 834
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1102
+        "line": 1118
       },
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 808
+        "line": 851
       }
     ]
   },
@@ -11875,7 +12139,7 @@
       },
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 854
+        "line": 907
       }
     ]
   },
@@ -12410,7 +12674,7 @@
       },
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 1318
+        "line": 1428
       }
     ]
   },
@@ -12515,8 +12779,16 @@
         "line": 762
       },
       {
+        "file": "src/components/settings/daily-summary-group-reports.tsx",
+        "line": 203
+      },
+      {
+        "file": "src/components/settings/server-groups-settings.tsx",
+        "line": 152
+      },
+      {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 1408
+        "line": 1518
       }
     ]
   },
@@ -13401,19 +13673,19 @@
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1163
+        "line": 1179
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1310
+        "line": 1326
       },
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 949
+        "line": 1026
       },
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 1154
+        "line": 1262
       }
     ]
   },
@@ -13445,6 +13717,14 @@
       {
         "file": "src/components/settings/backup-notifications-form.tsx",
         "line": 5010
+      },
+      {
+        "file": "src/components/settings/daily-summary-group-reports.tsx",
+        "line": 241
+      },
+      {
+        "file": "src/components/settings/server-groups-settings.tsx",
+        "line": 142
       }
     ]
   },
@@ -14190,7 +14470,7 @@
       },
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 826
+        "line": 869
       }
     ]
   },
@@ -17070,7 +17350,7 @@
       },
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 1527
+        "line": 1637
       }
     ]
   },
@@ -17936,7 +18216,7 @@
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 459
+        "line": 460
       }
     ]
   },
@@ -18872,42 +19152,7 @@
       },
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 134
-      }
-    ]
-  },
-  "f53b6f6b": {
-    "source": "Clear filter",
-    "translated": {
-      "de": "Filter löschen",
-      "pt-BR": "Limpar filtro",
-      "fr": "Effacer le filtre",
-      "es": "Limpiar filtro",
-      "zh-CN": "清除筛选",
-      "zh-Hans": "清除过滤",
-      "hi": "फ़िल्टर साफ़ करें"
-    },
-    "models": {
-      "de": "anthropic/claude-3.5-haiku",
-      "pt-BR": "anthropic/claude-3.5-haiku",
-      "fr": "anthropic/claude-3.5-haiku",
-      "es": "anthropic/claude-3.5-haiku",
-      "zh-CN": "manual",
-      "zh-Hans": "meta-llama/llama-3.3-70b-instruct",
-      "hi": "~anthropic/claude-sonnet-latest"
-    },
-    "locations": [
-      {
-        "file": "src/components/settings/backup-notifications-form.tsx",
-        "line": 2408
-      },
-      {
-        "file": "src/components/settings/user-management-form.tsx",
-        "line": 145
-      },
-      {
-        "file": "src/components/ui/server-filter-input.tsx",
-        "line": 136
+        "line": 135
       }
     ]
   },
@@ -21842,15 +22087,15 @@
     "locations": [
       {
         "file": "src/components/settings/daily-summary-form.tsx",
-        "line": 128
-      },
-      {
-        "file": "src/components/settings/daily-summary-form.tsx",
         "line": 129
       },
       {
         "file": "src/components/settings/daily-summary-form.tsx",
-        "line": 136
+        "line": 130
+      },
+      {
+        "file": "src/components/settings/daily-summary-form.tsx",
+        "line": 137
       }
     ]
   },
@@ -21875,7 +22120,7 @@
     "locations": [
       {
         "file": "src/components/settings/daily-summary-form.tsx",
-        "line": 135
+        "line": 136
       }
     ]
   },
@@ -21900,11 +22145,11 @@
     "locations": [
       {
         "file": "src/components/settings/daily-summary-form.tsx",
-        "line": 238
+        "line": 239
       },
       {
         "file": "src/components/settings/daily-summary-form.tsx",
-        "line": 245
+        "line": 246
       },
       {
         "file": "src/components/settings/notification-templates-form.tsx",
@@ -21941,7 +22186,7 @@
     "locations": [
       {
         "file": "src/components/settings/daily-summary-form.tsx",
-        "line": 244
+        "line": 245
       },
       {
         "file": "src/components/settings/notification-templates-form.tsx",
@@ -21970,11 +22215,11 @@
     "locations": [
       {
         "file": "src/components/settings/daily-summary-form.tsx",
-        "line": 262
+        "line": 263
       },
       {
         "file": "src/components/settings/daily-summary-form.tsx",
-        "line": 269
+        "line": 270
       }
     ]
   },
@@ -21999,7 +22244,7 @@
     "locations": [
       {
         "file": "src/components/settings/daily-summary-form.tsx",
-        "line": 265
+        "line": 266
       }
     ]
   },
@@ -22024,7 +22269,7 @@
     "locations": [
       {
         "file": "src/components/settings/daily-summary-form.tsx",
-        "line": 265
+        "line": 266
       }
     ]
   },
@@ -22049,7 +22294,7 @@
     "locations": [
       {
         "file": "src/components/settings/daily-summary-form.tsx",
-        "line": 268
+        "line": 269
       }
     ]
   },
@@ -22074,11 +22319,11 @@
     "locations": [
       {
         "file": "src/components/settings/daily-summary-form.tsx",
-        "line": 287
+        "line": 288
       },
       {
         "file": "src/components/settings/daily-summary-form.tsx",
-        "line": 294
+        "line": 295
       }
     ]
   },
@@ -22103,7 +22348,7 @@
     "locations": [
       {
         "file": "src/components/settings/daily-summary-form.tsx",
-        "line": 290
+        "line": 291
       }
     ]
   },
@@ -22128,7 +22373,7 @@
     "locations": [
       {
         "file": "src/components/settings/daily-summary-form.tsx",
-        "line": 290
+        "line": 291
       }
     ]
   },
@@ -22153,7 +22398,11 @@
     "locations": [
       {
         "file": "src/components/settings/daily-summary-form.tsx",
-        "line": 293
+        "line": 294
+      },
+      {
+        "file": "src/components/settings/daily-summary-group-reports.tsx",
+        "line": 202
       }
     ]
   },
@@ -22178,7 +22427,11 @@
     "locations": [
       {
         "file": "src/components/settings/daily-summary-form.tsx",
-        "line": 305
+        "line": 306
+      },
+      {
+        "file": "src/components/settings/daily-summary-group-reports.tsx",
+        "line": 148
       }
     ]
   },
@@ -22203,7 +22456,7 @@
     "locations": [
       {
         "file": "src/components/settings/daily-summary-form.tsx",
-        "line": 309
+        "line": 310
       }
     ]
   },
@@ -22228,7 +22481,7 @@
     "locations": [
       {
         "file": "src/components/settings/daily-summary-form.tsx",
-        "line": 311
+        "line": 312
       }
     ]
   },
@@ -22253,7 +22506,7 @@
     "locations": [
       {
         "file": "src/components/settings/daily-summary-form.tsx",
-        "line": 313
+        "line": 314
       },
       {
         "file": "src/components/settings/daily-summary-form.tsx",
@@ -22282,7 +22535,7 @@
     "locations": [
       {
         "file": "src/components/settings/daily-summary-form.tsx",
-        "line": 327
+        "line": 328
       },
       {
         "file": "src/components/settings/notification-templates-form.tsx",
@@ -22327,7 +22580,7 @@
     "locations": [
       {
         "file": "src/components/settings/daily-summary-form.tsx",
-        "line": 330
+        "line": 331
       }
     ]
   },
@@ -22352,7 +22605,7 @@
     "locations": [
       {
         "file": "src/components/settings/daily-summary-form.tsx",
-        "line": 339
+        "line": 340
       }
     ]
   },
@@ -22377,7 +22630,7 @@
     "locations": [
       {
         "file": "src/components/settings/daily-summary-form.tsx",
-        "line": 350
+        "line": 351
       }
     ]
   },
@@ -22402,7 +22655,7 @@
     "locations": [
       {
         "file": "src/components/settings/daily-summary-form.tsx",
-        "line": 358
+        "line": 359
       }
     ]
   },
@@ -22427,7 +22680,7 @@
     "locations": [
       {
         "file": "src/components/settings/daily-summary-form.tsx",
-        "line": 368
+        "line": 369
       }
     ]
   },
@@ -22452,7 +22705,7 @@
     "locations": [
       {
         "file": "src/components/settings/daily-summary-form.tsx",
-        "line": 368
+        "line": 369
       }
     ]
   },
@@ -22477,7 +22730,7 @@
     "locations": [
       {
         "file": "src/components/settings/daily-summary-form.tsx",
-        "line": 374
+        "line": 375
       }
     ]
   },
@@ -22512,24 +22765,9 @@
       }
     ]
   },
-  "f16b2073": {
-    "source": "Leave empty to send the Daily Summary to the SMTP recipient configured in Email settings.",
-    "translated": {
-      "fr": "Laisser vide pour envoyer le résumé quotidien au destinataire SMTP configuré dans les paramètres Email.",
-      "es": "Deja este campo vacío para enviar el resumen diario al destinatario SMTP configurado en los ajustes de correo electrónico.",
-      "de": "Leer lassen, um die Tageszusammenfassung an den in den E-Mail-Einstellungen konfigurierten SMTP-Empfänger zu senden.",
-      "pt-BR": "Deixe em branco para enviar o Resumo Diário ao destinatário SMTP configurado nas configurações de Email.",
-      "zh-Hans": "留空以将每日摘要发送到“邮件设置”中配置的 SMTP 收件人。",
-      "hi": "ईमेल सेटिंग में कॉन्फ़िगर किए गए SMTP प्राप्तकर्ता को दैनिक सारांश भेजने के लिए इसे खाली छोड़ें।"
-    },
-    "models": {
-      "fr": "~anthropic/claude-sonnet-latest",
-      "es": "~anthropic/claude-sonnet-latest",
-      "de": "~anthropic/claude-sonnet-latest",
-      "pt-BR": "~anthropic/claude-sonnet-latest",
-      "zh-Hans": "~anthropic/claude-sonnet-latest",
-      "hi": "~anthropic/claude-sonnet-latest"
-    },
+  "0409e71c": {
+    "source": "Leave empty to use the SMTP recipient from Email settings. You can also enter comma-separated addresses. Each address receives the same full summary. The list replaces the default recipient, so include your own address to keep receiving it.",
+    "translated": {},
     "locations": [
       {
         "file": "src/components/settings/daily-summary-form.tsx",
@@ -22613,6 +22851,10 @@
       {
         "file": "src/components/settings/daily-summary-form.tsx",
         "line": 402
+      },
+      {
+        "file": "src/components/settings/daily-summary-group-reports.tsx",
+        "line": 200
       },
       {
         "file": "src/components/settings/email-preview-dialog.tsx",
@@ -23212,7 +23454,7 @@
     "locations": [
       {
         "file": "src/components/settings/daily-summary-form.tsx",
-        "line": 556
+        "line": 558
       }
     ]
   },
@@ -23237,7 +23479,7 @@
     "locations": [
       {
         "file": "src/components/settings/daily-summary-form.tsx",
-        "line": 558
+        "line": 560
       }
     ]
   },
@@ -23262,7 +23504,7 @@
     "locations": [
       {
         "file": "src/components/settings/daily-summary-form.tsx",
-        "line": 564
+        "line": 566
       }
     ]
   },
@@ -23287,7 +23529,7 @@
     "locations": [
       {
         "file": "src/components/settings/daily-summary-form.tsx",
-        "line": 573
+        "line": 575
       }
     ]
   },
@@ -23312,7 +23554,7 @@
     "locations": [
       {
         "file": "src/components/settings/daily-summary-form.tsx",
-        "line": 575
+        "line": 577
       }
     ]
   },
@@ -23337,7 +23579,235 @@
     "locations": [
       {
         "file": "src/components/settings/daily-summary-form.tsx",
-        "line": 580
+        "line": 582
+      },
+      {
+        "file": "src/components/settings/daily-summary-group-reports.tsx",
+        "line": 201
+      },
+      {
+        "file": "src/components/settings/daily-summary-group-reports.tsx",
+        "line": 268
+      }
+    ]
+  },
+  "e98904f2": {
+    "source": "Could not save the group summary",
+    "translated": {},
+    "locations": [
+      {
+        "file": "src/components/settings/daily-summary-group-reports.tsx",
+        "line": 103
+      }
+    ]
+  },
+  "2fa72018": {
+    "source": "Group summary failed",
+    "translated": {},
+    "locations": [
+      {
+        "file": "src/components/settings/daily-summary-group-reports.tsx",
+        "line": 129
+      }
+    ]
+  },
+  "2f8fdd5a": {
+    "plural": true,
+    "source": "Current scope: {{groupName}}, {{count}} servers",
+    "translated": {},
+    "locations": [
+      {
+        "file": "src/components/settings/daily-summary-group-reports.tsx",
+        "line": 137
+      }
+    ]
+  },
+  "8718379e": {
+    "source": "Group summary",
+    "translated": {},
+    "locations": [
+      {
+        "file": "src/components/settings/daily-summary-group-reports.tsx",
+        "line": 141
+      }
+    ]
+  },
+  "44ffd38a": {
+    "source": "Partial",
+    "translated": {},
+    "locations": [
+      {
+        "file": "src/components/settings/daily-summary-group-reports.tsx",
+        "line": 150
+      }
+    ]
+  },
+  "d9c8f187": {
+    "source": "Skipped",
+    "translated": {},
+    "locations": [
+      {
+        "file": "src/components/settings/daily-summary-group-reports.tsx",
+        "line": 154
+      }
+    ]
+  },
+  "e99180ab": {
+    "source": "Paused",
+    "translated": {},
+    "locations": [
+      {
+        "file": "src/components/settings/daily-summary-group-reports.tsx",
+        "line": 156
+      }
+    ]
+  },
+  "33e16e98": {
+    "source": "Group summaries",
+    "translated": {},
+    "locations": [
+      {
+        "file": "src/components/settings/daily-summary-group-reports.tsx",
+        "line": 165
+      }
+    ]
+  },
+  "a84271e9": {
+    "source": "Each group summary uses the same send time as the full summary and only includes that group. It does not replace the full summary, and it does not pause per-job email.",
+    "translated": {},
+    "locations": [
+      {
+        "file": "src/components/settings/daily-summary-group-reports.tsx",
+        "line": 168
+      }
+    ]
+  },
+  "3581d73f": {
+    "source": "Add group summary",
+    "translated": {},
+    "locations": [
+      {
+        "file": "src/components/settings/daily-summary-group-reports.tsx",
+        "line": 174
+      },
+      {
+        "file": "src/components/settings/daily-summary-group-reports.tsx",
+        "line": 213
+      }
+    ]
+  },
+  "91c2888a": {
+    "source": "No group summaries yet",
+    "translated": {},
+    "locations": [
+      {
+        "file": "src/components/settings/daily-summary-group-reports.tsx",
+        "line": 177
+      }
+    ]
+  },
+  "d9788558": {
+    "plural": true,
+    "source": "{{count}} recipients",
+    "translated": {},
+    "locations": [
+      {
+        "file": "src/components/settings/daily-summary-group-reports.tsx",
+        "line": 186
+      }
+    ]
+  },
+  "ef7bc72f": {
+    "plural": true,
+    "source": "{{count}} servers",
+    "translated": {},
+    "locations": [
+      {
+        "file": "src/components/settings/daily-summary-group-reports.tsx",
+        "line": 188
+      },
+      {
+        "file": "src/components/settings/server-groups-settings.tsx",
+        "line": 148
+      }
+    ]
+  },
+  "7dce1220": {
+    "source": "Edit",
+    "translated": {},
+    "locations": [
+      {
+        "file": "src/components/settings/daily-summary-group-reports.tsx",
+        "line": 199
+      }
+    ]
+  },
+  "7ff903e5": {
+    "source": "Choose a group",
+    "translated": {},
+    "locations": [
+      {
+        "file": "src/components/settings/daily-summary-group-reports.tsx",
+        "line": 220
+      },
+      {
+        "file": "src/components/settings/user-management-form.tsx",
+        "line": 986
+      },
+      {
+        "file": "src/components/settings/user-management-form.tsx",
+        "line": 1235
+      }
+    ]
+  },
+  "5959cf15": {
+    "source": "Recipients",
+    "translated": {},
+    "locations": [
+      {
+        "file": "src/components/settings/daily-summary-group-reports.tsx",
+        "line": 230
+      }
+    ]
+  },
+  "e0afa9fa": {
+    "source": "owner@example.com, backup@example.com",
+    "translated": {},
+    "locations": [
+      {
+        "file": "src/components/settings/daily-summary-group-reports.tsx",
+        "line": 231
+      }
+    ]
+  },
+  "d8d8b859": {
+    "source": "Separate addresses with commas. Each address is validated and receives its own copy.",
+    "translated": {},
+    "locations": [
+      {
+        "file": "src/components/settings/daily-summary-group-reports.tsx",
+        "line": 232
+      }
+    ]
+  },
+  "7705578c": {
+    "source": "Send this group summary now?",
+    "translated": {},
+    "locations": [
+      {
+        "file": "src/components/settings/daily-summary-group-reports.tsx",
+        "line": 248
+      }
+    ]
+  },
+  "bff0b17e": {
+    "plural": true,
+    "source": "This sends {{groupName}} to {{recipients}}. It includes {{count}} servers and does not replace the full summary or the next scheduled delivery.",
+    "translated": {},
+    "locations": [
+      {
+        "file": "src/components/settings/daily-summary-group-reports.tsx",
+        "line": 251
       }
     ]
   },
@@ -24957,11 +25427,11 @@
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1286
+        "line": 1302
       },
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 1408
+        "line": 1518
       }
     ]
   },
@@ -27409,31 +27879,6 @@
       }
     ]
   },
-  "453e6aa3": {
-    "source": "Unavailable",
-    "translated": {
-      "de": "Nicht verfügbar",
-      "pt-BR": "Indisponível",
-      "es": "No disponible",
-      "fr": "Indisponible",
-      "zh-Hans": "不可用",
-      "hi": "अनुपलब्ध"
-    },
-    "models": {
-      "de": "mistralai/codestral-2508",
-      "pt-BR": "mistralai/codestral-2508",
-      "es": "mistralai/codestral-2508",
-      "fr": "mistralai/codestral-2508",
-      "zh-Hans": "mistralai/codestral-2508",
-      "hi": "~anthropic/claude-sonnet-latest"
-    },
-    "locations": [
-      {
-        "file": "src/components/settings/duplicati-version-settings-form.tsx",
-        "line": 298
-      }
-    ]
-  },
   "a7d784a6": {
     "source": "Updating...",
     "translated": {
@@ -28206,7 +28651,7 @@
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 587
+        "line": 588
       }
     ]
   },
@@ -28241,11 +28686,11 @@
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 598
+        "line": 599
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1269
+        "line": 1285
       }
     ]
   },
@@ -28365,11 +28810,11 @@
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 683
+        "line": 684
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 691
+        "line": 692
       }
     ]
   },
@@ -29317,7 +29762,7 @@
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1252
+        "line": 1268
       }
     ]
   },
@@ -29348,7 +29793,7 @@
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1289
+        "line": 1305
       }
     ]
   },
@@ -29379,7 +29824,7 @@
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1313
+        "line": 1329
       }
     ]
   },
@@ -33189,6 +33634,236 @@
       }
     ]
   },
+  "254de1e1": {
+    "source": "Could not create the group",
+    "translated": {},
+    "locations": [
+      {
+        "file": "src/components/settings/server-groups-settings.tsx",
+        "line": 65
+      }
+    ]
+  },
+  "6d2aa1e2": {
+    "source": "Could not rename the group",
+    "translated": {},
+    "locations": [
+      {
+        "file": "src/components/settings/server-groups-settings.tsx",
+        "line": 83
+      }
+    ]
+  },
+  "9f301562": {
+    "source": "Could not delete the group",
+    "translated": {},
+    "locations": [
+      {
+        "file": "src/components/settings/server-groups-settings.tsx",
+        "line": 107
+      }
+    ]
+  },
+  "b70b4bba": {
+    "source": "Server groups",
+    "translated": {},
+    "locations": [
+      {
+        "file": "src/components/settings/server-groups-settings.tsx",
+        "line": 119
+      }
+    ]
+  },
+  "be61e3a6": {
+    "source": "Each server belongs to one group or stays ungrouped. A group can filter the dashboard, limit a user, and send its own Daily Summary.",
+    "translated": {},
+    "locations": [
+      {
+        "file": "src/components/settings/server-groups-settings.tsx",
+        "line": 122
+      }
+    ]
+  },
+  "6124d758": {
+    "source": "New group",
+    "translated": {},
+    "locations": [
+      {
+        "file": "src/components/settings/server-groups-settings.tsx",
+        "line": 127
+      }
+    ]
+  },
+  "2445e5e3": {
+    "source": "Create group",
+    "translated": {},
+    "locations": [
+      {
+        "file": "src/components/settings/server-groups-settings.tsx",
+        "line": 130
+      }
+    ]
+  },
+  "6c51a9a3": {
+    "source": "No groups yet",
+    "translated": {},
+    "locations": [
+      {
+        "file": "src/components/settings/server-groups-settings.tsx",
+        "line": 134
+      }
+    ]
+  },
+  "c6155aae": {
+    "source": "Group name",
+    "translated": {},
+    "locations": [
+      {
+        "file": "src/components/settings/server-groups-settings.tsx",
+        "line": 141
+      }
+    ]
+  },
+  "904a8304": {
+    "source": "Rename",
+    "translated": {},
+    "locations": [
+      {
+        "file": "src/components/settings/server-groups-settings.tsx",
+        "line": 151
+      }
+    ]
+  },
+  "6b781142": {
+    "source": "Delete this server group?",
+    "translated": {},
+    "locations": [
+      {
+        "file": "src/components/settings/server-groups-settings.tsx",
+        "line": 164
+      }
+    ]
+  },
+  "c6427425": {
+    "source": "{{count}} servers will become ungrouped. Their backup history stays.",
+    "translated": {},
+    "locations": [
+      {
+        "file": "src/components/settings/server-groups-settings.tsx",
+        "line": 166
+      }
+    ]
+  },
+  "8fbfc9d0": {
+    "source": "These users will lose access until you assign them again: {{names}}",
+    "translated": {},
+    "locations": [
+      {
+        "file": "src/components/settings/server-groups-settings.tsx",
+        "line": 169
+      }
+    ]
+  },
+  "5f30a642": {
+    "source": "No user is limited to this group.",
+    "translated": {},
+    "locations": [
+      {
+        "file": "src/components/settings/server-groups-settings.tsx",
+        "line": 170
+      }
+    ]
+  },
+  "27f3f410": {
+    "source": "Its Daily Summary stops. Past deliveries stay in the history.",
+    "translated": {},
+    "locations": [
+      {
+        "file": "src/components/settings/server-groups-settings.tsx",
+        "line": 173
+      }
+    ]
+  },
+  "14d65465": {
+    "source": "Delete group",
+    "translated": {},
+    "locations": [
+      {
+        "file": "src/components/settings/server-groups-settings.tsx",
+        "line": 179
+      }
+    ]
+  },
+  "de5f2ee9": {
+    "source": "Could not change the group",
+    "translated": {},
+    "locations": [
+      {
+        "file": "src/components/settings/server-groups-settings.tsx",
+        "line": 241
+      }
+    ]
+  },
+  "68adc414": {
+    "source": "Change group",
+    "translated": {},
+    "locations": [
+      {
+        "file": "src/components/settings/server-groups-settings.tsx",
+        "line": 253
+      }
+    ]
+  },
+  "556a2e2c": {
+    "source": "Change group for {{serverName}}",
+    "translated": {},
+    "locations": [
+      {
+        "file": "src/components/settings/server-groups-settings.tsx",
+        "line": 259
+      }
+    ]
+  },
+  "e865e8a1": {
+    "source": "These users will lose access: {{names}}",
+    "translated": {},
+    "locations": [
+      {
+        "file": "src/components/settings/server-groups-settings.tsx",
+        "line": 280
+      }
+    ]
+  },
+  "d89f9d11": {
+    "source": "These users will gain access: {{names}}",
+    "translated": {},
+    "locations": [
+      {
+        "file": "src/components/settings/server-groups-settings.tsx",
+        "line": 283
+      }
+    ]
+  },
+  "6a369861": {
+    "source": "These Daily Summaries will change: {{names}}",
+    "translated": {},
+    "locations": [
+      {
+        "file": "src/components/settings/server-groups-settings.tsx",
+        "line": 286
+      }
+    ]
+  },
+  "3b527292": {
+    "source": "Save group",
+    "translated": {},
+    "locations": [
+      {
+        "file": "src/components/settings/server-groups-settings.tsx",
+        "line": 293
+      }
+    ]
+  },
   "7ae1a63e": {
     "source": "Please enter a server URL to test",
     "translated": {
@@ -33212,7 +33887,7 @@
     "locations": [
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 287
+        "line": 288
       }
     ]
   },
@@ -33239,7 +33914,7 @@
     "locations": [
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 297
+        "line": 298
       }
     ]
   },
@@ -33266,7 +33941,7 @@
     "locations": [
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 339
+        "line": 340
       }
     ]
   },
@@ -33293,7 +33968,7 @@
     "locations": [
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 340
+        "line": 341
       }
     ]
   },
@@ -33320,7 +33995,7 @@
     "locations": [
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 354
+        "line": 355
       }
     ]
   },
@@ -33347,7 +34022,7 @@
     "locations": [
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 370
+        "line": 371
       }
     ]
   },
@@ -33374,7 +34049,7 @@
     "locations": [
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 371
+        "line": 372
       }
     ]
   },
@@ -33401,7 +34076,7 @@
     "locations": [
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 440
+        "line": 441
       }
     ]
   },
@@ -33449,7 +34124,7 @@
     "locations": [
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 441
+        "line": 442
       }
     ]
   },
@@ -33497,7 +34172,7 @@
     "locations": [
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 441
+        "line": 442
       }
     ]
   },
@@ -33545,7 +34220,7 @@
     "locations": [
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 441
+        "line": 442
       }
     ]
   },
@@ -33572,7 +34247,7 @@
     "locations": [
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 447
+        "line": 448
       }
     ]
   },
@@ -33599,7 +34274,7 @@
     "locations": [
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 460
+        "line": 461
       }
     ]
   },
@@ -33626,7 +34301,7 @@
     "locations": [
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 512
+        "line": 513
       }
     ]
   },
@@ -33653,7 +34328,7 @@
     "locations": [
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 519
+        "line": 520
       }
     ]
   },
@@ -33680,7 +34355,7 @@
     "locations": [
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 575
+        "line": 576
       }
     ]
   },
@@ -33707,11 +34382,11 @@
     "locations": [
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 621
+        "line": 622
       },
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 665
+        "line": 708
       }
     ]
   },
@@ -33738,7 +34413,7 @@
     "locations": [
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 669
+        "line": 670
       }
     ]
   },
@@ -33765,7 +34440,7 @@
     "locations": [
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 742
+        "line": 743
       }
     ]
   },
@@ -33792,7 +34467,7 @@
     "locations": [
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 748
+        "line": 749
       }
     ]
   },
@@ -33819,7 +34494,7 @@
     "locations": [
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 761
+        "line": 762
       }
     ]
   },
@@ -33846,7 +34521,7 @@
     "locations": [
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 763
+        "line": 764
       }
     ]
   },
@@ -33873,7 +34548,7 @@
     "locations": [
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 774
+        "line": 776
       }
     ]
   },
@@ -33900,11 +34575,11 @@
     "locations": [
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 797
+        "line": 799
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1012
+        "line": 1028
       }
     ]
   },
@@ -33931,11 +34606,11 @@
     "locations": [
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 805
+        "line": 807
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1027
+        "line": 1043
       }
     ]
   },
@@ -33962,11 +34637,11 @@
     "locations": [
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 821
+        "line": 823
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1048
+        "line": 1064
       }
     ]
   },
@@ -33993,11 +34668,11 @@
     "locations": [
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 849
+        "line": 858
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1000
+        "line": 1016
       }
     ]
   },
@@ -34024,11 +34699,11 @@
     "locations": [
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 863
+        "line": 872
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1018
+        "line": 1034
       }
     ]
   },
@@ -34055,7 +34730,7 @@
     "locations": [
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 875
+        "line": 884
       }
     ]
   },
@@ -34082,11 +34757,11 @@
     "locations": [
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 902
+        "line": 911
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1066
+        "line": 1082
       }
     ]
   },
@@ -34113,11 +34788,11 @@
     "locations": [
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 907
+        "line": 916
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1071
+        "line": 1087
       }
     ]
   },
@@ -34144,11 +34819,11 @@
     "locations": [
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 920
+        "line": 929
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1086
+        "line": 1102
       }
     ]
   },
@@ -34175,11 +34850,11 @@
     "locations": [
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 921
+        "line": 930
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1087
+        "line": 1103
       }
     ]
   },
@@ -34206,15 +34881,15 @@
     "locations": [
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 923
+        "line": 932
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1089
+        "line": 1105
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1178
+        "line": 1194
       }
     ]
   },
@@ -34241,11 +34916,11 @@
     "locations": [
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 925
+        "line": 934
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1091
+        "line": 1107
       }
     ]
   },
@@ -34272,11 +34947,11 @@
     "locations": [
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 926
+        "line": 935
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1092
+        "line": 1108
       }
     ]
   },
@@ -34303,11 +34978,11 @@
     "locations": [
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 927
+        "line": 936
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1093
+        "line": 1109
       }
     ]
   },
@@ -34334,11 +35009,11 @@
     "locations": [
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 945
+        "line": 954
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1113
+        "line": 1129
       }
     ]
   },
@@ -34365,7 +35040,7 @@
     "locations": [
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1033
+        "line": 1049
       }
     ]
   },
@@ -34392,15 +35067,15 @@
     "locations": [
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1166
+        "line": 1182
       },
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 949
+        "line": 1026
       },
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 1154
+        "line": 1262
       }
     ]
   },
@@ -34427,7 +35102,7 @@
     "locations": [
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1177
+        "line": 1193
       }
     ]
   },
@@ -34454,11 +35129,11 @@
     "locations": [
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1183
+        "line": 1199
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1184
+        "line": 1200
       }
     ]
   },
@@ -34485,7 +35160,7 @@
     "locations": [
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1228
+        "line": 1244
       }
     ]
   },
@@ -34512,7 +35187,7 @@
     "locations": [
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1233
+        "line": 1249
       }
     ]
   },
@@ -34949,7 +35624,7 @@
     "locations": [
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 161
+        "line": 162
       }
     ]
   },
@@ -34974,7 +35649,7 @@
     "locations": [
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 161
+        "line": 162
       }
     ]
   },
@@ -34999,7 +35674,7 @@
     "locations": [
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 164
+        "line": 165
       },
       {
         "file": "src/lib/daily-summary.ts",
@@ -35030,7 +35705,7 @@
     "locations": [
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 271
+        "line": 278
       }
     ]
   },
@@ -35057,19 +35732,19 @@
     "locations": [
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 321
+        "line": 364
       },
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 328
+        "line": 371
       },
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 566
+        "line": 609
       },
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 579
+        "line": 622
       }
     ]
   },
@@ -35096,7 +35771,7 @@
     "locations": [
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 490
+        "line": 533
       }
     ]
   },
@@ -35123,7 +35798,7 @@
     "locations": [
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 499
+        "line": 542
       }
     ]
   },
@@ -35150,7 +35825,7 @@
     "locations": [
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 571
+        "line": 614
       }
     ]
   },
@@ -35175,7 +35850,7 @@
     "locations": [
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 637
+        "line": 680
       }
     ]
   },
@@ -35202,11 +35877,11 @@
     "locations": [
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 656
+        "line": 699
       },
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 670
+        "line": 713
       }
     ]
   },
@@ -35233,7 +35908,7 @@
     "locations": [
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 720
+        "line": 763
       }
     ]
   },
@@ -35260,7 +35935,7 @@
     "locations": [
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 723
+        "line": 766
       }
     ]
   },
@@ -35287,7 +35962,7 @@
     "locations": [
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 731
+        "line": 774
       }
     ]
   },
@@ -35314,7 +35989,7 @@
     "locations": [
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 742
+        "line": 785
       }
     ]
   },
@@ -35341,44 +36016,25 @@
     "locations": [
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 773
+        "line": 816
       }
     ]
   },
-  "a0681d05": {
-    "source": "All servers",
-    "translated": {
-      "de": "Alle Server",
-      "fr": "Tous les serveurs",
-      "es": "Todos los servidores",
-      "pt-BR": "Todos os servidores",
-      "hi": "सभी सर्वर",
-      "zh-Hans": "所有服务器"
-    },
-    "models": {
-      "de": "qwen/qwen3.7-max",
-      "fr": "qwen/qwen3.7-max",
-      "es": "qwen/qwen3.7-max",
-      "pt-BR": "qwen/qwen3.7-max",
-      "hi": "qwen/qwen3.7-max",
-      "zh-Hans": "qwen/qwen3.7-max"
-    },
+  "6e8ad1d6": {
+    "source": "Server access",
+    "translated": {},
     "locations": [
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 775
+        "line": 818
       },
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 842
+        "line": 888
       },
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 1034
-      },
-      {
-        "file": "src/components/settings/user-management-form.tsx",
-        "line": 1036
+        "line": 1116
       }
     ]
   },
@@ -35405,7 +36061,7 @@
     "locations": [
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 782
+        "line": 825
       }
     ]
   },
@@ -35432,7 +36088,68 @@
     "locations": [
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 790
+        "line": 833
+      }
+    ]
+  },
+  "a0681d05": {
+    "source": "All servers",
+    "translated": {
+      "de": "Alle Server",
+      "fr": "Tous les serveurs",
+      "es": "Todos los servidores",
+      "pt-BR": "Todos os servidores",
+      "hi": "सभी सर्वर",
+      "zh-Hans": "所有服务器"
+    },
+    "models": {
+      "de": "qwen/qwen3.7-max",
+      "fr": "qwen/qwen3.7-max",
+      "es": "qwen/qwen3.7-max",
+      "pt-BR": "qwen/qwen3.7-max",
+      "hi": "qwen/qwen3.7-max",
+      "zh-Hans": "qwen/qwen3.7-max"
+    },
+    "locations": [
+      {
+        "file": "src/components/settings/user-management-form.tsx",
+        "line": 892
+      },
+      {
+        "file": "src/components/settings/user-management-form.tsx",
+        "line": 1120
+      }
+    ]
+  },
+  "8cca46b7": {
+    "source": "Selected servers",
+    "translated": {},
+    "locations": [
+      {
+        "file": "src/components/settings/user-management-form.tsx",
+        "line": 893
+      },
+      {
+        "file": "src/components/settings/user-management-form.tsx",
+        "line": 1121
+      }
+    ]
+  },
+  "33a0d49c": {
+    "source": "One group",
+    "translated": {},
+    "locations": [
+      {
+        "file": "src/components/settings/user-management-form.tsx",
+        "line": 894
+      },
+      {
+        "file": "src/components/settings/user-management-form.tsx",
+        "line": 983
+      },
+      {
+        "file": "src/components/settings/user-management-form.tsx",
+        "line": 1122
       }
     ]
   },
@@ -35459,7 +36176,7 @@
     "locations": [
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 871
+        "line": 924
       }
     ]
   },
@@ -35486,7 +36203,7 @@
     "locations": [
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 873
+        "line": 926
       }
     ]
   },
@@ -35513,11 +36230,11 @@
     "locations": [
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 884
+        "line": 937
       },
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 1045
+        "line": 1133
       }
     ]
   },
@@ -35544,19 +36261,19 @@
     "locations": [
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 892
+        "line": 945
       },
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 1053
+        "line": 1141
       },
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 1418
+        "line": 1528
       },
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 1527
+        "line": 1637
       }
     ]
   },
@@ -35583,11 +36300,11 @@
     "locations": [
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 903
+        "line": 956
       },
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 1064
+        "line": 1152
       }
     ]
   },
@@ -35614,11 +36331,11 @@
     "locations": [
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 905
+        "line": 958
       },
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 1066
+        "line": 1154
       }
     ]
   },
@@ -35645,11 +36362,36 @@
     "locations": [
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 906
+        "line": 959
       },
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 1067
+        "line": 1155
+      }
+    ]
+  },
+  "93935d72": {
+    "source": "Future servers added to this group become visible automatically. Moving a server out hides it on the next request.",
+    "translated": {},
+    "locations": [
+      {
+        "file": "src/components/settings/user-management-form.tsx",
+        "line": 995
+      },
+      {
+        "file": "src/components/settings/user-management-form.tsx",
+        "line": 1244
+      }
+    ]
+  },
+  "5affc1d9": {
+    "plural": true,
+    "source": "{{count}} servers in this group now",
+    "translated": {},
+    "locations": [
+      {
+        "file": "src/components/settings/user-management-form.tsx",
+        "line": 998
       }
     ]
   },
@@ -35674,11 +36416,11 @@
     "locations": [
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 959
+        "line": 1038
       },
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 1164
+        "line": 1274
       }
     ]
   },
@@ -35703,7 +36445,7 @@
     "locations": [
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 966
+        "line": 1045
       }
     ]
   },
@@ -35728,11 +36470,11 @@
     "locations": [
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 974
+        "line": 1053
       },
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 1179
+        "line": 1289
       }
     ]
   },
@@ -35757,7 +36499,7 @@
     "locations": [
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 1171
+        "line": 1281
       }
     ]
   },
@@ -35784,7 +36526,7 @@
     "locations": [
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 1207
+        "line": 1317
       }
     ]
   },
@@ -35811,7 +36553,7 @@
     "locations": [
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 1209
+        "line": 1319
       }
     ]
   },
@@ -35838,7 +36580,7 @@
     "locations": [
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 1219
+        "line": 1329
       }
     ]
   },
@@ -35865,7 +36607,7 @@
     "locations": [
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 1237
+        "line": 1347
       }
     ]
   },
@@ -35892,7 +36634,7 @@
     "locations": [
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 1246
+        "line": 1356
       }
     ]
   },
@@ -35919,7 +36661,7 @@
     "locations": [
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 1292
+        "line": 1402
       }
     ]
   },
@@ -35946,7 +36688,7 @@
     "locations": [
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 1305
+        "line": 1415
       }
     ]
   },
@@ -35973,7 +36715,7 @@
     "locations": [
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 1318
+        "line": 1428
       }
     ]
   },
@@ -36000,7 +36742,7 @@
     "locations": [
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 1389
+        "line": 1499
       }
     ]
   },
@@ -36027,7 +36769,7 @@
     "locations": [
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 1391
+        "line": 1501
       }
     ]
   },
@@ -36054,7 +36796,7 @@
     "locations": [
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 1396
+        "line": 1506
       }
     ]
   },
@@ -36079,7 +36821,7 @@
     "locations": [
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 1421
+        "line": 1531
       }
     ]
   },
@@ -36104,7 +36846,7 @@
     "locations": [
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 1422
+        "line": 1532
       }
     ]
   },
@@ -36131,11 +36873,11 @@
     "locations": [
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 1455
+        "line": 1565
       },
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 1560
+        "line": 1670
       }
     ]
   },
@@ -36162,7 +36904,7 @@
     "locations": [
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 1537
+        "line": 1647
       }
     ]
   },
@@ -36189,7 +36931,7 @@
     "locations": [
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 1540
+        "line": 1650
       }
     ]
   },
@@ -36216,7 +36958,7 @@
     "locations": [
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 1541
+        "line": 1651
       }
     ]
   },
@@ -36243,7 +36985,7 @@
     "locations": [
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 1543
+        "line": 1653
       }
     ]
   },
@@ -36270,7 +37012,7 @@
     "locations": [
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 1549
+        "line": 1659
       }
     ]
   },
@@ -36297,7 +37039,7 @@
     "locations": [
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 1571
+        "line": 1681
       }
     ]
   },
@@ -36322,7 +37064,7 @@
     "locations": [
       {
         "file": "src/components/settings/user-management-form.tsx",
-        "line": 1572
+        "line": 1682
       }
     ]
   },

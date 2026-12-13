@@ -1,7 +1,7 @@
 import Database from 'better-sqlite3';
 import path from 'path';
 import fs from 'fs';
-import { DatabaseMigrator, DAILY_SUMMARY_DELIVERIES_SCHEMA, LATEST_SCHEMA_VERSION } from './db-migrations';
+import { DatabaseMigrator, DAILY_SUMMARY_DELIVERIES_SCHEMA, GROUP_SUMMARY_SCHEMA, LATEST_SCHEMA_VERSION, SERVER_GROUPS_SCHEMA } from './db-migrations';
 import bcrypt from 'bcrypt';
 import { randomBytes } from 'crypto';
 import { BackupNotificationConfig } from '@/lib/types';
@@ -392,6 +392,8 @@ if (!isNextProductionBuild()) {
           
           db.exec(`
             -- Core application tables (from v3.1)
+      ${SERVER_GROUPS_SCHEMA}
+
       CREATE TABLE IF NOT EXISTS servers (
         id TEXT PRIMARY KEY,
         name TEXT NOT NULL,
@@ -399,8 +401,12 @@ if (!isNextProductionBuild()) {
         alias TEXT DEFAULT '',
         note TEXT DEFAULT '',
         server_password TEXT DEFAULT '',
-        created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+        group_id TEXT,
+        created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+        FOREIGN KEY (group_id) REFERENCES server_groups(id) ON DELETE SET NULL
       );
+
+      CREATE INDEX IF NOT EXISTS idx_servers_group_id ON servers(group_id);
 
       CREATE TABLE IF NOT EXISTS backups (
         id TEXT PRIMARY KEY,
@@ -496,8 +502,12 @@ if (!isNextProductionBuild()) {
         last_login_ip TEXT,
         failed_login_attempts INTEGER DEFAULT 0,
         locked_until DATETIME,
-        access_all_servers INTEGER NOT NULL DEFAULT 1
+        access_all_servers INTEGER NOT NULL DEFAULT 1,
+        access_group_id TEXT,
+        FOREIGN KEY (access_group_id) REFERENCES server_groups(id) ON DELETE SET NULL
       );
+
+      CREATE INDEX IF NOT EXISTS idx_users_access_group_id ON users(access_group_id);
 
       CREATE INDEX IF NOT EXISTS idx_users_username ON users(username);
       CREATE INDEX IF NOT EXISTS idx_users_last_login ON users(last_login_at);
@@ -573,6 +583,7 @@ if (!isNextProductionBuild()) {
       CREATE INDEX IF NOT EXISTS idx_api_keys_enabled ON api_keys(enabled);
     `);
           db.exec(DAILY_SUMMARY_DELIVERIES_SCHEMA);
+          db.exec(GROUP_SUMMARY_SCHEMA);
           
           // Create admin user with bcrypt hash (use INSERT OR IGNORE to handle race conditions)
           // Even with the lock, there might be edge cases, so use INSERT OR IGNORE
@@ -1097,9 +1108,13 @@ function createDbOps() {
   `, 'getAllServersByName'),
 
   getAllServers: safePrepare(`
-    SELECT id, name, server_url, alias, note, created_at,
-           CASE WHEN server_password IS NOT NULL AND server_password != '' THEN 1 ELSE 0 END as has_password
-    FROM servers ORDER BY name
+    SELECT s.id, s.name, s.server_url, s.alias, s.note, s.created_at,
+           CASE WHEN s.server_password IS NOT NULL AND s.server_password != '' THEN 1 ELSE 0 END as has_password,
+           s.group_id,
+           g.name AS group_name
+    FROM servers s
+    LEFT JOIN server_groups g ON g.id = s.group_id
+    ORDER BY s.name
   `, 'getAllServers'),
 
   getServerPassword: safePrepare(`
@@ -1400,6 +1415,8 @@ function createDbOps() {
       s.server_url AS server_url,
       s.alias,
       s.note,
+      s.group_id AS group_id,
+      g.name AS group_name,
       CASE WHEN s.server_password IS NOT NULL AND s.server_password != '' THEN 1 ELSE 0 END as has_password,
       COALESCE(b.backup_name, '') AS backup_name,
       lb.last_backup_date,
@@ -1430,6 +1447,7 @@ function createDbOps() {
         )
       ) AS status_history
     FROM servers s
+    LEFT JOIN server_groups g ON g.id = s.group_id
     LEFT JOIN (
       SELECT DISTINCT server_id, backup_name
       FROM backups
@@ -1451,7 +1469,7 @@ function createDbOps() {
         ORDER BY b_latest.date DESC, b_latest.created_at DESC
         LIMIT 1
       )
-    GROUP BY s.id, s.name, s.server_url, s.alias, s.note, s.server_password, COALESCE(b.backup_name, ''), lb.last_backup_date, b2.id, b2.status, b2.duration_seconds, b2.examined_files, b2.size, b2.known_file_size, b2.backup_list_count, b2.uploaded_size, b2.available_backups, b2.warnings, b2.errors, b2.backend_version
+    GROUP BY s.id, s.name, s.server_url, s.alias, s.note, s.group_id, g.name, s.server_password, COALESCE(b.backup_name, ''), lb.last_backup_date, b2.id, b2.status, b2.duration_seconds, b2.examined_files, b2.size, b2.known_file_size, b2.backup_list_count, b2.uploaded_size, b2.available_backups, b2.warnings, b2.errors, b2.backend_version
     ORDER BY s.name, COALESCE(b.backup_name, '')
   `, 'getServersSummary'),
 
@@ -1548,28 +1566,32 @@ function createDbOps() {
   getUserById: safePrepare(`
     SELECT id, username, is_admin, must_change_password, created_at, updated_at, 
            last_login_at, last_login_ip, failed_login_attempts, locked_until,
-           access_all_servers
+           access_all_servers,
+           access_group_id
     FROM users WHERE id = ?
   `, 'getUserById'),
 
   getUserByIdWithPassword: safePrepare(`
     SELECT id, username, password_hash, is_admin, must_change_password, created_at, updated_at, 
            last_login_at, last_login_ip, failed_login_attempts, locked_until,
-           access_all_servers
+           access_all_servers,
+           access_group_id
     FROM users WHERE id = ?
   `, 'getUserByIdWithPassword'),
 
   getUserByUsername: safePrepare(`
     SELECT id, username, password_hash, is_admin, must_change_password, created_at, 
            updated_at, last_login_at, last_login_ip, failed_login_attempts, locked_until,
-           access_all_servers
+           access_all_servers,
+           access_group_id
     FROM users WHERE username = ?
   `, 'getUserByUsername'),
 
   getAllUsers: safePrepare(`
     SELECT id, username, is_admin, must_change_password, created_at, updated_at, 
            last_login_at, last_login_ip, failed_login_attempts, locked_until,
-           access_all_servers
+           access_all_servers,
+           access_group_id
     FROM users ORDER BY username
   `, 'getAllUsers'),
 
@@ -1625,7 +1647,7 @@ function createDbOps() {
 
   updateUserServerAccessFlag: safePrepare(`
     UPDATE users
-    SET access_all_servers = ?, updated_at = CURRENT_TIMESTAMP
+    SET access_all_servers = ?, access_group_id = ?, updated_at = CURRENT_TIMESTAMP
     WHERE id = ?
   `, 'updateUserServerAccessFlag'),
 
@@ -1653,6 +1675,100 @@ function createDbOps() {
   deleteUserServersByServer: safePrepare(`
     DELETE FROM user_servers WHERE server_id = ?
   `, 'deleteUserServersByServer'),
+
+  listServerGroups: safePrepare(`
+    SELECT id, name, created_at, updated_at
+    FROM server_groups
+    ORDER BY name COLLATE NOCASE
+  `, 'listServerGroups'),
+
+  getServerGroupById: safePrepare(`
+    SELECT id, name, created_at, updated_at
+    FROM server_groups WHERE id = ?
+  `, 'getServerGroupById'),
+
+  insertServerGroup: safePrepare(`
+    INSERT INTO server_groups (id, name) VALUES (?, ?)
+  `, 'insertServerGroup'),
+
+  renameServerGroup: safePrepare(`
+    UPDATE server_groups
+    SET name = ?, updated_at = CURRENT_TIMESTAMP
+    WHERE id = ?
+  `, 'renameServerGroup'),
+
+  deleteServerGroup: safePrepare(`
+    DELETE FROM server_groups WHERE id = ?
+  `, 'deleteServerGroup'),
+
+  getServerGroupAssignment: safePrepare(`
+    SELECT id, group_id FROM servers WHERE id = ?
+  `, 'getServerGroupAssignment'),
+
+  setServerGroupId: safePrepare(`
+    UPDATE servers SET group_id = ? WHERE id = ?
+  `, 'setServerGroupId'),
+
+  listServerIdsByGroup: safePrepare(`
+    SELECT id FROM servers WHERE group_id = ? ORDER BY name COLLATE NOCASE
+  `, 'listServerIdsByGroup'),
+
+  listUngroupedServerIds: safePrepare(`
+    SELECT id FROM servers WHERE group_id IS NULL ORDER BY name COLLATE NOCASE
+  `, 'listUngroupedServerIds'),
+
+  countServersByGroup: safePrepare(`
+    SELECT group_id, COUNT(*) AS server_count
+    FROM servers
+    WHERE group_id IS NOT NULL
+    GROUP BY group_id
+  `, 'countServersByGroup'),
+
+  countUngroupedServers: safePrepare(`
+    SELECT COUNT(*) AS server_count FROM servers WHERE group_id IS NULL
+  `, 'countUngroupedServers'),
+
+  listUsersByAccessGroup: safePrepare(`
+    SELECT id, username FROM users
+    WHERE access_group_id = ? AND is_admin = 0
+    ORDER BY username COLLATE NOCASE
+  `, 'listUsersByAccessGroup'),
+
+  listGroupReports: safePrepare(`
+    SELECT id, group_id, enabled, recipients_json, last_outcome, last_outcome_detail, last_outcome_at,
+           created_at, updated_at
+    FROM daily_summary_group_reports
+    ORDER BY created_at
+  `, 'listGroupReports'),
+
+  getGroupReportById: safePrepare(`
+    SELECT id, group_id, enabled, recipients_json, last_outcome, last_outcome_detail, last_outcome_at,
+           created_at, updated_at
+    FROM daily_summary_group_reports WHERE id = ?
+  `, 'getGroupReportById'),
+
+  getGroupReportByGroupId: safePrepare(`
+    SELECT id, group_id, enabled, recipients_json, last_outcome, last_outcome_detail, last_outcome_at,
+           created_at, updated_at
+    FROM daily_summary_group_reports WHERE group_id = ?
+  `, 'getGroupReportByGroupId'),
+
+  insertGroupReport: safePrepare(`
+    INSERT INTO daily_summary_group_reports (id, group_id, enabled, recipients_json)
+    VALUES (?, ?, ?, ?)
+  `, 'insertGroupReport'),
+
+  updateGroupReport: safePrepare(`
+    UPDATE daily_summary_group_reports
+    SET enabled = ?, recipients_json = ?, updated_at = CURRENT_TIMESTAMP
+    WHERE id = ?
+  `, 'updateGroupReport'),
+
+  setGroupReportOutcome: safePrepare(`
+    UPDATE daily_summary_group_reports
+    SET last_outcome = ?, last_outcome_detail = ?, last_outcome_at = ?, updated_at = CURRENT_TIMESTAMP
+    WHERE id = ?
+  `, 'setGroupReportOutcome'),
 
   // Session operations
   createSession: safePrepare(`

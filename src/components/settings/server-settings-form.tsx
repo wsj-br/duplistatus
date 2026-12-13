@@ -21,6 +21,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '
 import { getCSRFToken, authenticatedRequestWithRecovery } from '@/lib/client-session-csrf';
 import { TogglePasswordInput } from '@/components/ui/toggle-password-input';
 import { DuplicatiVersionBadge } from '@/components/dashboard/duplicati-version-badge';
+import { ServerGroupAssignButton, ServerGroupsPanel } from '@/components/settings/server-groups-settings';
 interface ServerSettingsFormProps {
   serverAddresses: ServerAddress[];
 }
@@ -766,6 +767,7 @@ export function ServerSettingsForm({ serverAddresses }: ServerSettingsFormProps)
           </div>
         </CardHeader>
         <CardContent>
+          <ServerGroupsPanel onChanged={() => refreshConfigSilently()} />
           {/* Filter Input */}
           <div className="mb-4">
             <ServerFilterInput
@@ -839,6 +841,13 @@ export function ServerSettingsForm({ serverAddresses }: ServerSettingsFormProps)
                     <TableCell>
                       <div className="flex items-center gap-2">
                         <span className="font-medium truncate" title={connection.id}>{connection.name}</span>
+                        <ServerGroupAssignButton
+                          serverId={connection.id}
+                          serverName={connection.name}
+                          groupId={connection.groupId}
+                          groupName={connection.groupName}
+                          onChanged={() => refreshConfigSilently()}
+                        />
                         {connection.hasPassword && (
                           <Button
                             type="button"
@@ -990,6 +999,13 @@ export function ServerSettingsForm({ serverAddresses }: ServerSettingsFormProps)
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       <span className="font-medium text-sm" title={connection.id}>{connection.name}</span>
+                      <ServerGroupAssignButton
+                        serverId={connection.id}
+                        serverName={connection.name}
+                        groupId={connection.groupId}
+                        groupName={connection.groupName}
+                        onChanged={() => refreshConfigSilently()}
+                      />
                       {connection.hasPassword && (
                         <Button
                           type="button"

@@ -21,6 +21,8 @@ import { subDays } from "date-fns";
 import type { ChartDataPoint } from "@/lib/types";
 import { useToast } from "@/components/ui/use-toast";
 import { authenticatedRequestWithRecovery } from '@/lib/client-session-csrf';
+import { withDashboardGroup } from '@/lib/dashboard-group-query';
+import { useSearchParams } from 'next/navigation';
 import { useGlobalRefresh } from "@/contexts/global-refresh-context";
 import { formatDate } from "@/lib/date-format";
 import { formatInteger, formatBytes as formatBytesLocale } from "@/lib/number-format";
@@ -268,6 +270,7 @@ function OverviewChartsPanelCore({
 }: OverviewChartsPanelCoreProps) {
 
   const { chartTimeRange, chartStyle, setChartTimeRange } = useConfig();
+  const dashboardGroup = useSearchParams().get('group') ?? '';
   const { state: globalRefreshState } = useGlobalRefresh();
   const effectiveLocale = useEffectiveFormatLocale();
   
@@ -341,11 +344,11 @@ function OverviewChartsPanelCore({
       if (!serverId) {
         // Aggregated data (all servers)
         if (startDate && endDate) {
-          const response = await authenticatedRequestWithRecovery(`/api/chart-data/aggregated?startDate=${startDate.toISOString()}&endDate=${endDate.toISOString()}`);
+          const response = await authenticatedRequestWithRecovery(withDashboardGroup(`/api/chart-data/aggregated?startDate=${startDate.toISOString()}&endDate=${endDate.toISOString()}`, dashboardGroup || null));
           if (!response.ok) throw new Error('Failed to fetch aggregated chart data with time range');
           data = await response.json();
         } else {
-          const response = await authenticatedRequestWithRecovery('/api/chart-data/aggregated');
+          const response = await authenticatedRequestWithRecovery(withDashboardGroup('/api/chart-data/aggregated', dashboardGroup || null));
           if (!response.ok) throw new Error('Failed to fetch aggregated chart data');
           data = await response.json();
         }
@@ -408,7 +411,7 @@ function OverviewChartsPanelCore({
       isLoadingRef.current = false;
       setIsLoading(false);
     }
-  }, [serverId, backupName, startDate, endDate, toast, t]);
+  }, [serverId, backupName, startDate, endDate, toast, t, dashboardGroup]);
 
   // Fetch data when parameters change
   useEffect(() => {

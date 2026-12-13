@@ -3,6 +3,8 @@ import { dbOps } from './db';
 export interface ServerAccess {
   unrestricted: boolean;
   serverIds: ReadonlySet<string>;
+  assignedGroupId?: string | null;
+  assignedGroupName?: string | null;
 }
 
 export interface ServerAccessUser {
@@ -15,15 +17,33 @@ export function getServerAccess(user: ServerAccessUser): ServerAccess {
     return { unrestricted: true, serverIds: new Set() };
   }
 
-  const row = dbOps.getUserById.get(user.userId) as { access_all_servers?: number } | undefined;
+  const row = dbOps.getUserById.get(user.userId) as {
+    access_all_servers?: number;
+    access_group_id?: string | null;
+  } | undefined;
   if (!row || row.access_all_servers !== 0) {
-    return { unrestricted: true, serverIds: new Set() };
+    return { unrestricted: true, serverIds: new Set(), assignedGroupId: null, assignedGroupName: null };
+  }
+
+  if (row.access_group_id) {
+    const group = dbOps.getServerGroupById.get(row.access_group_id) as { id: string; name: string } | undefined;
+    const members = group
+      ? dbOps.listServerIdsByGroup.all(group.id) as Array<{ id: string }>
+      : [];
+    return {
+      unrestricted: false,
+      serverIds: new Set(members.map((member) => member.id)),
+      assignedGroupId: group?.id ?? null,
+      assignedGroupName: group?.name ?? null,
+    };
   }
 
   const assignments = dbOps.getUserServerIds.all(user.userId) as Array<{ server_id: string }>;
   return {
     unrestricted: false,
     serverIds: new Set(assignments.map((assignment) => assignment.server_id)),
+    assignedGroupId: null,
+    assignedGroupName: null,
   };
 }
 

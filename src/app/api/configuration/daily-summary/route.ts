@@ -17,11 +17,15 @@ import {
 import { isValidHttpPublicUrl } from '@/lib/public-url-utils';
 import { isValidIanaTimeZone, isValidLocalTime } from '@/lib/daily-summary-schedule';
 import type { DailySummaryConfig } from '@/lib/types';
+import { listGroupSummaryReports } from '@/lib/daily-summary-groups';
 
-export const GET = withCSRF(requireAuth(async () => {
+export const GET = withCSRF(requireAuth(async (_request, authContext) => {
   try {
     const status = getDailySummaryPublicStatus();
-    return NextResponse.json(status, {
+    return NextResponse.json({
+      ...status,
+      groupReports: authContext.isAdmin ? listGroupSummaryReports(true) : [],
+    }, {
       headers: { 'Cache-Control': 'no-store' },
     });
   } catch (error) {

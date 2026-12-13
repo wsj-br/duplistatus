@@ -12,96 +12,46 @@ packages:
 # See vercel/next.js#48017, #65636, #50072.
 nodeLinker: hoisted
 
+# One floor per package whose parent range still allows a vulnerable release.
+# Removed rules matched no current dependency, or the parent range already
+# resolves to a patched release. The old express pin forced 5.2.1 over the
+# declared 5.3.0.
 overrides:
-  express: 5.2.1
-  qs: '>=6.14.1'
-  preact: '>=10.28.2'
-  lodash: '>=4.17.23'
-  lodash-es: '>=4.17.23'
-  '@isaacs/brace-expansion': '>=5.0.1'
-  minimatch: '>=3.1.4'
+  lodash: '>=4.18.0'
+  lodash-es: '>=4.18.0'
+  minimatch@<11.0.1: ^11.0.1
   serialize-javascript: '>=7.0.5'
-  'svgo@>=3.0.0 <3.3.3': '>=3.3.3'
-  'flatted@<3.4.0': '>=3.4.0'
-  'undici@>=7.0.0 <7.24.0': '>=7.24.0'
-  'undici@>=7.17.0 <7.24.0': '>=7.24.0'
-  'flatted@<=3.4.1': '>=3.4.2'
-  'dompurify@<3.3.2': '>=3.3.2'
-  'brace-expansion@>=4.0.0 <5.0.5': '>=5.0.5'
-  'picomatch@<2.3.2': '>=2.3.2'
-  'picomatch@>=4.0.0 <4.0.4': '>=4.0.4'
-  'dompurify@>=3.1.3 <=3.3.1': '>=3.3.2'
-  'lodash-es@>=4.0.0 <=4.17.23': '>=4.18.0'
-  'lodash@>=4.0.0 <=4.17.23': '>=4.18.0'
-  'lodash-es@<=4.17.23': '>=4.18.0'
-  'lodash@<=4.17.23': '>=4.18.0'
-  'dompurify@<=3.3.1': '>=3.3.2'
-  'nodemailer@<=8.0.4': '>=8.0.5'
-  'next@>=16.0.0-beta.0 <16.2.3': '>=16.2.3'
-  'basic-ftp@<=5.2.1': '>=5.2.2'
-  'basic-ftp@=5.2.0': '>=5.2.1'
-  'follow-redirects@<=1.15.11': '>=1.16.0'
-  'dompurify@<=3.3.3': '>=3.4.0'
-  'basic-ftp@<=5.2.2': '>=5.3.0'
-  'uuid@<14.0.0': '>=14.0.0'
-  'postcss@<8.5.10': '>=8.5.10'
-  'basic-ftp@<=5.3.0': '>=5.3.1'
-  'ip-address@<=10.1.0': '>=10.1.1'
-  '@swc/helpers@<0.5.17': '>=0.5.17'
-  'mermaid@>=11.0.0-alpha.1 <=11.14.0': '>=11.14.1'
+  svgo: 4.1.0
+  undici: '>=8.12.2'
+  picomatch: '>=4.0.4'
+  uuid: '>=14.0.0'
+  postcss@<8.5.23: '>=8.5.23'
+  qs: '>=6.16.0'
   copy-webpack-plugin: '>=14.0.0'
   css-minimizer-webpack-plugin: '>=8.0.0'
-  http-proxy-middleware@>=0.16.0 <3.0.6: ^3.0.6
-  js-yaml@<=4.1.1: ^4.1.2
-  brace-expansion@>=3.0.0 <5.0.7: ^5.0.7
-  brace-expansion@>=4.0.0 <5.0.8: ^5.0.8
-  brace-expansion@>=4.0.0 <5.0.9: ^5.0.9
-  browserslist@<=4.28.6: ^4.28.7
-  dompurify@<=3.4.11: ^3.4.12
-  dompurify@<=3.4.12: ^3.4.13
-  fast-uri@>=3.0.0 <3.1.3: ^3.1.3
-  fast-uri@>=3.0.0 <3.1.5: ^3.1.5
-  fast-uri@>=3.0.0 <3.1.6: ^3.1.6
-  fast-uri@>=3.0.0 <=3.1.3: ^3.1.4
-  fast-uri@>=3.1.2 <3.1.6: ^3.1.6
-  js-yaml@>=4.0.0 <4.3.0: ^4.3.0
-  js-yaml@>=4.0.0 <4.3.1: ^4.3.1
-  mermaid@>=11.0.0-alpha.1 <11.16.1: ^11.16.1
-  mermaid@>=11.5.0 <11.16.1: ^11.16.1
-  mermaid@>=11.6.0 <11.16.1: ^11.16.1
-  nanoid@<3.3.16: ^3.3.16
-  nanoid@<3.3.18: ^3.3.18
-  next@>=16.0.0 <16.2.11: ^16.2.11
-  postcss@<=8.5.17: ^8.5.18
-  postcss@<=8.5.22: ^8.5.23
-  qs@>=2.2.5 <6.16.0: ^6.16.0
-  qs@>=6.14.2 <=6.15.3: ^6.16.0
-  sharp@<0.35.0: ^0.35.0
-  shell-quote@<=1.8.4: ^1.9.0
-  svgo@>=4.0.0 <4.0.2: ^4.0.2
-  svgo@4.0.1: 4.1.0
-  svgo: 4.1.0
-  undici@>=8.0.0 <8.9.0: ^8.9.0
-  undici: 8.10.1
+  http-proxy-middleware: '>=3.0.11'
+  js-yaml@<4.3.1: ^4.3.1
+  browserslist: '>=4.28.7'
+  fast-uri: '>=3.1.6'
+  nanoid: '>=3.3.18'
+  webpack-dev-server: '>=5.2.6'
+  tinypool: '>=2.1.2'
+  follow-redirects: '>=1.16.2'
+  joi: '>=17.13.9'
+  css-what: '>=8.1.0'
+  websocket-driver: '>=0.8.3'
+  '@swc/helpers@<0.5.17': '>=0.5.17'
   image-size: npm:image-size-next@2.1.1
-  webpack-dev-server@<=5.2.5: ^5.2.6
-  next@>=16.0.0 <=16.4.0: ^16.4.1
-  tinypool@<2.1.2: ^2.1.2
-  undici@>=8.0.0 <8.12.2: ^8.12.2
-  follow-redirects@>=1.16.0 <=1.16.1: ^1.16.2
-  joi@>=17.1.1 <17.13.9: ^17.13.9
-  minimatch@<11.0.1: ^11.0.1
+  # These plugins still declare eslint ^9. Widen only their peer range so ESLint 10
+  # satisfies it. react is pinned in eslint.config.mjs, so the plugin detect path
+  # that called the removed context.getFilename is never used.
+  "eslint-plugin-import>eslint:peer": "^2 || ^3 || ^4 || ^5 || ^6 || ^7.2.0 || ^8 || ^9 || ^10"
+  "eslint-plugin-jsx-a11y>eslint:peer": "^3 || ^4 || ^5 || ^6 || ^7 || ^8 || ^9 || ^10"
+  "eslint-plugin-react>eslint:peer": "^3 || ^4 || ^5 || ^6 || ^7 || ^8 || ^9.7 || ^10"
 
-peerDependencyRules:
-  allowedVersions:
-    webpack: '5'
-    # eslint-plugin-react / import / jsx-a11y still declare eslint ^9 only.
-    # Runtime is ESLint 10; react version is pinned in eslint.config.mjs so the
-    # plugin's detect path (removed context.getFilename) is never used.
-    eslint: '10'
-
+# npm still marks whatwg-encoding@3.1.1 deprecated. encoding-sniffer depends on
+# that exact version, and there is no newer release. prebuild-install is gone.
 allowedDeprecatedVersions:
-  prebuild-install: 7.1.3
   whatwg-encoding: 3.1.1
 
 allowBuilds:
@@ -127,11 +77,11 @@ minimumReleaseAgeExclude:
   - "@ai-sdk/gateway@4.0.74"
   - ai@7.0.92
   - autoprefixer@10.6.0 || 10.7.1
-  - nodemailer@10.0.9
+  - nodemailer@10.0.9 || 10.6.7
   - tailwind-merge@3.7.0
   - react-i18next@17.0.14 || 17.1.10
   - zod@4.6.5
-  - tsx@4.23.15
+  - tsx@4.23.15 || 4.23.16
   - "@next/env@16.3.6"
   - "@next/eslint-plugin-next@16.3.6"
   - "@next/swc-darwin-arm64@16.3.6"
@@ -154,3 +104,12 @@ minimumReleaseAgeExclude:
   - "@typescript-eslint/visitor-keys@8.72.1"
   - "@iconify/react@6.0.4"
   - recharts@3.11.2
+  - react-day-picker@10.0.3
+
+permissions:
+  ai-i18n-tools:
+    skills: [ai-i18n-astro-website, ai-i18n-django, ai-i18n-docusaurus, ai-i18n-dotnet, ai-i18n-fumadocs, ai-i18n-js, ai-i18n-migrate-intlayer, ai-i18n-nextra, ai-i18n-plain-html, ai-i18n-plain-html-docs, ai-i18n-python, ai-i18n-readme, ai-i18n-starlight, ai-i18n-tools, ai-i18n-translate-intlayer, ai-i18n-vitepress]
+
+skills:
+  dirs:
+    - .agents/skills

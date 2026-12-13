@@ -19,6 +19,9 @@ import { isValidIanaTimeZone, isValidLocalTime, legacyLocalScheduleToUtcTime, bu
 import { isValidHttpPublicUrl, normalizePublicUrl } from '@/lib/public-url-utils';
 import { isNextProductionBuild } from './next-build-phase';
 import type { ServerAccess } from './server-access';
+import type { UserServerGrant } from './user-server-grants';
+import { resolveMergeGroup } from './server-groups';
+import { blockGroupReportRetries } from './daily-summary-ledger';
 import {
   buildDuplicatiVersionCronExpression,
   compareServerVersionToCache,
@@ -777,22 +780,39 @@ interface ServerRow {
   server_url: string;
   alias: string;
   note: string;
+  group_id?: string | null;
+  group_name?: string | null;
 }
 
 export function setUserServerAccess(
   userId: string,
-  accessAllServers: boolean,
-  serverIds: string[]
+  grant: UserServerGrant
 ): void {
   withDb(() => {
     const transaction = db.transaction(() => {
-      if (accessAllServers) {
-        safeDbOperation(() => dbOps.updateUserServerAccessFlag.run(1, userId), 'updateUserServerAccessFlag');
+      if (grant.accessMode === 'all' || grant.accessAllServers) {
+        safeDbOperation(() => dbOps.updateUserServerAccessFlag.run(1, null, userId), 'updateUserServerAccessFlag');
         safeDbOperation(() => dbOps.deleteUserServers.run(userId), 'deleteUserServers');
         return;
       }
 
-      const uniqueIds = [...new Set(serverIds)];
+      if (grant.accessMode === 'group') {
+        if (!grant.accessGroupId) {
+          throw new Error('UNKNOWN_GROUP');
+        }
+        const group = safeDbOperation(
+          () => dbOps.getServerGroupById.get(grant.accessGroupId),
+          'getServerGroupById'
+        ) as { id: string } | undefined;
+        if (!group) {
+          throw new Error('UNKNOWN_GROUP');
+        }
+        safeDbOperation(() => dbOps.updateUserServerAccessFlag.run(0, grant.accessGroupId, userId), 'updateUserServerAccessFlag');
+        safeDbOperation(() => dbOps.deleteUserServers.run(userId), 'deleteUserServers');
+        return;
+      }
+
+      const uniqueIds = [...new Set(grant.serverIds)];
       for (const serverId of uniqueIds) {
         const server = safeDbOperation(() => dbOps.getServerById.get(serverId), 'getServerById') as { id: string } | undefined;
         if (!server) {
@@ -800,7 +820,7 @@ export function setUserServerAccess(
         }
       }
 
-      safeDbOperation(() => dbOps.updateUserServerAccessFlag.run(0, userId), 'updateUserServerAccessFlag');
+      safeDbOperation(() => dbOps.updateUserServerAccessFlag.run(0, null, userId), 'updateUserServerAccessFlag');
       safeDbOperation(() => dbOps.deleteUserServers.run(userId), 'deleteUserServers');
       for (const serverId of uniqueIds) {
         safeDbOperation(() => dbOps.insertUserServer.run(userId, serverId), 'insertUserServer');
@@ -830,6 +850,8 @@ export function getAllServerAddresses(access?: ServerAccess) {
         server_url: server.server_url || '',
         alias: server.alias || '',
         note: server.note || '',
+        groupId: server.group_id ?? null,
+        groupName: server.group_name ?? null,
         hasPassword: Boolean(server.has_password),
         duplicatiVersion: compareServerVersionToCache(latestBackup?.backend_version ?? null, versionCache),
       };
@@ -1282,7 +1304,10 @@ export function getServerBackupChartDataWithTimeRange(serverId: string, backupNa
 }
 
 // New function to get server summary for the new dashboard
-export async function getServersSummary(access?: ServerAccess) {
+export async function getServersSummary(
+  access?: ServerAccess,
+  groupFilter?: { kind: 'all' | 'ungrouped' | 'group'; groupId?: string }
+) {
   // Wait for database initialization before accessing operations
   await waitForDatabaseReady();
   
@@ -1311,10 +1336,16 @@ export async function getServersSummary(access?: ServerAccess) {
         errors: number;
         backend_version: string | null;
         status_history: string | null;
+        group_id?: string | null;
       }>;
-      const visibleRows = !access || access.unrestricted
+      const accessRows = !access || access.unrestricted
         ? rows
         : rows.filter((row) => access.serverIds.has(row.server_id));
+      const visibleRows = !groupFilter || groupFilter.kind === 'all'
+        ? accessRows
+        : groupFilter.kind === 'ungrouped'
+          ? accessRows.filter((row) => !row.group_id)
+          : accessRows.filter((row) => row.group_id === groupFilter.groupId);
       
       // Group by server to create the structure needed for server cards/table
       const serverMap = new Map<string, {
@@ -1868,6 +1899,8 @@ export async function mergeServers(
       if (!targetServer) {
         throw new Error(`Target server ${targetServerId} not found`);
       }
+
+      const mergedGroup = resolveMergeGroup([targetServerId, ...oldServerIds]);
       
       // Get target server password
       const targetServerPassword = safeDbOperation(() => dbOps.getServerPassword.get(targetServerId), 'getServerPassword') as {
@@ -1970,9 +2003,18 @@ export async function mergeServers(
       }
 
       const finalNormalization = db.transaction(() => {
-        return mergeDuplicateBackupIds(targetServerId);
+        const normalized = mergeDuplicateBackupIds(targetServerId);
+        const assignment = dbOps.getServerGroupAssignment.get(targetServerId) as { group_id: string | null } | undefined;
+        if ((assignment?.group_id ?? null) !== mergedGroup.groupId) {
+          dbOps.setServerGroupId.run(mergedGroup.groupId, targetServerId);
+        }
+        return normalized;
       });
       backupIdsNormalized += finalNormalization();
+
+      if (mergedGroup.groupId) {
+        blockGroupReportRetries(db, mergedGroup.groupId, 'Server group membership changed');
+      }
 
       invalidateDataCache();
       clearRequestCache();
