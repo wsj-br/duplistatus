@@ -62,6 +62,7 @@ const sidebars: SidebarsConfig = {
             'user-guide/settings/ntfy-settings',
             'user-guide/settings/email-settings',
             'user-guide/settings/server-settings',
+            'user-guide/settings/server-groups-settings',
             'user-guide/settings/display-settings',
             'user-guide/settings/duplicati-versions',
             'user-guide/settings/database-maintenance',

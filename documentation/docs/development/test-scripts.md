@@ -37,6 +37,15 @@ pnpm generate-test-data --upload --servers=1
 pnpm generate-test-data --servers=30
 ```
 
+The script also creates three server groups and assigns each generated server to one of them:
+
+- **Production**: application servers such as `DB-PROD-01`, `WEB-PROD-01`, and `API-PROD-01`
+- **Infrastructure**: servers such as `BK-DR-01`, `MON-PROD-01`, `LB-PROD-01`, and `DNS-PROD-01`
+- **Office**: `MAIL-PROD-01`, `CRM-PROD-01`, `DOC-PROD-01`, `HR-PROD-01`, and `COMP-PROD-01`
+- **Ungrouped**: `DEV-TEST-01` and `QA-TEST-01`
+
+A group is created only when at least one generated server belongs to it. Direct database mode removes existing groups first. A group-scoped API key is disabled, matching group deletion in the app.
+
 The script assigns Duplicati versions **per server** (the same report string is written to every backup for that server):
 
 - **70–80% current**: uses the latest cached stable release from `configurations.duplicati_versions` when available, otherwise a pinned fallback (`2.1.0.5_stable`).

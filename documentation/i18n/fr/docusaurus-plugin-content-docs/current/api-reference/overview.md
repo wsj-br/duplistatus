@@ -1,73 +1,73 @@
 # Aperçu de l'API {/* #api-overview */}
 
-Ce document décrit tous les points de terminaison d'API disponibles pour l'application duplistatus. L'API suit les principes RESTful et offre des fonctionnalités complètes de surveillance des sauvegardes, de gestion des notifications et d'administration du système.
+Ce document décrit tous les points de terminaison d'API disponibles pour l'application duplistatus. L'API suit les principes RESTful et fournit des capacités complètes de Surveillance des sauvegardes, de gestion des notifications et d'administration du Système.
 
 ## Structure de l'API {/* #api-structure */}
 
-Pour une référence rapide de tous les points de terminaison, consultez la [Liste des points de terminaison de l'API](api-endpoint-list).
+Pour une référence rapide de Tout les points de terminaison, voir la [Liste des points de terminaison de l'API](api-endpoint-list).
 
 L'API est organisée en groupes logiques :
-- [**API externes**](external-apis) : Données de résumé, dernier état de sauvegarde et téléversements de données de sauvegarde depuis Duplicati
-- [**Opérations de base**](core-operations) : Données du tableau de bord, gestion des serveurs et informations de sauvegarde détaillées
-- [**Données de graphiques**](chart-data-apis) : Données de séries chronologiques agrégées et spécifiques aux serveurs pour la visualisation et l'analyse
-- [**Gestion de la configuration**](configuration-apis) : E-mail, notifications, paramètres de sauvegarde et configuration du système
-- [**Système de notification**](notification-apis) : Test des notifications, vérifications des sauvegardes en retard et gestion des notifications
-- [**Services cron**](cron-service-apis) : Gestion des services cron
-- [**Surveillance et intégrité**](monitoring-apis) : Contrôles d'intégrité et surveillance de l'état
-- [**Administration**](administration-apis) : Maintenance de la base de données, opérations de nettoyage et gestion du système
-- [**Gestion des sessions**](session-management-apis) : Gestion des sessions et création de sessions
+- [**API externes**](external-apis) : Données récapitulatives, dernier état de la sauvegarde et Téléverser de données de sauvegarde depuis duplicati
+- [**Opérations principales**](core-operations) : Données du tableau de bord, gestion du Serveur et Informations de sauvegarde détaillées
+- [**Données de graphique**](chart-data-apis) : Données chronologiques agrégées et spécifiques au serveur pour la visualisation et l'analyse
+- [**Gestion de la configuration**](configuration-apis) : E-mail, notification, Paramètres de sauvegarde et configuration du Système
+- [**Système de notification**](notification-apis) : Test de notification, Vérifier de Sauvegarde en retard et gestion des notifications
+- [**Services Cron**](cron-service-apis) : Gestion des services Cron
+- [**Surveillance et santé**](monitoring-apis) : Vérifier de santé et surveillance de l'état
+- [**Administration**](administration-apis) : Maintenance de la base de données, opérations de nettoyage et gestion du Système
+- [**Gestion de session**](session-management-apis) : Gestion de session et création de session
 - [**Authentification et sécurité**](authentication-security) : Authentification et sécurité
 
-Pour une référence rapide de tous les points de terminaison, consultez la [Liste des points de terminaison de l'API](api-endpoint-list).
+Pour une référence rapide de Tout les points de terminaison, voir la [Liste des points de terminaison de l'API](api-endpoint-list).
 
-## Format des réponses {/* #response-format */}
+## Format de réponse {/* #response-format */}
 
-Toutes les réponses de l'API sont renvoyées au format JSON avec des modèles cohérents de gestion des erreurs. Les réponses réussies incluent généralement un champ `status`, tandis que les réponses d'erreur incluent les champs `error` et `message`.
+Toutes les réponses de l'API sont renvoyées au format JSON avec des modèles de gestion des erreurs cohérents. Les réponses réussies incluent généralement un champ `status`, tandis que les réponses d'Erreur incluent des champs `error` et `message`.
 
 ---
 
 ## Gestion des erreurs {/* #error-handling */}
 
-Tous les points de terminaison suivent un modèle cohérent de gestion des erreurs :
+Tous les points de terminaison suivent un modèle de gestion des erreurs cohérent :
 
-- **400 Bad Request** : Données de requête non valides ou champs obligatoires manquants
-- **401 Unauthorized** : Session non valide ou manquante, session expirée ou échec de validation du jeton CSRF
-- **403 Forbidden** : Opération non autorisée (par ex., suppression de sauvegarde en production) ou échec de validation du jeton CSRF
+- **400 Bad Request** : Données de requête non valides ou champs requis manquants
+- **401 Unauthorized** : Session non valide ou manquante, session Expiré ou échec de la validation du jeton CSRF
+- **403 Forbidden** : Opération non autorisée (par exemple, suppression de sauvegarde en production) ou échec de la validation du jeton CSRF
 - **404 Not Found** : Ressource introuvable
-- **409 Conflict** : Données en double (pour les points de terminaison de téléversement)
-- **413 Payload Too Large** : Le corps `/api/upload` dépasse la taille maximale configurée
-- **429 Too Many Requests** : Limite de débit dépassée pour le téléversement, la lecture de l'API ou les échecs d'authentification
-- **500 Internal Server Error** : Erreurs côté serveur avec messages d'erreur détaillés
-- **503 Service Unavailable** : Échecs du contrôle d'intégrité, problèmes de connexion à la base de données ou service cron indisponible
+- **409 Conflict** : Données en double (pour les points de terminaison de Téléverser)
+- **413 Payload Too Large** : Le corps `/api/upload` dépasse la limite de Taille configurée
+- **429 Too Many Requests** : Limite de débit de Téléverser, d'API de Lecture ou d'échec d'authentification dépassée
+- **500 Internal server error** : Erreurs côté serveur avec des Message d'erreur détaillés
+- **503 Service Unavailable** : Échec de Vérifier de santé, problèmes de connexion à la base de données ou service cron Indisponible
 
-Les réponses d'erreur comprennent :
-- `error` : Message d'erreur lisible par l'utilisateur
-- `message` : Détails techniques de l'erreur (en mode développement)
-- `stack` : Trace de la pile d'erreurs (en mode développement)
-- `timestamp` : Moment où l'erreur s'est produite
+Les réponses d'Erreur incluent :
+- `error` : Message d'erreur lisible par l'homme
+- `message` : Détails techniques de l'Erreur (en mode développement)
+- `stack` : Trace de la pile d'Erreur (en mode développement)
+- `timestamp` : Quand l'Erreur s'est produite
 
 ## Remarques sur les types de données {/* #data-type-notes */}
 
 ### Tableaux de messages {/* #message-arrays */}
-Les champs `messages_array`, `warnings_array` et `errors_array` sont stockés sous forme de chaînes JSON dans la base de données et renvoyés sous forme de tableaux dans les réponses de l'API. Ils contiennent les messages de journal réels, les avertissements et les erreurs issus des opérations de sauvegarde Duplicati.
+Les champs `messages_array`, `warnings_array` et `errors_array` sont stockés sous forme de chaînes JSON dans la base de données et renvoyés sous forme de tableaux dans les réponses de l'API. Ceux-ci contiennent les messages de journal réels, les Avertissements et les Erreurs des opérations de sauvegarde duplicati.
 
 ### Sauvegardes disponibles {/* #available-backups */}
-Le champ `available_backups` contient un tableau d'horodatages de versions de sauvegarde (au format ISO) qui sont disponibles pour la restauration. Il est extrait des messages de journal de sauvegarde.
+Le champ `available_backups` contient un tableau d'horodatages de Version de sauvegarde (au format ISO) disponibles pour la restauration. Ceci est extrait des messages de journal de sauvegarde.
 
 ### Champs de Durée {/* #duration-fields */}
-- `duration` : Format lisible par l'homme (par ex. « 00:38:31 »)
+- `duration` : Format lisible par l'humain (par ex. « 00:38:31 »)
 - `duration_seconds` : Durée brute en secondes
-- `durationInMinutes` : Durée convertie en minutes à des fins de création de graphiques
+- `durationInMinutes` : Durée convertie en minutes pour les besoins des graphiques
 
-### Champs de Taille de fichier {/* #file-size-fields */}
-Tous les champs de taille de fichier sont renvoyés en octets sous forme de nombres, et non de chaînes formatées. Le frontend est chargé de les convertir dans des formats lisibles par l'homme (Ko, Mo, Go, etc.).
+### Champs de Taille du fichier {/* #file-size-fields */}
+Tout champ de taille du fichier est renvoyé en octets sous forme numérique, et non sous forme de chaîne formatée. Il incombe au frontend de les convertir dans des formats lisibles par l'humain (Ko, Mo, Go, etc.).
 
 <br/>
 
 :::caution
- N'exposez pas le serveur **duplistatus** à l'Internet public. Utilisez-le sur un réseau sécurisé 
+ N'exposez pas le Serveur **duplistatus** à l'internet public. Utilisez-le dans un réseau sécurisé 
 (par exemple, un réseau local protégé par un pare-feu).
 
-Exposer l'interface **duplistatus** à l'Internet public
- sans mesures de sécurité appropriées pourrait entraîner un accès non autorisé.
+Exposer l'interface **duplistatus** à l'internet public
+ sans mesures de sécurité appropriées pourrait conduire à un accès non autorisé.
 :::

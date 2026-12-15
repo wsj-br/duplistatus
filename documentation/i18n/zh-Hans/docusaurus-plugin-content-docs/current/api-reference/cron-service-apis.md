@@ -1,11 +1,11 @@
-# 定时任务服务管理 {/* #cron-service-management */}
+# Cron 服务管理 {/* #cron-service-management */}
 
-## 获取定时任务配置 - `/api/cron-config` {/* #get-cron-configuration---apicron-config */}
+## 获取 Cron 配置 - `/api/cron-config` {/* #get-cron-configuration---apicron-config */}
 - **端点**: `/api/cron-config`
 - **方法**: GET
-- **描述**: 获取当前的定时任务服务配置。
-- **身份验证**：需要有效的会话和 CSRF 令牌
-- **响应**：
+- **描述**: 获取当前的 Cron 服务配置。
+- **身份验证**: 需要有效的会话和 CSRF 令牌
+- **响应**:
 
   ```json
   {
@@ -15,18 +15,18 @@
   ```
 
 - **错误响应**:
-  - `500`: 获取定时任务配置失败
-- **备注**:
-  - 返回当前定时任务服务配置
-  - 包含定时表达式和启用状态
-  - 用于定时任务服务管理
+  - `500`: 获取 Cron 配置失败
+- **说明**:
+  - 返回当前的 Cron 服务配置
+  - 包含 Cron 表达式和开启状态
+  - 用于 Cron 服务管理
 
-## 更新定时任务配置 - `/api/cron-config` {/* #update-cron-configuration---apicron-config */}
+## 更新 Cron 配置 - `/api/cron-config` {/* #update-cron-configuration---apicron-config */}
 - **端点**: `/api/cron-config`
 - **方法**: POST
-- **描述**: 更新定时任务服务配置。
-- **认证**：需要有效的会话和 CSRF 令牌
-- **请求体**：
+- **描述**: 更新 Cron 服务配置。
+- **身份验证**：需要有效的会话和 CSRF 令牌
+- **请求正文**：
 
   ```json
   {
@@ -34,7 +34,7 @@
   }
   ```
 
-- **响应**：
+- **响应**:
 
   ```json
   {
@@ -44,21 +44,21 @@
 
 - **可用间隔**: `"disabled"`, `"1min"`, `"5min"`, `"10min"`, `"15min"`, `"20min"`, `"30min"`, `"1hour"`, `"2hours"`
 - **错误响应**:
-  - `400`: 间隔是必需的
-  - `500`: 更新定时任务配置失败
-- **备注**:
-  - 更新定时任务服务配置
-  - 验证间隔是否符合允许的选项
-  - 影响过期备份检查频率
+  - `400`: 必须提供间隔
+  - `500`: 更新 Cron 配置失败
+- **说明**:
+  - 更新 Cron 服务配置
+  - 根据允许的选项验证间隔
+  - 影响备份逾期检查频率
 
-## 定时任务服务代理 - `/api/cron/*` {/* #cron-service-proxy---apicron */}
+## Cron 服务代理 - `/api/cron/*` {/* #cron-service-proxy---apicron */}
 - **端点**: `/api/cron/*`
 - **方法**: GET, POST
-- **描述**: 将请求代理到定时任务服务。此端点将所有请求转发到在单独端口上运行的定时任务服务。
-- **身份验证**: 需要有效的会话和CSRF令牌。GET允许已认证用户访问；POST（启动/停止/触发/重载）需要管理员权限。
+- **描述**: 代理到 Cron 服务的请求。此端点将全部请求转发至运行在独立端口上的 Cron 服务。
+- **身份验证**: 需要有效的会话和 CSRF 令牌。已认证用户允许使用 GET；POST（启动/停止/触发/重载）需要管理员权限。
 - **参数**:
-  - `*`: 任何将被转发到定时任务服务的路径
-- **响应**: 取决于正在访问的定时任务服务端点
+  - `*`: 将被转发至 Cron 服务的任何路径
+- **响应**: 取决于所访问的 Cron 服务端点
 - **错误响应** (503):
 
   ```json
@@ -68,11 +68,11 @@
   }
   ```
 
-- **备注**:
-  - 将请求代理到 `127.0.0.1` 上的定时任务服务
-  - 当设置时将 `CRON_SERVICE_SECRET` 转发为 `X-Cron-Service-Secret`
-  - 如果定时任务服务不可用则返回503
-  - 支持GET和POST方法
-  - 用于从Web界面进行定时任务服务管理
-  - `POST /trigger/daily-summary-dispatch` 被定时任务服务拒绝；请改用 `/api/configuration/daily-summary/send`
-  - `POST /trigger/database-compact` 立即运行每周压缩（孤立备份/服务器和通知设置，以及SQLite `VACUUM`）
+- **说明**:
+  - 代理请求至 `127.0.0.1` 上的 Cron 服务
+  - 设置时将 `CRON_SERVICE_SECRET` 转发为 `X-Cron-Service-Secret`
+  - 若 Cron 服务不可用则返回 503
+  - 同时支持 GET 和 POST 方法
+  - 用于通过 Web 界面进行 Cron 服务管理
+  - `POST /trigger/daily-summary-dispatch` 会被 Cron 服务拒绝；请改用 `/api/configuration/daily-summary/send`
+  - `POST /trigger/database-compact` 会立即运行每周压缩（孤立备份/服务器和通知设置，以及 SQLite `VACUUM`）

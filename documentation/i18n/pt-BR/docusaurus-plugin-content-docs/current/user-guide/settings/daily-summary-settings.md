@@ -1,56 +1,62 @@
-# Resumo Diário {/* #daily-summary */}
+# Resumo diário {/* #daily-summary */}
 
-Resumo Diário é um modo opcional de notificação que envia **um** instantâneo localizado de todos os trabalhos de backup conhecidos em um horário local exato. Enquanto estiver habilitado, e-mails de backup e atrasados para o destinatário padrão de E-mail (Configurações → E-mail → E-mail do Destinatário) são pausados. Destinos adicionais de e-mail configurados em [Notificações de Backup](backup-notifications-settings.md) continuam recebendo eventos correspondentes. Notificações NTFY por trabalho continuam. Essas configurações permanecem armazenadas e se tornam ativas novamente assim que o Resumo Diário for desativado.
+Resumo diário é um modo de notificação opcional que envia **um** snapshot localizado de cada tarefa de backup conhecida em um horário local exato. Enquanto estiver Habilitado, os e-mails de backup e atrasado para o destinatário de E-mail padrão (Configurações → E-mail → E-mail do destinatário) são Pausado. Destinos de e-mail adicionais configurados em [Notificações de backup](backup-notifications-settings.md) continuam a receber eventos correspondentes. As notificações NTFY por tarefa continuam. Essas configurações permanecem Salvo e tornam-se Ativado novamente assim que o Resumo diário for Desativado.
 
-O instantâneo é o status **atual** no momento do envio (o resultado mais recente para cada trabalho). Não é um histórico das execuções do dia anterior.
+O snapshot é o status **Atual** no momento do envio (o resultado mais recente para cada tarefa). Não é um histórico das execuções do dia anterior.
 
-![Configurações do Resumo Diário](../../assets/screen-settings-daily-summary.png)
+![Configurações de Resumo diário](../../assets/screen-settings-daily-summary.png)
 
 ## Requisitos {/* #requirements */}
 
-- O SMTP deve estar configurado. O e-mail é enviado uma vez, para o **Substituir destinatário SMTP** se um estiver salvo, caso contrário para o destinatário SMTP das [Configurações de E-mail](/user-guide/settings/email-settings).
-- Verifique sua configuração SMTP e certifique-se de que está funcionando antes de confiar no Resumo Diário.
-- A entrega agendada requer o serviço cron. O despachante dispara uma vez por dia no horário de envio UTC armazenado.
+- O SMTP deve estar configurado. O e-mail é enviado uma vez, para o **Substituir destinatário SMTP** se um estiver Salvo, caso contrário, para o Destinatário SMTP das [Configurações de e-mail](/user-guide/settings/email-settings). A substituição pode ser uma lista separada por vírgulas. Cada endereço recebe o mesmo resumo completo, e a lista substitui o destinatário Padrão.
+- Verificar sua configuração SMTP e garanta que ela esteja funcionando antes de depender do Resumo diário.
+- A entrega agendada requer o serviço cron. O despachante é disparado uma vez por dia no Hora de envio UTC armazenado.
 
 ## O que está incluído {/* #what-is-included */}
 
-Trabalhos conhecidos são o **backup observado mais recente** para cada servidor e nome de backup — o mesmo conjunto do painel e Configurações → Monitoramento de Backup.
+As tarefas conhecidas são o **backup observado mais recente** para cada Servidor e Nome do backup — o mesmo conjunto do painel e Configurações → Monitoramento de backup.
 
-Baldes de status (Sucesso, Aviso, Erro, Fatal, Desconhecido) são mutuamente exclusivos e somam-se à contagem de trabalhos. **Atrasado** é contado separadamente: um trabalho bem-sucedido atrasado ainda é Sucesso e também atrasado.
+Os buckets de Status (Sucesso, Aviso, Erro, Fatal, Desconhecido) são mutuamente exclusivos e somam a contagem de tarefas. **atrasado** é contado separadamente: uma tarefa bem-sucedida atrasada ainda é Sucesso e também atrasado.
 
 ## Agendamento {/* #schedule */}
 
-Escolha um horário `HH:mm` exato em seu **fuso horário do navegador**. O duplistatus armazena o agendamento como UTC e mostra ambos os valores na página (mesmo padrão que **Versões do Duplicati**). Alterações nesta página são salvas automaticamente. O horário padrão de envio para novas instalações é **01:00 UTC**.
+Escolha uma `HH:mm` Hora exata no seu **fuso horário do navegador**. duplistatus armazena o agendamento como UTC e mostra ambos os valores na Página (mesmo padrão das **Versões do duplicati**). As alterações nesta Página são Salvo automaticamente. O Hora de envio Padrão para novas instalações é **01:00 UTC**.
 
-- Habilitar ou alterar o agendamento começa na **próxima ocorrência futura**, nunca um envio surpresa imediato.
-- O horário agendado sempre envia quando o trabalho cron dispara. **Enviar resumo agora**, uma nova tentativa ou um envio anterior no mesmo dia não o ignora.
+- Habilitar ou alterar o agendamento começa na **Próximo** ocorrência futura, nunca um envio surpresa imediato.
+- O horário do relógio agendado sempre envia quando a tarefa cron é disparada. **Enviar resumo agora**, uma nova tentativa ou um envio anterior no mesmo dia não o ignora.
 
 ## URL do painel público {/* #public-dashboard-url */}
 
-A **URL do painel público** opcional nesta Página alimenta o espaço reservado `{duplistatus_link}` nos e-mails de Resumo Diário. Use uma URL `http://` ou `https://` sem uma barra final. Deixe em branco para omitir o link.
+A **URL do painel público** opcional nesta Página alimenta o `{duplistatus_link}` placeholder nos e-mails de Resumo diário. Use uma URL `http://` ou `https://` sem barra final. Deixe vazio para omitir o link.
 
-Quando `DUPLISTATUS_PUBLIC_URL` está definido no ambiente, substitui a configuração salva (veja [Variáveis de Ambiente](/installation/environment-variables)).
+Quando `DUPLISTATUS_PUBLIC_URL` está definido no ambiente, ele substitui a configuração Salvo (veja [Variáveis de Ambiente](/installation/environment-variables)).
 
 ## Substituir destinatário SMTP {/* #override-smtp-recipient */}
 
-**Substituir destinatário SMTP** opcional envia o Resumo Diário para um endereço diferente do destinatário nas configurações de E-mail. Deixe vazio para continuar usando o padrão. O valor é armazenado na chave de configuração `daily_summary` (`smtpRecipient`) e é usado para envios agendados, **Enviar resumo agora** e novas tentativas. As APIs de envio ainda não aceitam um destinatário na solicitação.
+O **Substituir destinatário SMTP** opcional envia o Resumo diário para um endereço diferente do destinatário nas Configurações de e-mail. Deixe vazio para continuar usando esse Padrão. Você também pode inserir endereços separados por vírgulas. Cada endereço recebe o mesmo resumo completo. A lista substitui o destinatário Padrão, portanto, inclua seu próprio endereço se quiser continuar recebendo-o. O valor é Salvo na chave de configuração `daily_summary` (`smtpRecipient`) e é usado para envios agendados, **Enviar resumo agora** e novas tentativas. As APIs de envio ainda não aceitam um destinatário na solicitação.
 
 ## Comportamento de substituição {/* #replacement-behaviour */}
 
-Quando o Resumo Diário está ativado:
+Quando o Resumo diário está Ativado:
 
-- upload e e-mail atrasado para o destinatário padrão de E-mail não são enviados
-- destinos adicionais de e-mail em Notificações de Backup ainda recebem eventos correspondentes (atrasado conta como Aviso para esse filtro)
-- notificações NTFY por trabalho continuam
-- carimbos de data/hora atrasados não são avançados quando nada foi enviado, então alertas atrasados podem retomar imediatamente quando o modo for desativado
-- visualização do modelo, testes de transporte e **Enviar resumo agora** ainda funcionam
+- o e-mail de upload e atrasado para o destinatário de E-mail Padrão não são enviados
+- destinos de e-mail adicionais em Notificações de backup ainda recebem eventos correspondentes (atrasado conta como um Aviso para esse filtro)
+- as notificações NTFY por tarefa continuam
+- os carimbos de data/hora de atrasado não são avançados quando nada foi enviado, portanto, os alertas de atrasado podem ser retomados imediatamente quando o modo for Desativado
+- a visualização do modelo, os testes de transporte e **Enviar resumo agora** ainda funcionam
 
-**Enviar resumo agora** é uma entrega adicional. Isso não consome a próxima ocorrência agendada.
+**Enviar resumo agora** é um envio extra. Ele não consome a próxima ocorrência agendada.
 
-Entregas agendadas, **Enviar resumo agora** e novas tentativas são registradas no [log de auditoria](audit-logs-viewer.md) como `daily_summary_sent` (Operações do Sistema). Salvar configurações é `daily_summary_updated` (Configuração).
+## Resumos de grupo {/* #group-summaries */}
+
+Além do resumo completo, os **Resumos de grupo** podem enviar um e-mail separado para um grupo de servidores. Cada grupo tem no máximo um relatório. Ele usa a mesma hora de envio em UTC que o resumo completo, e pode ser habilitado enquanto o resumo completo estiver desativado. Ele não pausa o e-mail por tarefa e não substitui o resumo completo do administrador.
+
+Adicionar um relatório escolhendo o grupo, inserindo um ou mais endereços de e-mail e salvando. Os endereços são verificados individualmente, e cada destinatário recebe sua própria cópia. O assunto começa com o Nome do grupo. O corpo usa o mesmo Modelo de e-mail de resumo diário, com contagens e tabelas limitadas às tarefas daquele grupo. Um grupo vazio, ou um grupo sem tarefas de backup ainda, é Ignorado e o motivo é mostrado no relatório. **Visualizar** mostra o Escopo Atual. **Enviar agora** confirma o grupo, os destinatários e a contagem de servidores antes de enviar. **Falha ao tentar novamente** reenvia a mensagem armazenada apenas para os destinatários que não a receberam. Alterar a associação ou os destinatários, ou desabilitar ou excluir o relatório, interrompe uma tentativa pendente em vez de enviar o escopo antigo.
+
+As entregas agendadas, via **Enviar resumo agora** e as tentativas de reenvio são registradas no [log de auditoria](audit-logs-viewer.md) como `daily_summary_sent` (Operações do sistema). Salvar as configurações é `daily_summary_updated` (Configuração).
 
 ## Modelos {/* #templates */}
 
-Edite o modelo de e-mail do Resumo Diário (Markdown) em [Configurações → Modelos](/user-guide/settings/notification-templates). O assunto padrão inclui `{summary_date}` mais contagens de Sucesso, Aviso, Atrasado, Erro e Fatal para que a linha da caixa de entrada resuma o instantâneo. Atrasados podem se sobrepor às contagens de status. Corpos de e-mail para Sucesso, Aviso/Erro, Atrasado e Resumo Diário usam todos Markdown. O modelo padrão inclui `{duplistatus_link}` no final quando uma URL de painel público está configurada nesta página ou via `DUPLISTATUS_PUBLIC_URL`.
+Editar o Modelo de e-mail de resumo diário (Markdown) em [Configurações → Modelos](/user-guide/settings/notification-templates). O assunto padrão inclui `{summary_date}` mais as contagens de Sucesso, Aviso, atrasado, Erro e Fatal, para que a linha da caixa de entrada resuma o snapshot. atrasado pode se sobrepor às contagens de status. Os corpos de e-mail para Sucesso, Aviso/Erro, atrasado e Resumo diário usam Markdown. O modelo padrão inclui `{duplistatus_link}` no final quando uma URL do painel público é configurada nesta página ou via `DUPLISTATUS_PUBLIC_URL`.
 
-**Gerar visualização** nesta página abre o mesmo diálogo de visualização que [Configurações → Modelos](/user-guide/settings/notification-templates): assunto do e-mail mais E-mail HTML e texto simples. O E-mail HTML segue o tema claro ou escuro atual.
+**Gerar visualização** nesta página abre a mesma caixa de diálogo de visualização que [Configurações → Modelos](/user-guide/settings/notification-templates): assunto do e-mail mais HTML do e-mail e Texto sem formatação. O HTML do e-mail segue o tema Claro ou Escuro atual.

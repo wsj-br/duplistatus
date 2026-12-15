@@ -33,6 +33,7 @@ import { ChartTimeRangeSelector } from "@/components/chart-time-range-selector";
 interface OverviewChartsPanelProps {
   serverId?: string;
   backupName?: string;
+  groupName?: string | null;
 }
 
 type OverviewChartsPanelCoreProps = OverviewChartsPanelProps & { t: TFunction };
@@ -267,6 +268,7 @@ function OverviewChartsPanelCore({
   t,
   serverId,
   backupName,
+  groupName = null,
 }: OverviewChartsPanelCoreProps) {
 
   const { chartTimeRange, chartStyle, setChartTimeRange } = useConfig();
@@ -457,8 +459,10 @@ function OverviewChartsPanelCore({
       } else {
         baseText += t(" (all backups)");
       }
+    } else if (groupName) {
+      baseText = t("All Servers in {{groupName}}", { groupName });
     } else {
-      baseText = t("All Servers & Backups");
+      baseText = t("All Servers");
     }
     
     return `${baseText} (${getTimeRangeLabel(chartTimeRange, t)})`;
@@ -534,7 +538,8 @@ const MemoizedOverviewChartsCore = memo(OverviewChartsPanelCore, (prevProps, nex
   // Compare basic props
   if (prevProps.t !== nextProps.t ||
       prevProps.serverId !== nextProps.serverId ||
-      prevProps.backupName !== nextProps.backupName) {
+      prevProps.backupName !== nextProps.backupName ||
+      prevProps.groupName !== nextProps.groupName) {
     return false; // Props changed, re-render
   }
 
@@ -547,6 +552,7 @@ const MemoizedOverviewChartsCore = memo(OverviewChartsPanelCore, (prevProps, nex
 export const OverviewChartsPanel = ({
   serverId,
   backupName,
+  groupName = null,
 }: OverviewChartsPanelProps) => {
   const { t } = useTranslation();
   const { chartTimeRange, setChartTimeRange, chartStyle, setChartStyle } = useConfig();
@@ -575,6 +581,7 @@ export const OverviewChartsPanel = ({
         t={t}
         serverId={serverId}
         backupName={backupName}
+        groupName={groupName}
       />
     </div>
   );

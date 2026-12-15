@@ -2,23 +2,23 @@ import { ZoomMermaid } from '@site/src/components/ZoomMermaid';
 
 # Backup-Überwachung {/* #backup-monitoring */}
 
-Die Funktion zur Backup-Überwachung ermöglicht es Ihnen, überfällige Backups zu verfolgen und Warnungen dafür zu erhalten. Die Benachrichtigungen können über NTFY oder E-Mail erfolgen.
+Die Funktion zur Backup-Überwachung ermöglicht es Ihnen, Sicherungen nachzuverfolgen und Benachrichtigungen zu erhalten, wenn diese überfällig sind. Die Benachrichtigungen können über NTFY oder E-Mail erfolgen.
 
-In der Benutzeroberfläche werden überfällige Backups mit einem Warndreieck angezeigt. Beim Überfahren des Symbols mit der Maus werden die Details des überfälligen Backups angezeigt, einschließlich der Zeitpunkt der letzten Sicherung, der erwarteten Sicherungszeit, der Toleranzperiode und der erwarteten nächsten Sicherungszeit.
+In der Benutzeroberfläche werden überfällige Backups mit einem Warnsymbol angezeigt. Wenn Sie mit der Maus über das Symbol fahren, werden die Details des überfälligen Backups angezeigt, einschließlich der Zeit des letzten Backups, der erwarteten Backup-Zeit, der Toleranzdauer und der erwarteten nächsten Backup-Zeit.
 
-## Überprüfungsprozess für überfällige Backups {/* #overdue-check-process */}
+## Überfälliges Backup Prüfprozess {/* #overdue-check-process */}
 
-**So funktioniert's:**
+**Funktionsweise:**
 
-| **Schritt** | **Wert**                   | **Beschreibung**                                  | **Beispiel**       |
-|:------------:|:---------------------------|:--------------------------------------------------|:-------------------|
-|      1       | **Letzte Sicherung**       | Der Zeitstempel der letzten erfolgreichen Sicherung. | `2024-01-01 08:00` |
-|    2     | **Erwartetes Intervall**      | Die konfigurierte Häufigkeit der Sicherung.                  | `1 day`            |
+| **Schritt** | **Wert**                  | **Beschreibung**                                   | **Beispiel**        |
+|:--------:|:---------------------------|:--------------------------------------------------|:-------------------|
+|    1     | **Letztes Backup**            | Der Zeitstempel der letzten erfolgreichen Sicherung.      | `2024-01-01 08:00` |
+|    2     | **Erwartetes Intervall**      | Die konfigurierte Sicherungshäufigkeit.                  | `1 day`            |
 |    3     | **Berechnete nächste Sicherung** | `Last Backup` + `Expected Interval`               | `2024-01-02 08:00` |
-|    4     | **Toleranz**              | Der konfigurierte Kulanzzeitraum (zusätzlich erlaubte Zeit). | `1 hour`           |
-|      5       | **Erwartete nächste Sicherung** | `Calculated Next Backup` + `Tolerance`            | `2024-01-02 09:00` |
+|    4     | **Toleranz**              | Der konfigurierte Kulanzzeitraum (zusätzliche erlaubte Zeit). | `1 hour`           |
+|    5     | **Erwartetes nächstes Backup**   | `Calculated Next Backup` + `Tolerance`            | `2024-01-02 09:00` |
 
-Ein Backup wird als **überfällig** betrachtet, wenn die aktuelle Zeit später ist als die `Expected Next Backup` Zeit.
+Ein Backup gilt als **überfällig**, wenn die aktuelle Zeit nach der `Expected Next Backup` Zeit liegt.
 
 <ZoomMermaid>
 
@@ -46,25 +46,25 @@ gantt
 
 **Beispiele basierend auf der obigen Zeitleiste:**
 
-- Um `2024-01-01 21:00` (🔹Prüfung 1) ist das Backup **pünktlich**.
-- Um `2024-01-02 08:30` (🔹Prüfung 2) ist das Backup **pünktlich**, da es sich immer noch innerhalb der Toleranzperiode befindet.
-- Um `2024-01-02 10:00` (🔹Prüfung 3) ist das Backup **überfällig**, da dies nach der `Expected Next Backup` Zeit ist.
+- Um `2024-01-01 21:00` (🔹Prüfen 1) ist das Backup **pünktlich**.
+- Um `2024-01-02 08:30` (🔹Prüfen 2) ist das Backup **pünktlich**, da es sich noch innerhalb des Toleranzzeitraums befindet.
+- Um `2024-01-02 10:00` (🔹Prüfen 3) ist das Backup **überfällig**, da dies nach der `Expected Next Backup` Zeit liegt.
 
-## Regelmäßige Prüfungen {/* #periodic-checks */}
+## Periodische Prüfungen {/* #periodic-checks */}
 
-**duplistatus** führt regelmäßig Prüfungen auf überfällige Backups in konfigurierbaren Intervallen durch. Das Standardintervall beträgt 20 Minuten, Sie können es jedoch unter [Einstellungen → Backup-Überwachung](settings/backup-monitoring-settings.md) konfigurieren.
+**duplistatus** führt in konfigurierbaren Abständen periodische Prüfungen auf überfällige Backups durch. Das Standard-Intervall beträgt 20 Minuten, Sie können es jedoch unter [Einstellungen → Backup-Überwachung](settings/backup-monitoring-settings.md) konfigurieren.
 
 ## Automatische Konfiguration {/* #automatic-configuration */}
 
-Wenn Sie Backup-Protokolle von einem Duplicati-Server sammeln, führt **duplistatus** automatisch Folgendes aus:
+Wenn Sie Backup-Protokolle von einem duplicati-Server sammeln, führt **duplistatus** automatisch folgende Schritte aus:
 
-- Extrahiert den Backup-Zeitplan aus der Duplicati-Konfiguration
-- Aktualisiert die Backup-Überwachungsintervalle exakt passend
-- Synchronisiert erlaubte Wochentage und geplante Zeiten
+- Extrahiert den Backup-Zeitplan aus der duplicati-Konfiguration
+- Aktualisiert die Intervalle der Backup-Überwachung, damit diese exakt übereinstimmen
+- Synchronisiert die Zulässige Wochentage und geplanten Zeiten
 - Behält Ihre Benachrichtigungseinstellungen bei
 
-:::tip
-Für optimale Ergebnisse sollten Sie die Backup-Protokolle sammeln, nachdem Sie die Intervalle der Sicherungsaufträge in Ihrem Duplicati-Server geändert haben. Dadurch wird sichergestellt, dass **duplistatus** mit Ihrer aktuellen Konfiguration synchron bleibt.
+:::tip Backup-Überwachung
+Um optimale Ergebnisse zu erzielen, sollten Sie nach dem Ändern der Backup-Intervalle in Ihrem duplicati-Server die Backup-Protokolle sammeln. Dies stellt sicher, dass **duplistatus** mit Ihrer Aktuell-Konfiguration synchronisiert bleibt.
 :::
 
-Lesen Sie den Abschnitt [Einstellungen zur Backup-Überwachung](settings/backup-monitoring-settings.md) für detaillierte Konfigurationsoptionen.
+Lesen Sie den Abschnitt [Backup-Überwachung-Einstellungen](settings/backup-monitoring-settings.md) für detaillierte Konfigurationsoptionen.

@@ -1,11 +1,11 @@
 # Administração {/* #administration */}
 
-## Coletar Backups - `/api/backups/collect` {/* #collect-backups---apibackupscollect */}
+## Coletar backups - `/api/backups/collect` {/* #collect-backups---apibackupscollect */}
 - **Endpoint**: `/api/backups/collect`
-- **Método**: POST
-- **Descrição**: Coleta dados de backup diretamente de um servidor Duplicati por meio de sua API. Este endpoint detecta automaticamente o melhor protocolo de conexão (HTTPS com validação SSL, HTTPS com certificados autoassinados ou HTTP como fallback) e se conecta ao servidor Duplicati para recuperar as informações do backup e processá-las no banco de dados local.
-- **Autenticação**: Requer sessão válida e token CSRF
-- **Corpo da Requisição**:
+- **Method**: POST
+- **Description**: Coleta dados de backup diretamente de um servidor duplicati via sua API. Este endpoint detecta automaticamente o melhor protocolo de conexão (HTTPS com validação SSL, HTTPS com certificados autoassinados ou HTTP como fallback) e conecta-se ao servidor duplicati para recuperar as Informações do backup e processá-las no banco de dados local.
+- **Authentication**: Requer sessão válida e token CSRF
+- **Request Body**:
 
   ```json
   {
@@ -35,27 +35,27 @@
   }
   ```
 
-- **Respostas de Erro**:
-  - `400`: Parâmetros de solicitação inválidos ou Falha na Conexão
-  - `500`: Erro do servidor durante a coleta de backup
-- **Notas**: 
+- **Error Responses**:
+  - `400`: Parâmetros de solicitação inválidos ou Falha na conexão
+  - `500`: Erro no servidor durante a coleta de backup
+- **Notes**: 
   - O endpoint detecta automaticamente o protocolo de conexão ideal (HTTPS → HTTPS com autoassinado → HTTP)
-  - As tentativas de detecção de protocolo são feitas em ordem de preferência de segurança
-  - Os tempos limite de conexão são configuráveis por meio de variáveis de ambiente
-  - Registra os dados coletados no modo de desenvolvimento para depuração
-  - Garante que as configurações de backup estejam completas para todos os servidores e todos os backups
-  - Usa a porta padrão 8200 se não for especificada
+  - As tentativas de detecção de protocolo são feitas na ordem de preferência de segurança
+  - Os timeouts de conexão são configuráveis via variáveis de ambiente
+  - Registra dados coletados em modo de desenvolvimento para depuração
+  - Garante que as Configurações de backup estejam completas para Todos os servidores e backups
+  - Usa a Porta Padrão 8200 se não especificada
   - O protocolo detectado e a URL do servidor são armazenados automaticamente no banco de dados
-  - `serverAlias` é recuperado do banco de dados e pode estar vazio se nenhum alias estiver definido
+  - `serverAlias` é recuperado do banco de dados e pode estar vazio se nenhum Alias estiver definido
   - O frontend deve usar `serverAlias || serverName` para fins de exibição
-  - Suporta os métodos de download de JSON e coleta direta por API
+  - Suporta métodos de Download de JSON e coleta direta via API
 
-## Limpar Backups - `/api/backups/cleanup` {/* #cleanup-backups---apibackupscleanup */}
+## Limpeza de backups - `/api/backups/cleanup` {/* #cleanup-backups---apibackupscleanup */}
 - **Endpoint**: `/api/backups/cleanup`
-- **Método**: POST
-- **Descrição**: Exclui dados de backup antigos com base no período de retenção. Este endpoint ajuda a gerenciar o tamanho do banco de dados removendo registros de backup desatualizados, preservando dados recentes e importantes.
-- **Autenticação**: Requer sessão válida e token CSRF
-- **Corpo da Requisição**:
+- **Method**: POST
+- **Description**: Exclui dados de backup antigos com base no período de retenção. Este endpoint ajuda a gerenciar o tamanho do banco de dados removendo registros de backup desatualizados enquanto preserva dados recentes e importantes.
+- **Authentication**: Requer sessão válida e token CSRF
+- **Request Body**:
 
   ```json
   {
@@ -63,8 +63,8 @@
   }
   ```
 
-- **Períodos de Retenção**: `"6 months"`, `"1 year"`, `"2 years"`, `"Delete all data"`
-- **Resposta**:
+- **Retention Periods**: `"6 months"`, `"1 year"`, `"2 years"`, `"Delete all data"`
+- **Response**:
 
   ```json
   {
@@ -73,7 +73,7 @@
   }
   ```
 
-Para a opção "Excluir todos os dados":
+Para a opção "Delete all data":
 
   ```json
   {
@@ -82,24 +82,24 @@ Para a opção "Excluir todos os dados":
   }
   ```
 
-- **Respostas de Erro**:
+- **Error Responses**:
   - `401`: Não autorizado - Sessão ou token CSRF inválido
-  - `400`: Período de retenção especificado inválido
-  - `500`: Erro do servidor durante a operação de limpeza com informações detalhadas do erro
-- **Notas**: 
+  - `400`: Período de retenção inválido especificado
+  - `500`: Erro no servidor durante a operação de limpeza com informações detalhadas de erro
+- **Notes**: 
   - A operação de limpeza é irreversível
   - Os dados de backup são excluídos permanentemente do banco de dados
-  - Os registros da máquina são preservados mesmo se todos os backups forem excluídos
-  - Quando "Excluir todos os dados" é selecionado, todas as máquinas e backups são removidos e a configuração é limpa
-  - O relatório de erros aprimorado inclui detalhes e rastreamento de pilha no modo de desenvolvimento
-  - Suporta retenção baseada em tempo e exclusão completa de dados
+  - Os registros da máquina são preservados mesmo se Todos os backups forem excluídos
+  - Quando "Delete all data" é selecionado, todas as máquinas e backups são removidos e a configuração é limpa
+  - O relatório de erros aprimorado inclui Detalhes e rastreamento de pilha no modo de desenvolvimento
+  - Suporta tanto a retenção baseada em tempo quanto a exclusão completa de dados
 
-## Excluir Tarefa de Backup - `/api/backups/delete-job` {/* #delete-backup-job---apibackupsdelete-job */}
+## Excluir tarefa de backup - `/api/backups/delete-job` {/* #delete-backup-job---apibackupsdelete-job */}
 - **Endpoint**: `/api/backups/delete-job`
-- **Método**: DELETE
-- **Descrição**: Exclui todos os registros de backup para uma combinação específica de servidor e backup. Este endpoint está disponível apenas no modo de desenvolvimento.
-- **Autenticação**: Requer sessão válida e token CSRF
-- **Corpo da Requisição**:
+- **Method**: DELETE
+- **Description**: Exclui todos os registros de backup para uma combinação específica de servidor-backup. Este endpoint só está disponível no modo de desenvolvimento.
+- **Authentication**: Requer sessão válida e token CSRF
+- **Request Body**:
 
   ```json
   {
@@ -120,25 +120,25 @@ Para a opção "Excluir todos os dados":
   }
   ```
 
-- **Respostas de Erro**:
+- **Error Responses**:
   - `401`: Não autorizado - Sessão ou token CSRF inválido
-  - `403`: A exclusão da tarefa de backup está disponível apenas no modo de desenvolvimento
-  - `400`: O ID do Servidor e o Nome do Backup são obrigatórios
+  - `403`: A exclusão da tarefa de backup só está disponível no modo de desenvolvimento
+  - `400`: ID do servidor e Nome do backup são obrigatórios
   - `404`: Nenhum backup encontrado para excluir
-  - `500`: Erro do servidor durante a exclusão com informações detalhadas do erro
-- **Notas**: 
-  - Esta operação está disponível apenas no modo de desenvolvimento
+  - `500`: Erro no servidor durante a exclusão com informações detalhadas de erro
+- **Notes**: 
+  - Esta operação só está disponível no modo de desenvolvimento
   - Esta operação é irreversível
-  - Todos os registros de backup para a combinação especificada de servidor e backup serão excluídos permanentemente
+  - Todos os registros de backup para a combinação de servidor-backup especificada serão excluídos permanentemente
   - Retorna a contagem de backups excluídos e informações do servidor
-  - Usa o Alias do servidor para exibição, se disponível, caso contrário, usa o Nome do Servidor
+  - Usa o Alias do servidor para exibição se disponível, caso contrário, usa o Nome do servidor
 
-## Sincronizar Agendamentos de Backup - `/api/backups/sync-schedule` {/* #sync-backup-schedules---apibackupssync-schedule */}
+## Sincronizar agendamentos de backup - `/api/backups/sync-schedule` {/* #sync-backup-schedules---apibackupssync-schedule */}
 - **Endpoint**: `/api/backups/sync-schedule`
-- **Método**: POST
-- **Descrição**: Sincroniza informações de agendamento de backup de um servidor Duplicati. Este endpoint se conecta ao servidor, recupera informações de agendamento para todos os backups e atualiza as configurações de backup locais com detalhes do agendamento, incluindo intervalos de repetição, dias da semana permitidos e horários agendados.
-- **Autenticação**: Requer sessão válida e token CSRF
-- **Corpo da Requisição**:
+- **Method**: POST
+- **Description**: Sincroniza as informações de agendamento de backup de um servidor duplicati. Este endpoint conecta-se ao servidor, recupera informações de agendamento para Todos os backups e atualiza as Configurações de backup locais com detalhes do agendamento, incluindo intervalos de repetição, dias da semana permitidos e Hora do agendamento.
+- **Authentication**: Requer sessão válida e token CSRF
+- **Request Body**:
 
   ```json
   {
@@ -149,7 +149,7 @@ Para a opção "Excluir todos os dados":
   }
   ```
 
-Ou apenas com serverId (usa a senha armazenada):
+Ou apenas com serverId (usa a Senha armazenada):
 
   ```json
   {
@@ -181,7 +181,7 @@ Ou com serverId e credenciais atualizadas:
   }
   ```
 
-Com erros:
+Com Erros:
 
   ```json
   {
@@ -198,29 +198,29 @@ Com erros:
   }
   ```
 
-- **Respostas de Erro**:
-  - `400`: Parâmetros de solicitação inválidos, nome do host/senha ausentes quando serverId não é fornecido, ou falha na conexão
+- **Respostas de erro**:
+  - `400`: Parâmetros de solicitação inválidos, falta de Nome de host/Senha quando serverId não é fornecido, ou Falha na conexão
   - `404`: Servidor não encontrado (quando serverId é fornecido) ou nenhuma senha armazenada para o servidor
-  - `500`: Erro no servidor durante a sincronização de agendamento
+  - `500`: Erro de servidor durante a sincronização de agendamento
 - **Notas**: 
-  - O endpoint detecta automaticamente o protocolo de conexão ideal (HTTPS → HTTPS com certificado autoassinado → HTTP)
-  - Pode ser chamado apenas com serverId para usar as credenciais armazenadas do servidor
-  - Pode ser chamado com serverId e novas credenciais para atualizar os detalhes de conexão do servidor
-  - Pode ser chamado com nome do host/porta/senha sem serverId para novos servidores
-  - Atualiza as configurações de backup com informações de agendamento, incluindo:
+  - O endpoint detecta automaticamente o protocolo de conexão ideal (HTTPS → HTTPS com autoassinado → HTTP)
+  - Pode ser chamado apenas com serverId para usar credenciais de servidor armazenadas
+  - Pode ser chamado com serverId e novas credenciais para atualizar os Detalhes de conexão do servidor
+  - Pode ser chamado com Nome de host/Porta/Senha sem serverId para novos Servidores
+  - Atualiza as Configurações de backup com informações de agendamento, incluindo:
     - `expectedInterval`: O intervalo de repetição (por exemplo, "Diário", "Semanal", "Mensal")
-    - `allowedWeekDays`: Array de dias da semana permitidos (0=Domingo, 1=Segunda-feira, etc.)
-    - `time`: A hora agendada para o backup
-  - Processa todos os backups encontrados no servidor
-  - Retorna estatísticas sobre os backups processados e quaisquer erros encontrados
-  - Registra eventos de auditoria para operações de sincronização bem-sucedidas e com falha
-  - Usa a porta padrão 8200 se não for especificada
+    - `allowedWeekDays`: Matriz de dias da semana permitidos (0=Domingo, 1=Segunda-feira, etc.)
+    - `time`: A Hora agendada para o Backup
+  - Processa Todos os backups encontrados no servidor
+  - Retorna Estatísticas sobre backups processados e quaisquer Erros encontrados
+  - Registra eventos de auditoria para operações de sincronização com Sucesso e com Falha
+  - Usa a Porta Padrão 8200 se não especificada
 
-## Testar Conexão do Servidor - `/api/servers/test-connection` {/* #test-server-connection---apiserverstest-connection */}
+## Testar conexão do servidor - `/api/servers/test-connection` {/* #test-server-connection---apiserverstest-connection */}
 - **Endpoint**: `/api/servers/test-connection`
 - **Método**: POST
-- **Descrição**: Testa a conexão com um servidor duplicati para verificar se está acessível.
-- **Corpo da Requisição**:
+- **Descrição**: Testa a conexão com um servidor duplicati para verificar se ele está acessível.
+- **Corpo da solicitação**:
 
   ```json
   {
@@ -237,17 +237,17 @@ Com erros:
   }
   ```
 
-- **Respostas de Erro**:
-  - `400`: Formato de URL inválido ou URL do servidor ausente
-  - `500`: Erro no servidor durante o teste de conexão
+- **Respostas de erro**:
+  - `400`: Formato de URL inválida ou falta de URL do servidor
+  - `500`: Erro de servidor durante o teste de conexão
 - **Notas**: 
   - O endpoint valida o formato da URL e testa a conectividade
-  - Retorna sucesso se o servidor responder com um status 401 (esperado para o endpoint de login sem credenciais)
+  - Retorna Sucesso se o servidor responder com um status 401 (esperado para endpoint de login sem credenciais)
   - Testa a conexão com o endpoint de login do servidor duplicati
-  - Suporta os protocolos HTTP e HTTPS
-  - Usa a configuração de tempo limite para o teste de conexão
+  - Suporta protocolos HTTP e HTTPS
+  - Usa Configurações de tempo limite para teste de conexão
 
-## Obter URL do Servidor - `/api/servers/:serverId/server-url` {/* #get-server-url---apiserversserveridserver-url */}
+## Obter URL do servidor - `/api/servers/:serverId/server-url` {/* #get-server-url---apiserversserveridserver-url */}
 - **Endpoint**: `/api/servers/:serverId/server-url`
 - **Método**: GET
 - **Descrição**: Recupera a URL do servidor para um servidor específico.
@@ -263,22 +263,22 @@ Com erros:
   }
   ```
 
-- **Respostas de Erro**:
+- **Respostas de erro**:
   - `404`: Servidor não encontrado
-  - `500`: Erro no servidor
+  - `500`: Erro de servidor
 - **Notas**:
   - Retorna a URL do servidor para um servidor específico
-  - Usado para gerenciamento de conexão do servidor
-  - Retorna uma string vazia se nenhuma URL do servidor estiver definida
+  - Usado para gerenciamento de conexão de servidor
+  - Retorna uma string vazia se nenhuma URL de servidor estiver definida
 
-## Atualizar URL do Servidor - `/api/servers/:serverId/server-url` {/* #update-server-url---apiserversserveridserver-url */}
+## Atualizar URL do servidor - `/api/servers/:serverId/server-url` {/* #update-server-url---apiserversserveridserver-url */}
 - **Endpoint**: `/api/servers/:serverId/server-url`
 - **Método**: PATCH
 - **Descrição**: Atualiza a URL do servidor para um servidor específico.
 - **Autenticação**: Requer sessão válida e token CSRF
 - **Parâmetros**:
   - `serverId`: o identificador do servidor
-- **Corpo da Requisição**:
+- **Corpo da solicitação**:
 
   ```json
   {
@@ -297,21 +297,21 @@ Com erros:
   }
   ```
 
-- **Respostas de Erro**:
+- **Respostas de erro**:
   - `401`: Não autorizado - Sessão ou token CSRF inválido
-  - `400`: Formato de URL inválido
+  - `400`: URL inválida
   - `404`: Servidor não encontrado
-  - `500`: Erro no servidor durante a atualização
+  - `500`: Erro de servidor durante a atualização
 - **Notas**: 
   - O endpoint valida o formato da URL antes de atualizar
   - URLs de servidor vazias ou nulas são permitidas
-  - Suporta os protocolos HTTP e HTTPS
-  - Retorna as informações atualizadas do servidor
+  - Suporta protocolos HTTP e HTTPS
+  - Retorna informações atualizadas do servidor
 
-## Obter Senha do Servidor - `/api/servers/:serverId/password` {/* #get-server-password---apiserversserveridpassword */}
+## Obter Senha do servidor - `/api/servers/:serverId/password` {/* #get-server-password---apiserversserveridpassword */}
 - **Endpoint**: `/api/servers/:serverId/password`
 - **Método**: GET
-- **Descrição**: Recupera um token CSRF para operações de senha do servidor.
+- **Descrição**: Recupera um token CSRF para operações de Senha do servidor.
 - **Autenticação**: Requer sessão válida
 - **Parâmetros**:
   - `serverId`: o identificador do servidor
@@ -324,21 +324,21 @@ Com erros:
   }
   ```
 
-- **Respostas de Erro**:
-  - `401`: Sessão inválida ou expirada
+- **Respostas de erro**:
+  - `401`: Sessão inválida ou Expirado
   - `500`: Falha ao gerar token CSRF
 - **Notas**:
-  - Retorna token CSRF para uso com operações de atualização de senha
+  - Retorna token CSRF para uso com operações de atualização de Senha
   - A sessão deve ser válida para gerar o token
 
-## Atualizar Senha do Servidor - `/api/servers/:serverId/password` {/* #update-server-password---apiserversserveridpassword */}
+## Atualizar Senha do servidor - `/api/servers/:serverId/password` {/* #update-server-password---apiserversserveridpassword */}
 - **Endpoint**: `/api/servers/:serverId/password`
 - **Método**: PATCH
-- **Descrição**: Atualiza a senha para um servidor específico.
+- **Descrição**: Atualiza a Senha para um servidor específico.
 - **Autenticação**: Requer sessão válida e token CSRF
 - **Parâmetros**:
   - `serverId`: o identificador do servidor
-- **Corpo da Requisição**:
+- **Corpo da solicitação**:
 
   ```json
   {
@@ -355,25 +355,41 @@ Com erros:
   }
   ```
 
-- **Respostas de Erro**:
-  - `400`: A senha deve ser uma string
+- **Respostas de erro**:
+  - `400`: A Senha deve ser uma string
   - `401`: Não autorizado - Sessão ou token CSRF inválido
   - `500`: Falha ao atualizar a senha
 - **Notas**:
-  - A senha pode ser uma string vazia para limpar a senha
-  - A senha é armazenada com segurança usando o sistema de gerenciamento de segredos
+  - A Senha pode ser uma string vazia para Limpar a Senha
+  - A Senha é armazenada de forma segura usando o Sistema de gerenciamento de segredos
 
-## Gerenciamento de Usuários {/* #user-management */}
+## Gerenciamento de usuários {/* #user-management */}
 
-### Listar Usuários - `/api/users` {/* #list-users---apiusers */}
+### Grupos de servidores - `/api/server-groups` {/* #server-groups---apiserver-groups */}
+- **Endpoint**: `/api/server-groups`
+- **Método**: GET, POST
+- **Descrição**: GET retorna os grupos visíveis para o usuário conectado, incluindo contagens de membros. POST cria um grupo. O Nome tem de 1 a 80 caracteres e é único, ignorando maiúsculas e minúsculas. Um Servidor pertence a um grupo ou a Nenhum.
+- **Autenticação**: GET requer uma sessão válida e um token CSRF. POST requer uma sessão de Admin e um token CSRF
+- **Rotas relacionadas**:
+  - `GET`, `PATCH` e `DELETE` `/api/server-groups/:id` leem o impacto da exclusão, renomeiam ou excluem. A exclusão remove os servidores do grupo, limpa o acesso do grupo de usuários sem restaurar o acesso a todos os servidores e desativa o Resumo diário desse grupo. Servidores, Backup e histórico de entrega permanecem
+  - `GET /api/server-groups/roster` retorna todos os grupos com seus Destinatários de e-mail de backup e todos os servidores, incluindo servidores sem grupo. Requer uma sessão de Admin
+  - `PUT /api/server-groups/:id/recipients` com `{ "recipients" }` substitui os Endereços de e-mail de backup desse grupo. O valor pode estar vazio. Os endereços são separados por vírgula, ponto e vírgula ou nova linha. Esses destinatários são adicionados a e-mails de backup e atrasados elegíveis e são separados do Resumo diário
+  - `POST /api/server-groups/moves/preview` com `{ "serverIds", "groupId" }` visualiza uma movimentação em massa. `groupId` pode ser nulo para Sem grupo. Servidores que já estão no Destino são omitidos. A resposta inclui um `revision` da associação Atual
+  - `POST /api/server-groups/moves` com `{ "serverIds", "groupId", "revision" }` confirma essa visualização em uma transação. Um `revision` obsoleto retorna `409` e não grava nada
+  - `POST /api/server-groups/impact` com `{ "serverId", "groupId" }` visualiza quem ganha ou perde acesso
+  - `PATCH /api/servers/:serverId/group` com `{ "groupId" }` (ou `null` para sem grupo) move um servidor. Isso é separado da atualização de metadados do servidor, que ainda limpa os campos de URL, Alias e Nota omitidos
+  - Excluir um grupo também desabilita as Chaves de API de Leitura e upload vinculadas a ele. O id do grupo armazenado é mantido, portanto, elas não podem ser reabilitadas como chaves irrestritas
+  - A mesclagem de servidores falha quando o Destino e as origens pertencem a mais de um grupo nomeado
+
+### Listar usuários - `/api/users` {/* #list-users---apiusers */}
 - **Endpoint**: `/api/users`
 - **Método**: GET
-- **Descrição**: Lista todos os usuários com paginação e filtragem de pesquisa opcional. Retorna informações do usuário, incluindo histórico de login e status da conta.
-- **Autenticação**: Requer privilégios de administrador, sessão válida e token CSRF
-- **Parâmetros de Consulta**:
-  - `page` (opcional): Número da página (padrão: 1)
-  - `limit` (opcional): Itens por página (padrão: 50)
-  - `search` (opcional): Termo de pesquisa para filtrar por nome de usuário
+- **Descrição**: Lista todos os usuários com paginação e filtragem de pesquisa (opcional). Retorna informações do usuário, incluindo histórico de login e Status da conta.
+- **Autenticação**: Requer privilégios de Admin, sessão válida e token CSRF
+- **Parâmetros de consulta**:
+  - `page` (opcional): Número da Página (Padrão: 1)
+  - `limit` (opcional): Itens por Página (Padrão: 50)
+  - `search` (opcional): Termo de pesquisa para Filtrar por nome de usuário
 - **Resposta**:
 
   ```json
@@ -384,6 +400,8 @@ Com erros:
         "username": "admin",
         "isAdmin": true,
         "accessAllServers": true,
+        "accessMode": "all",
+        "accessGroupId": null,
         "serverIds": [],
         "mustChangePassword": false,
         "createdAt": "2024-01-01T00:00:00Z",
@@ -403,21 +421,21 @@ Com erros:
   }
   ```
 
-- **Respostas de Erro**:
+- **Respostas de erro**:
   - `401`: Não autorizado - Sessão ou token CSRF inválido
-  - `403`: Proibido - Privilégios de administrador necessários
+  - `403`: Proibido - Privilégios de Admin necessários
   - `500`: Erro interno do servidor
-- **Observações**:
-  - Acessível apenas para usuários administradores
+- **Notas**:
+  - Acessível apenas para usuários Admin
   - Suporta paginação e filtragem de pesquisa
-  - Retorna o status da conta do usuário, incluindo o status de bloqueio
+  - Retorna o Status da conta de usuário, incluindo o status de bloqueio
 
-### Criar Usuário - `/api/users` {/* #create-user---apiusers */}
+### Criar usuário - `/api/users` {/* #create-user---apiusers */}
 - **Endpoint**: `/api/users`
 - **Método**: POST
-- **Descrição**: Cria uma nova conta de usuário. Pode gerar uma senha temporária ou usar uma senha fornecida.
-- **Autenticação**: Requer privilégios de administrador, sessão válida e token CSRF
-- **Corpo da Requisição**:
+- **Descrição**: Cria uma nova conta de usuário. Pode gerar uma Senha temporária ou usar uma senha fornecida.
+- **Autenticação**: Requer privilégios de Admin, sessão válida e token CSRF
+- **Corpo da requisição**:
 
   ```json
   {
@@ -430,12 +448,14 @@ Com erros:
   }
   ```
 
-- `username`: Obrigatório, deve ter de 3 a 50 caracteres e ser único
-  - `password`: Opcional; se não for fornecido, uma senha temporária segura será gerada
-  - `isAdmin`: Opcional, padrão falso. Usuários administradores sempre recebem todos os servidores
-  - `requirePasswordChange`: Opcional, padrão verdadeiro
-  - `accessAllServers`: Opcional, padrão verdadeiro. Quando falso, `serverIds` é o único conjunto de servidores que o usuário pode ver
-  - `serverIds`: Array opcional de IDs de servidores existentes. IDs desconhecidos são rejeitados. Ignorado quando o usuário é um administrador ou `accessAllServers` não é falso
+- `username`: Obrigatório, deve ter de 3 a 50 caracteres, único
+  - `password`: (opcional), se não fornecida, uma Senha temporária segura é gerada
+  - `isAdmin`: (opcional), Padrão false. Usuários Admin sempre recebem todos os servidores
+  - `requirePasswordChange`: (opcional), Padrão true
+  - `accessAllServers`: (opcional), Padrão true. Quando false, `serverIds` é o único conjunto de servidores que o usuário pode ver. Omitir `accessMode` para manter esse comportamento legado
+  - `accessMode`: (opcional) `all`, `servers` ou `group`. Os modos são mutuamente exclusivos. Administradores são sempre armazenados como `all`
+  - `accessGroupId`: Obrigatório quando `accessMode` é `group`. Grupos desconhecidos são rejeitados. O acesso ao grupo não armazena `serverIds` e segue a associação Atual em cada solicitação
+  - `serverIds`: Array (opcional) de ids de servidores existentes. Ids desconhecidos são rejeitados. Ignorado quando o usuário é um Admin ou o acesso é `all`. Rejeitado junto com um grupo
 - **Resposta**:
 
   ```json
@@ -452,28 +472,28 @@ Com erros:
   }
   ```
 
-- `temporaryPassword` só é incluído se uma senha foi gerada automaticamente
-- **Respostas de Erro**:
+- `temporaryPassword` é incluído apenas se uma senha foi gerada automaticamente
+- **Erros**: 
   - `400`: Formato de nome de usuário inválido, violação da política de senha ou erros de validação
   - `401`: Não autorizado - Sessão ou token CSRF inválido
-  - `403`: Proibido - Privilégios de administrador necessários
+  - `403`: Proibido - Privilégios de Admin necessários
   - `409`: Nome de usuário já existe
   - `500`: Erro interno do servidor
-- **Observações**:
-  - Acessível apenas para usuários administradores
-  - O nome de usuário não diferencia maiúsculas de minúsculas e é armazenado em minúsculas
+- **Notas**:
+  - Acessível apenas para usuários Admin
+  - O nome de usuário não diferencia maiúsculas de minúsculas e é armazenado em letras minúsculas
   - Se a senha não for fornecida, uma senha segura de 12 caracteres é gerada
-  - As senhas temporárias geradas são retornadas apenas uma vez na resposta
-  - A criação do usuário é registrada no log de auditoria
+  - Senhas temporárias geradas são retornadas apenas uma vez na resposta
+  - A criação de usuário é registrada no Log de auditoria
 
 ### Atualizar Usuário - `/api/users/:id` {/* #update-user---apiusersid */}
 - **Endpoint**: `/api/users/:id`
 - **Método**: PATCH
-- **Descrição**: Atualiza as informações do usuário, incluindo nome de usuário, status de administrador, exigência de alteração de senha e redefinição de senha.
-- **Autenticação**: Requer privilégios de administrador, sessão válida e token CSRF
+- **Descrição**: Atualiza as informações do usuário, incluindo nome de usuário, status de Admin, requisito de alteração de senha e redefinição de senha.
+- **Autenticação**: Requer privilégios de Admin, sessão válida e token CSRF
 - **Parâmetros**:
   - `id`: ID do usuário a ser atualizado
-- **Corpo da Requisição**:
+- **Corpo da solicitação**:
 
   ```json
   {
@@ -488,10 +508,10 @@ Com erros:
   ```
 
 - Todos os campos são opcionais
-  - `accessAllServers` e `serverIds`: Mesmas regras da criação. Promover um usuário a administrador armazena o acesso a todos os servidores. Rebaixar um administrador reinicia o acesso a todos os servidores, a menos que uma lista personalizada seja enviada na mesma requisição
+  - `accessAllServers`, `accessMode`, `accessGroupId` e `serverIds`: Mesmas regras da criação. Promover um usuário a Admin armazena o acesso a Todos os servidores. Rebaixar um Admin reinicia em Todos os servidores, a menos que uma lista Personalizado ou grupo seja enviado na mesma solicitação. Excluir um grupo limpa `accessGroupId` e deixa esse usuário sem nenhum servidor
   - `resetPassword`: Se verdadeiro, define uma nova senha. `password`, quando fornecido, é usado após as verificações de política. Quando `password` é omitido, uma senha temporária é gerada
-  - `requirePasswordChange`: Com `resetPassword`, o padrão é verdadeiro. Envie `false` para limpar a sinalização de alteração obrigatória de senha
-- **Resposta** (com redefinição de senha):
+  - `requirePasswordChange`: Com `resetPassword`, o padrão é verdadeiro. Envie `false` para limpar a flag de obrigatoriedade de alteração de senha
+- **Resposta** (com Redefinição de senha):
 
   ```json
   {
@@ -507,7 +527,7 @@ Com erros:
   }
   ```
 
-- **Resposta** (sem redefinição de senha):
+- **Resposta** (sem Redefinição de senha):
 
   ```json
   {
@@ -522,25 +542,25 @@ Com erros:
   }
   ```
 
-- **Respostas de Erro**:
+- **Erros**:
   - `400`: Entrada inválida ou erros de validação
   - `401`: Não autorizado - Sessão ou token CSRF inválido
-  - `403`: Proibido - Privilégios de Administrador necessários
+  - `403`: Proibido - Privilégios de Admin necessários
   - `404`: Usuário não encontrado
-  - `409`: Nome de usuário já existe (se estiver alterando o Nome de usuário)
+  - `409`: Nome de usuário já existe (se estiver alterando o nome de usuário)
   - `500`: Erro interno do servidor
-- **Observações**:
-  - Acessível apenas para usuários administradores
-  - As alterações de Nome de usuário são validadas quanto à unicidade
-  - Uma redefinição de senha omitida gera uma Senha Temporária segura de 12 caracteres, retornada apenas uma vez
-  - Uma senha de redefinição fornecida deve atender à política de senhas e não é retornada
-  - Todas as alterações são registradas no Log de Auditoria
+- **Notas**:
+  - Acessível apenas para usuários Admin
+  - Alterações de nome de usuário são validadas quanto à exclusividade
+  - Uma Redefinição de senha omitida gera uma senha temporária segura de 12 caracteres, retornada uma vez
+  - Uma Redefinição de senha fornecida deve atender à política de senha e não é retornada
+  - Todas as alterações são registradas no Log de auditoria
 
-### Excluir Usuário - `/api/users/:id` {/* #delete-user---apiusersid */}
+### Excluir usuário - `/api/users/:id` {/* #delete-user---apiusersid */}
 - **Endpoint**: `/api/users/:id`
 - **Método**: DELETE
-- **Descrição**: Exclui uma conta de usuário. Impede a exclusão da sua própria conta ou do último usuário administrador.
-- **Autenticação**: Requer privilégios de administrador, sessão válida e token CSRF
+- **Descrição**: Exclui uma conta de usuário. Impede a exclusão de si mesmo ou da última conta de administrador.
+- **Autenticação**: Requer privilégios de Admin, sessão válida e token CSRF
 - **Parâmetros**:
   - `id`: ID do usuário a ser excluído
 - **Resposta**:
@@ -552,29 +572,29 @@ Com erros:
   }
   ```
 
-- **Respostas de Erro**:
-  - `400`: Não é possível excluir sua própria conta ou o último usuário administrador
+- **Erros**:
+  - `400`: Não é possível excluir a última conta de administrador
   - `401`: Não autorizado - Sessão ou token CSRF inválido
-  - `403`: Proibido - Privilégios de administrador necessários
+  - `403`: Proibido - Privilégios de Admin necessários
   - `404`: Usuário não encontrado
   - `500`: Erro interno do servidor
-- **Observações**:
-  - Acessível apenas para usuários administradores
+- **Notas**:
+  - Acessível apenas para usuários Admin
   - Não é possível excluir sua própria conta
-  - Não é possível excluir o último usuário administrador (pelo menos um administrador deve permanecer)
-  - A exclusão do usuário é registrada no log de auditoria
-  - As sessões associadas são excluídas automaticamente (cascata)
+  - Não é possível excluir a última conta de administrador (pelo menos um Admin deve permanecer)
+  - A exclusão de usuário é registrada no Log de auditoria
+  - Sessões associadas são excluídas automaticamente (em cascata)
 
-## Gerenciamento do Log de Auditoria {/* #audit-log-management */}
+## Gerenciamento de Log de auditoria {/* #audit-log-management */}
 
-### Listar Logs de Auditoria - `/api/audit-log` {/* #list-audit-logs---apiaudit-log */}
+### Listar Logs de auditoria - `/api/audit-log` {/* #list-audit-logs---apiaudit-log */}
 - **Endpoint**: `/api/audit-log`
 - **Método**: GET
-- **Descrição**: Recupera entradas do log de auditoria com recursos de filtragem, paginação e pesquisa. Suporta paginação baseada em página e baseada em deslocamento.
-- **Autenticação**: Requer sessão válida e token CSRF (usuário conectado obrigatório)
-- **Parâmetros de Consulta**:
+- **Descrição**: Recupera entradas do Log de auditoria com recursos de filtragem, paginação e pesquisa. Suporta paginação baseada em Página e baseada em deslocamento (offset).
+- **Autenticação**: Requer sessão válida e token CSRF (usuário logado obrigatório)
+- **Parâmetros de consulta**:
   - `page` (opcional): Número da página para paginação baseada em página
-  - `offset` (opcional): Deslocamento para paginação baseada em deslocamento (tem precedência sobre a página)
+  - `offset` (opcional): Offset para paginação baseada em offset (tem precedência sobre a página)
   - `limit` (opcional): Itens por página (padrão: 50)
   - `startDate` (opcional): Filtrar logs a partir desta data (formato ISO)
   - `endDate` (opcional): Filtrar logs até esta data (formato ISO)
@@ -615,19 +635,19 @@ Com erros:
   }
   ```
 
-- **Respostas de Erro**:
+- **Respostas de erro**:
   - `401`: Não autorizado - Sessão ou token CSRF inválido
   - `500`: Erro interno do servidor
-- **Observações**:
-  - Suporta paginação baseada em página (`page`) e baseada em deslocamento (`offset`)
+- **Notas**:
+  - Suporta paginação baseada em página (`page`) e baseada em offset (`offset`)
   - O campo `details` contém JSON analisado com contexto adicional
   - Todas as consultas de log de auditoria são registradas
 
 ### Obter Valores de Filtro do Log de Auditoria - `/api/audit-log/filters` {/* #get-audit-log-filter-values---apiaudit-logfilters */}
 - **Endpoint**: `/api/audit-log/filters`
 - **Método**: GET
-- **Descrição**: Recupera valores de filtro exclusivos disponíveis para filtrar logs de auditoria. Retorna todas as ações, categorias e status distintos que existem no banco de dados de log de auditoria. Útil para preencher menus suspensos de filtro na interface do usuário.
-- **Autenticação**: Requer sessão válida e token CSRF (usuário conectado obrigatório)
+- **Descrição**: Recupera valores de filtro exclusivos disponíveis para filtrar logs de auditoria. Retorna todas as ações, categorias e status distintos que existem no banco de dados de log de auditoria. Útil para preencher menus suspensos de filtro na interface.
+- **Autenticação**: Requer sessão válida e token CSRF (usuário logado obrigatório)
 - **Resposta**:
 
   ```json
@@ -654,21 +674,21 @@ Com erros:
   }
   ```
 
-- **Respostas de Erro**:
+- **Respostas de erro**:
   - `401`: Não autorizado - Sessão ou token CSRF inválido
   - `500`: Erro interno do servidor
-- **Observações**:
+- **Notas**:
   - Retorna arrays de valores exclusivos do banco de dados de log de auditoria
-  - Os valores são ordenados alfabeticamente
+  - Os valores são classificados alfabeticamente
   - Arrays vazios são retornados se não houver dados ou em caso de erro
   - Usado pelo Visualizador de Log de Auditoria para preencher menus suspensos de filtro dinamicamente
 
-### Baixar Logs de Auditoria - `/api/audit-log/download` {/* #download-audit-logs---apiaudit-logdownload */}
+### Download de Logs de Auditoria - `/api/audit-log/download` {/* #download-audit-logs---apiaudit-logdownload */}
 - **Endpoint**: `/api/audit-log/download`
 - **Método**: GET
-- **Descrição**: Baixa logs de auditoria no formato CSV ou JSON com filtragem opcional. Útil para análise externa e geração de relatórios.
-- **Autenticação**: Requer sessão válida e token CSRF (usuário conectado obrigatório)
-- **Parâmetros de Consulta**:
+- **Descrição**: Faz o download de logs de auditoria no formato CSV ou JSON com filtragem opcional. Útil para análise externa e relatórios.
+- **Autenticação**: Requer sessão válida e token CSRF (usuário logado obrigatório)
+- **Parâmetros de consulta**:
   - `format` (opcional): Formato de exportação - `csv` ou `json` (padrão: `csv`)
   - `startDate` (opcional): Filtrar logs a partir desta data (formato ISO)
   - `endDate` (opcional): Filtrar logs até esta data (formato ISO)
@@ -680,27 +700,27 @@ Com erros:
 - **Resposta** (CSV):
   - Content-Type: `text/csv`
   - Content-Disposition: `attachment; filename="audit-log-YYYY-MM-DD.csv"`
-  - Arquivo CSV com cabeçalhos: ID, Timestamp, ID do Usuário, Nome de usuário, Ação, Categoria, Tipo de Destino, ID do Destino, Status, Endereço IP, Agente do Usuário, Detalhes, Mensagem de Erro
+  - Arquivo CSV com cabeçalhos: ID, Data/Hora, ID de usuário, Nome de usuário, Ação, Categoria, Tipo de destino, ID de destino, Status, Endereço IP, User Agent, Descrição, Mensagem de erro
 - **Resposta** (JSON):
   - Content-Type: `application/json`
   - Content-Disposition: `attachment; filename="audit-log-YYYY-MM-DD.json"`
-  - Array JSON de entradas do log de auditoria
-- **Respostas de Erro**:
+  - Array JSON de entradas de log de auditoria
+- **Respostas de erro**:
   - `400`: Nenhum log para exportar
   - `401`: Não autorizado - Sessão ou token CSRF inválido
   - `500`: Erro interno do servidor
-- **Observações**:
+- **Notas**:
   - O limite de exportação é de 10.000 registros
   - O formato CSV escapa caracteres especiais corretamente
-  - O campo Detalhes no CSV é formatado como string JSON
+  - O campo de descrição no CSV é uma string JSON
   - O nome do arquivo inclui a data atual
 
-### Limpar Logs de Auditoria - `/api/audit-log/cleanup` {/* #cleanup-audit-logs---apiaudit-logcleanup */}
+### Limpeza de Logs de Auditoria - `/api/audit-log/cleanup` {/* #cleanup-audit-logs---apiaudit-logcleanup */}
 - **Endpoint**: `/api/audit-log/cleanup`
 - **Método**: POST
-- **Descrição**: Aciona manualmente a limpeza de logs de auditoria antigos com base no período de retenção. Suporta modo de simulação para visualização do que seria excluído.
-- **Autenticação**: Requer privilégios de administrador, sessão válida e token CSRF
-- **Corpo da Requisição**:
+- **Descrição**: Aciona manualmente a limpeza de logs de auditoria antigos com base no período de retenção. Suporta modo de simulação (dry-run) para visualizar o que seria excluído.
+- **Autenticação**: Requer privilégios de Admin, sessão válida e token CSRF
+- **Corpo da requisição**:
 
   ```json
   {
@@ -709,8 +729,8 @@ Com erros:
   }
   ```
 
-- `retentionDays` (opcional): Substituir dias de retenção (30-365), caso contrário, usa o valor configurado
-  - `dryRun` (opcional): Se verdadeiro, retorna apenas o que seria excluído sem excluir de fato
+- `retentionDays` (opcional): Substitui os dias de retenção (30-365), caso contrário, usa o valor configurado
+  - `dryRun` (opcional): Se ativado, retorna apenas o que seria excluído sem realmente excluir
 - **Resposta** (simulação):
 
   ```json
@@ -734,22 +754,22 @@ Com erros:
   }
   ```
 
-- **Respostas de Erro**:
-  - `400`: Dias de retenção inválidos (deve ser 30-365)
+- **Respostas de erro**:
+  - `400`: Dias de retenção inválidos (deve ser entre 30 e 365)
   - `401`: Não autorizado - Sessão ou token CSRF inválido
-  - `403`: Proibido - Privilégios de Administrador necessários
+  - `403`: Proibido - Privilégios de Admin necessários
   - `500`: Erro interno do servidor
-- **Observações**:
-  - Acessível apenas para usuários administradores
-  - A retenção padrão é de 90 dias se não configurado
-  - A operação de limpeza é registrada no Log de Auditoria
-  - O modo de simulação é útil para visualizar o impacto da limpeza
+- **Notas**:
+  - Acessível apenas para usuários Admin
+  - A retenção Padrão é de 90 dias se não configurado
+  - A operação de limpeza é registrada no Log de auditoria
+  - O modo de simulação (dry-run) é útil para visualizar o impacto da limpeza
 
-### Obter Retenção de Log de Auditoria - `/api/audit-log/retention` {/* #get-audit-log-retention---apiaudit-logretention */}
+### Obter Retenção de log de auditoria - `/api/audit-log/retention` {/* #get-audit-log-retention---apiaudit-logretention */}
 - **Endpoint**: `/api/audit-log/retention`
 - **Método**: GET
-- **Descrição**: Recupera a configuração atual de retenção do Log de Auditoria em dias.
-- **Autenticação**: Requer sessão válida e token CSRF (nenhum usuário conectado necessário)
+- **Descrição**: Recupera a configuração Atual de Retenção de log de auditoria em dias.
+- **Autenticação**: Requer sessão válida e token CSRF (não é necessário um usuário logado)
 - **Resposta**:
 
   ```json
@@ -758,18 +778,18 @@ Com erros:
   }
   ```
 
-- **Respostas de Erro**:
+- **Respostas de erro**:
   - `500`: Erro interno do servidor
-- **Observações**:
-  - A retenção padrão é de 90 dias se não configurado
-  - Pode ser acessado sem autenticação (somente leitura)
+- **Notas**:
+  - A retenção Padrão é de 90 dias se não configurado
+  - Pode ser acessado sem autenticação (somente Leitura)
 
-### Atualizar Retenção de Log de Auditoria - `/api/audit-log/retention` {/* #update-audit-log-retention---apiaudit-logretention */}
+### Atualizar Retenção de log de auditoria - `/api/audit-log/retention` {/* #update-audit-log-retention---apiaudit-logretention */}
 - **Endpoint**: `/api/audit-log/retention`
 - **Método**: PATCH
-- **Descrição**: Atualiza o período de retenção do Log de Auditoria em dias. Esta configuração determina por quanto tempo os logs de auditoria são mantidos antes da limpeza automática.
-- **Autenticação**: Requer privilégios de administrador, sessão válida e token CSRF
-- **Corpo da Requisição**:
+- **Descrição**: Atualiza o período de Retenção de log de auditoria em dias. Esta configuração determina por quanto tempo os logs de auditoria são mantidos antes da limpeza automática.
+- **Autenticação**: Requer privilégios de Admin, sessão válida e token CSRF
+- **Corpo da requisição**:
 
   ```json
   {
@@ -787,14 +807,14 @@ Com erros:
   }
   ```
 
-- **Respostas de Erro**:
-  - `400`: Dias de retenção inválidos (deve ser 30-365)
+- **Respostas de erro**:
+  - `400`: Dias de retenção inválidos (deve ser entre 30 e 365)
   - `401`: Não autorizado - Sessão ou token CSRF inválido
-  - `403`: Proibido - Privilégios de Administrador necessários
+  - `403`: Proibido - Privilégios de Admin necessários
   - `500`: Erro interno do servidor
-- **Observações**:
-  - Acessível apenas para usuários administradores
-  - A alteração de configuração é registrada no Log de Auditoria
+- **Notas**:
+  - Acessível apenas para usuários Admin
+  - A alteração de configuração é registrada no Log de auditoria
   - O período de retenção afeta as operações de limpeza automática e manual
 
 ## Chaves de API {/* #api-keys */}
@@ -802,81 +822,83 @@ Com erros:
 ### Listar Chaves de API - `/api/api-keys` {/* #list-api-keys---apiapi-keys */}
 - **Endpoint**: `/api/api-keys`
 - **Método**: GET
-- **Descrição**: Lista todas as Chaves de API. Os segredos nunca são retornados; cada chave inclui uma impressão digital (`Qk7v…3xTa`).
-- **Autenticação**: Requer privilégios de administrador, sessão válida e token CSRF
-- **Respostas de Erro**:
+- **Descrição**: Lista Todos as Chaves de API. Segredos nunca são retornados; cada chave inclui uma Impressão digital (`Qk7v…3xTa`).
+- **Autenticação**: Requer privilégios de Admin, sessão válida e token CSRF
+- **Respostas de erro**:
   - `401`: Não autorizado - Sessão ou token CSRF inválido
-  - `403`: Proibido - Privilégios de Administrador necessários
+  - `403`: Proibido - Privilégios de Admin necessários
   - `500`: Erro interno do servidor
 
 ### Criar chave de API - `/api/api-keys` {/* #create-api-key---apiapi-keys */}
 - **Endpoint**: `/api/api-keys`
 - **Método**: POST
-- **Descrição**: Cria uma chave de API com escopo. O segredo em texto simples é retornado apenas nesta resposta.
-- **Autenticação**: Requer privilégios de administrador, sessão válida e token CSRF
-- **Corpo da Requisição**:
+- **Descrição**: Cria uma chave de API com Escopo. O segredo em texto simples é retornado apenas nesta resposta.
+- **Autenticação**: Requer privilégios de Admin, sessão válida e token CSRF
+- **Corpo da requisição**:
 
   ```json
   {
     "name": "Duplicati uploads",
     "scope": "upload",
     "description": "Optional",
-    "expiresAt": null
+    "expiresAt": null,
+    "groupId": null
   }
   ```
 
-- **Respostas de Erro**:
-  - `400`: Nome ausente ou escopo inválido (`upload` ou `read`)
+- `groupId`: Opcional. Omitir ou enviar `null` para Todos os Servidor. Um id de grupo limita esta nova chave de Leitura ou Upload a esse grupo. O limite é fixo na criação.
+- **Respostas de erro**:
+  - `400`: Nome ausente, Escopo inválido (`upload` ou `read`), ou `groupId` Desconhecido
   - `401`: Não autorizado - Sessão ou token CSRF inválido
-  - `403`: Proibido - Privilégios de Administrador necessários
+  - `403`: Proibido - Privilégios de Admin necessários
   - `500`: Erro interno do servidor
 
 ### Atualizar chave de API - `/api/api-keys/:id` {/* #update-api-key---apiapi-keysid */}
 - **Endpoint**: `/api/api-keys/:id`
 - **Método**: PATCH
 - **Descrição**: Habilita ou desabilita uma chave.
-- **Autenticação**: Requer privilégios de administrador, sessão válida e token CSRF
+- **Autenticação**: Requer privilégios de Admin, sessão válida e token CSRF
 
 ### Excluir chave de API - `/api/api-keys/:id` {/* #delete-api-key---apiapi-keysid */}
 - **Endpoint**: `/api/api-keys/:id`
 - **Método**: DELETE
-- **Descrição**: Exclui uma chave. Os clientes existentes que usam esse segredo perdem o acesso imediatamente.
-- **Autenticação**: Requer privilégios de administrador, sessão válida e token CSRF
+- **Descrição**: Exclui uma chave. Clientes existentes usando esse segredo perdem o acesso imediatamente.
+- **Autenticação**: Requer privilégios de Admin, sessão válida e token CSRF
 
-## Gerenciamento de Banco de Dados {/* #database-management */}
+## Gerenciamento de banco de dados {/* #database-management */}
 
-### Backup do Banco de Dados - `/api/database/backup` {/* #backup-database---apidatabasebackup */}
+### Backup de banco de dados - `/api/database/backup` {/* #backup-database---apidatabasebackup */}
 - **Endpoint**: `/api/database/backup`
 - **Método**: GET
-- **Descrição**: Cria um Backup do banco de dados em formato binário (.db) ou SQL (.sql). O arquivo de backup é baixado automaticamente com um nome de arquivo com carimbo de data/hora.
-- **Autenticação**: Requer privilégios de administrador, sessão válida e token CSRF
-- **Parâmetros de Consulta**:
-  - `format` (opcional): Formato de Backup - `db` (binário) ou `sql` (dump SQL). Padrão: `db`
+- **Descrição**: Cria um Backup do banco de dados no formato binário (.db) ou SQL (.sql). O arquivo de Backup é baixado automaticamente com um nome de arquivo contendo carimbo de data/hora.
+- **Autenticação**: Requer privilégios de Admin, sessão válida e token CSRF
+- **Parâmetros de consulta**:
+  - `format` (opcional): Formato de backup - `db` (binário) ou `sql` (dump SQL). Padrão: `db`
 - **Resposta**:
   - Content-Type: `application/octet-stream` (para .db) ou `text/plain` (para .sql)
   - Content-Disposition: `attachment; filename="duplistatus-backup-YYYY-MM-DDTHH-MM-SS.db"` ou `.sql`
   - Conteúdo de arquivo binário (para .db) ou conteúdo de texto SQL (para .sql)
-- **Respostas de Erro**:
+- **Respostas de erro**:
   - `400`: Formato inválido (deve ser "db" ou "sql")
   - `401`: Não autorizado - Sessão ou token CSRF inválido
-  - `403`: Proibido - Privilégios de Administrador necessários
-  - `500`: Falha ao criar o Backup do Banco de Dados
+  - `403`: Proibido - Privilégios de Admin necessários
+  - `500`: Falha ao criar backup de banco de dados
 - **Notas**:
-  - Acessível apenas para usuários administradores
-  - O formato binário utiliza o método de Backup do SQLite para integridade
+  - Acessível apenas para usuários Admin
+  - O formato binário usa o método de backup do SQLite para integridade
   - O formato SQL cria um dump de texto de todo o conteúdo do banco de dados
-  - O Timestamp no nome do arquivo usa o fuso horário local do servidor
-  - A operação de Backup é registrada no Log de Auditoria
-  - Arquivos temporários são limpos automaticamente após o download
+  - A Data/Hora no nome do arquivo usa o fuso horário local do Servidor
+  - A operação de Backup é registrada no Log de auditoria
+  - Arquivos temporários são limpos automaticamente após o Download
 
-### Restaurar Banco de Dados - `/api/database/restore` {/* #restore-database---apidatabaserestore */}
+### Restaurar banco de dados - `/api/database/restore` {/* #restore-database---apidatabaserestore */}
 - **Endpoint**: `/api/database/restore`
 - **Método**: POST
-- **Descrição**: Restaura o banco de dados a partir de um arquivo de Backup (formato .db ou .sql). Cria um Backup de segurança antes da restauração e limpa todas as sessões após a restauração por motivos de segurança.
-- **Autenticação**: Requer privilégios de administrador, sessão válida e token CSRF
+- **Descrição**: Restaura o banco de dados a partir de um arquivo de backup (formato .db ou .sql). Cria um backup de segurança antes da restauração e limpa todas as sessões após a restauração por segurança.
+- **Autenticação**: Requer privilégios de Admin, sessão válida e token CSRF
 - **Corpo da requisição**: FormData com um campo de arquivo chamado `database`
   - O arquivo deve ser `.db`, `.sqlite`, `.sqlite3` (formato binário) ou `.sql` (formato SQL)
-  - Tamanho máximo do arquivo: 200MB
+  - Tam. do arquivo máximo: 200MB
 - **Resposta**:
 
   ```json
@@ -888,30 +910,30 @@ Com erros:
   }
   ```
 
-- **Respostas de Erro**:
-  - `400`: Nenhum arquivo fornecido, o Tamanho do Arquivo excede o limite, formato de arquivo inválido ou falha na verificação de integridade do banco de dados
+- **Respostas de erro**:
+  - `400`: Nenhum arquivo fornecido, Tam. do arquivo excede o limite, formato de arquivo inválido ou falha na Verificar de integridade do banco de dados
   - `401`: Não autorizado - Sessão ou token CSRF inválido
-  - `403`: Proibido - Privilégios de Administrador necessários
-  - `500`: Falha ao restaurar o banco de dados (o banco de dados original é restaurado a partir do Backup de segurança se a restauração falhar)
+  - `403`: Proibido - Privilégios de Admin necessários
+  - `500`: Falha ao restaurar banco de dados (banco de dados original restaurado a partir do backup de segurança se a restauração falhar)
 - **Notas**:
-  - Acessível apenas para usuários administradores
-  - Cria automaticamente um Backup de segurança antes da restauração
-  - Suporta os formatos binário (.db) e SQL (.sql)
+  - Acessível apenas para usuários Admin
+  - Cria automaticamente um backup de segurança antes da restauração
+  - Suporta formatos binário (.db) e SQL (.sql)
   - Valida a integridade do banco de dados após a restauração
-  - Se a restauração falhar, restaura automaticamente a partir do Backup de segurança
-  - Todas as sessões são limpas após uma restauração bem-sucedida por motivos de segurança
-  - Retorna `requiresReauth: true` para indicar que o usuário precisa Entrar novamente
-  - A operação de restauração é registrada no Log de Auditoria
+  - Se a restauração falhar, restaura automaticamente a partir do backup de segurança
+  - Todas as sessões são limpas após uma restauração bem-sucedida por segurança
+  - Retorna `requiresReauth: true` para indicar que o Usuário precisa Entrar novamente
+  - A operação de restauração é registrada no Log de auditoria
   - Para o formato SQL, valida o conteúdo SQL antes da execução
   - A conexão com o banco de dados é reinicializada após a restauração
   - Todos os caches são invalidados após a restauração
 
-## Timestamps de Backup {/* #backup-timestamps */}
+## Data/Hora de backup {/* #backup-timestamps */}
 
-### Obter Timestamps do Último Backup - `/api/backups/last-timestamps` {/* #get-last-backup-timestamps---apibackupslast-timestamps */}
+### Obter Últ. backup Data/Hora - `/api/backups/last-timestamps` {/* #get-last-backup-timestamps---apibackupslast-timestamps */}
 - **Endpoint**: `/api/backups/last-timestamps`
 - **Método**: GET
-- **Descrição**: Recupera o Timestamp do Último Backup para cada combinação de Servidor e Backup. Retorna um mapa para consulta fácil.
+- **Descrição**: Recupera a Data/Hora do Últ. backup para cada combinação de Servidor-backup. Retorna um mapa para consulta fácil.
 - **Autenticação**: Requer sessão válida e token CSRF
 - **Resposta**:
 
@@ -933,25 +955,25 @@ Com erros:
   }
   ```
 
-- **Respostas de Erro**:
+- **Respostas de erro**:
   - `401`: Não autorizado - Sessão ou token CSRF inválido
-  - `500`: Falha ao buscar os Timestamps do Último Backup
+  - `500`: Falha ao buscar Data/Hora do Últ. backup
 - **Notas**:
-  - Retorna tanto um mapa (para consulta fácil por `server_id:backup_name`) quanto o formato de array bruto
-  - Inclui cabeçalhos de controle de cache para evitar armazenamento em cache
-  - Útil para rastrear os horários do Último Backup em todas as combinações de Servidor e Backup
-  - Os Timestamps estão no formato ISO
+  - Retorna um mapa (para consulta fácil por `server_id:backup_name`) e formato de array bruto
+  - Inclui cabeçalhos de controle de cache para evitar cache
+  - Útil para rastrear horários de Últ. backup em todas as combinações de Servidor-backup
+  - Data/Hora estão no formato ISO
 
-## Gerenciamento de Logs do Aplicativo {/* #application-logs-management */}
+## Gerenciamento de Logs do aplicativo {/* #application-logs-management */}
 
-### Obter Logs do Aplicativo - `/api/application-logs` {/* #get-application-logs---apiapplication-logs */}
+### Obter Logs do aplicativo - `/api/application-logs` {/* #get-application-logs---apiapplication-logs */}
 - **Endpoint**: `/api/application-logs`
 - **Método**: GET
-- **Descrição**: Recupera entradas de log dos arquivos de log. Suporta a Leitura de arquivos de log atuais e rotacionados com funcionalidade de tail.
-- **Autenticação**: Requer privilégios de administrador, sessão válida e token CSRF
-- **Parâmetros de Consulta**:
-  - `file` (opcional): Nome do arquivo de log para Leitura - `application.log`, `application.log.1`, `application.log.2`, etc. Se não fornecido, retorna a lista de Arquivos disponíveis
-  - `tail` (opcional): Número de linhas a retornar do final do arquivo (Padrão: 1000, Mín: 1, máx: 10000)
+- **Descrição**: Recupera entradas de Logs do aplicativo a partir de arquivos de log. Suporta leitura de arquivos de log atuais e rotacionados com funcionalidade de tail.
+- **Autenticação**: Requer privilégios de Admin, sessão válida e token CSRF
+- **Parâmetros de consulta**:
+  - `file` (opcional): Nome do arquivo de log para ler - `application.log`, `application.log.1`, `application.log.2`, etc. Se não fornecido, retorna a lista de Arquivos disponíveis
+  - `tail` (opcional): Número de linhas para retornar do final do arquivo (padrão: 1000, min: 1, max: 10000)
 - **Resposta** (com parâmetro de arquivo):
 
   ```json
@@ -978,46 +1000,46 @@ Com erros:
   }
   ```
 
-- **Respostas de Erro**:
+- **Respostas de erro**:
   - `400`: Parâmetro tail inválido (deve ser 1-10000) ou formato de parâmetro de arquivo inválido
   - `401`: Não autorizado - Sessão ou token CSRF inválido
-  - `403`: Proibido - Privilégios de Administrador necessários
+  - `403`: Proibido - Privilégios de Admin necessários
   - `404`: Arquivo de log não encontrado
   - `500`: Falha ao ler o arquivo de log
 - **Notas**:
-  - Acessível apenas para usuários administradores
-  - Suporta a Leitura do arquivo de log Atual e arquivos de log rotacionados (até 10 arquivos rotacionados)
+  - Acessível apenas para usuários Admin
+  - Suporta a leitura do arquivo de log Atual e arquivos de log rotacionados (até 10 arquivos rotacionados)
   - Retorna as últimas N linhas (tail) do arquivo de log especificado
-  - O nome do arquivo de log é determinado pela variável de ambiente (Padrão: `application.log`)
-  - Retorna a lista de arquivos de log disponíveis quando o parâmetro de arquivo não é fornecido
+  - O Nome do arquivo de log é determinado pela variável de ambiente (Padrão: `application.log`)
+  - Retorna uma lista de Arquivos de log disponíveis quando o parâmetro de arquivo não é fornecido
   - Os nomes dos arquivos são validados para evitar ataques de travessia de diretório
   - Os arquivos rotacionados são numerados sequencialmente (`.1`, `.2`, etc.)
 
-### Exportar Logs do Aplicativo - `/api/application-logs/export` {/* #export-application-logs---apiapplication-logsexport */}
+### Exportar Logs do aplicativo - `/api/application-logs/export` {/* #export-application-logs---apiapplication-logsexport */}
 - **Endpoint**: `/api/application-logs/export`
 - **Método**: GET
-- **Descrição**: Exporta entradas de log do aplicativo em formato de texto filtrado. Suporta filtragem por nível de log e string de pesquisa.
-- **Autenticação**: Requer privilégios de administrador, sessão válida e token CSRF
-- **Parâmetros de Consulta**:
-  - `file` (obrigatório): Nome do arquivo de log a ser exportado - `application.log`, `application.log.1`, `application.log.2`, etc.
-  - `logLevels` (opcional): Lista separada por vírgulas de níveis de log a serem incluídos - `INFO`, `WARN`, `ERROR` (padrão: `INFO,WARN,ERROR`)
-  - `search` (opcional): String de pesquisa para filtrar linhas de log (não diferencia maiúsculas de minúsculas)
+- **Descrição**: Exporta entradas de log do aplicativo em formato de texto filtrado. Suporta filtragem por nível de log e string de Pesquisar.
+- **Autenticação**: Requer privilégios de Admin, sessão válida e token CSRF
+- **Parâmetros de consulta**:
+  - `file` (obrigatório): Nome do arquivo de log para exportar - `application.log`, `application.log.1`, `application.log.2`, etc.
+  - `logLevels` (opcional): Lista separada por vírgulas de níveis de log para incluir - `INFO`, `WARN`, `ERROR` (Padrão: `INFO,WARN,ERROR`)
+  - `search` (opcional): String de Pesquisar para filtrar linhas de log (insensível a maiúsculas/minúsculas)
 - **Resposta**:
   - Content-Type: `text/plain`
   - Content-Disposition: `attachment; filename="duplistatus-logs-YYYY-MM-DDTHH-MM-SS.txt"`
-  - Conteúdo de log filtrado como texto simples
-- **Respostas de Erro**:
+  - Conteúdo de log filtrado como Texto sem formatação
+- **Respostas de erro**:
   - `400`: O parâmetro de arquivo é obrigatório ou o formato do parâmetro de arquivo é inválido
   - `401`: Não autorizado - Sessão ou token CSRF inválido
-  - `403`: Proibido - Privilégios de administrador necessários
+  - `403`: Proibido - Privilégios de Admin necessários
   - `500`: Falha ao exportar logs
-- **Observações**:
-  - Acessível apenas para usuários administradores
-  - Exporta entradas de log filtradas com base no nível de log e nos critérios de pesquisa
+- **Notas**:
+  - Acessível apenas para usuários Admin
+  - Exporta entradas de log filtradas com base no nível de log e critérios de Pesquisar
   - Suporta filtragem por níveis de log: `INFO`, `WARN`, `ERROR`
-  - A filtragem por string de pesquisa não diferencia maiúsculas de minúsculas
+  - A filtragem por string de Pesquisar é insensível a maiúsculas/minúsculas
   - Linhas vazias são filtradas automaticamente
-  - O nome do arquivo de log é determinado pela variável de ambiente (padrão: `application.log`)
+  - O Nome do arquivo de log é determinado pela variável de ambiente (Padrão: `application.log`)
   - Os nomes dos arquivos são validados para evitar ataques de travessia de diretório
-  - O arquivo exportado inclui um timestamp no nome do arquivo
+  - O arquivo exportado inclui Data/Hora no nome do arquivo
   - Útil para análise externa e solução de problemas

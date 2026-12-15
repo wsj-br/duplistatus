@@ -4,7 +4,7 @@
     "description": "The title of the fallback page when the page crashed"
   },
   "theme.BackToTopButton.buttonAriaLabel": {
-    "message": "滚动回到顶部",
+    "message": "滚动回顶部",
     "description": "The ARIA label for the back to top button"
   },
   "theme.blog.archive.title": {
@@ -20,11 +20,11 @@
     "description": "The ARIA label for the blog pagination"
   },
   "theme.blog.paginator.newerEntries": {
-    "message": "较新条目",
+    "message": "较新的条目",
     "description": "The label used to navigate to the newer blog posts page (previous page)"
   },
   "theme.blog.paginator.olderEntries": {
-    "message": "较早条目",
+    "message": "较旧的条目",
     "description": "The label used to navigate to the older blog posts page (next page)"
   },
   "theme.blog.post.paginator.navAriaLabel": {
@@ -32,15 +32,15 @@
     "description": "The ARIA label for the blog posts pagination"
   },
   "theme.blog.post.paginator.newerPost": {
-    "message": "较新文章",
+    "message": "较新的文章",
     "description": "The blog post button label to navigate to the newer/previous post"
   },
   "theme.blog.post.paginator.olderPost": {
-    "message": "较早文章",
+    "message": "较旧的文章",
     "description": "The blog post button label to navigate to the older/next post"
   },
   "theme.tags.tagsPageLink": {
-    "message": "查看所有标签",
+    "message": "查看全部标签",
     "description": "The label of the link targeting the tag list page"
   },
   "theme.colorToggle.ariaLabel.mode.system": {
@@ -56,7 +56,7 @@
     "description": "The name for the dark color mode"
   },
   "theme.colorToggle.ariaLabel": {
-    "message": "在深色和浅色模式之间切换（当前为{mode}）",
+    "message": "在深色和浅色模式之间切换（当前为 {mode}）",
     "description": "The ARIA label for the color mode toggle"
   },
   "theme.docs.breadcrumbs.navAriaLabel": {
@@ -64,7 +64,7 @@
     "description": "The ARIA label for the breadcrumbs"
   },
   "theme.docs.DocCard.categoryDescription.plurals": {
-    "message": "1 个项目|{count} 个项目",
+    "message": "1 项|{count} 项",
     "description": "The default description for a category card in the generated index about how many items this category includes"
   },
   "theme.docs.paginator.navAriaLabel": {
@@ -80,11 +80,11 @@
     "description": "The label used to navigate to the next doc"
   },
   "theme.docs.tagDocListPageTitle.nDocsTagged": {
-    "message": "一个文档已标记|{count} 个文档已标记",
+    "message": "1 篇文档已标记|{count} 篇文档已标记",
     "description": "Pluralized label for \"{count} docs tagged\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
   },
   "theme.docs.tagDocListPageTitle": {
-    "message": "{nDocsTagged} 个文档使用了“{tagName}”标签",
+    "message": "{nDocsTagged}，标签为“{tagName}”",
     "description": "The title of the page for a docs tag"
   },
   "theme.docs.versionBadge.label": {
@@ -95,11 +95,11 @@
     "description": "The label used to tell the user that he's browsing an unreleased doc version"
   },
   "theme.docs.versions.unmaintainedVersionLabel": {
-    "message": "这是 {siteTitle} {versionLabel} 的文档，该版本不再积极维护。",
+    "message": "这是 {siteTitle} {versionLabel} 的文档，该版本已不再积极维护。",
     "description": "The label used to tell the user that he's browsing an unmaintained doc version"
   },
   "theme.docs.versions.latestVersionSuggestionLabel": {
-    "message": "如需最新的文档，请参阅 {latestVersionLink}（{versionLabel}）。",
+    "message": "如需最新文档，请参阅 {latestVersionLink} ({versionLabel})。",
     "description": "The label used to tell the user to check the latest version"
   },
   "theme.docs.versions.latestVersionLinkLabel": {
@@ -115,15 +115,15 @@
     "description": "Title for link to heading"
   },
   "theme.lastUpdated.atDate": {
-    "message": "于 {date}",
+    "message": " 于 {date}",
     "description": "The words used to describe on which date a page has been last updated"
   },
   "theme.lastUpdated.byUser": {
-    "message": "由 {user}",
+    "message": " 由 {user}",
     "description": "The words used to describe by who the page has been last updated"
   },
   "theme.lastUpdated.lastUpdatedAtBy": {
-    "message": "最后更新{atDate}{byUser}",
+    "message": "最后更新于{atDate}{byUser}",
     "description": "The sentence used to display when a page has been last updated, and by who"
   },
   "theme.navbar.mobileVersionsDropdown.label": {
@@ -143,7 +143,7 @@
     "description": "The ARIA label for close button of announcement bar"
   },
   "theme.admonition.caution": {
-    "message": "注意",
+    "message": "警告",
     "description": "The default label used for the Caution admonition (:::caution)"
   },
   "theme.admonition.danger": {
@@ -155,7 +155,7 @@
     "description": "The default label used for the Info admonition (:::info)"
   },
   "theme.admonition.note": {
-    "message": "备注",
+    "message": "注意",
     "description": "The default label used for the Note admonition (:::note)"
   },
   "theme.admonition.tip": {
@@ -191,7 +191,7 @@
     "description": "The first paragraph of the 404 page"
   },
   "theme.NotFound.p2": {
-    "message": "请联系将您链接到原始 URL 的网站所有者，告知他们其链接已损坏。",
+    "message": "请联系将您链接到原始 URL 的网站所有者，并告知他们链接已失效。",
     "description": "The 2nd paragraph of the 404 page"
   },
   "theme.navbar.mobileLanguageDropdown.label": {
@@ -199,7 +199,7 @@
     "description": "The label for the mobile language switcher dropdown"
   },
   "theme.TOCCollapsible.toggleButtonLabel": {
-    "message": "在本页面",
+    "message": "本页内容",
     "description": "The label used by the button on the collapsible TOC component"
   },
   "theme.blog.post.readMore": {
@@ -207,7 +207,7 @@
     "description": "The label used in blog post item excerpts to link to full blog posts"
   },
   "theme.blog.post.readMoreLabel": {
-    "message": "阅读有关 {title} 的更多信息",
+    "message": "阅读更多关于 {title} 的内容",
     "description": "The ARIA label for the link to full blog posts from excerpts"
   },
   "theme.blog.post.readingTime.plurals": {
@@ -223,7 +223,7 @@
     "description": "The copied button label on code blocks"
   },
   "theme.CodeBlock.copyButtonAriaLabel": {
-    "message": "复制代码到剪贴板",
+    "message": "将代码复制到剪贴板",
     "description": "The ARIA label for copy code blocks button"
   },
   "theme.CodeBlock.wordWrapToggle": {
@@ -263,7 +263,7 @@
     "description": "The ARIA label of the button to expand the mobile dropdown navbar item"
   },
   "theme.navbar.mobileDropdown.collapseButton.collapseAriaLabel": {
-    "message": "收起下拉菜单",
+    "message": "折叠下拉菜单",
     "description": "The ARIA label of the button to collapse the mobile dropdown navbar item"
   },
   "theme.docs.sidebar.expandButtonTitle": {
@@ -275,11 +275,11 @@
     "description": "The ARIA label and title attribute for expand button of doc sidebar"
   },
   "theme.blog.post.plurals": {
-    "message": "1 篇文章|{count} 篇文章",
+    "message": "一篇帖子|{count} 篇帖子",
     "description": "Pluralized label for \"{count} posts\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
   },
   "theme.blog.tagTitle": {
-    "message": "{nPosts} 篇标记为“{tagName}”的文章",
+    "message": "标记为“{tagName}”的 {nPosts} 篇帖子",
     "description": "The title of the page for a blog tag"
   },
   "theme.blog.author.pageTitle": {
@@ -291,11 +291,11 @@
     "description": "The title of the authors page"
   },
   "theme.blog.authorsList.viewAll": {
-    "message": "查看所有作者",
+    "message": "查看全部作者",
     "description": "The label of the link targeting the blog authors page"
   },
   "theme.blog.author.noPosts": {
-    "message": "该作者尚未撰写任何文章。",
+    "message": "该作者尚未撰写任何帖子。",
     "description": "The text for authors with 0 blog post"
   },
   "theme.contentVisibility.unlistedBanner.title": {
@@ -303,7 +303,7 @@
     "description": "The unlisted content banner title"
   },
   "theme.contentVisibility.unlistedBanner.message": {
-    "message": "此页面未被列出。搜索引擎不会索引它，只有拥有直接链接的用户才能访问。",
+    "message": "此页面未列出。搜索引擎不会对其进行索引，且仅拥有直接链接的用户可以访问。",
     "description": "The unlisted content banner message"
   },
   "theme.contentVisibility.draftBanner.title": {
@@ -311,7 +311,7 @@
     "description": "The draft content banner title"
   },
   "theme.contentVisibility.draftBanner.message": {
-    "message": "此页面是草稿。它仅在开发环境中可见，并且会在生产构建中被排除。",
+    "message": "此页面为草稿。它仅在开发环境中可见，并将从生产构建中排除。",
     "description": "The draft content banner message"
   },
   "theme.ErrorPageContent.tryAgain": {
@@ -330,20 +330,20 @@
     "message": "无结果"
   },
   "theme.SearchBar.seeAllOutsideContext": {
-    "message": "查看“{context}”之外的所有结果"
+    "message": "查看 \"{context}\" 之外的全部结果"
   },
   "theme.SearchBar.searchInContext": {
-    "message": "查看“{context}”内的所有结果"
+    "message": "查看 \"{context}\" 之内的全部结果"
   },
   "theme.SearchBar.seeAll": {
-    "message": "查看所有结果"
+    "message": "查看全部结果"
   },
   "theme.SearchBar.label": {
     "message": "搜索",
     "description": "The ARIA label and placeholder for search button"
   },
   "theme.SearchPage.existingResultsTitle": {
-    "message": "“{query}”的搜索结果",
+    "message": "\"{query}\" 的搜索结果",
     "description": "The search page title for non-empty query"
   },
   "theme.SearchPage.emptyResultsTitle": {
@@ -351,22 +351,22 @@
     "description": "The search page title for empty query"
   },
   "theme.SearchPage.searchContext.everywhere": {
-    "message": "所有位置"
+    "message": "全部"
   },
   "theme.SearchPage.documentsFound.plurals": {
     "message": "找到 1 个文档|找到 {count} 个文档",
     "description": "Pluralized label for \"{count} documents found\". Use as much plural forms (separated by \"|\") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)"
   },
   "theme.SearchPage.noResultsText": {
-    "message": "未找到任何文档",
+    "message": "未找到文档",
     "description": "The paragraph for empty search result"
   },
   "homepage.meta.title": {
-    "message": "监控每个 Duplicati 备份",
+    "message": "监控全部 duplicati 备份",
     "description": "HTML document title for the landing page"
   },
   "homepage.meta.description": {
-    "message": "通过单个仪表板监控所有 Duplicati 备份。开源、支持自托管且兼容 Docker，提供 ntfy 和电子邮件告警。",
+    "message": "通过一个仪表板监控全部 duplicati 备份。开源、自托管且支持 Docker，并提供 NTFY 和电子邮件提醒。",
     "description": "HTML meta description for the landing page"
   },
   "homepage.nav.docs": {
@@ -374,11 +374,11 @@
     "description": "Landing navbar link to the documentation"
   },
   "homepage.nav.getStarted": {
-    "message": "开始使用",
+    "message": "入门",
     "description": "Landing navbar call-to-action that scrolls to install"
   },
   "homepage.nav.features": {
-    "message": "功能特性",
+    "message": "功能",
     "description": "Landing navbar link to the features section"
   },
   "homepage.nav.howItWorks": {

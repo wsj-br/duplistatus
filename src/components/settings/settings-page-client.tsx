@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import { ColoredIcon } from '@/components/ui/colored-icon';
-import { CalendarClock, Settings, Bell, AlertTriangle, Server, MessageSquare, Mail, FileText, Users, ScrollText, Clock, PanelLeftClose, PanelLeftOpen, MonitorCog, Database, Terminal, GitCompare, KeyRound, Shield } from 'lucide-react';
+import { CalendarClock, Settings, Bell, AlertTriangle, Server, MessageSquare, Mail, FileText, Users, ScrollText, Clock, PanelLeftClose, PanelLeftOpen, MonitorCog, Database, Terminal, GitCompare, KeyRound, Shield, FolderTree } from 'lucide-react';
 import { useToast } from '@/components/ui/use-toast';
 import { authenticatedRequestWithRecovery } from '@/lib/client-session-csrf';
 import { useConfiguration } from '@/contexts/configuration-context';
@@ -13,6 +13,7 @@ import { BackupMonitoringForm } from '@/components/settings/backup-monitoring-fo
 import { NotificationTemplatesForm } from '@/components/settings/notification-templates-form';
 import { DailySummaryForm } from '@/components/settings/daily-summary-form';
 import { ServerSettingsForm } from '@/components/settings/server-settings-form';
+import { ServerGroupsSettings } from '@/components/settings/server-groups-settings';
 import { EmailConfigurationForm } from '@/components/settings/email-configuration-form';
 import { UserManagementForm } from '@/components/settings/user-management-form';
 import { AuditLogViewer } from '@/components/settings/audit-log-viewer';
@@ -179,8 +180,8 @@ export function SettingsPageClient({ currentUser }: SettingsPageClientProps) {
   useEffect(() => {
     // Check for section parameter in URL first
     const sectionParam = searchParams.get('tab') || searchParams.get('section');
-    const validSections = ['notifications', 'monitoring', 'daily-summary', 'server', 'ntfy', 'email', 'templates', 'users', 'audit', 'audit-retention', 'display', 'duplicati-versions', 'database-maintenance', 'application-logs', 'api-keys', 'ip-allowlist'];
-    const adminOnlySections = ['users', 'database-maintenance', 'audit-retention', 'application-logs', 'api-keys', 'ip-allowlist'];
+    const validSections = ['notifications', 'monitoring', 'daily-summary', 'server', 'server-groups', 'ntfy', 'email', 'templates', 'users', 'audit', 'audit-retention', 'display', 'duplicati-versions', 'database-maintenance', 'application-logs', 'api-keys', 'ip-allowlist'];
+    const adminOnlySections = ['server-groups', 'users', 'database-maintenance', 'audit-retention', 'application-logs', 'api-keys', 'ip-allowlist'];
     
     // Redirect non-admin users away from admin-only sections
     if (sectionParam && adminOnlySections.includes(sectionParam) && !currentUser?.isAdmin) {
@@ -363,6 +364,7 @@ export function SettingsPageClient({ currentUser }: SettingsPageClientProps) {
                 <div className="space-y-1">
                   <button
                     onClick={() => handleSectionChange('notifications')}
+                    data-settings-tab="notifications"
                     className={`w-full flex items-center gap-3 px-3 py-1.5 rounded-md text-sm transition-colors min-h-[32px] ${shouldCenterItems ? 'justify-center px-2' : ''} ${
                       activeSection === 'notifications'
                         ? 'bg-accent text-accent-foreground'
@@ -375,6 +377,7 @@ export function SettingsPageClient({ currentUser }: SettingsPageClientProps) {
                   </button>
                   <button
                     onClick={() => handleSectionChange('monitoring')}
+                    data-settings-tab="monitoring"
                     className={`w-full flex items-center gap-3 px-3 py-1.5 rounded-md text-sm transition-colors min-h-[32px] ${shouldCenterItems ? 'justify-center px-2' : ''} ${
                       activeSection === 'monitoring'
                         ? 'bg-accent text-accent-foreground'
@@ -387,6 +390,7 @@ export function SettingsPageClient({ currentUser }: SettingsPageClientProps) {
                   </button>
                   <button
                     onClick={() => handleSectionChange('daily-summary')}
+                    data-settings-tab="daily-summary"
                     className={`w-full flex items-center gap-3 px-3 py-1.5 rounded-md text-sm transition-colors min-h-[32px] ${shouldCenterItems ? 'justify-center px-2' : ''} ${
                       activeSection === 'daily-summary'
                         ? 'bg-accent text-accent-foreground'
@@ -399,6 +403,7 @@ export function SettingsPageClient({ currentUser }: SettingsPageClientProps) {
                   </button>
                   <button
                     onClick={() => handleSectionChange('templates')}
+                    data-settings-tab="templates"
                     className={`w-full flex items-center gap-3 px-3 py-1.5 rounded-md text-sm transition-colors min-h-[32px] ${shouldCenterItems ? 'justify-center px-2' : ''} ${
                       activeSection === 'templates'
                         ? 'bg-accent text-accent-foreground'
@@ -418,6 +423,7 @@ export function SettingsPageClient({ currentUser }: SettingsPageClientProps) {
                 <div className="space-y-1">
                   <button
                     onClick={() => handleSectionChange('ntfy')}
+                    data-settings-tab="ntfy"
                     className={`w-full flex items-center gap-3 px-3 py-1.5 rounded-md text-sm transition-colors min-h-[32px] ${shouldCenterItems ? 'justify-center px-2' : ''} ${
                       activeSection === 'ntfy'
                         ? 'bg-accent text-accent-foreground'
@@ -430,6 +436,7 @@ export function SettingsPageClient({ currentUser }: SettingsPageClientProps) {
                   </button>
                   <button
                     onClick={() => handleSectionChange('email')}
+                    data-settings-tab="email"
                     className={`w-full flex items-center gap-3 px-3 py-1.5 rounded-md text-sm transition-colors min-h-[32px] ${shouldCenterItems ? 'justify-center px-2' : ''} ${
                       activeSection === 'email'
                         ? 'bg-accent text-accent-foreground'
@@ -449,6 +456,7 @@ export function SettingsPageClient({ currentUser }: SettingsPageClientProps) {
                 <div className="space-y-1">
                   <button
                     onClick={() => handleSectionChange('server')}
+                    data-settings-tab="server"
                     className={`w-full flex items-center gap-3 px-3 py-1.5 rounded-md text-sm transition-colors min-h-[32px] ${shouldCenterItems ? 'justify-center px-2' : ''} ${
                       activeSection === 'server'
                         ? 'bg-accent text-accent-foreground'
@@ -459,8 +467,24 @@ export function SettingsPageClient({ currentUser }: SettingsPageClientProps) {
                     <Server className="h-4 w-4 flex-shrink-0" />
                     <span className={`whitespace-nowrap overflow-hidden transition-all duration-300 ${activeSection === 'server' ? 'font-medium' : ''} ${isSidebarCollapsed ? 'max-w-0 opacity-0' : 'max-w-[240px] opacity-100'}`}>{t("Servers")}</span>
                   </button>
+                  {currentUser?.isAdmin && (
+                    <button
+                      onClick={() => handleSectionChange('server-groups')}
+                      data-settings-tab="server-groups"
+                      className={`w-full flex items-center gap-3 px-3 py-1.5 rounded-md text-sm transition-colors min-h-[32px] ${shouldCenterItems ? 'justify-center px-2' : ''} ${
+                        activeSection === 'server-groups'
+                          ? 'bg-accent text-accent-foreground'
+                          : 'hover:bg-accent/50'
+                      }`}
+                      title={isSidebarCollapsed ? t("Server Groups") : undefined}
+                    >
+                      <FolderTree className="h-4 w-4 flex-shrink-0" />
+                      <span className={`whitespace-nowrap overflow-hidden transition-all duration-300 ${activeSection === 'server-groups' ? 'font-medium' : ''} ${isSidebarCollapsed ? 'max-w-0 opacity-0' : 'max-w-[240px] opacity-100'}`}>{t("Server Groups")}</span>
+                    </button>
+                  )}
                   <button
                     onClick={() => handleSectionChange('display')}
+                    data-settings-tab="display"
                     className={`w-full flex items-center gap-3 px-3 py-1.5 rounded-md text-sm transition-colors min-h-[32px] ${shouldCenterItems ? 'justify-center px-2' : ''} ${
                       activeSection === 'display'
                         ? 'bg-accent text-accent-foreground'
@@ -473,6 +497,7 @@ export function SettingsPageClient({ currentUser }: SettingsPageClientProps) {
                   </button>
                   <button
                     onClick={() => handleSectionChange('duplicati-versions')}
+                    data-settings-tab="duplicati-versions"
                     className={`w-full flex items-center gap-3 px-3 py-1.5 rounded-md text-sm transition-colors min-h-[32px] ${shouldCenterItems ? 'justify-center px-2' : ''} ${
                       activeSection === 'duplicati-versions'
                         ? 'bg-accent text-accent-foreground'
@@ -486,6 +511,7 @@ export function SettingsPageClient({ currentUser }: SettingsPageClientProps) {
                   {currentUser?.isAdmin && (
                     <button
                       onClick={() => handleSectionChange('database-maintenance')}
+                      data-settings-tab="database-maintenance"
                       className={`w-full flex items-center gap-3 px-3 py-1.5 rounded-md text-sm transition-colors min-h-[32px] ${shouldCenterItems ? 'justify-center px-2' : ''} ${
                         activeSection === 'database-maintenance'
                           ? 'bg-accent text-accent-foreground'
@@ -500,6 +526,7 @@ export function SettingsPageClient({ currentUser }: SettingsPageClientProps) {
                   {currentUser?.isAdmin && (
                     <button
                       onClick={() => handleSectionChange('api-keys')}
+                      data-settings-tab="api-keys"
                       className={`w-full flex items-center gap-3 px-3 py-1.5 rounded-md text-sm transition-colors min-h-[32px] ${shouldCenterItems ? 'justify-center px-2' : ''} ${
                         activeSection === 'api-keys'
                           ? 'bg-accent text-accent-foreground'
@@ -514,6 +541,7 @@ export function SettingsPageClient({ currentUser }: SettingsPageClientProps) {
                   {currentUser?.isAdmin && (
                     <button
                       onClick={() => handleSectionChange('ip-allowlist')}
+                      data-settings-tab="ip-allowlist"
                       className={`w-full flex items-center gap-3 px-3 py-1.5 rounded-md text-sm transition-colors min-h-[32px] ${shouldCenterItems ? 'justify-center px-2' : ''} ${
                         activeSection === 'ip-allowlist'
                           ? 'bg-accent text-accent-foreground'
@@ -528,6 +556,7 @@ export function SettingsPageClient({ currentUser }: SettingsPageClientProps) {
                   {currentUser?.isAdmin && (
                     <button
                       onClick={() => handleSectionChange('users')}
+                      data-settings-tab="users"
                       className={`w-full flex items-center gap-3 px-3 py-1.5 rounded-md text-sm transition-colors min-h-[32px] ${shouldCenterItems ? 'justify-center px-2' : ''} ${
                         activeSection === 'users'
                           ? 'bg-accent text-accent-foreground'
@@ -541,6 +570,7 @@ export function SettingsPageClient({ currentUser }: SettingsPageClientProps) {
                   )}
                   <button
                     onClick={() => handleSectionChange('audit')}
+                    data-settings-tab="audit"
                     className={`w-full flex items-center gap-3 px-3 py-1.5 rounded-md text-sm transition-colors min-h-[32px] ${shouldCenterItems ? 'justify-center px-2' : ''} ${
                       activeSection === 'audit'
                         ? 'bg-accent text-accent-foreground'
@@ -554,6 +584,7 @@ export function SettingsPageClient({ currentUser }: SettingsPageClientProps) {
                   {currentUser?.isAdmin && (
                     <button
                       onClick={() => handleSectionChange('audit-retention')}
+                      data-settings-tab="audit-retention"
                       className={`w-full flex items-center gap-3 px-3 py-1.5 rounded-md text-sm transition-colors min-h-[32px] ${shouldCenterItems ? 'justify-center px-2' : ''} ${
                         activeSection === 'audit-retention'
                           ? 'bg-accent text-accent-foreground'
@@ -568,6 +599,7 @@ export function SettingsPageClient({ currentUser }: SettingsPageClientProps) {
                   {currentUser?.isAdmin && (
                     <button
                       onClick={() => handleSectionChange('application-logs')}
+                      data-settings-tab="application-logs"
                       className={`w-full flex items-center gap-3 px-3 py-1.5 rounded-md text-sm transition-colors min-h-[32px] ${shouldCenterItems ? 'justify-center px-2' : ''} ${
                         activeSection === 'application-logs'
                           ? 'bg-accent text-accent-foreground'
@@ -597,7 +629,7 @@ export function SettingsPageClient({ currentUser }: SettingsPageClientProps) {
 
         {/* Main Content */}
         <main ref={mainContentRef} className={`flex-1 overflow-auto ${isSidebarCollapsed ? 'ml-28' : 'ml-80'} transition-all duration-300`}>
-            <div className="w-full px-6 py-4 space-y-6">
+            <div className="w-full px-6 py-4 space-y-6" data-settings-section={activeSection}>
               {/* Notifications Section */}
               {activeSection === 'notifications' && (
                 <BackupNotificationsForm 
@@ -621,6 +653,10 @@ export function SettingsPageClient({ currentUser }: SettingsPageClientProps) {
                 <ServerSettingsForm 
                   serverAddresses={config.serverAddresses || []}
                 />
+              )}
+
+              {activeSection === 'server-groups' && currentUser?.isAdmin && (
+                <ServerGroupsSettings onChanged={() => refreshConfigSilently()} />
               )}
 
               {/* NTFY Section */}

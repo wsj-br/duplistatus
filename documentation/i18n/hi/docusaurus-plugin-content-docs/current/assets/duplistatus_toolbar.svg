@@ -300,7 +300,7 @@
        y="118.66154"
        id="text6-1-2"
        inkscape:label="refresh screen"
-       transform="matrix(0.80000001,0,0,0.80000001,-29.148878,-44.712737)"><tspan>स्क्रीन रीफ्रेश करें</tspan></text><text
+       transform="matrix(0.80000001,0,0,0.80000001,-29.148878,-44.712737)"><tspan>स्क्रीन रिफ्रेश करें</tspan></text><text
        xml:space="preserve"
        style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:4.23333px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:start;writing-mode:lr-tb;direction:ltr;text-anchor:start;white-space:pre;inline-size:55.8607;display:inline;fill:#3a5af9;fill-opacity:1;stroke:#3a5af9;stroke-width:0.0635;stroke-miterlimit:0;stroke-opacity:1"
        x="168.37863"
@@ -321,7 +321,7 @@
        y="170.00372"
        id="text15"
        inkscape:label="user guide"
-       transform="matrix(0.80000001,0,0,0.80000001,41.986709,-39.07857)"><tspan>उपयोगकर्ता मार्गदर्शिका खोलें</tspan></text><text
+       transform="matrix(0.80000001,0,0,0.80000001,41.986709,-39.07857)"><tspan>उपयोगकर्ता गाइड खोलें</tspan></text><text
        xml:space="preserve"
        style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:5.29167px;font-family:sans-serif;-inkscape-font-specification:'sans-serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:end;writing-mode:lr-tb;direction:ltr;text-anchor:end;white-space:pre;inline-size:24.9816;display:inline;fill:#3a5af9;fill-opacity:1;stroke:#3a5af9;stroke-width:0.079375;stroke-miterlimit:0;stroke-opacity:1"
        x="265.17944"
@@ -342,7 +342,7 @@
        y="118.66154"
        id="text6-1-9-3"
        inkscape:label="delivery failures"
-       transform="matrix(0.80000001,0,0,0.80000001,77.651625,-36.251928)"><tspan>डिलीवरी विफलताएँ</tspan></text><path
+       transform="matrix(0.80000001,0,0,0.80000001,77.651625,-36.251928)"><tspan>डिलीवरी विफलताएं</tspan></text><path
        style="display:inline;fill:#3a5af9;fill-opacity:1;fill-rule:evenodd;stroke:#3a5af9;stroke-width:0.56;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;marker-start:url(#Triangle-3-3)"
        d="m 48.868343,67.85955 0.0404,-16.418428"
        id="path16-75-7"

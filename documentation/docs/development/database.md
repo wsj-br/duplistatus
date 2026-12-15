@@ -28,8 +28,9 @@ The following are historical migration versions that brought the database to its
 - **Schema v4.2** (Application v1.5.x): Added `daily_summary_deliveries` ledger and default `daily_summary` configuration for optional daily summary notifications
 - **Schema v4.3** (Application v1.5.x): Added `users.access_all_servers` and `user_servers` for per-user server access
 - **Schema v4.4** (Application v1.5.x): Added `server_groups`, `servers.group_id`, `users.access_group_id`, group Daily Summary reports, and per-recipient delivery rows
+- **Schema v4.5** (Application v1.5.x): Added `server_groups.notification_recipients_json` for backup email recipients and `api_keys.group_id` for an optional group on a read or upload key
 
-Current application version (v1.5.x) uses **Schema v4.4** as the latest database schema version.
+Current application version (v1.5.x) uses **Schema v4.5** as the latest database schema version.
 
 ### Migration Process {/* #migration-process */}
 
@@ -266,6 +267,7 @@ Stores hashed API keys for the external HTTP APIs. The plaintext secret is shown
 | `expires_at`   | DATETIME         | Optional expiry                                          |
 | `last_used_at` | DATETIME         | Last successful use                                      |
 | `usage_count`  | INTEGER          | Successful use count                                     |
+| `group_id`     | TEXT             | Optional group for a read or upload key. Null means all servers. Deleting the group disables the key and keeps this value |
 
 Related configuration keys in the `configurations` table: `external_api_require_api_key`, `ip_trusted_proxies`, `admin_ip_allowlist`, `external_api_ip_allowlist`, `upload_limits`.
 
@@ -304,7 +306,7 @@ If the process dies after a provider accepts a message but before success is rec
 
 A unique index on `(occurrence_key, channel)` prevents duplicate sends of the same occurrence on the same channel. Group occurrence keys append `:group:{reportId}`, so a group report does not replace the full-summary row for the same minute.
 
-`server_groups` stores the group id and unique name. `daily_summary_group_reports` stores one report per group (`recipients_json`, enabled flag, and the last outcome). `daily_summary_delivery_recipients` stores each recipient result for a group delivery. Deleting a group clears server and user references and removes the report row. Delivery rows stay.
+`server_groups` stores the group id, unique name, and `notification_recipients_json` for backup and overdue email. That list is separate from the Daily Summary recipients. `daily_summary_group_reports` stores one report per group (`recipients_json`, enabled flag, and the last outcome). `daily_summary_delivery_recipients` stores each recipient result for a group delivery. Deleting a group clears server and user references, disables read and upload API keys that stored the group id, and removes the report row. Delivery rows stay.
 
 ## Session Management {/* #session-management */}
 

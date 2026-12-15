@@ -23,6 +23,7 @@ interface DashboardLayoutProps {
   lastRefreshTime: Date;
   onServerSelect: (serverId: string | null) => void;
   onRefresh: () => void;
+  chartGroupName?: string | null;
 }
 
 export function DashboardLayout({ 
@@ -33,7 +34,8 @@ export function DashboardLayout({
   isLoading: _isLoading,
   lastRefreshTime: _lastRefreshTime,
   onServerSelect,
-  onRefresh: _onRefresh
+  onRefresh: _onRefresh,
+  chartGroupName = null,
 }: DashboardLayoutProps) {
   const { t } = useTranslation();
   const { state: serverSelectionState, setSelectedServerId, setViewMode, setServers } = useServerSelection();
@@ -195,10 +197,15 @@ export function DashboardLayout({
               <OverviewSidePanelToggle />
               <CardContent className="p-0 h-full overflow-hidden">
                 {overviewSidePanel === 'status' ? (
-                  <OverviewStatusPanel servers={data.serversSummary} totalBackups={summary.totalBackups} />
+                  <OverviewStatusPanel
+                    servers={data.serversSummary}
+                    totalBackups={summary.totalBackups}
+                    groupName={chartGroupName}
+                  />
                 ) : (
                   <OverviewChartsPanel
                     serverId={selectedServerId || undefined}
+                    groupName={chartGroupName}
                   />
                 )}
               </CardContent>
@@ -240,6 +247,7 @@ export function DashboardLayout({
               } p-0`}>
                 <MetricsChartsPanel
                   serverId={selectedServerId || undefined}
+                  groupName={chartGroupName}
                 />
               </CardContent>
             </Card>

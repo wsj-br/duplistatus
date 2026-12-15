@@ -296,10 +296,6 @@ const config: Config = {
       },
       items: [
         {
-          type: 'custom-docsLink',
-          position: 'left',
-        },
-        {
           type: 'custom-landingNavLinks',
           position: 'left',
         },

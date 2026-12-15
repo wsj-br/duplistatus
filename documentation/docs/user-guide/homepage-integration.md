@@ -87,6 +87,6 @@ This widget displays the latest backup information for a specific machine.
 - Adjust the `refreshInterval` as needed (in milliseconds).
 - Replace spaces in machine names with `%20` in the URL (e.g., `Test Machine 1` becomes `Test%20Machine%201`).
 - The `scale` values convert bytes to more readable units (GB, MB).
-- Use a **read**-scope API key when [API keys](settings/api-keys-settings.md) are required. Drop `?api_key=` when keys are optional.
+- Use a **read**-scope API key when [API keys](settings/api-keys-settings.md) are required. Drop `?api_key=` when keys are optional. A read key limited to one server group counts only that group's servers. A last-backup URL for a server outside the group looks the same as a missing server.
 - If the [external API IP allowlist](settings/ip-allowlist-settings.md) is enabled, include the Homepage host.
 

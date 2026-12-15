@@ -1,11 +1,11 @@
 # Administration {/* #administration */}
 
 ## Backups sammeln - `/api/backups/collect` {/* #collect-backups---apibackupscollect */}
-- **Endpunkt**: `/api/backups/collect`
-- **Methode**: POST
-- **Beschreibung**: Sammelt Sicherungsdaten direkt von einem Duplicati-Server über dessen API. Dieser Endpunkt erkennt automatisch das beste Verbindungsprotokoll (HTTPS mit SSL-Validierung, HTTPS mit selbstsignierten Zertifikaten oder HTTP als Fallback) und stellt eine Verbindung zum Duplicati-Server her, um Backup-Informationen abzurufen und in der lokalen Datenbank zu verarbeiten.
-- **Authentifizierung**: Erfordert eine gültige Sitzung und ein CSRF-Token
-- **Anforderungstext**:
+- **Endpoint**: `/api/backups/collect`
+- **Method**: POST
+- **Description**: Sammelt Backup-Daten direkt von einem duplicati-Server über dessen API. Dieser Endpoint erkennt automatisch das beste Verbindungsprotokoll (HTTPS mit SSL-Validierung, HTTPS mit selbstsignierten Zertifikaten oder HTTP als Fallback) und stellt eine Verbindung zum duplicati-Server her, um Backup-Informationen abzurufen und diese in der lokalen Datenbank zu verarbeiten.
+- **Authentication**: Erfordert eine gültige Sitzung und einen CSRF-Token
+- **Request Body**:
 
   ```json
   {
@@ -35,27 +35,27 @@
   }
   ```
 
-- **Fehlerantworten**:
+- **Error Responses**:
   - `400`: Ungültige Anfrageparameter oder Verbindung fehlgeschlagen
-  - `500`: Serverfehler während der Sicherungssammlung
-- **Hinweise**: 
-  - Der Endpunkt erkennt automatisch das optimale Verbindungsprotokoll (HTTPS → HTTPS mit selbstsigniertem Zertifikat → HTTP)
-  - Protokollerfassungsversuche erfolgen in der Reihenfolge der Sicherheitspräferenz
+  - `500`: Serverfehler während der Backup-Sammlung
+- **Notes**: 
+  - Der Endpoint erkennt automatisch das optimale Verbindungsprotokoll (HTTPS → HTTPS mit selbstsignierten Zertifikaten → HTTP)
+  - Protokollerkennungsversuche werden in der Reihenfolge der Sicherheitspräferenz durchgeführt
   - Verbindungs-Timeouts sind über Umgebungsvariablen konfigurierbar
-  - Protokolle sammeln Daten im Entwicklungsmodus für Debugging-Zwecke
-  - Stellt sicher, dass die Sicherungseinstellungen für alle Server und Sicherungen vollständig sind
-  - Verwendet Standardport 8200, wenn nicht angegeben
+  - Protokolliert erfasste Daten im Entwicklungsmodus zur Fehlerbehebung
+  - Stellt sicher, dass die Backup-Einstellungen für alle Server und Backups vollständig sind
+  - Verwendet den Standard-Port 8200, falls nicht anders angegeben
   - Das erkannte Protokoll und die Server-URL werden automatisch in der Datenbank gespeichert
   - `serverAlias` wird aus der Datenbank abgerufen und kann leer sein, wenn kein Alias festgelegt ist
-  - Das Frontend sollte `serverAlias || serverName` zu Anzeigezwecken verwenden
-  - Unterstützt sowohl JSON-Download als auch direkte API-Sammlungsmethoden
+  - Das Frontend sollte `serverAlias || serverName` für Anzeigezwecke verwenden
+  - Unterstützt sowohl JSON-Download als auch direkte API-Sammelmethoden
 
-## Sicherungen bereinigen - `/api/backups/cleanup` {/* #cleanup-backups---apibackupscleanup */}
-- **Endpunkt**: `/api/backups/cleanup`
-- **Methode**: POST
-- **Beschreibung**: Löscht alte Sicherungsdaten basierend auf der Aufbewahrungsfrist. Dieser Endpunkt hilft bei der Verwaltung der Datenbankgröße, indem veraltete Sicherungsdatensätze entfernt werden, während aktuelle und wichtige Daten erhalten bleiben.
-- **Authentifizierung**: Erfordert eine gültige Sitzung und ein CSRF-Token
-- **Anforderungstext**:
+## Backups bereinigen - `/api/backups/cleanup` {/* #cleanup-backups---apibackupscleanup */}
+- **Endpoint**: `/api/backups/cleanup`
+- **Method**: POST
+- **Description**: Löscht alte Backup-Daten basierend auf dem Aufbewahrungszeitraum. Dieser Endpoint hilft bei der Verwaltung der Datenbankgröße, indem veraltete Backup-Datensätze entfernt werden, während aktuelle und wichtige Daten erhalten bleiben.
+- **Authentication**: Erfordert eine gültige Sitzung und einen CSRF-Token
+- **Request Body**:
 
   ```json
   {
@@ -63,8 +63,8 @@
   }
   ```
 
-- **Aufbewahrungsfristen**: `"6 months"`, `"1 year"`, `"2 years"`, `"Delete all data"`
-- **Antwort**:
+- **Retention Periods**: `"6 months"`, `"1 year"`, `"2 years"`, `"Delete all data"`
+- **Response**:
 
   ```json
   {
@@ -82,24 +82,24 @@ Für die Option "Alle Daten löschen":
   }
   ```
 
-- **Fehlerantworten**:
+- **Error Responses**:
   - `401`: Nicht autorisiert - Ungültige Sitzung oder CSRF-Token
   - `400`: Ungültiger Aufbewahrungszeitraum angegeben
   - `500`: Serverfehler während des Bereinigungsvorgangs mit detaillierten Fehlerinformationen
-- **Hinweise**: 
+- **Notes**: 
   - Der Bereinigungsvorgang ist unwiderruflich
-  - Sicherungsdaten werden dauerhaft aus der Datenbank gelöscht
-  - Computerdatensätze bleiben erhalten, auch wenn alle Sicherungen gelöscht werden
-  - Wenn "Alle Daten löschen" ausgewählt ist, werden alle Computer und Sicherungen entfernt und die Konfiguration geleert
+  - Backup-Daten werden dauerhaft aus der Datenbank gelöscht
+  - Maschinen-Datensätze bleiben erhalten, auch wenn alle Backups gelöscht werden
+  - Wenn "Alle Daten löschen" ausgewählt ist, werden alle Maschinen und Backups entfernt und die Konfiguration wird gelöscht
   - Erweiterte Fehlerberichterstattung enthält Details und Stack-Trace im Entwicklungsmodus
   - Unterstützt sowohl zeitbasierte Aufbewahrung als auch vollständige Datenlöschung
 
-## Sicherungsauftrag löschen - `/api/backups/delete-job` {/* #delete-backup-job---apibackupsdelete-job */}
-- **Endpunkt**: `/api/backups/delete-job`
-- **Methode**: DELETE
-- **Beschreibung**: Löscht alle Sicherungsdatensätze für eine bestimmte Server-Sicherungs-Kombination. Dieser Endpunkt ist nur im Entwicklungsmodus verfügbar.
-- **Authentifizierung**: Erfordert eine gültige Sitzung und ein CSRF-Token
-- **Anforderungstext**:
+## Backup-Job löschen - `/api/backups/delete-job` {/* #delete-backup-job---apibackupsdelete-job */}
+- **Endpoint**: `/api/backups/delete-job`
+- **Method**: DELETE
+- **Description**: Löscht alle Backup-Datensätze für eine bestimmte Server-Backup-Kombination. Dieser Endpoint ist nur im Entwicklungsmodus verfügbar.
+- **Authentication**: Erfordert eine gültige Sitzung und einen CSRF-Token
+- **Request Body**:
 
   ```json
   {
@@ -120,25 +120,25 @@ Für die Option "Alle Daten löschen":
   }
   ```
 
-- **Fehlerantworten**:
+- **Error Responses**:
   - `401`: Nicht autorisiert - Ungültige Sitzung oder CSRF-Token
-  - `403`: Löschen von Sicherungsaufträgen ist nur im Entwicklungsmodus verfügbar
-  - `400`: Server-ID und Sicherungsname sind erforderlich
-  - `404`: Keine zu löschenden Sicherungen gefunden
+  - `403`: Das Löschen von Backup-Jobs ist nur im Entwicklungsmodus verfügbar
+  - `400`: Server-ID und Backup-Name sind erforderlich
+  - `404`: Keine Backups zum Löschen gefunden
   - `500`: Serverfehler während des Löschvorgangs mit detaillierten Fehlerinformationen
-- **Hinweise**: 
+- **Notes**: 
   - Dieser Vorgang ist nur im Entwicklungsmodus verfügbar
   - Dieser Vorgang ist unwiderruflich
-  - Alle Sicherungsdatensätze für die angegebene Server-Sicherungskombination werden dauerhaft gelöscht
-  - Gibt die Anzahl der gelöschten Sicherungen und Serverinformationen zurück
-  - Verwendet Server-Alias zur Anzeige, falls verfügbar, andernfalls greift es auf den Servernamen zurück
+  - Alle Backup-Datensätze für die angegebene Server-Backup-Kombination werden dauerhaft gelöscht
+  - Gibt die Anzahl der gelöschten Backups und Serverinformationen zurück
+  - Verwendet den Server-Alias zur Anzeige, falls verfügbar, andernfalls wird auf den Servernamen zurückgegriffen
 
-## Sicherungszeitpläne synchronisieren - `/api/backups/sync-schedule` {/* #sync-backup-schedules---apibackupssync-schedule */}
-- **Endpunkt**: `/api/backups/sync-schedule`
-- **Methode**: POST
-- **Beschreibung**: Synchronisiert Sicherungszeitplaninformationen von einem Duplicati-Server. Dieser Endpunkt stellt eine Verbindung zum Server her, ruft Zeitplaninformationen für alle Sicherungen ab und aktualisiert die lokalen Sicherungseinstellungen mit Zeitplandetails einschließlich Wiederholungsintervallen, zulässigen Wochentagen und Zeitplanzeiten.
-- **Authentifizierung**: Erfordert eine gültige Sitzung und ein CSRF-Token
-- **Anforderungstext**:
+## Backup-Zeitpläne synchronisieren - `/api/backups/sync-schedule` {/* #sync-backup-schedules---apibackupssync-schedule */}
+- **Endpoint**: `/api/backups/sync-schedule`
+- **Method**: POST
+- **Description**: Synchronisiert Informationen zu Backup-Zeitplänen von einem duplicati-Server. Dieser Endpoint stellt eine Verbindung zum Server her, ruft Zeitplaninformationen für alle Backups ab und aktualisiert die lokalen Backup-Einstellungen mit Zeitplandetails, einschließlich Wiederholungsintervallen, zulässigen Wochentagen und Zeitplanzeiten.
+- **Authentication**: Erfordert eine gültige Sitzung und einen CSRF-Token
+- **Request Body**:
 
   ```json
   {
@@ -149,7 +149,7 @@ Für die Option "Alle Daten löschen":
   }
   ```
 
-Oder nur mit serverId (verwendet das gespeicherte Passwort):
+Oder nur mit serverId (verwendet gespeichertes Passwort):
 
   ```json
   {
@@ -198,29 +198,29 @@ Mit Fehlern:
   }
   ```
 
-- **Fehlerantworten**:
-  - `400`: Ungültige Anfrageparameter, fehlender Hostname/Passwort wenn serverId nicht bereitgestellt wird, oder Verbindung fehlgeschlagen
-  - `404`: Server nicht gefunden (wenn serverId bereitgestellt wird) oder kein Passwort für Server gespeichert
-  - `500`: Serverfehler während der Zeitplan-Synchronisierung
+- **Fehler**: 
+  - `400`: Ungültige Anfrageparameter, fehlender Hostname/Passwort, wenn serverId nicht angegeben ist, oder Verbindung fehlgeschlagen
+  - `404`: Server nicht gefunden (wenn serverId angegeben) oder kein Passwort für den Server gespeichert
+  - `500`: Serverfehler während der Zeitplansynchronisierung
 - **Hinweise**: 
   - Der Endpunkt erkennt automatisch das optimale Verbindungsprotokoll (HTTPS → HTTPS mit selbstsigniertem Zertifikat → HTTP)
-  - Kann nur mit serverId aufgerufen werden, um gespeicherte Server-Anmeldeinformationen zu verwenden
-  - Kann mit serverId und neuen Anmeldeinformationen aufgerufen werden, um Server-Verbindungsdetails zu aktualisieren
+  - Kann nur mit serverId aufgerufen werden, um gespeicherte Serveranmeldedaten zu verwenden
+  - Kann mit serverId und neuen Anmeldedaten aufgerufen werden, um Serververbindungsdetails zu aktualisieren
   - Kann mit Hostname/Port/Passwort ohne serverId für neue Server aufgerufen werden
-  - Aktualisiert Sicherungseinstellungen mit Zeitplaninformationen einschließlich:
-    - `expectedInterval`: Das Wiederholungsintervall (z.B. "Täglich", "Wöchentlich", "Monatlich")
+  - Aktualisiert Sicherungseinstellungen mit Zeitplaninformationen, einschließlich:
+    - `expectedInterval`: Das Wiederholungsintervall (z. B. "Täglich", "Wöchentlich", "Monatlich")
     - `allowedWeekDays`: Array der erlaubten Wochentage (0=Sonntag, 1=Montag usw.)
     - `time`: Die geplante Zeit für die Sicherung
   - Verarbeitet alle auf dem Server gefundenen Sicherungen
-  - Gibt Statistiken zu verarbeiteten Sicherungen und auftretenden Fehlern zurück
-  - Protokolliert Audit-Ereignisse für erfolgreiche und fehlgeschlagene Synchronisationsvorgänge
-  - Verwendet Standardport 8200, wenn nicht angegeben
+  - Gibt Statistiken zu verarbeiteten Sicherungen und aufgetretenen Fehlern zurück
+  - Protokolliert Audit-Ereignisse für erfolgreiche und fehlgeschlagene Synchronisierungsvorgänge
+  - Verwendet den Standard-Port 8200, falls nicht anders angegeben
 
 ## Serververbindung testen - `/api/servers/test-connection` {/* #test-server-connection---apiserverstest-connection */}
 - **Endpunkt**: `/api/servers/test-connection`
 - **Methode**: POST
-- **Beschreibung**: Testet die Verbindung zu einem Duplicati-Server, um zu überprüfen, ob er erreichbar ist.
-- **Anforderungstext**:
+- **Beschreibung**: Testet die Verbindung zu einem duplicati-Server, um zu überprüfen, ob er erreichbar ist.
+- **Anfragetext**:
 
   ```json
   {
@@ -237,22 +237,22 @@ Mit Fehlern:
   }
   ```
 
-- **Fehlerantworten**:
+- **Fehler**: 
   - `400`: Ungültiges URL-Format oder fehlende Server-URL
   - `500`: Serverfehler während des Verbindungstests
 - **Hinweise**: 
-  - Der Endpunkt überprüft das URL-Format und testet die Konnektivität
-  - Gibt Erfolg zurück, wenn der Server mit Status 401 antwortet (erwartet für Login-Endpunkt ohne Anmeldeinformationen)
-  - Testet die Verbindung zum Login-Endpunkt des Duplicati-Servers
+  - Der Endpunkt validiert das URL-Format und testet die Konnektivität
+  - Gibt Erfolg zurück, wenn der Server mit einem 401-Status antwortet (erwartet für Anmeldeendpunkt ohne Anmeldedaten)
+  - Testet die Verbindung zum Anmeldeendpunkt des duplicati-Servers
   - Unterstützt sowohl HTTP- als auch HTTPS-Protokolle
-  - Verwendet Timeou-Konfiguration für Verbindungstest
+  - Verwendet Timeout-Konfiguration für Verbindungstests
 
 ## Server-URL abrufen - `/api/servers/:serverId/server-url` {/* #get-server-url---apiserversserveridserver-url */}
 - **Endpunkt**: `/api/servers/:serverId/server-url`
 - **Methode**: GET
 - **Beschreibung**: Ruft die Server-URL für einen bestimmten Server ab.
 - **Parameter**:
-  - `serverId`: die Serverkennung
+  - `serverId`: die Server-Kennung
 
 - **Antwort**:
 
@@ -263,13 +263,13 @@ Mit Fehlern:
   }
   ```
 
-- **Fehlerantworten**:
+- **Fehler**:
   - `404`: Server nicht gefunden
   - `500`: Serverfehler
 - **Hinweise**:
-  - Gibt Server-URL für bestimmten Server zurück
-  - Wird für Server-Verbindungsverwaltung verwendet
-  - Gibt leeren String zurück, wenn keine Server-URL festgelegt ist
+  - Gibt die Server-URL für einen bestimmten Server zurück
+  - Wird für die Verwaltung der Serververbindung verwendet
+  - Gibt eine leere Zeichenfolge zurück, wenn keine Server-URL festgelegt ist
 
 ## Server-URL aktualisieren - `/api/servers/:serverId/server-url` {/* #update-server-url---apiserversserveridserver-url */}
 - **Endpunkt**: `/api/servers/:serverId/server-url`
@@ -277,8 +277,8 @@ Mit Fehlern:
 - **Beschreibung**: Aktualisiert die Server-URL für einen bestimmten Server.
 - **Authentifizierung**: Erfordert eine gültige Sitzung und ein CSRF-Token
 - **Parameter**:
-  - `serverId`: die Serverkennung
-- **Request-Body**:
+  - `serverId`: die Server-Kennung
+- **Anfragetext**:
 
   ```json
   {
@@ -297,24 +297,24 @@ Mit Fehlern:
   }
   ```
 
-- **Fehlerantworten**:
-  - `401`: Nicht autorisiert - Ungültige Sitzung oder CSRF-Token
+- **Fehler**:
+  - `401`: Nicht autorisiert - Ungültige Sitzung oder ungültiges CSRF-Token
   - `400`: Ungültiges URL-Format
   - `404`: Server nicht gefunden
   - `500`: Serverfehler während der Aktualisierung
 - **Hinweise**: 
-  - Der Endpunkt überprüft das URL-Format vor der Aktualisierung
-  - Leere oder Null-Server-URLs sind erlaubt
+  - Der Endpunkt validiert das URL-Format vor der Aktualisierung
+  - Leere oder null Server-URLs sind zulässig
   - Unterstützt sowohl HTTP- als auch HTTPS-Protokolle
   - Gibt aktualisierte Serverinformationen zurück
 
-## Serverpasswort abrufen - `/api/servers/:serverId/password` {/* #get-server-password---apiserversserveridpassword */}
+## Server-Passwort abrufen - `/api/servers/:serverId/password` {/* #get-server-password---apiserversserveridpassword */}
 - **Endpunkt**: `/api/servers/:serverId/password`
 - **Methode**: GET
-- **Beschreibung**: Ruft ein CSRF-Token für Serverpasswort-Operationen ab.
+- **Beschreibung**: Ruft ein CSRF-Token für Server-Passwortvorgänge ab.
 - **Authentifizierung**: Erfordert eine gültige Sitzung
 - **Parameter**:
-  - `serverId`: die Serverkennung
+  - `serverId`: die Server-Kennung
 - **Antwort**:
 
   ```json
@@ -324,21 +324,21 @@ Mit Fehlern:
   }
   ```
 
-- **Fehlerantworten**:
+- **Fehler**:
   - `401`: Ungültige oder abgelaufene Sitzung
   - `500`: CSRF-Token konnte nicht generiert werden
 - **Hinweise**:
-  - Gibt CSRF-Token für die Verwendung bei Passwortaktualisierungsoperationen zurück
-  - Die Sitzung muss gültig sein, um Token zu generieren
+  - Gibt ein CSRF-Token zur Verwendung bei Passwortaktualisierungsvorgängen zurück
+  - Die Sitzung muss gültig sein, um ein Token zu generieren
 
-## Serverpasswort aktualisieren - `/api/servers/:serverId/password` {/* #update-server-password---apiserversserveridpassword */}
+## Server-Passwort aktualisieren - `/api/servers/:serverId/password` {/* #update-server-password---apiserversserveridpassword */}
 - **Endpunkt**: `/api/servers/:serverId/password`
 - **Methode**: PATCH
 - **Beschreibung**: Aktualisiert das Passwort für einen bestimmten Server.
 - **Authentifizierung**: Erfordert eine gültige Sitzung und ein CSRF-Token
 - **Parameter**:
-  - `serverId`: die Serverkennung
-- **Request-Body**:
+  - `serverId`: die Server-Kennung
+- **Anfragetext**:
 
   ```json
   {
@@ -355,26 +355,42 @@ Mit Fehlern:
   }
   ```
 
-- **Fehlerantworten**:
-  - `400`: Passwort muss eine Zeichenkette sein
-  - `401`: Nicht autorisiert - Ungültige Sitzung oder CSRF-Token
+- **Fehler**:
+  - `400`: Passwort muss eine Zeichenfolge sein
+  - `401`: Nicht autorisiert - Ungültige Sitzung oder ungültiges CSRF-Token
   - `500`: Passwort konnte nicht aktualisiert werden
 - **Hinweise**:
-  - Passwort kann eine leere Zeichenkette sein, um das Passwort zu löschen
-  - Passwort wird sicher mit dem Geheimnisspeichersystem gespeichert
+  - Das Passwort kann eine leere Zeichenfolge sein, um das Passwort zu löschen
+  - Das Passwort wird sicher mithilfe des Geheimnisverwaltungssystems gespeichert
 
 ## Benutzerverwaltung {/* #user-management */}
 
+### Servergruppen - `/api/server-groups` {/* #server-groups---apiserver-groups */}
+- **Endpoint**: `/api/server-groups`
+- **Method**: GET, POST
+- **Description**: GET gibt die für den angemeldeten Benutzer sichtbaren Gruppen inklusive Mitgliederanzahl zurück. POST erstellt eine Gruppe. Der Name ist 1–80 Zeichen lang und muss unabhängig von der Groß-/Kleinschreibung eindeutig sein. Ein Server gehört zu einer Gruppe oder zu keiner.
+- **Authentication**: GET erfordert eine gültige Sitzung und einen CSRF-Token. POST erfordert eine Administrator-Sitzung und einen CSRF-Token
+- **Related routes**:
+  - `GET`, `PATCH` und `DELETE` `/api/server-groups/:id` Lesen von Auswirkungen beim Löschen, Umbenennen oder Löschen. Das Löschen hebt die Gruppenzuordnung der Server auf, löscht den Gruppenzugriff des Benutzers, ohne den Zugriff auf alle Server wiederherzustellen, und beendet die Zusammenfassung dieser Gruppe. Server, Sicherungen und Übermittlungsverlauf bleiben erhalten
+  - `GET /api/server-groups/roster` gibt jede Gruppe mit ihren E-Mail-Empfängern für Backups sowie jeden Server zurück, einschließlich nicht gruppierter Server. Erfordert eine Administrator-Sitzung
+  - `PUT /api/server-groups/:id/recipients` mit `{ "recipients" }` ersetzt die E-Mail-Adressen für Backups dieser Gruppe. Der Wert kann leer sein. Adressen werden durch Komma, Semikolon oder Zeilenumbruch getrennt. Diese Empfänger werden zu berechtigten Backup- und überfällig-E-Mails hinzugefügt und sind von der Tägliche Zusammenfassung getrennt
+  - `POST /api/server-groups/moves/preview` mit `{ "serverIds", "groupId" }` zeigt eine Massenverschiebung in der Vorschau an. `groupId` kann für Nicht gruppiert null sein. Server, die sich bereits am Ziel befinden, werden ausgelassen. Die Antwort enthält eine `revision` der aktuellen Mitgliedschaft
+  - `POST /api/server-groups/moves` mit `{ "serverIds", "groupId", "revision" }` führt diese Vorschau in einer Transaktion aus. Ein veralteter `revision` gibt `409` zurück und schreibt nichts
+  - `POST /api/server-groups/impact` mit `{ "serverId", "groupId" }` zeigt in der Vorschau an, wer Zugriff erhält oder verliert
+  - `PATCH /api/servers/:serverId/group` mit `{ "groupId" }` (oder `null` für Nicht gruppiert) verschiebt einen Server. Dies ist unabhängig von der Aktualisierung der Server-Metadaten, bei der ausgelassene URL-, Alias- und Notiz-Felder weiterhin gelöscht werden
+  - Das Löschen einer Gruppe deaktiviert auch Lese- und Hochladen-API-Schlüssel, die für diese Gruppe gelten. Ihre gespeicherte Gruppen-ID bleibt erhalten, sodass sie nicht als uneingeschränkte Schlüssel reaktiviert werden können
+  - Das Zusammenführen von Servern schlägt fehl, wenn das Ziel und die Quellen zu mehr als einer benannten Gruppe gehören
+
 ### Benutzer auflisten - `/api/users` {/* #list-users---apiusers */}
-- **Endpunkt**: `/api/users`
-- **Methode**: GET
-- **Beschreibung**: Listet alle Benutzer mit Paginierung und optionaler Suchfilterung auf. Gibt Benutzerinformationen einschließlich Anmeldeverlauf und Kontostatus zurück.
-- **Authentifizierung**: Erfordert Administratorrechte, gültige Sitzung und CSRF-Token
-- **Abfrageparameter**:
+- **Endpoint**: `/api/users`
+- **Method**: GET
+- **Description**: Listet alle Benutzer mit Paginierung und optionalem Suchfilter auf. Gibt Benutzerinformationen einschließlich Anmeldeverlauf und Kontostatus zurück.
+- **Authentication**: Erfordert Admin-Rechte, gültige Sitzung und CSRF-Token
+- **Query Parameters**:
   - `page` (optional): Seitennummer (Standard: 1)
-  - `limit` (optional): Einträge pro Seite (Standard: 50)
-  - `search` (optional): Suchbegriff zum Filtern nach Benutzername
-- **Antwort**:
+  - `limit` (optional): Elemente pro Seite (Standard: 50)
+  - `search` (optional): Suchbegriff zum Nach Benutzername filtern
+- **Response**:
 
   ```json
   {
@@ -384,6 +400,8 @@ Mit Fehlern:
         "username": "admin",
         "isAdmin": true,
         "accessAllServers": true,
+        "accessMode": "all",
+        "accessGroupId": null,
         "serverIds": [],
         "mustChangePassword": false,
         "createdAt": "2024-01-01T00:00:00Z",
@@ -403,21 +421,21 @@ Mit Fehlern:
   }
   ```
 
-- **Fehlerantworten**:
+- **Error Responses**:
   - `401`: Nicht autorisiert - Ungültige Sitzung oder CSRF-Token
-  - `403`: Verboten - Administratorrechte erforderlich
+  - `403`: Verboten - Admin-Rechte erforderlich
   - `500`: Interner Serverfehler
-- **Hinweise**:
-  - Nur für Administratoren zugänglich
+- **Notes**:
+  - Nur für Admin-Benutzer zugänglich
   - Unterstützt Paginierung und Suchfilter
   - Gibt den Benutzerkontostatus einschließlich Sperrstatus zurück
 
 ### Benutzer erstellen - `/api/users` {/* #create-user---apiusers */}
-- **Endpunkt**: `/api/users`
-- **Methode**: POST
-- **Beschreibung**: Erstellt ein neues Benutzerkonto. Kann ein temporäres Passwort generieren oder ein angegebenes Passwort verwenden.
+- **Endpoint**: `/api/users`
+- **Method**: POST
+- **Description**: Erstellt ein neues Benutzerkonto. Kann ein Temporäres Passwort generieren oder ein bereitgestelltes Passwort verwenden.
 - **Authentifizierung**: Erfordert Admin-Berechtigungen, eine gültige Sitzung und ein CSRF-Token
-- **Request-Body**:
+- **Anfragetext**:
 
   ```json
   {
@@ -431,12 +449,14 @@ Mit Fehlern:
   ```
 
 - `username`: Erforderlich, muss 3-50 Zeichen lang und eindeutig sein
-  - `password`: Optional, wenn nicht angegeben, wird ein sicheres temporäres Passwort generiert
-  - `isAdmin`: Optional, Standard: false. Admin-Benutzer erhalten immer alle Server
-  - `requirePasswordChange`: Optional, Standard: true
-  - `accessAllServers`: Optional, Standard: true. Wenn false, ist `serverIds` die einzige Gruppe von Servern, die der Benutzer sehen kann
-  - `serverIds`: Optionales Array bestehender Server-IDs. Unbekannte IDs werden abgelehnt. Wird ignoriert, wenn der Benutzer ein Admin ist oder `accessAllServers` nicht false ist
-- **Antwort**:
+  - `password`: (optional), falls nicht angegeben, wird ein sicheres Temporäres Passwort generiert
+  - `isAdmin`: (optional), Standard false. Admin-Benutzer erhalten immer jeden Server
+  - `requirePasswordChange`: (optional), Standard true
+  - `accessAllServers`: (optional), Standard true. Wenn false, ist `serverIds` die einzige Gruppe von Servern, die dieser Benutzer sehen kann. Lassen Sie `accessMode` weg, um dieses Legacy-Verhalten beizubehalten
+  - `accessMode`: (optional) `all`, `servers` oder `group`. Die Modi schließen sich gegenseitig aus. Administratoren werden immer als `all` gespeichert
+  - `accessGroupId`: Erforderlich, wenn `accessMode` `group` ist. Unbekannte Gruppen werden abgelehnt. Gruppenzugriff speichert keine `serverIds` und folgt der aktuellen Mitgliedschaft bei jeder Anfrage
+  - `serverIds`: (optional) Array vorhandener Server-IDs. Unbekannte IDs werden abgelehnt. Wird ignoriert, wenn der Benutzer ein Admin ist oder der Zugriff `all` ist. Wird zusammen mit einer Gruppe abgelehnt
+- **Response**:
 
   ```json
   {
@@ -452,28 +472,28 @@ Mit Fehlern:
   }
   ```
 
-- `temporaryPassword` wird nur enthalten, wenn ein Passwort automatisch generiert wurde
-- **Fehlerantworten**:
-  - `400`: Ungültiges Benutzernamenformat, Verstoß gegen Passwortrichtlinie oder Validierungsfehler
-  - `401`: Nicht autorisiert - Ungültige Sitzung oder CSRF-Token
-  - `403`: Verboten - Administratorrechte erforderlich
+- `temporaryPassword` wird nur einbezogen, wenn ein Passwort automatisch generiert wurde
+- **Fehler**: 
+  - `400`: Ungültiges Benutzername-Format, Verstoß gegen Passwortrichtlinien oder Validierungsfehler
+  - `401`: Nicht autorisiert – Ungültige Sitzung oder CSRF-Token
+  - `403`: Verboten – Admin-Rechte erforderlich
   - `409`: Benutzername existiert bereits
   - `500`: Interner Serverfehler
 - **Hinweise**:
-  - Nur für Administratoren zugänglich
-  - Benutzername ist nicht groß-/kleinschreibungsabhängig und wird in Kleinbuchstaben gespeichert
-  - Falls kein Passwort angegeben wird, wird ein sicheres 12-stelliges Passwort generiert
-  - Generierte temporäre Passwörter werden nur einmalig in der Antwort zurückgegeben
-  - Benutzererstellung wird im Audit-Protokoll protokolliert
+  - Nur für Admin-Benutzer zugänglich
+  - Der Benutzername ist nicht zwischen Groß- und Kleinschreibung zu unterscheiden und wird in Kleinbuchstaben gespeichert
+  - Wenn kein Passwort angegeben wird, wird ein sicheres 12-stelliges Passwort generiert
+  - Generierte temporäre Passwörter werden nur einmal in der Antwort zurückgegeben
+  - Die Benutzererstellung wird im Überwachungsprotokoll protokolliert
 
 ### Benutzer aktualisieren - `/api/users/:id` {/* #update-user---apiusersid */}
 - **Endpunkt**: `/api/users/:id`
 - **Methode**: PATCH
-- **Beschreibung**: Aktualisiert Benutzerinformationen einschließlich Benutzername, Admin-Status, Pflicht zur Passwortänderung und Passwort-Zurücksetzung.
-- **Authentifizierung**: Erfordert Admin-Rechte, eine gültige Sitzung und ein gültiges CSRF-Token
+- **Beschreibung**: Aktualisiert Benutzerinformationen, einschließlich Benutzername, Admin-Status, Anforderung zur Passwortänderung und Passwort zurücksetzen.
+- **Authentifizierung**: Erfordert Admin-Rechte, eine gültige Sitzung und ein CSRF-Token
 - **Parameter**:
-  - `id`: Zu aktualisierende Benutzer-ID
-- **Request-Body**:
+  - `id`: Benutzer-ID zum Aktualisieren
+- **Anfragetext**:
 
   ```json
   {
@@ -488,10 +508,10 @@ Mit Fehlern:
   ```
 
 - Alle Felder sind optional
-  - `accessAllServers` und `serverIds`: Dieselben Regeln wie beim Erstellen. Das Befördern eines Benutzers zum Admin speichert den Zugriff auf alle Server. Das Zurückstufen eines Admins beginnt wieder bei allen Servern, sofern nicht eine benutzerdefinierte Liste in derselben Anfrage gesendet wird
-  - `resetPassword`: Wenn true, wird ein neues Passwort festgelegt. `password`, falls angegeben, wird nach Richtlinienprüfungen verwendet. Wenn `password` weggelassen wird, wird ein temporäres Passwort generiert
-  - `requirePasswordChange`: Mit `resetPassword`, Standard: true. Senden Sie `false`, um das Flag zum Ändern des Passworts zu löschen
-- **Antwort** (mit Passwort-Zurücksetzung):
+  - `accessAllServers`, `accessMode`, `accessGroupId` und `serverIds`: Gleiche Regeln wie bei der Erstellung. Die Beförderung eines Benutzers zum Admin speichert den Zugriff auf Alle Server. Die Herabstufung eines Admins beginnt wieder bei Alle Server, sofern nicht eine benutzerdefinierte Liste oder Gruppe in derselben Anfrage gesendet wird. Das Löschen einer Gruppe löscht `accessGroupId` und lässt diesen Benutzer ohne Server zurück
+  - `resetPassword`: Wenn wahr, wird ein neues Passwort festgelegt. `password` wird bei Angabe nach den Richtlinienprüfungen verwendet. Wenn `password` weggelassen wird, wird ein temporäres Passwort generiert
+  - `requirePasswordChange`: Mit `resetPassword` standardmäßig auf wahr gesetzt. Senden Sie `false`, um das Flag für Passwortänderung erforderlich zu löschen
+- **Antwort** (mit Passwort zurücksetzen):
 
   ```json
   {
@@ -507,7 +527,7 @@ Mit Fehlern:
   }
   ```
 
-- **Antwort** (ohne Passwort-Zurücksetzung):
+- **Antwort** (ohne Passwort zurücksetzen):
 
   ```json
   {
@@ -522,27 +542,27 @@ Mit Fehlern:
   }
   ```
 
-- **Fehlerantworten**:
+- **Fehler**:
   - `400`: Ungültige Eingabe oder Validierungsfehler
-  - `401`: Nicht autorisiert – Ungültige Sitzung oder ungültiges CSRF-Token
+  - `401`: Nicht autorisiert – Ungültige Sitzung oder CSRF-Token
   - `403`: Verboten – Admin-Rechte erforderlich
   - `404`: Benutzer nicht gefunden
-  - `409`: Benutzername existiert bereits (wenn der Benutzername geändert wird)
+  - `409`: Benutzername existiert bereits (bei Änderung des Benutzernamens)
   - `500`: Interner Serverfehler
 - **Hinweise**:
   - Nur für Admin-Benutzer zugänglich
-  - Änderungen des Benutzernamens werden auf Eindeutigkeit geprüft
-  - Wenn kein Passwort zum Zurücksetzen angegeben wird, wird ein sicheres, 12 Zeichen langes temporäres Passwort generiert, das einmalig zurückgegeben wird
-  - Ein angegebenes Passwort zum Zurücksetzen muss der Passwortrichtlinie entsprechen und wird nicht zurückgegeben
-  - Alle Änderungen werden im Audit-Protokoll protokolliert
+  - Namensänderungen werden auf Eindeutigkeit geprüft
+  - Ein weggelassenes Passwort zurücksetzen generiert ein sicheres 12-stelliges temporäres Passwort, das einmalig zurückgegeben wird
+  - Ein bereitgestelltes Passwort zurücksetzen muss die Passwortrichtlinie erfüllen und wird nicht zurückgegeben
+  - Alle Änderungen werden im Überwachungsprotokoll protokolliert
 
 ### Benutzer löschen - `/api/users/:id` {/* #delete-user---apiusersid */}
 - **Endpunkt**: `/api/users/:id`
 - **Methode**: DELETE
-- **Beschreibung**: Löscht ein Benutzerkonto. Verhindert das Löschen des eigenen Kontos oder des letzten Admin-Kontos.
-- **Authentifizierung**: Erfordert Admin-Rechte, eine gültige Sitzung und ein gültiges CSRF-Token
+- **Beschreibung**: Löscht ein Benutzerkonto. Verhindert das Löschen des eigenen Kontos oder des letzten Administratorkontos.
+- **Authentifizierung**: Erfordert Admin-Rechte, eine gültige Sitzung und ein CSRF-Token
 - **Parameter**:
-  - `id`: Zu löschende Benutzer-ID
+  - `id`: Benutzer-ID zum Löschen
 - **Antwort**:
 
   ```json
@@ -552,38 +572,38 @@ Mit Fehlern:
   }
   ```
 
-- **Fehlerantworten**:
-  - `400`: Kann eigenen Account oder letzten Administrator-Account nicht löschen
-  - `401`: Nicht autorisiert - Ungültige Sitzung oder CSRF-Token
-  - `403`: Verboten - Administratorrechte erforderlich
+- **Fehler**:
+  - `400`: Das eigene Konto oder das letzte Administratorkonto kann nicht gelöscht werden
+  - `401`: Nicht autorisiert – Ungültige Sitzung oder CSRF-Token
+  - `403`: Verboten – Admin-Rechte erforderlich
   - `404`: Benutzer nicht gefunden
   - `500`: Interner Serverfehler
 - **Hinweise**:
-  - Nur für Administratoren zugänglich
-  - Kann eigenen Account nicht löschen
-  - Kann letzten Administrator-Account nicht löschen (mindestens ein Administrator muss erhalten bleiben)
-  - Benutzerlöschung wird im Audit-Protokoll protokolliert
-  - Zugehörige Sitzungen werden automatisch gelöscht (Kaskade)
+  - Nur für Admin-Benutzer zugänglich
+  - Das eigene Konto kann nicht gelöscht werden
+  - Das letzte Administratorkonto kann nicht gelöscht werden (mindestens ein Admin muss verbleiben)
+  - Die Benutzerlöschung wird im Überwachungsprotokoll protokolliert
+  - Zugehörige Sitzungen werden automatisch gelöscht (Kaskadierung)
 
-## Audit-Protokoll-Verwaltung {/* #audit-log-management */}
+## Überwachungsprotokoll-Verwaltung {/* #audit-log-management */}
 
-### Audit-Protokolle auflisten - `/api/audit-log` {/* #list-audit-logs---apiaudit-log */}
+### Überwachungsprotokolle auflisten - `/api/audit-log` {/* #list-audit-logs---apiaudit-log */}
 - **Endpunkt**: `/api/audit-log`
 - **Methode**: GET
-- **Beschreibung**: Ruft Audit-Protokolleinträge mit Filter-, Paginierungs- und Suchfunktionen ab. Unterstützt sowohl seitenbasierte als auch offsetbasierte Paginierung.
-- **Authentifizierung**: Erfordert gültige Sitzung und CSRF-Token (angemeldeter Benutzer erforderlich)
-- **Abfrageparameter**:
+- **Beschreibung**: Ruft Einträge aus dem Überwachungsprotokoll mit Filter-, Paginierungs- und Suchfunktionen ab. Unterstützt sowohl seitenbasierte als auch offset-basierte Paginierung.
+- **Authentication**: Erfordert eine gültige Sitzung und ein CSRF-Token (angemeldeter Benutzer erforderlich)
+- **Query Parameters**:
   - `page` (optional): Seitennummer für seitenbasierte Paginierung
   - `offset` (optional): Offset für offset-basierte Paginierung (hat Vorrang vor Seite)
-  - `limit` (optional): Einträge pro Seite (Standard: 50)
+  - `limit` (optional): Elemente pro Seite (Standard: 50)
   - `startDate` (optional): Protokolle ab diesem Datum filtern (ISO-Format)
   - `endDate` (optional): Protokolle bis zu diesem Datum filtern (ISO-Format)
   - `userId` (optional): Nach Benutzer-ID filtern
-  - `username` (optional): Filter by username
+  - `username` (optional): Nach Benutzername filtern
   - `action` (optional): Nach Aktionsname filtern
   - `category` (optional): Nach Kategorie filtern (`auth`, `user_management`, `config`, `backup`, `server`)
   - `status` (optional): Nach Status filtern (`success`, `failure`, `error`)
-- **Antwort**:
+- **Response**:
 
   ```json
   {
@@ -615,20 +635,20 @@ Mit Fehlern:
   }
   ```
 
-- **Fehlerantworten**:
+- **Error Responses**:
   - `401`: Nicht autorisiert - Ungültige Sitzung oder CSRF-Token
   - `500`: Interner Serverfehler
-- **Hinweise**:
+- **Notes**:
   - Unterstützt sowohl seitenbasierte (`page`) als auch offset-basierte (`offset`) Paginierung
-  - `details`-Feld enthält geparstes JSON mit zusätzlichem Kontext
-  - Alle Audit-Log-Abfragen werden protokolliert
+  - Das Feld `details` enthält geparstes JSON mit zusätzlichem Kontext
+  - Alle Überwachungsprotokoll-Abfragen werden protokolliert
 
-### Audit-Protokoll-Filterwerte abrufen - `/api/audit-log/filters` {/* #get-audit-log-filter-values---apiaudit-logfilters */}
-- **Endpunkt**: `/api/audit-log/filters`
-- **Methode**: GET
-- **Beschreibung**: Ruft eindeutige Filterwerte ab, die zum Filtern von Audit-Protokollen verfügbar sind. Gibt alle eindeutigen Aktionen, Kategorien und Statuswerte zurück, die in der Audit-Protokoll-Datenbank vorhanden sind. Nützlich zum Befüllen von Filter-Dropdowns in der Benutzeroberfläche.
-- **Authentifizierung**: Erfordert eine gültige Sitzung und ein CSRF-Token (angemeldeter Benutzer erforderlich)
-- **Antwort**:
+### Get Audit Log Filter Values - `/api/audit-log/filters` {/* #get-audit-log-filter-values---apiaudit-logfilters */}
+- **Endpoint**: `/api/audit-log/filters`
+- **Method**: GET
+- **Description**: Ruft eindeutige Filterwerte ab, die zum Filtern von Überwachungsprotokollen verfügbar sind. Gibt alle unterschiedlichen Aktionen, Kategorien und Status zurück, die in der Überwachungsprotokoll-Datenbank existieren. Nützlich zum Befüllen von Filter-Dropdowns in der UI.
+- **Authentication**: Erfordert eine gültige Sitzung und ein CSRF-Token (angemeldeter Benutzer erforderlich)
+- **Response**:
 
   ```json
   {
@@ -654,53 +674,53 @@ Mit Fehlern:
   }
   ```
 
-- **Fehlerantworten**:
+- **Error Responses**:
   - `401`: Nicht autorisiert - Ungültige Sitzung oder CSRF-Token
   - `500`: Interner Serverfehler
-- **Hinweise**:
-  - Gibt Arrays eindeutiger Werte aus der Audit-Log-Datenbank zurück
+- **Notes**:
+  - Gibt Arrays eindeutiger Werte aus der Überwachungsprotokoll-Datenbank zurück
   - Werte sind alphabetisch sortiert
-  - Leere Arrays werden zurückgegeben, wenn keine Daten vorhanden sind oder bei Fehler
-  - Wird vom Prüfprotokoll-Viewer verwendet, um Filter-Auswahllisten dynamisch zu füllen
+  - Leere Arrays werden zurückgegeben, wenn keine Daten vorhanden sind oder ein Fehler auftritt
+  - Wird von der Überwachungsprotokoll-Anzeige verwendet, um Filter-Dropdowns dynamisch zu befüllen
 
-### Audit-Protokolle herunterladen - `/api/audit-log/download` {/* #download-audit-logs---apiaudit-logdownload */}
-- **Endpunkt**: `/api/audit-log/download`
-- **Methode**: GET
-- **Beschreibung**: Lädt Audit-Protokolle im CSV- oder JSON-Format mit optionaler Filterung herunter. Nützlich für externe Analysen und Berichte.
-- **Authentifizierung**: Erfordert gültige Sitzung und CSRF-Token (angemeldeter Benutzer erforderlich)
-- **Abfrageparameter**:
+### Download Audit Logs - `/api/audit-log/download` {/* #download-audit-logs---apiaudit-logdownload */}
+- **Endpoint**: `/api/audit-log/download`
+- **Method**: GET
+- **Description**: Lädt Überwachungsprotokolle im CSV- oder JSON-Format mit optionaler Filterung herunter. Nützlich für externe Analysen und Berichte.
+- **Authentication**: Erfordert eine gültige Sitzung und ein CSRF-Token (angemeldeter Benutzer erforderlich)
+- **Query Parameters**:
   - `format` (optional): Exportformat - `csv` oder `json` (Standard: `csv`)
   - `startDate` (optional): Protokolle ab diesem Datum filtern (ISO-Format)
   - `endDate` (optional): Protokolle bis zu diesem Datum filtern (ISO-Format)
   - `userId` (optional): Nach Benutzer-ID filtern
-  - `username` (optional): Filter by username
+  - `username` (optional): Nach Benutzername filtern
   - `action` (optional): Nach Aktionsname filtern
   - `category` (optional): Nach Kategorie filtern
   - `status` (optional): Nach Status filtern
-- **Antwort** (CSV):
+- **Response** (CSV):
   - Content-Type: `text/csv`
   - Content-Disposition: `attachment; filename="audit-log-YYYY-MM-DD.csv"`
-  - CSV-Datei mit Kopfzeilen: ID, Zeitstempel, Benutzer-ID, Benutzername, Aktion, Kategorie, Zieltyp, Ziel-ID, Status, IP-Adresse, Benutzer-Agent, Details, Fehlermeldung
-- **Antwort** (JSON):
+  - CSV-Datei mit Kopfzeilen: ID, Timestamp, User ID, Username, Action, Category, Target Type, Target ID, Status, IP Address, User Agent, Details, Error Message
+- **Response** (JSON):
   - Content-Type: `application/json`
   - Content-Disposition: `attachment; filename="audit-log-YYYY-MM-DD.json"`
-  - JSON-Array von Audit-Log-Einträgen
-- **Fehlerantworten**:
-  - `400`: Keine Protokolle zum Exportieren
+  - JSON-Array mit Überwachungsprotokoll-Einträgen
+- **Error Responses**:
+  - `400`: Keine Protokolle zum Exportieren vorhanden
   - `401`: Nicht autorisiert - Ungültige Sitzung oder CSRF-Token
   - `500`: Interner Serverfehler
-- **Hinweise**:
-  - Exportlimit beträgt 10.000 Datensätze
-  - CSV-Format maskiert Sonderzeichen ordnungsgemäß
-  - Details-Feld in CSV ist als JSON formatiert
+- **Notes**:
+  - Exportlimit liegt bei 10.000 Datensätzen
+  - CSV-Format maskiert Sonderzeichen korrekt
+  - Das Feld Details in CSV ist als JSON-String formatiert
   - Dateiname enthält das aktuelle Datum
 
-### Audit-Protokolle bereinigen – `/api/audit-log/cleanup` {/* #cleanup-audit-logs---apiaudit-logcleanup */}
+### Cleanup Audit Logs - `/api/audit-log/cleanup` {/* #cleanup-audit-logs---apiaudit-logcleanup */}
 - **Endpoint**: `/api/audit-log/cleanup`
 - **Method**: POST
-- **Description**: Löst die Bereinigung alter Audit-Protokolle basierend auf dem Aufbewahrungszeitraum manuell aus. Unterstützt einen Dry-Run-Modus zur Vorschau der zu löschenden Einträge.
+- **Description**: Löst manuell die Bereinigung alter Überwachungsprotokolle basierend auf der Aufbewahrungsfrist aus. Unterstützt einen Trockenlauf-Modus (Dry-Run), um eine Vorschau der zu löschenden Daten zu erhalten.
 - **Authentifizierung**: Erfordert Admin-Berechtigungen, eine gültige Sitzung und ein CSRF-Token
-- **Request-Body**:
+- **Anfragetext**:
 
   ```json
   {
@@ -709,9 +729,9 @@ Mit Fehlern:
   }
   ```
 
-- `retentionDays` (optional): Aufbewahrungstage überschreiben (30–365), andernfalls wird der konfigurierte Wert verwendet
-  - `dryRun` (optional): Wenn „true“, wird nur zurückgegeben, was gelöscht werden würde, ohne tatsächlich zu löschen
-- **Response** (Testlauf):
+- `retentionDays` (optional): Aufbewahrungstage überschreiben (30-365), andernfalls wird der konfigurierte Wert verwendet
+  - `dryRun` (optional): Wenn true, wird nur zurückgegeben, was gelöscht würde, ohne tatsächlich zu löschen
+- **Response** (Trockenlauf):
 
   ```json
   {
@@ -735,22 +755,22 @@ Mit Fehlern:
   ```
 
 - **Fehlerantworten**:
-  - `400`: Ungültige Aufbewahrungstage (muss 30-365 sein)
-  - `401`: Nicht autorisiert - Ungültige Sitzung oder CSRF-Token
-  - `403`: Verboten - Administratorrechte erforderlich
+  - `400`: Ungültige Aufbewahrungstage (müssen zwischen 30 und 365 liegen)
+  - `401`: Nicht autorisiert – Ungültige Sitzung oder CSRF-Token
+  - `403`: Verboten – Admin-Berechtigungen erforderlich
   - `500`: Interner Serverfehler
 - **Hinweise**:
-  - Nur für Administratoren zugänglich
-  - Standardaufbewahrung beträgt 90 Tage, wenn nicht konfiguriert
-  - Bereinigungsoperation wird im Audit-Protokoll protokolliert
-  - Dry-Run-Modus ist nützlich zur Vorschau des Bereinigungsauswirkungen
+  - Nur für Admin-Benutzer zugänglich
+  - Die Standard-Aufbewahrungsdauer beträgt 90 Tage, falls nicht konfiguriert
+  - Bereinigungsvorgänge werden im Überwachungsprotokoll protokolliert
+  - Der Trockenlauf-Modus ist nützlich, um die Auswirkungen der Bereinigung vorab zu prüfen
 
-### Prüfprotokoll-Aufbewahrung abrufen – `/api/audit-log/retention` {/* #get-audit-log-retention---apiaudit-logretention */}
-- **Endpoint**: `/api/audit-log/retention`
-- **Method**: GET
-- **Description**: Ruft die aktuelle Konfiguration der Prüfprotokoll-Aufbewahrung in Tagen ab.
-- **Authentication**: Erfordert eine gültige Sitzung und ein gültiges CSRF-Token (kein angemeldeter Benutzer erforderlich)
-- **Response**:
+### Überwachungsprotokoll-Aufbewahrung abrufen - `/api/audit-log/retention` {/* #get-audit-log-retention---apiaudit-logretention */}
+- **Endpunkt**: `/api/audit-log/retention`
+- **Methode**: GET
+- **Beschreibung**: Ruft die aktuelle Konfiguration zur Aufbewahrung der Audit-Protokolle in Tagen ab.
+- **Authentifizierung**: Erfordert eine gültige Sitzung und ein CSRF-Token (kein angemeldeter Benutzer erforderlich)
+- **Antwort**:
 
   ```json
   {
@@ -761,15 +781,15 @@ Mit Fehlern:
 - **Fehlerantworten**:
   - `500`: Interner Serverfehler
 - **Hinweise**:
-  - Standardaufbewahrung beträgt 90 Tage, wenn nicht konfiguriert
-  - Kann ohne Authentifizierung abgerufen werden (schreibgeschützt)
+  - Die Standard-Aufbewahrungsdauer beträgt 90 Tage, falls nicht konfiguriert
+  - Kann ohne Authentifizierung aufgerufen werden (nur Lesen)
 
-### Prüfprotokoll-Aufbewahrung aktualisieren – `/api/audit-log/retention` {/* #update-audit-log-retention---apiaudit-logretention */}
+### Aufbewahrung der Audit-Protokolle aktualisieren - `/api/audit-log/retention` {/* #update-audit-log-retention---apiaudit-logretention */}
 - **Endpoint**: `/api/audit-log/retention`
 - **Method**: PATCH
-- **Description**: Aktualisiert den Zeitraum für die Prüfprotokoll-Aufbewahrung in Tagen. Diese Einstellung bestimmt, wie lange Audit-Protokolle vor der automatischen Bereinigung aufbewahrt werden.
+- **Beschreibung**: Aktualisiert den Aufbewahrungszeitraum für das Überwachungsprotokoll in Tagen. Diese Einstellung bestimmt, wie lange Überwachungsprotokolle vor der automatischen Bereinigung aufbewahrt werden.
 - **Authentifizierung**: Erfordert Admin-Berechtigungen, eine gültige Sitzung und ein CSRF-Token
-- **Request-Body**:
+- **Anfragetext**:
 
   ```json
   {
@@ -778,7 +798,7 @@ Mit Fehlern:
   ```
 
 - `retentionDays`: Erforderlich, muss zwischen 30 und 365 Tagen liegen
-- **Response**:
+- **Antwort**:
 
   ```json
   {
@@ -788,47 +808,49 @@ Mit Fehlern:
   ```
 
 - **Fehlerantworten**:
-  - `400`: Ungültige Aufbewahrungstage (muss 30-365 sein)
-  - `401`: Nicht autorisiert - Ungültige Sitzung oder CSRF-Token
-  - `403`: Verboten - Administratorrechte erforderlich
+  - `400`: Ungültige Aufbewahrungstage (müssen zwischen 30 und 365 liegen)
+  - `401`: Nicht autorisiert – Ungültige Sitzung oder CSRF-Token
+  - `403`: Verboten – Admin-Berechtigungen erforderlich
   - `500`: Interner Serverfehler
 - **Hinweise**:
-  - Nur für Administratoren zugänglich
-  - Konfigurationsänderung wird im Audit-Protokoll protokolliert
-  - Aufbewahrungszeitraum beeinflusst automatische und manuelle Bereinigungsoperationen
+  - Nur für Admin-Benutzer zugänglich
+  - Konfigurationsänderungen werden im Überwachungsprotokoll protokolliert
+  - Der Aufbewahrungszeitraum wirkt sich auf automatische und manuelle Bereinigungsvorgänge aus
 
 ## API-Schlüssel {/* #api-keys */}
 
 ### API-Schlüssel auflisten - `/api/api-keys` {/* #list-api-keys---apiapi-keys */}
 - **Endpunkt**: `/api/api-keys`
 - **Methode**: GET
-- **Beschreibung**: Listet alle API-Schlüssel auf. Secrets werden niemals zurückgegeben; jeder Schlüssel enthält einen Fingerabdruck (`Qk7v…3xTa`).
-- **Authentifizierung**: Erfordert Administratorrechte, gültige Sitzung und CSRF-Token
+- **Beschreibung**: Listet alle API-Schlüssel auf. Geheimnisse werden niemals zurückgegeben; jeder Schlüssel enthält einen Fingerabdruck (`Qk7v…3xTa`).
+- **Authentifizierung**: Erfordert Admin-Berechtigungen, eine gültige Sitzung und ein CSRF-Token
 - **Fehlerantworten**:
-  - `401`: Nicht autorisiert - Ungültige Sitzung oder CSRF-Token
-  - `403`: Verboten - Administratorrechte erforderlich
+  - `401`: Nicht autorisiert – Ungültige Sitzung oder CSRF-Token
+  - `403`: Verboten – Admin-Berechtigungen erforderlich
   - `500`: Interner Serverfehler
 
 ### API-Schlüssel erstellen - `/api/api-keys` {/* #create-api-key---apiapi-keys */}
 - **Endpunkt**: `/api/api-keys`
 - **Methode**: POST
-- **Beschreibung**: Erstellt einen bereichsbezogenen API-Schlüssel. Das Klartext-Secret wird nur in dieser Antwort zurückgegeben.
+- **Beschreibung**: Erstellt einen API-Schlüssel mit einem bestimmten Bereich. Das Klartext-Geheimnis wird nur in dieser Antwort zurückgegeben.
 - **Authentifizierung**: Erfordert Admin-Berechtigungen, eine gültige Sitzung und ein CSRF-Token
-- **Request-Body**:
+- **Anfragetext**:
 
   ```json
   {
     "name": "Duplicati uploads",
     "scope": "upload",
     "description": "Optional",
-    "expiresAt": null
+    "expiresAt": null,
+    "groupId": null
   }
   ```
 
+- `groupId`: Optional. Lassen Sie dies weg oder senden Sie `null` für alle Server. Eine Gruppen-ID beschränkt diesen neuen Schlüssel zum Lesen oder Hochladen auf diese Gruppe. Die Beschränkung wird bei der Erstellung festgelegt.
 - **Fehlerantworten**:
-  - `400`: Fehlender Name oder ungültiger Bereich (`upload` oder `read`)
-  - `401`: Nicht autorisiert - Ungültige Sitzung oder CSRF-Token
-  - `403`: Verboten - Administratorrechte erforderlich
+  - `400`: Fehlender Name, ungültiger Bereich (`upload` oder `read`) oder unbekannter `groupId`
+  - `401`: Nicht autorisiert – Ungültige Sitzung oder CSRF-Token
+  - `403`: Verboten – Admin-Berechtigungen erforderlich
   - `500`: Interner Serverfehler
 
 ### API-Schlüssel aktualisieren - `/api/api-keys/:id` {/* #update-api-key---apiapi-keysid */}
@@ -840,44 +862,44 @@ Mit Fehlern:
 ### API-Schlüssel löschen - `/api/api-keys/:id` {/* #delete-api-key---apiapi-keysid */}
 - **Endpunkt**: `/api/api-keys/:id`
 - **Methode**: DELETE
-- **Beschreibung**: Löscht einen Schlüssel. Bestehende Clients, die dieses Secret verwenden, verlieren sofort den Zugriff.
+- **Beschreibung**: Löscht einen Schlüssel. Bestehende Clients, die dieses Geheimnis verwenden, verlieren sofort den Zugriff.
 - **Authentifizierung**: Erfordert Admin-Berechtigungen, eine gültige Sitzung und ein CSRF-Token
 
 ## Datenbankverwaltung {/* #database-management */}
 
-### Datenbank sichern - `/api/database/backup` {/* #backup-database---apidatabasebackup */}
+### Sicherung der Datenbank - `/api/database/backup` {/* #backup-database---apidatabasebackup */}
 - **Endpunkt**: `/api/database/backup`
 - **Methode**: GET
-- **Beschreibung**: Erstellt eine Sicherung der Datenbank im Binär- (.db) oder SQL-Format (.sql). Die Sicherungsdatei wird automatisch mit einem mit Zeitstempel versehenen Dateinamen heruntergeladen.
-- **Authentifizierung**: Erfordert Administratorrechte, gültige Sitzung und CSRF-Token
-- **Abfrageparameter**:
+- **Beschreibung**: Erstellt eine Sicherung der Datenbank im Binärformat (.db) oder SQL-Format (.sql). Die Sicherungsdatei wird automatisch mit einem Zeitstempel im Dateinamen heruntergeladen.
+- **Authentication**: Erfordert Admin-Berechtigungen, eine gültige Sitzung und ein CSRF-Token
+- **Query Parameters**:
   - `format` (optional): Backup-Format - `db` (binär) oder `sql` (SQL-Dump). Standard: `db`
-- **Antwort**:
+- **Response**:
   - Content-Type: `application/octet-stream` (für .db) oder `text/plain` (für .sql)
   - Content-Disposition: `attachment; filename="duplistatus-backup-YYYY-MM-DDTHH-MM-SS.db"` oder `.sql`
-  - Binärdateiinhalt (für .db) oder SQL-Textinhalt (für .sql)
-- **Fehlerantworten**:
+  - Binärer Dateiinhalt (für .db) oder SQL-Textinhalt (für .sql)
+- **Error Responses**:
   - `400`: Ungültiges Format (muss "db" oder "sql" sein)
   - `401`: Nicht autorisiert - Ungültige Sitzung oder CSRF-Token
-  - `403`: Verboten - Administratorrechte erforderlich
-  - `500`: Erstellung des Datenbank-Backups fehlgeschlagen
-- **Hinweise**:
-  - Nur für Administratoren zugänglich
-  - Binärformat verwendet die Backup-Methode von SQLite zur Gewährleistung der Integrität
-  - SQL-Format erstellt einen Textdump aller Datenbankinhalte
+  - `403`: Verboten - Admin-Berechtigungen erforderlich
+  - `500`: Datenbank-Backup konnte nicht erstellt werden
+- **Notes**:
+  - Nur für Admin-Benutzer zugänglich
+  - Binärformat verwendet die Backup-Methode von SQLite zur Integritätssicherung
+  - SQL-Format erstellt einen Text-Dump aller Datenbankinhalte
   - Zeitstempel im Dateinamen verwendet die lokale Zeitzone des Servers
-  - Backup-Vorgang wird im Audit-Protokoll protokolliert
+  - Backup-Vorgang wird im Überwachungsprotokoll protokolliert
   - Temporäre Dateien werden nach dem Download automatisch bereinigt
 
 ### Datenbank wiederherstellen - `/api/database/restore` {/* #restore-database---apidatabaserestore */}
-- **Endpunkt**: `/api/database/restore`
-- **Methode**: POST
-- **Beschreibung**: Stellt die Datenbank aus einer Sicherungsdatei (.db- oder .sql-Format) wieder her. Erstellt vor der Wiederherstellung eine Sicherung zur Absicherung und löscht nach der Wiederherstellung aus Sicherheitsgründen alle Sitzungen.
-- **Authentifizierung**: Erfordert Admin-Rechte, eine gültige Sitzung und ein CSRF-Token
-- **Request-Body**: FormData mit einem Dateifeld namens `database`
-  - Die Datei muss entweder `.db`, `.sqlite`, `.sqlite3` (Binärformat) oder `.sql` (SQL-Format) sein
+- **Endpoint**: `/api/database/restore`
+- **Method**: POST
+- **Description**: Stellt die Datenbank aus einer Backup-Datei wieder her (.db- oder .sql-Format). Erstellt vor der Wiederherstellung ein Sicherheits-Backup und löscht aus Sicherheitsgründen alle Sitzungen nach der Wiederherstellung.
+- **Authentication**: Erfordert Admin-Berechtigungen, eine gültige Sitzung und ein CSRF-Token
+- **Request Body**: FormData mit einem Dateifeld namens `database`
+  - Datei muss entweder `.db`, `.sqlite`, `.sqlite3` (binäres Format) oder `.sql` (SQL-Format) sein
   - Maximale Dateigröße: 200MB
-- **Antwort**:
+- **Response**:
 
   ```json
   {
@@ -888,32 +910,32 @@ Mit Fehlern:
   }
   ```
 
-- **Fehlerantworten**:
-  - `400`: Keine Datei bereitgestellt, Dateigröße überschreitet Limit, ungültiges Dateiformat oder Datenbankintegritätsprüfung fehlgeschlagen
+- **Error Responses**:
+  - `400`: Keine Datei bereitgestellt, Dateigröße überschreitet Limit, ungültiges Dateiformat oder Datenbank-Integritätsprüfung fehlgeschlagen
   - `401`: Nicht autorisiert - Ungültige Sitzung oder CSRF-Token
-  - `403`: Verboten - Administratorrechte erforderlich
-  - `500`: Wiederherstellung der Datenbank fehlgeschlagen (ursprüngliche Datenbank wird aus Sicherungssicherung wiederhergestellt, falls Wiederherstellung fehlschlägt)
-- **Hinweise**:
-  - Nur für Administratoren zugänglich
-  - Erstellt automatisch eine Sicherungssicherung vor der Wiederherstellung
-  - Unterstützt sowohl binäres (.db) als auch SQL-Format (.sql)
+  - `403`: Verboten - Admin-Berechtigungen erforderlich
+  - `500`: Datenbank konnte nicht wiederhergestellt werden (ursprüngliche Datenbank wird aus Sicherheits-Backup wiederhergestellt, falls die Wiederherstellung fehlschlägt)
+- **Notes**:
+  - Nur für Admin-Benutzer zugänglich
+  - Erstellt automatisch ein Sicherheits-Backup vor der Wiederherstellung
+  - Unterstützt sowohl binäre (.db) als auch SQL-Formate (.sql)
   - Überprüft die Datenbankintegrität nach der Wiederherstellung
-  - Falls Wiederherstellung fehlschlägt, wird automatisch aus Sicherungssicherung wiederhergestellt
+  - Wenn die Wiederherstellung fehlschlägt, wird automatisch aus dem Sicherheits-Backup wiederhergestellt
   - Alle Sitzungen werden nach erfolgreicher Wiederherstellung aus Sicherheitsgründen gelöscht
   - Gibt `requiresReauth: true` zurück, um anzuzeigen, dass sich der Benutzer erneut anmelden muss
-  - Wiederherstellungsvorgang wird im Audit-Protokoll protokolliert
-  - Für SQL-Format wird der SQL-Inhalt vor der Ausführung überprüft
+  - Wiederherstellungsvorgang wird im Überwachungsprotokoll protokolliert
+  - Bei SQL-Format wird der SQL-Inhalt vor der Ausführung validiert
   - Datenbankverbindung wird nach der Wiederherstellung neu initialisiert
   - Alle Caches werden nach der Wiederherstellung ungültig gemacht
 
-## Sicherungs-Zeitstempel {/* #backup-timestamps */}
+## Backup-Zeitstempel {/* #backup-timestamps */}
 
-### Letzte Sicherung Zeitstempel abrufen - `/api/backups/last-timestamps` {/* #get-last-backup-timestamps---apibackupslast-timestamps */}
+### Letztes Backup abrufen Zeitstempel - `/api/backups/last-timestamps` {/* #get-last-backup-timestamps---apibackupslast-timestamps */}
 - **Endpoint**: `/api/backups/last-timestamps`
 - **Method**: GET
-- **Beschreibung**: Ruft den Zeitstempel der letzten Sicherung für jede Server-Sicherungs-Kombination ab. Gibt eine Map für den einfachen Zugriff zurück.
-- **Authentifizierung**: Erfordert eine gültige Sitzung und ein CSRF-Token
-- **Antwort**:
+- **Description**: Ruft den Zeitstempel des letzten Backups für jede Server-Backup-Kombination ab. Gibt eine Map für einfaches Nachschlagen zurück.
+- **Authentication**: Erfordert eine gültige Sitzung und ein CSRF-Token
+- **Response**:
 
   ```json
   {
@@ -933,26 +955,26 @@ Mit Fehlern:
   }
   ```
 
-- **Fehlerantworten**:
+- **Error Responses**:
   - `401`: Nicht autorisiert - Ungültige Sitzung oder CSRF-Token
-  - `500`: Abrufen der Zeitstempel der letzten Sicherung fehlgeschlagen
-- **Hinweise**:
-  - Gibt sowohl eine Karte (zur einfachen Suche nach `server_id:backup_name`) als auch ein Roharray-Format zurück
+  - `500`: Abrufen der Zeitstempel des letzten Backups fehlgeschlagen
+- **Notes**:
+  - Gibt sowohl eine Map (für einfaches Nachschlagen nach `server_id:backup_name`) als auch ein Roh-Array-Format zurück
   - Enthält Cache-Control-Header, um Caching zu verhindern
-  - Nützlich zum Verfolgen der letzten Sicherungszeiten über alle Server-Sicherungskombinationen hinweg
+  - Nützlich für die Nachverfolgung der letzten Backup-Zeiten über alle Server-Backup-Kombinationen hinweg
   - Zeitstempel sind im ISO-Format
 
 ## Verwaltung der Anwendungsprotokolle {/* #application-logs-management */}
 
 ### Anwendungsprotokolle abrufen - `/api/application-logs` {/* #get-application-logs---apiapplication-logs */}
-- **Endpunkt**: `/api/application-logs`
-- **Methode**: GET
-- **Beschreibung**: Ruft Anwendungsprotokolleinträge aus Protokolldateien ab. Unterstützt das Lesen aktueller und rotierter Protokolldateien mit Tail-Funktionalität.
-- **Authentifizierung**: Erfordert Administratorrechte, gültige Sitzung und CSRF-Token
-- **Abfrageparameter**:
-  - `file` (optional): Zu lesende Protokolldatei - `application.log`, `application.log.1`, `application.log.2`, usw. Wenn nicht angegeben, wird die Liste verfügbarer Dateien zurückgegeben
-  - `tail` (optional): Anzahl der Zeilen, die vom Ende der Datei zurückgegeben werden sollen (Standard: 1000, Mindestwert: 1, Maximalwert: 10000)
-- **Antwort** (mit Dateiparameter):
+- **Endpoint**: `/api/application-logs`
+- **Method**: GET
+- **Description**: Ruft Anwendungsprotokolleinträge aus Protokolldateien ab. Unterstützt das Lesen aktueller und rotierter Protokolldateien mit Tail-Funktionalität.
+- **Authentication**: Erfordert Admin-Berechtigungen, eine gültige Sitzung und ein CSRF-Token
+- **Query Parameters**:
+  - `file` (optional): Zu lesender Protokolldateiname - `application.log`, `application.log.1`, `application.log.2` usw. Wenn nicht angegeben, wird eine Liste der verfügbaren Dateien zurückgegeben
+  - `tail` (optional): Anzahl der Zeilen, die vom Ende der Datei zurückgegeben werden sollen (Standard: 1000, min: 1, max: 10000)
+- **Response** (mit Datei-Parameter):
 
   ```json
   {
@@ -965,7 +987,7 @@ Mit Fehlern:
   }
   ```
 
-- **Antwort** (ohne file-Parameter):
+- **Response** (ohne Datei-Parameter):
 
   ```json
   {
@@ -978,46 +1000,46 @@ Mit Fehlern:
   }
   ```
 
-- **Fehlerantworten**:
-  - `400`: Ungültiger Tail-Parameter (muss 1-10000 sein) oder ungültiges Dateiparameterformat
-  - `401`: Nicht autorisiert - Ungültige Sitzung oder CSRF-Token
-  - `403`: Verboten - Administratorrechte erforderlich
+- **Fehler**: 
+  - `400`: Ungültiger tail-Parameter (muss zwischen 1 und 10000 liegen) oder ungültiges Format des file-Parameters
+  - `401`: Nicht autorisiert – Ungültige Sitzung oder CSRF-Token
+  - `403`: Zugriff verweigert – Admin-Rechte erforderlich
   - `404`: Protokolldatei nicht gefunden
   - `500`: Lesen der Protokolldatei fehlgeschlagen
 - **Hinweise**:
-  - Nur für Administratoren zugänglich
-  - Unterstützt das Lesen der aktuellen Protokolldatei und rotierter Protokolldateien (bis zu 10 rotierte Dateien)
-  - Gibt die letzten N Zeilen (Tail) aus der angegebenen Protokolldatei zurück
+  - Nur für Admin-Benutzer zugänglich
+  - Unterstützt das Lesen der Aktuell-Protokolldatei und rotierter Protokolldateien (bis zu 10 rotierte Dateien)
+  - Gibt die Zuletzt N Zeilen (tail) der angegebenen Protokolldatei zurück
   - Der Name der Protokolldatei wird durch eine Umgebungsvariable bestimmt (Standard: `application.log`)
-  - Gibt eine Liste verfügbarer Protokolldateien zurück, wenn der Dateiparameter nicht angegeben ist
-  - Dateinamen werden überprüft, um Directory Traversal-Angriffe zu verhindern
-  - Rotierte Dateien sind sequenziell nummeriert (`.1`, `.2`, usw.)
+  - Gibt eine Liste der verfügbaren Protokolldateien zurück, wenn kein file-Parameter angegeben ist
+  - Dateinamen werden validiert, um Directory-Traversal-Angriffe zu verhindern
+  - Rotierte Dateien werden fortlaufend nummeriert (`.1`, `.2` usw.)
 
-### Anwendungsprotokolle exportieren – `/api/application-logs/export` {/* #export-application-logs---apiapplication-logsexport */}
+### Anwendungsprotokolle exportieren - `/api/application-logs/export` {/* #export-application-logs---apiapplication-logsexport */}
 - **Endpunkt**: `/api/application-logs/export`
 - **Methode**: GET
-- **Beschreibung**: Exportiert Anwendungsprotokolleinträge in einem gefilterten Textformat. Unterstützt das Filtern nach Protokollebene und Suchzeichenfolge.
-- **Authentifizierung**: Erfordert Administratorrechte, gültige Sitzung und CSRF-Token
+- **Beschreibung**: Exportiert Anwendungsprotokolleinträge im gefilterten Nur-Text-Format. Unterstützt das Filtern nach Protokollebene und Suchbegriff.
+- **Authentifizierung**: Erfordert Admin-Rechte, eine gültige Sitzung und ein CSRF-Token
 - **Abfrageparameter**:
-  - `file` (erforderlich): Zu exportierender Protokolldateiname - `application.log`, `application.log.1`, `application.log.2`, usw.
-  - `logLevels` (optional): Durch Kommas getrennte Liste der einzuschließenden Protokollstufen - `INFO`, `WARN`, `ERROR` (Standard: `INFO,WARN,ERROR`)
-  - `search` (optional): Suchbegriff zum Filtern der Protokollzeilen (Groß-/Kleinschreibung wird ignoriert)
+  - `file` (erforderlich): Name der zu exportierenden Protokolldatei – `application.log`, `application.log.1`, `application.log.2` usw.
+  - `logLevels` (optional): Durch Kommas getrennte Liste der einzuschließenden Protokollebenen – `INFO`, `WARN`, `ERROR` (Standard: `INFO,WARN,ERROR`)
+  - `search` (optional): Suchbegriff zum Filtern von Protokollzeilen (Groß-/Kleinschreibung wird ignoriert)
 - **Antwort**:
   - Content-Type: `text/plain`
   - Content-Disposition: `attachment; filename="duplistatus-logs-YYYY-MM-DDTHH-MM-SS.txt"`
-  - Gefilterter Protokollinhalt als Klartext
-- **Fehlerantworten**:
-  - `400`: Dateiparameter ist erforderlich oder ungültiges Format des Dateiparameters
-  - `401`: Nicht autorisiert - Ungültige Sitzung oder CSRF-Token
-  - `403`: Verboten - Administratorrechte erforderlich
-  - `500`: Protokolle konnten nicht exportiert werden
+  - Gefilterter Protokollinhalt als Nur-Text
+- **Fehler**:
+  - `400`: Der file-Parameter ist erforderlich oder hat ein ungültiges Format
+  - `401`: Nicht autorisiert – Ungültige Sitzung oder CSRF-Token
+  - `403`: Zugriff verweigert – Admin-Rechte erforderlich
+  - `500`: Exportieren der Protokolle fehlgeschlagen
 - **Hinweise**:
   - Nur für Admin-Benutzer zugänglich
-  - Exportiert gefilterte Protokolleinträge basierend auf Protokollstufe und Suchkriterien
-  - Unterstützt Filterung nach Protokollstufen: `INFO`, `WARN`, `ERROR`
-  - Die Filterung nach Suchbegriffen berücksichtigt nicht die Groß-/Kleinschreibung
+  - Exportiert gefilterte Protokolleinträge basierend auf Protokollebene und Suchkriterien
+  - Unterstützt das Filtern nach Protokollebenen: `INFO`, `WARN`, `ERROR`
+  - Die Filterung nach Suchbegriffen ignoriert die Groß-/Kleinschreibung
   - Leere Zeilen werden automatisch herausgefiltert
   - Der Name der Protokolldatei wird durch eine Umgebungsvariable bestimmt (Standard: `application.log`)
-  - Dateinamen werden überprüft, um Directory Traversal-Angriffe zu verhindern
-  - Exportierte Datei enthält Zeitstempel im Dateinamen
-  - Nützlich für externe Analyse und Fehlerbehebung
+  - Dateinamen werden validiert, um Directory-Traversal-Angriffe zu verhindern
+  - Die exportierte Datei enthält einen Zeitstempel im Dateinamen
+  - Nützlich für externe Analysen und Fehlerbehebung

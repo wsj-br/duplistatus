@@ -6,25 +6,25 @@
 pnpm dev
 ```
 
-Esto inicia tanto la aplicación Next.js (puerto 8666) como el servicio cron (puerto 8667). CTRL-C detiene ambos. Usa `pnpm dev:next` o `pnpm cron:dev` para ejecutar cualquiera de los procesos por separado.
+Esto inicia tanto la aplicación Next.js (puerto 8666) como el servicio cron (puerto 8667). CTRL-C detiene ambos. Utilice `pnpm dev:next` o `pnpm cron:dev` para ejecutar cualquiera de los procesos por separado.
 
-- **Almacenamiento de archivos JSON**: Todos los datos de copia de seguridad recibidos se almacenan como archivos JSON en el directorio `data`. Estos archivos se nombran utilizando la marca de tiempo de cuándo fueron recibidos, en el formato `YYYY-MM-DDTHH-mm-ss-sssZ.json` (hora UTC). Esta función solo está activa en modo de desarrollo y ayuda con la depuración al preservar los datos sin procesar recibidos de Duplicati.
+- **Almacenamiento de archivos JSON**: Todos los datos de copia de seguridad recibidos se almacenan como archivos JSON en el directorio `data`. Estos archivos se nombran utilizando la marca de tiempo de cuándo se recibieron, en el formato `YYYY-MM-DDTHH-mm-ss-sssZ.json` (hora UTC). Esta función solo está activa en el modo de desarrollo y ayuda con la depuración al conservar los datos sin procesar recibidos de duplicati.
 
-- **Registro detallado**: La aplicación registra información más detallada sobre operaciones de base de datos y solicitudes de API cuando se ejecuta en modo de desarrollo.
+- **Registro detallado**: La aplicación registra información más detallada sobre las operaciones de la base de datos y las solicitudes de API cuando se ejecuta en modo de desarrollo.
 
-- **Actualización de versión**: El servidor de desarrollo actualiza automáticamente la información de versión antes de iniciarse, asegurando que se muestre la versión más reciente en la aplicación.
+- **Actualización de versión**: El servidor de desarrollo actualiza automáticamente la información de la versión antes de iniciarse, asegurando que se muestre la última versión en la aplicación.
 
-- **Eliminación de copia de seguridad**: En la página de detalles del servidor, aparece un botón de eliminar en la tabla de copias de seguridad que te permite eliminar copias de seguridad individuales. Esta función es especialmente útil para probar y depurar la funcionalidad de copias de seguridad pendientes.
+- **Eliminación de copia de seguridad**: En la página de detalles del servidor, aparece un botón de eliminar en la tabla de copias de seguridad que le permite eliminar copias de seguridad individuales. Esta función es especialmente útil para probar y depurar la funcionalidad de copias de seguridad atrasadas.
 
 ## Iniciar el servidor de producción (en entorno de desarrollo) {/* #start-the-production-server-in-development-environment */}
 
-Primero, compila la aplicación para producción local:
+Primero, compile la aplicación para la producción local:
 
 ```bash
 pnpm build-local
 ```
 
-Luego inicia el servidor de producción:
+Luego inicie el servidor de producción:
 
 ```bash
 pnpm start-local
@@ -54,7 +54,7 @@ O manualmente:
 docker compose down
 ```
 
-## Limpiar entorno de Docker {/* #clean-docker-environment */}
+## Limpiar el entorno de Docker {/* #clean-docker-environment */}
 
 ```bash
 pnpm docker:clean
@@ -66,9 +66,9 @@ O manualmente:
 ./scripts/clean-docker.sh
 ```
 
-Este script realiza una limpieza completa de Docker, que es útil para:
+Este script realiza una limpieza completa de Docker, lo cual es útil para:
 - Liberar espacio en disco
-- Eliminar artefactos antiguos/no utilizados de Docker
+- Eliminar artefactos de Docker antiguos o no utilizados
 - Limpiar después de sesiones de desarrollo o pruebas
 - Mantener un entorno de Docker limpio
 

@@ -1,9 +1,9 @@
-# Gerenciamento de sessão {/* #session-management */}
+# Gerenciamento de Sessão {/* #session-management */}
 
-## Criar sessão - `/api/session` {/* #create-session---apisession */}
+## Criar Sessão - `/api/session` {/* #create-session---apisession */}
 - **Endpoint**: `/api/session`
 - **Método**: POST
-- **Descrição**: Cria uma nova sessão para o usuário.
+- **Descrição**: Cria uma nova sessão para o Usuário.
 - **Resposta**:
 
   ```json
@@ -17,10 +17,10 @@
   - `500`: Falha ao criar sessão
 - **Notas**:
   - Cria uma nova sessão com expiração de 24 horas
-  - Define cookie de sessão somente HTTP
+  - Define um cookie de sessão HTTP-only
   - Necessário para acessar endpoints protegidos
 
-## Validar sessão - `/api/session` {/* #validate-session---apisession */}
+## Validar Sessão - `/api/session` {/* #validate-session---apisession */}
 - **Endpoint**: `/api/session`
 - **Método**: GET
 - **Descrição**: Valida uma sessão existente.
@@ -47,12 +47,12 @@
   - `500`: Falha ao validar sessão
 - **Notas**:
   - Verifica se o cookie de sessão existe e é válido
-  - Retorna ID da sessão se válida
+  - Retorna o ID da sessão se for válido
 
-## Excluir sessão - `/api/session` {/* #delete-session---apisession */}
+## Excluir Sessão - `/api/session` {/* #delete-session---apisession */}
 - **Endpoint**: `/api/session`
 - **Método**: DELETE
-- **Descrição**: Exclui a sessão atual (logout).
+- **Descrição**: Exclui a sessão Atual (logout).
 - **Resposta**:
 
   ```json
@@ -64,13 +64,13 @@
 - **Respostas de Erro**:
   - `500`: Falha ao excluir sessão
 - **Notas**:
-  - Limpa a sessão do servidor e cliente
+  - Limpa a sessão do Servidor e do cliente
   - Remove o cookie de sessão
 
-## Obter token CSRF - `/api/csrf` {/* #get-csrf-token---apicsrf */}
+## Obter Token CSRF - `/api/csrf` {/* #get-csrf-token---apicsrf */}
 - **Endpoint**: `/api/csrf`
 - **Método**: GET
-- **Descrição**: Gera um token CSRF para a sessão atual.
+- **Descrição**: Gera um token CSRF para a sessão Atual.
 - **Resposta**:
 
   ```json
@@ -81,9 +81,9 @@
   ```
 
 - **Respostas de Erro**:
-  - `401`: Nenhuma sessão encontrada ou sessão inválida/expirada
+  - `401`: Nenhuma sessão encontrada ou sessão inválida/Expirado
   - `500`: Falha ao gerar token CSRF
 - **Notas**:
   - Requer uma sessão válida
-  - O token CSRF é necessário para todas as operações que alteram estado
-  - O token está vinculado à sessão atual
+  - O token CSRF é necessário para Todos as operações que alteram estado
+  - O token está vinculado à sessão Atual

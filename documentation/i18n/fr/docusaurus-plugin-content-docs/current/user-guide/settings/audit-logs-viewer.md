@@ -1,29 +1,29 @@
-# Journaux d'audit {/* #audit-logs */}
+# Journal d'audit {/* #audit-logs */}
 
-Le journal d'audit fournit un enregistrement complet de tous les changements système et actions des utilisateurs dans **duplistatus**. Cela permet de suivre les modifications de configuration, les activités des utilisateurs et les opérations du système à des fins de sécurité et de dépannage.
+Le journal d'audit fournit un enregistrement complet de toutes les modifications du système et des actions utilisateur dans **duplistatus**. Cela permet de suivre les modifications de configuration, les activités des utilisateurs et les opérations système à des fins de sécurité et de dépannage.
 
 ![Journal d'audit](../../assets/screen-settings-audit.png)
 
-## Visionneuse de journaux d'audit {/* #audit-log-viewer */}
+## Visionneuse de journal d'audit {/* #audit-log-viewer */}
 
-La visionneuse de journaux d'audit affiche une liste chronologique de tous les événements enregistrés avec les informations suivantes :
+La visionneuse de journal d'audit affiche une liste chronologique de tous les événements enregistrés avec les informations suivantes :
 
 - **Horodatage** : Quand l'événement s'est produit
-- **Utilisateur** : Le nom d'utilisateur ayant effectué l'action (ou "Système" pour les actions automatisées)
-- **Action** : L'action spécifique qui a été effectuée
-- **Catégorie** : La catégorie de l'action (Authentification, Gestion des utilisateurs, Configuration, Opérations de sauvegarde, Gestion du serveur, Opérations système)
-- **Statut** : Si l'action a réussi ou échoué
+- **Utilisateur** : Le Nom d'utilisateur ayant effectué l'Action (ou "Système" pour les actions automatisées)
+- **Action** : L'Action spécifique qui a été effectuée
+- **Catégorie** : La Catégorie de l'Action (Authentification, Gestion des utilisateurs, Configuration, Opérations de Sauvegarde, Gestion du Serveur, Opérations Système)
+- **Statut** : Si l'Action a réussi ou a échoué
 - **Cible** : L'objet qui a été affecté (le cas échéant)
-- **Détails** : Informations supplémentaires sur l'action
+- **Détails** : Informations supplémentaires sur l'Action
 
-### Affichage des détails du journal {/* #viewing-log-details */}
+### Affichage des Détails du journal {/* #viewing-log-details */}
 
-Cliquez sur l'icône <IconButton icon="lucide:eye" /> œil située à côté de n'importe quelle entrée de journal pour afficher des informations détaillées, notamment :
+Cliquez sur l'icône en forme d'œil <IconButton icon="lucide:eye" /> à côté de n'importe quelle entrée du journal pour afficher des informations détaillées, notamment :
 - Horodatage complet
-- Informations sur l'utilisateur
-- Détails complets de l'action (par exemple : champs modifiés, statistiques, etc.)
-- Adresse IP et agent utilisateur
-- Messages d'erreur (si l'action a échoué)
+- Informations sur l'Utilisateur
+- Détails complets de l'Action (par exemple : champs modifiés, Statistiques, etc.)
+- Adresse IP et Agent utilisateur
+- Messages d'Erreur (si l'Action a échoué)
 
 ### Exportation des journaux d'audit {/* #exporting-audit-logs */}
 
@@ -31,9 +31,9 @@ Vous pouvez exporter les journaux d'audit filtrés dans deux formats :
 
 | Bouton | Description |
 |:------|:-----------|
-| <IconButton icon="lucide:download" label="CSV"/> | Exporter les journaux au format CSV pour une analyse par tableur |
-| <IconButton icon="lucide:download" label="JSON"/> | Exporter les journaux au format JSON pour une analyse programmée |
+| <IconButton icon="lucide:download" label="CSV"/> | Exporter les journaux sous forme de fichier CSV pour une analyse dans un tableur |
+| <IconButton icon="lucide:download" label="JSON"/> | Exporter les journaux sous forme de fichier JSON pour une analyse programmatique |
 
 :::note
-Les exports incluent uniquement les journaux actuellement visibles selon vos filtres actifs. Pour exporter tous les journaux, effacez d'abord tous les filtres.
+Les exportations incluent uniquement les journaux actuellement visibles en fonction de vos filtres actifs. Pour exporter Tout les journaux, commencez par Tout effacer les filtres.
 :::

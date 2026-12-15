@@ -1,10 +1,10 @@
-# Integración con la Página de Inicio (Opcional) {/* #homepage-integration-optional */}
+# Integración con Homepage (opcional) {/* #homepage-integration-optional */}
 
-[Homepage](https://gethomepage.dev/) es una aplicación de panel personalizable. Para integrar **duplistatus** con Homepage, añada un widget a su archivo `services.yaml` usando el [tipo de widget de API personalizada](https://gethomepage.dev/widgets/services/customapi/).
+[Homepage](https://gethomepage.dev/) es una aplicación de panel personalizable. Para integrar **duplistatus** con Homepage, añada un widget a su archivo `services.yaml` utilizando el [tipo de widget de API personalizada](https://gethomepage.dev/widgets/services/customapi/).
 
-## Widget de Resumen {/* #summary-widget */}
+## Widget de resumen {/* #summary-widget */}
 
-Este widget muestra las estadísticas generales de copia de seguridad en su panel de Homepage.
+Este widget muestra las estadísticas de la copia de seguridad generales en su panel de Homepage.
 
 ```yaml
 - Dashboard:
@@ -40,13 +40,13 @@ Este widget muestra las estadísticas generales de copia de seguridad en su pane
           suffix: GB
 ```
 
-**Visualización del Widget:**
+**Visualización del widget:**
 
-![Widget de Resumen de Homepage](/img/homepage-summary.png)
+![Widget de resumen de Homepage](/img/homepage-summary.png)
 
-## Widget de Información de Copia de Seguridad {/* #last-backup-information-widget */}
+## Widget de Información de la copia de seguridad {/* #last-backup-information-widget */}
 
-Este widget muestra la información más reciente de la copia de seguridad para una máquina específica.
+Este widget muestra la información de la última copia de seguridad de una máquina específica.
 
 ```yaml
 - Test Machine 1:
@@ -75,15 +75,15 @@ Este widget muestra la información más reciente de la copia de seguridad para 
           label: Versions
 ```
 
-**Visualización del Widget:**
+**Visualización del widget:**
 
-![Widget de Última Copia de Seguridad de Homepage](/img/homepage-lastbackup.png)
+![Widget de última copia de seguridad de Homepage](/img/homepage-lastbackup.png)
 
-## Notas de Configuración {/* #configuration-notes */}
+## Notas de configuración {/* #configuration-notes */}
 
-- Reemplace `your-server` con la dirección IP o nombre de host de su servidor.
+- Sustituya `your-server` por la dirección IP o el nombre de host de su servidor.
 - Ajuste el `refreshInterval` según sea necesario (en milisegundos).
-- Reemplace los espacios en los nombres de máquinas con `%20` en la URL (por ejemplo, `Test Machine 1` se convierte en `Test%20Machine%201`).
-- Los valores `scale` convierten bytes a unidades más legibles (GB, MB).
-- Utilice una clave de API con ámbito **read** cuando sean necesarias las [claves de API](settings/api-keys-settings.md). Elimine `?api_key=` cuando las claves sean opcionales.
-- Si la [lista de IPs permitidas para API externa](settings/ip-allowlist-settings.md) está habilitada, incluya el host de Homepage.
+- Sustituya los espacios en los nombres de las máquinas por `%20` en la URL (por ejemplo, `Test Machine 1` se convierte en `Test%20Machine%201`).
+- Los valores de `scale` convierten los bytes a unidades más legibles (GB, MB).
+- Utilice una clave API con ámbito de **lectura** cuando se requieran [Claves API](settings/api-keys-settings.md). Omita `?api_key=` cuando las claves sean opcionales. Una clave de lectura limitada a un grupo de servidores solo contabiliza los servidores de ese grupo. Una URL de última copia de seguridad para un servidor fuera del grupo tiene el mismo aspecto que un servidor inexistente.
+- Si la [Lista blanca de IP de API externa](settings/ip-allowlist-settings.md) está habilitada, incluya el host de Homepage.

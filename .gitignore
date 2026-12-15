@@ -78,9 +78,7 @@ next-env.d.ts
 # legacy intlayer output (optional)
 .intlayer/
 
-# ai-i18n-tools translation cache
-.translation-cache/
-!.translation-cache/cache.db
+
 
 
 # environment variables
@@ -88,3 +86,11 @@ next-env.d.ts
 !.env.local.template
 
 
+# ai-i18n-tools translation cache
+.translation-cache/*
+!.translation-cache/cache.db
+benchmark-scores.json
+.env
+.env.local
+.env.*.local
+*.backup.*

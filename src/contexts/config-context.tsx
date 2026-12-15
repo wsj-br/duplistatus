@@ -14,7 +14,7 @@ export type TablePageSize = 5 | 10 | 15 | 20 | 25 | 30 | 40 | 50;
 export type ChartTimeRange = '1 week' | '2 weeks' | '1 month' | '3 months';
 export type ChartStyle = 'smooth-line' | 'bar';
 type AutoRefreshInterval = 0.25 | 0.5 | 1 | 2 | 3 | 4 | 5 | 10;
-type DashboardCardsSortOrder = 'Server name (a-z)' | 'Status (error>warnings>success)' | 'Last backup received (new>old)';
+export type DashboardCardsSortOrder = 'Server name (a-z)' | 'Status (error>warnings>success)' | 'Last backup received (new>old)';
 
 interface ConfigContextProps {
   databaseCleanupPeriod: DatabaseCleanupPeriod;
@@ -31,6 +31,8 @@ interface ConfigContextProps {
   setAutoRefreshEnabled: (enabled: boolean) => void;
   dashboardCardsSortOrder: DashboardCardsSortOrder;
   setDashboardCardsSortOrder: (order: DashboardCardsSortOrder) => void;
+  dashboardCardsSortByGroup: boolean;
+  setDashboardCardsSortByGroup: (sortByGroup: boolean) => void;
   startOfWeek: StartOfWeek;
   setStartOfWeek: (start: StartOfWeek) => void;
   formatLocale: FormatLocaleOverride;
@@ -39,6 +41,8 @@ interface ConfigContextProps {
   setRelativeTimeInUiLocale: (enabled: boolean) => void;
   showDashboardVersion: boolean;
   setShowDashboardVersion: (show: boolean) => void;
+  showDashboardGroup: boolean;
+  setShowDashboardGroup: (show: boolean) => void;
   overdueTolerance: OverdueTolerance;
   refreshOverdueTolerance: () => Promise<void>;
   cleanupDatabase: () => Promise<void>;
@@ -55,10 +59,12 @@ export const ConfigProvider = ({ children }: { children: React.ReactNode }) => {
   const [autoRefreshInterval, setAutoRefreshInterval] = useState<AutoRefreshInterval>(defaultUIConfig.autoRefreshInterval);
   const [autoRefreshEnabled, setAutoRefreshEnabled] = useState<boolean>(true);
   const [dashboardCardsSortOrder, setDashboardCardsSortOrder] = useState<DashboardCardsSortOrder>(defaultUIConfig.dashboardCardsSortOrder);
+  const [dashboardCardsSortByGroup, setDashboardCardsSortByGroup] = useState<boolean>(defaultUIConfig.dashboardCardsSortByGroup);
   const [startOfWeek, setStartOfWeek] = useState<StartOfWeek>(defaultUIConfig.startOfWeek);
   const [formatLocale, setFormatLocale] = useState<FormatLocaleOverride>(defaultUIConfig.formatLocale);
   const [relativeTimeInUiLocale, setRelativeTimeInUiLocale] = useState<boolean>(defaultUIConfig.relativeTimeInUiLocale);
   const [showDashboardVersion, setShowDashboardVersion] = useState<boolean>(defaultUIConfig.showDashboardVersion);
+  const [showDashboardGroup, setShowDashboardGroup] = useState<boolean>(defaultUIConfig.showDashboardGroup);
   const [overdueTolerance, setOverdueTolerance] = useState<OverdueTolerance>(defaultOverdueTolerance);
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const pathname = usePathname();
@@ -104,10 +110,12 @@ export const ConfigProvider = ({ children }: { children: React.ReactNode }) => {
         if (config.autoRefreshInterval) setAutoRefreshInterval(config.autoRefreshInterval);
         if (config.autoRefreshEnabled !== undefined) setAutoRefreshEnabled(config.autoRefreshEnabled);
         if (config.dashboardCardsSortOrder) setDashboardCardsSortOrder(config.dashboardCardsSortOrder);
+        if (config.dashboardCardsSortByGroup !== undefined) setDashboardCardsSortByGroup(config.dashboardCardsSortByGroup === true);
         if (config.startOfWeek) setStartOfWeek(config.startOfWeek);
         if (config.formatLocale) setFormatLocale(config.formatLocale);
         if (config.relativeTimeInUiLocale !== undefined) setRelativeTimeInUiLocale(config.relativeTimeInUiLocale === true);
         if (config.showDashboardVersion !== undefined) setShowDashboardVersion(config.showDashboardVersion === true);
+        if (config.showDashboardGroup !== undefined) setShowDashboardGroup(config.showDashboardGroup === true);
       } catch (error) {
         console.error('Failed to parse saved config from localStorage:', error);
         // Clear the invalid config from localStorage
@@ -149,13 +157,15 @@ export const ConfigProvider = ({ children }: { children: React.ReactNode }) => {
         autoRefreshInterval,
         autoRefreshEnabled,
         dashboardCardsSortOrder,
+        dashboardCardsSortByGroup,
         startOfWeek,
         formatLocale,
         relativeTimeInUiLocale,
         showDashboardVersion,
+        showDashboardGroup,
       }));
     }
-  }, [databaseCleanupPeriod, tablePageSize, chartTimeRange, chartStyle, autoRefreshInterval, autoRefreshEnabled, dashboardCardsSortOrder, startOfWeek, formatLocale, relativeTimeInUiLocale, showDashboardVersion, currentUser]);
+  }, [databaseCleanupPeriod, tablePageSize, chartTimeRange, chartStyle, autoRefreshInterval, autoRefreshEnabled, dashboardCardsSortOrder, dashboardCardsSortByGroup, startOfWeek, formatLocale, relativeTimeInUiLocale, showDashboardVersion, showDashboardGroup, currentUser]);
 
   const cleanupDatabase = async () => {
     try {
@@ -267,6 +277,8 @@ export const ConfigProvider = ({ children }: { children: React.ReactNode }) => {
         setAutoRefreshEnabled,
         dashboardCardsSortOrder,
         setDashboardCardsSortOrder,
+        dashboardCardsSortByGroup,
+        setDashboardCardsSortByGroup,
         startOfWeek,
         setStartOfWeek,
         formatLocale,
@@ -275,6 +287,8 @@ export const ConfigProvider = ({ children }: { children: React.ReactNode }) => {
         setRelativeTimeInUiLocale,
         showDashboardVersion,
         setShowDashboardVersion,
+        showDashboardGroup,
+        setShowDashboardGroup,
         overdueTolerance,
         refreshOverdueTolerance,
         cleanupDatabase,

@@ -3,7 +3,7 @@
 ## 获取电子邮件配置 - `/api/configuration/email` {/* #get-email-configuration---apiconfigurationemail */}
 - **端点**: `/api/configuration/email`
 - **方法**: GET
-- **描述**: 检索当前电子邮件通知配置以及是否启用/配置了电子邮件通知。
+- **描述**: 获取当前的电子邮件通知配置，以及电子邮件通知是否已启用/配置。
 - **身份验证**: 需要有效的会话和 CSRF 令牌
 - **响应** (已配置):
 
@@ -36,22 +36,22 @@
   ```
 
 - **错误响应**:
-  - `400`: 主密钥无效 - 必须重新配置所有加密密码和设置
-  - `401`: 未授权 - 会话或 CSRF 令牌无效
+  - `400`: 主密钥无效 - 全部加密密码和设置必须重新配置
+  - `401`: 未经授权 - 会话或 CSRF 令牌无效
   - `500`: 获取电子邮件配置失败
 - **备注**:
-  - 出于安全考虑，返回不包含密码的配置
-  - 包含 `hasPassword` 字段以指示是否设置了密码
+  - 出于安全考虑，返回的配置不包含密码
+  - 包含 `hasPassword` 字段以指示是否已设置密码
   - 包含 `connectionType` (plain|starttls|ssl)、`senderName`、`fromAddress` 和 `requireAuth` 字段
-  - 指示电子邮件通知是否可用于测试和生产用途
-  - 优雅地处理主密钥验证错误
+  - 指示电子邮件通知是否可用于测试和生产环境
+  - 妥善处理主密钥验证错误
 
 ## 更新电子邮件配置 - `/api/configuration/email` {/* #update-email-configuration---apiconfigurationemail */}
 - **端点**: `/api/configuration/email`
 - **方法**: POST
 - **描述**: 更新 SMTP 电子邮件通知配置。
-- **认证**：需要有效的会话和 CSRF 令牌
-- **请求体**：
+- **身份验证**：需要有效的会话和 CSRF 令牌
+- **请求正文**：
 
   ```json
   {
@@ -64,7 +64,7 @@
   }
   ```
 
-- **响应**：
+- **响应**:
 
   ```json
   {
@@ -74,21 +74,21 @@
   ```
 
 - **错误响应**:
-  - `400`: 缺少必需字段或端口号无效
-  - `401`: 未授权 - 会话或 CSRF 令牌无效
+  - `400`: 缺少必填字段或端口号无效
+  - `401`: 未经授权 - 会话或 CSRF 令牌无效
   - `500`: 保存 SMTP 配置失败
 - **备注**:
-  - 所有字段 (主机、端口、用户名、密码、mailto) 均为必需
+  - 全部字段 (host、port、username、password、mailto) 均为必填项
   - 端口必须是 1 到 65535 之间的有效数字
-  - 安全字段为布尔值 (SSL/TLS 为 true)
+  - Secure 字段为布尔值 (true 表示 SSL/TLS)
   - 密码通过密码端点单独管理
 
 ## 删除电子邮件配置 - `/api/configuration/email` {/* #delete-email-configuration---apiconfigurationemail */}
 - **端点**: `/api/configuration/email`
 - **方法**: DELETE
 - **描述**: 删除 SMTP 电子邮件通知配置。
-- **身份验证**：需要有效的会话和 CSRF 令牌
-- **响应**：
+- **身份验证**: 需要有效的会话和 CSRF 令牌
+- **响应**:
 
   ```json
   {
@@ -97,21 +97,21 @@
   }
   ```
 
-- **错误响应**:
-  - `401`: 未授权 - 会话或 CSRF 令牌无效
-  - `404`: 未找到要删除的 SMTP 配置
-  - `500`: 删除 SMTP 配置失败
-- **备注**:
+- **错误响应**：
+  - `401`：未经授权 - 会话或 CSRF 令牌无效
+  - `404`：未找到可删除的 SMTP 配置
+  - `500`：删除 SMTP 配置失败
+- **注意**：
   - 此操作将永久删除 SMTP 配置
-  - 如果不存在要删除的配置，则返回 404
-  - 启用每日摘要模式时返回 400，因为该模式需要 SMTP
+  - 如果不存在可删除的配置，则返回 404
+  - 当启用每日摘要模式时返回 400，因为该模式需要 SMTP
 
 ## 更新电子邮件密码 - `/api/configuration/email/password` {/* #update-email-password---apiconfigurationemailpassword */}
 - **端点**: `/api/configuration/email/password`
 - **方法**: PATCH
-- **描述**: 更新 SMTP 身份验证的电子邮件密码。
-- **认证**：需要有效的会话和 CSRF 令牌
-- **请求体**：
+- **描述**: 更新用于 SMTP 身份验证的电子邮件密码。
+- **身份验证**：需要有效的会话和 CSRF 令牌
+- **请求正文**：
 
   ```json
   {
@@ -126,7 +126,7 @@
   }
   ```
 
-- **响应**：
+- **响应**:
 
   ```json
   {
@@ -135,19 +135,19 @@
   ```
 
 - **错误响应**:
-  - `400`: 密码必须为字符串或缺少必需的配置字段
-  - `401`: 未授权 - 会话或 CSRF 令牌无效
+  - `400`: 密码必须是字符串或缺少必填配置字段
+  - `401`: 未经授权 - 会话或 CSRF 令牌无效
   - `500`: 更新电子邮件密码失败
 - **备注**:
   - 密码可以为空字符串以清除密码
-  - 如果不存在 SMTP 配置，则根据提供的配置创建最小配置
-  - 当不存在现有 SMTP 配置时，配置参数为必需
-  - 密码使用加密安全存储
+  - 如果不存在 SMTP 配置，则根据提供的配置创建一个最小配置
+  - 当不存在现有 SMTP 配置时，需要 config 参数
+  - 密码使用加密方式安全存储
 
 ## 获取电子邮件密码 CSRF 令牌 - `/api/configuration/email/password` {/* #get-email-password-csrf-token---apiconfigurationemailpassword */}
 - **端点**: `/api/configuration/email/password`
 - **方法**: GET
-- **描述**: 检索用于电子邮件密码操作的 CSRF 令牌。
+- **描述**: 获取用于电子邮件密码操作的 CSRF 令牌。
 - **身份验证**: 需要有效的会话
 - **响应**:
 
@@ -157,19 +157,19 @@
   }
   ```
 
-- **错误响应**:
-  - `401`: 会话无效或已过期
-  - `500`: 生成 CSRF 令牌失败
-- **备注**:
+- **错误响应**：
+  - `401`：会话无效或已过期
+  - `500`：无法生成 CSRF 令牌
+- **说明**：
   - 返回用于密码更新操作的 CSRF 令牌
-  - 会话必须有效才能生成令牌
+  - 必须具备有效会话才能生成令牌
 
 ## 获取统一配置 - `/api/configuration/unified` {/* #get-unified-configuration---apiconfigurationunified */}
 - **端点**: `/api/configuration/unified`
 - **方法**: GET
-- **描述**: 检索包含所有配置数据的统一配置对象，包括 cron 设置、通知频率和具有备份的服务器。
-- **身份验证**：需要有效的会话和 CSRF 令牌
-- **响应**：
+- **描述**: 获取包含全部配置数据的统一配置对象，包括 cron 设置、通知频率以及带有备份的服务器。
+- **身份验证**: 需要有效的会话和 CSRF 令牌
+- **响应**:
 
   ```json
   {
@@ -255,20 +255,20 @@
   }
   ```
 
-- **错误响应**：
-  - `500`：服务器错误获取统一配置
-- **备注**：
-  - 在单个响应中返回所有配置数据
-  - 包括 cron 设置、通知频率和具有备份的服务器
-  - 电子邮件配置包含 `hasPassword` 字段但不包含实际密码
-  - 并行获取所有数据以获得更好的性能
+- **错误响应**:
+  - `500`: 获取统一配置时服务器错误
+- **备注**:
+  - 在单个响应中返回全部配置数据
+  - 包括 cron 设置、通知频率以及带有备份的服务器
+  - 电子邮件配置包含 `hasPassword` 字段，但不包含实际密码
+  - 并行获取全部数据以提高性能
 
-## 获取 NTFY 配置 - `/api/configuration/ntfy` {/* #get-ntfy-configuration---apiconfigurationntfy */}
-- **端点**：`/api/configuration/ntfy`
-- **方法**：GET
-- **描述**：检索当前 NTFY 配置设置。
-- **身份验证**：需要有效的会话和 CSRF 令牌
-- **响应**：
+## NTFY 配置 - `/api/configuration/ntfy` {/* #get-ntfy-configuration---apiconfigurationntfy */}
+- **端点**: `/api/configuration/ntfy`
+- **方法**: GET
+- **描述**: 获取当前的 NTFY 配置设置。
+- **身份验证**: 需要有效的会话和 CSRF 令牌
+- **响应**:
 
   ```json
   {
@@ -281,19 +281,19 @@
   ```
 
 - **错误响应**：
-  - `401`：未授权 - 无效会话或 CSRF 令牌
+  - `401`：未授权 - 会话或 CSRF 令牌无效
   - `500`：获取 NTFY 配置失败
-- **备注**：
-  - 返回当前 NTFY 配置设置
+- **说明**：
+  - 返回当前的 NTFY 配置设置
   - 用于通知系统管理
   - 访问配置数据需要身份验证
 
 ## 获取通知配置 - `/api/configuration/notifications` {/* #get-notification-configuration---apiconfigurationnotifications */}
 - **端点**：`/api/configuration/notifications`
 - **方法**：GET
-- **描述**：检索当前通知频率配置。
-- **身份验证**：需要有效的会话和 CSRF 令牌
-- **响应**：
+- **描述**：检索当前的通知频率配置。
+- **身份验证**: 需要有效的会话和 CSRF 令牌
+- **响应**:
 
   ```json
   {
@@ -302,19 +302,19 @@
   ```
 
 - **错误响应**：
-  - `401`：未授权 - 无效会话或 CSRF 令牌
+  - `401`：未授权 - 会话或 CSRF 令牌无效
   - `500`：获取配置失败
-- **备注**：
-  - 检索当前通知频率配置
-  - 用于过期备份通知管理
-  - 返回以下之一：`"onetime"`，`"every_day"`，`"every_week"`，`"every_month"`
+- **说明**：
+  - 检索当前的通知频率配置
+  - 用于备份逾期通知管理
+  - 返回以下值之一：`"onetime"`、`"every_day"`、`"every_week"`、`"every_month"`
 
 ## 更新通知配置 - `/api/configuration/notifications` {/* #update-notification-configuration---apiconfigurationnotifications */}
 - **端点**：`/api/configuration/notifications`
 - **方法**：POST
-- **描述**：更新通知配置（NTFY 设置或通知频率）。
+- **描述**：更新通知配置（NTFY 配置 或通知频率）。
 - **身份验证**：需要有效的会话和 CSRF 令牌
-- **请求体**：
+- **请求正文**：
   对于 NTFY 配置：
 
   ```json
@@ -359,27 +359,27 @@
   }
   ```
 
-- **可用值**：`"onetime"`，`"every_day"`，`"every_week"`，`"every_month"`
+- **可用值**：`"onetime"`、`"every_day"`、`"every_week"`、`"every_month"`
 - **错误响应**：
-  - `401`：未授权 - 无效会话或 CSRF 令牌
-  - `400`：NTFY 配置是必需的或值无效
-  - `500`：更新通知配置时服务器错误
-- **备注**：
-  - 支持 NTFY 配置和通知频率更新
+  - `401`：未授权 - 会话或 CSRF 令牌无效
+  - `400`：需要 NTFY 配置或值无效
+  - `500`：更新通知配置时服务器出错
+- **说明**：
+  - 支持更新 NTFY 配置和通知频率
   - 提供 ntfy 字段时仅更新 NTFY 配置
   - 提供 value 字段时更新通知频率
-  - 如果未提供则生成默认主题
+  - 若未提供，则生成默认主题
   - 保留现有配置设置
-  - 使用 `accessToken` 字段而不是单独的用户名/密码字段
+  - 使用 `accessToken` 字段代替单独的用户名/密码字段
   - 根据允许的选项验证通知频率值
-  - 影响过期通知发送的频率
+  - 影响备份逾期通知的发送频率
 
 ## 更新备份设置 - `/api/configuration/backup-settings` {/* #update-backup-settings---apiconfigurationbackup-settings */}
 - **端点**：`/api/configuration/backup-settings`
 - **方法**：POST
 - **描述**：更新特定服务器/备份的备份通知设置。
-- **认证**：需要有效的会话和 CSRF 令牌
-- **请求体**：
+- **身份验证**：需要有效的会话和 CSRF 令牌
+- **请求正文**：
 
   ```json
   {
@@ -394,7 +394,7 @@
   }
   ```
 
-- **响应**：
+- **响应**:
 
   ```json
   {
@@ -403,20 +403,20 @@
   ```
 
 - **错误响应**：
-  - `401`：未授权 - 无效会话或 CSRF 令牌
-  - `400`：backupSettings 是必需的
-  - `500`：更新备份设置时服务器错误
-- **备注**：
+  - `401`：未授权 - 会话或 CSRF 令牌无效
+  - `400`：需要 backupSettings
+  - `500`：更新备份设置时服务器出错
+- **说明**：
   - 更新特定服务器/备份的备份通知设置
-  - 清理已禁用备份的过期备份通知
+  - 清除已禁用备份的备份逾期通知
   - 超时设置更改时清除通知
 
 ## 更新通知模板 - `/api/configuration/templates` {/* #update-notification-templates---apiconfigurationtemplates */}
 - **端点**：`/api/configuration/templates`
 - **方法**：POST
 - **描述**：更新通知模板。
-- **认证**：需要有效的会话和 CSRF 令牌
-- **请求体**：
+- **身份验证**：需要有效的会话和 CSRF 令牌
+- **请求正文**：
 
   ```json
   {
@@ -431,7 +431,7 @@
   }
   ```
 
-- **响应**：
+- **响应**:
 
   ```json
   {
@@ -440,48 +440,59 @@
   ```
 
 - **错误响应**：
-  - `401`：未授权 - 会话或CSRF令牌无效
-  - `400`：模板是必需的
+  - `401`：未授权 - 会话或 CSRF 令牌无效
+  - `400`：需要 templates
   - `500`：更新通知模板时服务器出错
-- **注意事项**：
+- **说明**：
   - 更新不同备份状态的通知模板
   - 保留现有配置设置
-  - 模板支持Markdown邮件正文和`{placeholder}`替换
-  - 需要`dailySummary`邮件模板（主题和Markdown正文）
+  - 模板支持 Markdown 电子邮件正文和 `{placeholder}` 替换
+  - 需要一个 `dailySummary` 电子邮件模板（主题和 Markdown 正文）
 
 ## 每日摘要 - `/api/configuration/daily-summary` {/* #daily-summary---apiconfigurationdaily-summary */}
 - **端点**：`/api/configuration/daily-summary`
-- **方法**：GET、POST
-- **描述**：读取或更新每日摘要模式。GET返回清理后的设置、调度器健康状况、下次发生时间和邮件发送状态。POST保存`enabled`、`utcTime`（`HH:mm` UTC）、`timeZone`（上次保存时浏览器IANA时区）以及可选的`publicUrl`和可选的`smtpRecipient`（为空则使用电子邮件设置中的SMTP收件人）。启用需要有效的SMTP。更改`utcTime`会将`daily-summary-dispatch`更新为`minute hour * * *` UTC并重新加载cron服务。更改计划会设置下一次**未来**发生时间。
-- **身份验证**：GET需要有效会话和CSRF令牌。POST需要管理员会话和CSRF令牌。
-- **错误响应**：
-  - `400`：时间/时区无效、公共URL无效、SMTP收件人无效或缺少SMTP
-  - `401`：未授权
-  - `500`：读取或更新每日摘要失败
+- **方法**：GET, POST
+- **描述**：读取或更新每日摘要模式。GET 返回已清理的设置、调度程序运行状况、下一次发生时间和发送状态。POST 保存 `enabled`、`utcTime`（`HH:mm` UTC）、`timeZone`（上次保存时的浏览器 IANA 时区）、可选的 `publicUrl` 以及可选的 `smtpRecipient`（为空则使用电子邮件设置中的 SMTP 收件人；逗号分隔的列表将替换该收件人，且每个地址都会收到相同的摘要）。启用此功能需要有效的 SMTP。更改 `utcTime` 会将 `daily-summary-dispatch` 更新为 `minute hour * * *` UTC 并重新加载 cron 服务。更改计划会设置下一次**未来**的发生时间。
+- **身份验证**: GET 请求需要有效的会话和 CSRF 令牌。POST 请求需要管理员会话和 CSRF 令牌。
+- **错误响应**:
+  - `400`: 时间/时区无效、公共 URL 无效、SMTP 收件人无效或缺少 SMTP
+  - `401`: 未经授权
+  - `500`: 读取或更新每日摘要失败
 
 ## 发送每日摘要 - `/api/configuration/daily-summary/send` {/* #send-daily-summary---apiconfigurationdaily-summarysend */}
-- **端点**：`/api/configuration/daily-summary/send`
-- **方法**：POST
-- **描述**：立即发送额外的当前状态快照。不会消耗下次计划的发生时间。使用存储的SMTP。当设置了`daily_summary.smtpRecipient`时发送到该地址，否则发送到电子邮件设置中的收件人。不接受请求中的收件人地址。在审计日志（系统）中记录`daily_summary_sent`。
-- **身份验证**：需要管理员会话和CSRF令牌
+- **端点**: `/api/configuration/daily-summary/send`
+- **方法**: POST
+- **描述**: 立即发送额外的当前状态快照。不会消耗下一次计划的执行次数。使用已存储的 SMTP。如果已设置，则发送至 `daily_summary.smtpRecipient`（逗号分隔的列表将替换电子邮件设置中的收件人；每个地址都会收到相同的摘要），否则发送至电子邮件设置中的收件人。请求中不接受收件人地址。在审计日志（系统）中记录 `daily_summary_sent`。
+- **身份验证**: 需要管理员会话和 CSRF 令牌
 
 ## 重试每日摘要 - `/api/configuration/daily-summary/retry` {/* #retry-daily-summary---apiconfigurationdaily-summaryretry */}
-- **端点**：`/api/configuration/daily-summary/retry`
-- **方法**：POST
-- **描述**：从持久化载荷中重试失败的通道。可选的请求体`{ "occurrenceKey": "..." }`；否则重试最新的邮件发送失败。
-- **身份验证**：需要管理员会话和CSRF令牌
+- **端点**: `/api/configuration/daily-summary/retry`
+- **方法**: POST
+- **描述**: 从持久化负载中重试失败的通道。可选主体 `{ "occurrenceKey": "..." }`；否则重试最近一次失败的电子邮件投递。
+- **身份验证**: 需要管理员会话和 CSRF 令牌
+
+## 组摘要 - `/api/configuration/daily-summary/group-reports` {/* #group-summaries---apiconfigurationdaily-summarygroup-reports */}
+- **端点**: `/api/configuration/daily-summary/group-reports`
+- **方法**: GET, POST
+- **描述**: 列出或创建每个服务器组的每日摘要报告。POST 主体为 `{ "groupId", "enabled", "recipients" }`。`recipients` 是一个以逗号、分号或换行符分隔的电子邮件地址列表。每个地址都会经过验证。该报告使用完整摘要的 UTC 发送时间，仅包含该组的作业，并且可以在完整摘要关闭时运行。它不会暂停按作业发送的电子邮件。
+- **身份验证**: 需要管理员会话和 CSRF 令牌
+- **相关路由**:
+  - `PATCH` 和 `DELETE` `/api/configuration/daily-summary/group-reports/:id` 更新收件人和启用标志，或停用报告
+  - `POST` `.../:id/preview` 呈现当前组范围而不发送
+  - `POST` `.../:id/send` 向每个已保存的收件人发送一份副本
+  - `POST` `.../:id/retry` 将存储的负载重新发送给未收到邮件的收件人。组内成员变更、收件人列表变更或报告被禁用或删除会阻止该重试
 
 ## 预览每日摘要 - `/api/configuration/daily-summary/preview` {/* #preview-daily-summary---apiconfigurationdaily-summarypreview */}
-- **端点**：`/api/configuration/daily-summary/preview`
-- **方法**：POST
-- **描述**：渲染当前快照但不发送且不写入发送分类账行。
-- **身份验证**：需要有效会话和CSRF令牌
+- **端点**: `/api/configuration/daily-summary/preview`
+- **方法**: POST
+- **描述**: 呈现当前快照而不发送，也不写入投递分类账行。
+- **身份验证**: 需要有效的会话和 CSRF 令牌
 
-## 获取过期容差 - `/api/configuration/overdue-tolerance` {/* #get-overdue-tolerance---apiconfigurationoverdue-tolerance */}
-- **端点**：`/api/configuration/overdue-tolerance`
-- **方法**：GET
-- **描述**：检索当前过期容差设置。
-- **响应**：
+## 获取备份逾期容差 - `/api/configuration/overdue-tolerance` {/* #get-overdue-tolerance---apiconfigurationoverdue-tolerance */}
+- **端点**: `/api/configuration/overdue-tolerance`
+- **方法**: GET
+- **描述**: 获取当前的备份逾期容差设置。
+- **响应**:
 
   ```json
   {
@@ -489,18 +500,18 @@
   }
   ```
 
-- **错误响应**：
-  - `500`：获取过期容差失败
-- **注意事项**：
-  - 返回当前过期容差设置
+- **错误响应**:
+  - `500`: 获取备份逾期容差失败
+- **说明**:
+  - 返回当前的备份逾期容差设置
   - 用于显示当前配置
 
-## 更新过期容差 - `/api/configuration/overdue-tolerance` {/* #update-overdue-tolerance---apiconfigurationoverdue-tolerance */}
-- **端点**：`/api/configuration/overdue-tolerance`
-- **方法**：POST
-- **描述**：更新过期容差设置。
-- **认证**：需要有效的会话和 CSRF 令牌
-- **请求体**：
+## 更新备份逾期容差 - `/api/configuration/overdue-tolerance` {/* #update-overdue-tolerance---apiconfigurationoverdue-tolerance */}
+- **端点**: `/api/configuration/overdue-tolerance`
+- **方法**: POST
+- **描述**: 更新备份逾期容差设置。
+- **身份验证**：需要有效的会话和 CSRF 令牌
+- **请求正文**：
 
   ```json
   {
@@ -508,7 +519,7 @@
   }
   ```
 
-- **响应**：
+- **响应**:
 
   ```json
   {
@@ -516,21 +527,21 @@
   }
   ```
 
-- **错误响应**：
-  - `401`：未授权 - 会话或CSRF令牌无效
-  - `400`：overdue_tolerance是必需的
-  - `500`：更新过期容差时服务器出错
-- **注意事项**：
-  - 更新过期容差设置（接受字符串格式如`"1h"`、`"2h"`等；新安装的默认值为`2h`）
-  - 影响备份何时被视为过期
-  - 由过期备份检查器使用
+- **错误响应**:
+  - `401`: 未经授权 - 会话或 CSRF 令牌无效
+  - `400`: 需要 overdue_tolerance
+  - `500`: 更新备份逾期容差时服务器出错
+- **说明**:
+  - 更新备份逾期容差设置（接受字符串格式，如 `"1h"`、`"2h"` 等；新安装的默认值为 `2h`）
+  - 影响备份被视为逾期的时间点
+  - 由备份逾期检查器使用
 
 ## 外部 API 安全性 - `/api/configuration/external-api-security` {/* #external-api-security---apiconfigurationexternal-api-security */}
 - **端点**: `/api/configuration/external-api-security`
 - **方法**: GET, PATCH
-- **描述**: 读取或更新外部API是否需要密钥，以及 `/api/upload` 大小和速率限制。
-- **身份验证**：需要管理员权限、有效会话和CSRF令牌
-- **PATCH请求体**：
+- **描述**: 读取或更新外部 API 是否需要密钥，以及 `/api/upload` 大小和速率限制。
+- **身份验证**: 需要管理员权限、有效的会话和 CSRF 令牌
+- **PATCH 主体**:
 
   ```json
   {
@@ -544,8 +555,8 @@
   }
   ```
 
-## IP白名单 - `/api/configuration/ip-allowlist` {/* #ip-allowlist---apiconfigurationip-allowlist */}
+## IP 白名单 - `/api/configuration/ip-allowlist` {/* #ip-allowlist---apiconfigurationip-allowlist */}
 - **端点**: `/api/configuration/ip-allowlist`
 - **方法**: GET, PATCH
-- **描述**: 读取或更新受信任的代理以及管理员/外部API CIDR白名单。启用管理员列表时，除非当前客户端IP已在列表中（环回地址除外），否则将失败。
-- **身份验证**: 需要管理员权限、有效会话和CSRF令牌
+- **描述**: 读取或更新受信任代理以及管理/外部 API CIDR 白名单。除非当前客户端 IP 已在列表中（回环地址除外），否则启用管理列表的操作将会失败。
+- **身份验证**: 需要管理员权限、有效的会话和 CSRF 令牌

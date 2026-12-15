@@ -2,10 +2,10 @@
 
 ## Recopilar copias de seguridad - `/api/backups/collect` {/* #collect-backups---apibackupscollect */}
 - **Endpoint**: `/api/backups/collect`
-- **Método**: POST
-- **Descripción**: Recopila datos de copia de seguridad directamente desde un servidor Duplicati a través de su API. Este endpoint detecta automáticamente el mejor protocolo de conexión (HTTPS con validación SSL, HTTPS con certificados autofirmados o HTTP como alternativa) y se conecta al servidor Duplicati para recuperar la información de copia de seguridad y procesarla en la base de datos local.
-- **Autenticación**: Requiere sesión válida y token CSRF
-- **Cuerpo de la solicitud**:
+- **Method**: POST
+- **Description**: Recopila datos de copia de seguridad directamente desde un servidor duplicati a través de su API. Este endpoint detecta automáticamente el mejor protocolo de conexión (HTTPS con validación SSL, HTTPS con certificados autofirmados o HTTP como alternativa) y se conecta al servidor duplicati para recuperar la Información de la copia de seguridad y procesarla en la base de datos local.
+- **Authentication**: Requiere una sesión válida y un token CSRF
+- **Request Body**:
 
   ```json
   {
@@ -36,26 +36,26 @@
   ```
 
 - **Respuestas de error**:
-  - `400`: Parámetros de solicitud inválidos o conexión fallida
-  - `500`: Error del servidor durante la recopilación de copia de seguridad
+  - `400`: Parámetros de solicitud no válidos o Error de conexión
+  - `500`: Error del Servidor durante la Copia de seguridad recopilado
 - **Notas**: 
   - El endpoint detecta automáticamente el protocolo de conexión óptimo (HTTPS → HTTPS con autofirmado → HTTP)
   - Los intentos de detección de protocolo se realizan en orden de preferencia de seguridad
-  - Los tiempos de espera de conexión son configurables mediante variables de entorno
-  - Registra los datos recopilados en modo desarrollo para depuración
-  - Asegura que la configuración de copia de seguridad esté completa para todos los servidores y copias de seguridad
-  - Utiliza el puerto predeterminado 8200 si no se especifica
-  - El protocolo detectado y la URL del servidor se almacenan automáticamente en la base de datos
-  - `serverAlias` se recupera de la base de datos y puede estar vacío si no hay alias configurado
-  - La interfaz debe usar `serverAlias || serverName` para fines de visualización
-  - Soporta tanto métodos de descarga JSON como recopilación directa de API
+  - Los tiempos de espera de conexión se pueden configurar mediante variables de entorno
+  - Registra los datos Recopilado en modo de desarrollo para la depuración
+  - Asegura que la Configuración de Copia de seguridad esté completa para Todos los servidores y copias de seguridad
+  - Usos Puerto Predeterminada 8200 si no se especifica
+  - El protocolo detectado y la URL del Servidor se almacenan automáticamente en la base de datos
+  - `serverAlias` se recupera de la base de datos y puede estar vacío si no se ha establecido ningún Alias
+  - El frontend debe usar `serverAlias || serverName` para fines de visualización
+  - Admite tanto la descarga de JSON como los métodos de recopilación directa de API
 
 ## Limpiar copias de seguridad - `/api/backups/cleanup` {/* #cleanup-backups---apibackupscleanup */}
 - **Endpoint**: `/api/backups/cleanup`
-- **Método**: POST
-- **Descripción**: Elimina datos de copia de seguridad antiguos según el período de retención. Este endpoint ayuda a gestionar el tamaño de la base de datos eliminando registros de copia de seguridad obsoletos mientras preserva datos recientes e importantes.
-- **Autenticación**: Requiere sesión válida y token CSRF
-- **Cuerpo de la solicitud**:
+- **Method**: POST
+- **Description**: Elimina datos de copia de seguridad antiguos según el periodo de retención. Este endpoint ayuda a gestionar el tamaño de la base de datos eliminando registros de copia de seguridad obsoletos mientras conserva los datos recientes e importantes.
+- **Authentication**: Requiere una sesión válida y un token CSRF
+- **Request Body**:
 
   ```json
   {
@@ -63,8 +63,8 @@
   }
   ```
 
-- **Períodos de retención**: `"6 months"`, `"1 year"`, `"2 years"`, `"Delete all data"`
-- **Respuesta**:
+- **Retention Periods**: `"6 months"`, `"1 year"`, `"2 years"`, `"Delete all data"`
+- **Response**:
 
   ```json
   {
@@ -82,24 +82,24 @@ Para la opción "Eliminar todos los datos":
   }
   ```
 
-- **Respuestas de error**:
-  - `401`: No autorizado - Sesión inválida o token CSRF incorrecto
-  - `400`: Período de retención especificado inválido
-  - `500`: Error del servidor durante la operación de limpieza con información detallada del error
-- **Notas**: 
+- **Error Responses**:
+  - `401`: No autorizado - Sesión o token CSRF no válido
+  - `400`: Periodo de retención especificado no válido
+  - `500`: Error del servidor durante la operación de limpieza con información detallada del Error
+- **Notes**: 
   - La operación de limpieza es irreversible
-  - Los datos de copia de seguridad se eliminan permanentemente de la base de datos
-  - Los registros de máquinas se conservan incluso si todas las copias de seguridad se eliminan
-  - Cuando se selecciona "Eliminar todos los datos", se eliminan todas las máquinas y copias de seguridad y se borra la configuración
-  - La generación de informes de errores mejorada incluye detalles y traza de pila en modo desarrollo
-  - Soporta tanto retención basada en tiempo como eliminación completa de datos
+  - Los datos de la Copia de seguridad se eliminan permanentemente de la base de datos
+  - Los registros de la máquina se conservan incluso si se eliminan Todas las copias de seguridad
+  - Cuando se selecciona "Eliminar todos los datos", se eliminan todas las máquinas y copias de seguridad y se borra la Configuración
+  - Los informes de Error mejorados incluyen detalles y seguimiento de pila en modo de desarrollo
+  - Admite tanto la retención basada en tiempo como la eliminación completa de datos
 
-## Eliminar trabajo de copia de seguridad - `/api/backups/delete-job` {/* #delete-backup-job---apibackupsdelete-job */}
+## Eliminar tarea de copia de seguridad - `/api/backups/delete-job` {/* #delete-backup-job---apibackupsdelete-job */}
 - **Endpoint**: `/api/backups/delete-job`
-- **Método**: DELETE
-- **Descripción**: Elimina todos los registros de copia de seguridad para una combinación específica de servidor-copia de seguridad. Este endpoint solo está disponible en modo desarrollo.
-- **Autenticación**: Requiere sesión válida y token CSRF
-- **Cuerpo de la solicitud**:
+- **Method**: DELETE
+- **Description**: Elimina todos los registros de copia de seguridad para una combinación específica de servidor y copia de seguridad. Este endpoint solo está disponible en modo de desarrollo.
+- **Authentication**: Requiere una sesión válida y un token CSRF
+- **Request Body**:
 
   ```json
   {
@@ -120,25 +120,25 @@ Para la opción "Eliminar todos los datos":
   }
   ```
 
-- **Respuestas de error**:
-  - `401`: No autorizado - Sesión inválida o token CSRF incorrecto
-  - `403`: La eliminación de trabajos de copia de seguridad solo está disponible en modo desarrollo
-  - `400`: Se requieren ID del servidor y nombre de copia de seguridad
+- **Error Responses**:
+  - `401`: No autorizado - Sesión o token CSRF no válido
+  - `403`: La eliminación de la tarea de copia de seguridad solo está disponible en modo de desarrollo
+  - `400`: El ID de servidor y el Nombre de la copia de seguridad son obligatorios
   - `404`: No se encontraron copias de seguridad para eliminar
-  - `500`: Error del servidor durante la eliminación con información detallada del error
-- **Notas**: 
-  - Esta operación solo está disponible en modo desarrollo
+  - `500`: Error del servidor durante la eliminación con información detallada del Error
+- **Notes**: 
+  - Esta operación solo está disponible en modo de desarrollo
   - Esta operación es irreversible
-  - Todos los registros de copia de seguridad para la combinación servidor-copia de seguridad especificada se eliminarán permanentemente
-  - Devuelve la cantidad de copias de seguridad eliminadas y la información del servidor
-  - Utiliza el alias del servidor para mostrarlo si está disponible, de lo contrario recurre al nombre del servidor
+  - Todos los registros de copia de seguridad para la combinación de servidor y copia de seguridad especificada se eliminarán permanentemente
+  - Devuelve el recuento de copias de seguridad eliminadas e información del servidor
+  - Utiliza el Alias del servidor para la visualización si está disponible; de lo contrario, recurre al Nombre del servidor
 
-## Sincronizar horarios de copia de seguridad - `/api/backups/sync-schedule` {/* #sync-backup-schedules---apibackupssync-schedule */}
+## Sincronizar programaciones de copia de seguridad - `/api/backups/sync-schedule` {/* #sync-backup-schedules---apibackupssync-schedule */}
 - **Endpoint**: `/api/backups/sync-schedule`
-- **Método**: POST
-- **Descripción**: Sincroniza la información de horario de copia de seguridad desde un servidor Duplicati. Este endpoint se conecta al servidor, recupera la información de horario para todas las copias de seguridad y actualiza la configuración local de copia de seguridad con los detalles del horario incluyendo intervalos de repetición, días de la semana permitidos y horas programadas.
-- **Autenticación**: Requiere sesión válida y token CSRF
-- **Cuerpo de la solicitud**:
+- **Method**: POST
+- **Description**: Sincroniza la información de la programación de copias de seguridad desde un servidor duplicati. Este endpoint se conecta al servidor, recupera la información de programación para Todas las copias de seguridad y actualiza la Configuración de copia de seguridad local con detalles de programación, incluidos intervalos de repetición, días de la semana permitidos y Horas de programación.
+- **Authentication**: Requiere una sesión válida y un token CSRF
+- **Request Body**:
 
   ```json
   {
@@ -149,7 +149,7 @@ Para la opción "Eliminar todos los datos":
   }
   ```
 
-O solo con serverId (usa contraseña almacenada):
+O solo con serverId (usa la Contraseña almacenada):
 
   ```json
   {
@@ -181,7 +181,7 @@ O con serverId y credenciales actualizadas:
   }
   ```
 
-Con errores:
+Con Errores::
 
   ```json
   {
@@ -198,29 +198,29 @@ Con errores:
   }
   ```
 
-- **Respuestas de Error**:
-  - `400`: Parámetros de solicitud no válidos, falta el nombre de host/contraseña cuando no se proporciona serverId, o conexión fallida
+- **Respuestas de error**:
+  - `400`: Parámetros de solicitud no válidos, falta el Nombre de host/Contraseña cuando no se proporciona serverId, o Error de conexión
   - `404`: Servidor no encontrado (cuando se proporciona serverId) o no hay contraseña almacenada para el servidor
-  - `500`: Error del servidor durante la sincronización del horario
+  - `500`: Error del servidor durante la sincronización de la programación
 - **Notas**: 
-  - El endpoint detecta automáticamente el protocolo de conexión óptimo (HTTPS → HTTPS con certificado autofirmado → HTTP)
-  - Puede llamarse solo con serverId para usar las credenciales de servidor almacenadas
-  - Puede llamarse con serverId y nuevas credenciales para actualizar los detalles de conexión del servidor
-  - Puede llamarse con hostname/puerto/contraseña sin serverId para servidores nuevos
-  - Actualiza la configuración de copia de seguridad con información del horario incluyendo:
-    - `expectedInterval`: El intervalo de repetición (por ejemplo, "Diariamente", "Semanalmente", "Mensualmente")
-    - `allowedWeekDays`: Array de días de la semana permitidos (0=Domingo, 1=Lunes, etc.)
-    - `time`: La hora programada para la copia de seguridad
-  - Procesa todas las copias de seguridad encontradas en el servidor
-  - Devuelve estadísticas sobre las copias de seguridad procesadas y cualquier error encontrado
-  - Registra eventos de auditoría para operaciones de sincronización exitosas y fallidas
-  - Usa el puerto predeterminado 8200 si no se especifica
+  - El endpoint detecta automáticamente el protocolo de conexión óptimo (HTTPS → HTTPS con autofirmado → HTTP)
+  - Se puede llamar solo con serverId para usar las credenciales del servidor almacenadas
+  - Se puede llamar con serverId y nuevas credenciales para actualizar los Detalles de conexión del servidor
+  - Se puede llamar con Nombre de host/Puerto/Contraseña sin serverId para servidores nuevos
+  - Actualiza la Configuración de la Copia de seguridad con información de programación que incluye:
+    - `expectedInterval`: El intervalo de repetición (p. ej., "Diario", "Semanal", "Mensual")
+    - `allowedWeekDays`: Matriz de días de la semana permitidos (0=domingo, 1=lunes, etc.)
+    - `time`: La Hora programada para la Copia de seguridad
+  - Procesa Todas las copias de seguridad encontradas en el servidor
+  - Devuelve Estadísticas sobre las copias de seguridad procesadas y cualquier Error encontrado
+  - Registra eventos de auditoría para operaciones de sincronización correctas y con Error
+  - Usa el Puerto Predeterminada 8200 si no se especifica
 
-## Probar Conexión del Servidor - `/api/servers/test-connection` {/* #test-server-connection---apiserverstest-connection */}
+## Probar conexión del Servidor - `/api/servers/test-connection` {/* #test-server-connection---apiserverstest-connection */}
 - **Endpoint**: `/api/servers/test-connection`
 - **Método**: POST
-- **Descripción**: Prueba la conexión a un servidor Duplicati para verificar que sea accesible.
-- **Cuerpo de la Solicitud**:
+- **Descripción**: Prueba la conexión a un servidor duplicati para verificar que es accesible.
+- **Cuerpo de la solicitud**:
 
   ```json
   {
@@ -237,15 +237,15 @@ Con errores:
   }
   ```
 
-- **Respuestas de Error**:
+- **Respuestas de error**:
   - `400`: Formato de URL no válido o falta la URL del servidor
   - `500`: Error del servidor durante la prueba de conexión
 - **Notas**: 
-  - El endpoint valida el formato de URL y prueba la conectividad
-  - Devuelve éxito si el servidor responde con un estado 401 (esperado para el endpoint de inicio de sesión sin credenciales)
-  - Prueba la conexión al endpoint de inicio de sesión del servidor Duplicati
-  - Soporta ambos protocolos HTTP y HTTPS
-  - Utiliza la configuración de tiempo de espera para la prueba de conexión
+  - El endpoint valida el formato de la URL y prueba la conectividad
+  - Devuelve Success si el servidor responde con un estado 401 (esperado para el endpoint de inicio de sesión sin credenciales)
+  - Prueba la conexión al endpoint de inicio de sesión del servidor duplicati
+  - Admite protocolos HTTP y HTTPS
+  - Usa la Configuración de tiempo de espera para probar la conexión
 
 ## Obtener URL del Servidor - `/api/servers/:serverId/server-url` {/* #get-server-url---apiserversserveridserver-url */}
 - **Endpoint**: `/api/servers/:serverId/server-url`
@@ -263,22 +263,22 @@ Con errores:
   }
   ```
 
-- **Respuestas de Error**:
+- **Respuestas de error**:
   - `404`: Servidor no encontrado
   - `500`: Error del servidor
 - **Notas**:
-  - Devuelve la URL del servidor para servidor específico
-  - Se utiliza para la gestión de conexiones del servidor
-  - Devuelve una cadena vacía si no hay URL de servidor establecida
+  - Devuelve la URL del servidor para un servidor específico
+  - Se usa para la gestión de conexiones de Servidores
+  - Devuelve una cadena vacía si no hay ninguna URL de servidor configurada
 
 ## Actualizar URL del Servidor - `/api/servers/:serverId/server-url` {/* #update-server-url---apiserversserveridserver-url */}
 - **Endpoint**: `/api/servers/:serverId/server-url`
 - **Método**: PATCH
 - **Descripción**: Actualiza la URL del servidor para un servidor específico.
-- **Autenticación**: Requiere sesión válida y token CSRF
+- **Autenticación**: Requiere una sesión válida y un token CSRF
 - **Parámetros**:
   - `serverId`: el identificador del servidor
-- **Cuerpo de la Solicitud**:
+- **Cuerpo de la solicitud**:
 
   ```json
   {
@@ -297,22 +297,22 @@ Con errores:
   }
   ```
 
-- **Respuestas de Error**:
-  - `401`: No autorizado - Sesión o token CSRF no válidos
+- **Respuestas de error**:
+  - `401`: No autorizado - Sesión o token CSRF no válido
   - `400`: Formato de URL no válido
   - `404`: Servidor no encontrado
   - `500`: Error del servidor durante la actualización
 - **Notas**: 
-  - El endpoint valida el formato de URL antes de actualizar
-  - Se permiten URLs de servidor vacías o nulas
-  - Soporta ambos protocolos HTTP y HTTPS
+  - El endpoint valida el formato de la URL antes de actualizar
+  - Se permiten URL de servidor vacías o nulas
+  - Admite protocolos HTTP y HTTPS
   - Devuelve la información actualizada del servidor
 
 ## Obtener Contraseña del Servidor - `/api/servers/:serverId/password` {/* #get-server-password---apiserversserveridpassword */}
 - **Endpoint**: `/api/servers/:serverId/password`
 - **Método**: GET
-- **Descripción**: Recupera un token CSRF para operaciones de contraseña del servidor.
-- **Autenticación**: Requiere sesión válida
+- **Descripción**: Recupera un token CSRF para operaciones de Contraseña del servidor.
+- **Autenticación**: Requiere una sesión válida
 - **Parámetros**:
   - `serverId`: el identificador del servidor
 - **Respuesta**:
@@ -324,21 +324,21 @@ Con errores:
   }
   ```
 
-- **Respuestas de Error**:
-  - `401`: Sesión no válida o expirada
+- **Respuestas de error**:
+  - `401`: Sesión no válida o Caducado
   - `500`: Error al generar el token CSRF
 - **Notas**:
-  - Devuelve el token CSRF para su uso con operaciones de actualización de contraseña
+  - Devuelve un token CSRF para usar con operaciones de actualización de Contraseña
   - La sesión debe ser válida para generar el token
 
 ## Actualizar Contraseña del Servidor - `/api/servers/:serverId/password` {/* #update-server-password---apiserversserveridpassword */}
 - **Endpoint**: `/api/servers/:serverId/password`
 - **Método**: PATCH
-- **Descripción**: Actualiza la contraseña para un servidor específico.
-- **Autenticación**: Requiere sesión válida y token CSRF
+- **Descripción**: Actualiza la Contraseña para un servidor específico.
+- **Autenticación**: Requiere una sesión válida y un token CSRF
 - **Parámetros**:
   - `serverId`: el identificador del servidor
-- **Cuerpo de la Solicitud**:
+- **Cuerpo de la solicitud**:
 
   ```json
   {
@@ -355,25 +355,41 @@ Con errores:
   }
   ```
 
-- **Respuestas de Error**:
-  - `400`: La contraseña debe ser una cadena
-  - `401`: No autorizado - Sesión o token CSRF no válidos
+- **Respuestas de error**:
+  - `400`: La Contraseña debe ser una cadena
+  - `401`: No autorizado - Sesión o token CSRF no válido
   - `500`: Error al actualizar la contraseña
 - **Notas**:
-  - La contraseña puede ser una cadena vacía para borrar la contraseña
-  - La contraseña se almacena de forma segura utilizando el sistema de gestión de secretos
+  - La Contraseña puede ser una cadena vacía para Borrar la Contraseña
+  - La Contraseña se almacena de forma segura usando el Sistema de gestión de secretos
 
 ## Gestión de usuarios {/* #user-management */}
 
-### Lista de usuarios - `/api/users` {/* #list-users---apiusers */}
+### Grupos de servidores - `/api/server-groups` {/* #server-groups---apiserver-groups */}
+- **Endpoint**: `/api/server-groups`
+- **Método**: GET, POST
+- **Descripción**: GET devuelve los grupos visibles para el usuario que ha iniciado sesión, incluyendo el recuento de miembros. POST crea un grupo. El Nombre tiene entre 1 y 80 caracteres y es único sin distinguir entre mayúsculas y minúsculas. Un servidor pertenece a Un grupo o a ninguno.
+- **Autenticación**: GET requiere una sesión válida y un token CSRF. POST requiere una sesión de Administración y un token CSRF
+- **Rutas relacionadas**:
+  - `GET`, `PATCH` y `DELETE` `/api/server-groups/:id` leen el impacto de la eliminación, cambian el nombre o eliminan. La eliminación agrupa los servidores, borra el acceso al grupo de usuarios sin restaurar el acceso a todos los servidores y retira el resumen de ese grupo. Los servidores, las copias de seguridad y el historial de entrega permanecen
+  - `GET /api/server-groups/roster` devuelve cada grupo con sus Destinatarios de correos de copia de seguridad y cada servidor, incluyendo los servidores Sin agrupar. Requiere una sesión de Administración
+  - `PUT /api/server-groups/:id/recipients` con `{ "recipients" }` reemplaza las direcciones de correo electrónico de copia de seguridad de ese grupo. El valor puede estar vacío. Las direcciones se separan por comas, puntos y coma o saltos de línea. Estos destinatarios se añaden a los correos electrónicos de copia de seguridad y de atrasada elegibles y son independientes del Resumen diario
+  - `POST /api/server-groups/moves/preview` con `{ "serverIds", "groupId" }` muestra una Vista previa de un movimiento masivo. `groupId` puede ser nulo para Sin agrupar. Los servidores que ya están en el Destino se omiten. La respuesta incluye un `revision` de la pertenencia Actual
+  - `POST /api/server-groups/moves` con `{ "serverIds", "groupId", "revision" }` confirma esa vista previa en una transacción. Un `revision` obsoleto devuelve `409` y no escribe nada
+  - `POST /api/server-groups/impact` con `{ "serverId", "groupId" }` muestra una vista previa de quién obtiene o pierde el acceso
+  - `PATCH /api/servers/:serverId/group` con `{ "groupId" }` (o `null` para Sin agrupar) mueve un servidor. Esto es independiente de la actualización de metadatos del servidor, que sigue borrando los campos de URL, Alias y Nota omitidos
+  - La eliminación de un grupo también deshabilita las claves API de Lectura y Subir asociadas a él. Su id de grupo almacenado se mantiene, por lo que no pueden volver a habilitarse como claves sin restricciones
+  - La fusión de servidores falla cuando el Destino y las fuentes pertenecen a más de un grupo con nombre
+
+### Listar usuarios - `/api/users` {/* #list-users---apiusers */}
 - **Endpoint**: `/api/users`
 - **Método**: GET
-- **Descripción**: Enumera todos los usuarios con paginación y filtrado opcional de búsqueda. Devuelve información del usuario incluyendo historial de inicio de sesión y estado de la cuenta.
-- **Autenticación**: Requiere privilegios de administrador, sesión válida y token CSRF
+- **Descripción**: Lista todos los usuarios con paginación y filtrado de búsqueda (opcional). Devuelve información del usuario, incluyendo el historial de inicio de sesión y el Estado de la cuenta.
+- **Autenticación**: Requiere privilegios de Administración, sesión válida y token CSRF
 - **Parámetros de consulta**:
-  - `page` (opcional): Número de página (predeterminado: 1)
-  - `limit` (opcional): Elementos por página (predeterminado: 50)
-  - `search` (opcional): Término de búsqueda para filtrar por nombre de usuario
+  - `page` (opcional): Número de Página (Predeterminada: 1)
+  - `limit` (opcional): Elementos por Página (Predeterminada: 50)
+  - `search` (opcional): Término de búsqueda para Filtrar por nombre de usuario
 - **Respuesta**:
 
   ```json
@@ -384,6 +400,8 @@ Con errores:
         "username": "admin",
         "isAdmin": true,
         "accessAllServers": true,
+        "accessMode": "all",
+        "accessGroupId": null,
         "serverIds": [],
         "mustChangePassword": false,
         "createdAt": "2024-01-01T00:00:00Z",
@@ -403,21 +421,21 @@ Con errores:
   }
   ```
 
-- **Respuestas de error**:
-  - `401`: No autorizado - Sesión o token CSRF inválido
-  - `403`: Prohibido - Se requieren privilegios de administrador
+- **Respuestas de Error**:
+  - `401`: No autorizado - Sesión o token CSRF no válido
+  - `403`: Prohibido - Se requieren privilegios de Administración
   - `500`: Error interno del servidor
 - **Notas**:
-  - Solo accesible para usuarios administradores
-  - Compatible con paginación y filtrado de búsqueda
-  - Devuelve el estado de la cuenta de usuario incluyendo estado de bloqueo
+  - Solo accesible para usuarios con perfil de Administración
+  - Admite paginación y filtrado de búsqueda
+  - Devuelve el Estado de la cuenta de usuario, incluyendo el estado de bloqueo
 
 ### Crear usuario - `/api/users` {/* #create-user---apiusers */}
 - **Endpoint**: `/api/users`
 - **Método**: POST
-- **Descripción**: Crea una nueva cuenta de usuario. Puede generar una contraseña temporal o usar una contraseña proporcionada.
-- **Autenticación**: Requiere privilegios de administrador, sesión válida y token CSRF
-- **Cuerpo de solicitud**:
+- **Descripción**: Crea una nueva cuenta de usuario. Puede generar una Contraseña temporal o utilizar una contraseña proporcionada.
+- **Autenticación**: Requiere privilegios de Administración, sesión válida y token CSRF
+- **Cuerpo de la solicitud**:
 
   ```json
   {
@@ -431,11 +449,13 @@ Con errores:
   ```
 
 - `username`: Obligatorio, debe tener entre 3 y 50 caracteres, único
-  - `password`: Opcional, si no se proporciona, se genera una contraseña temporal segura
-  - `isAdmin`: Opcional, valor predeterminado false. Los usuarios administradores siempre reciben todos los servidores
-  - `requirePasswordChange`: Opcional, valor predeterminado true
-  - `accessAllServers`: Opcional, valor predeterminado true. Cuando es false, `serverIds` es el único conjunto de servidores que el usuario puede ver
-  - `serverIds`: Matriz opcional de identificadores de servidores existentes. Los identificadores desconocidos son rechazados. Se ignora cuando el usuario es un administrador o `accessAllServers` no es false
+  - `password`: (opcional), si no se proporciona, se genera una Contraseña temporal segura
+  - `isAdmin`: (opcional), Predeterminada false. Los usuarios con perfil de Administración siempre reciben todos los servidores
+  - `requirePasswordChange`: (opcional), Predeterminada true
+  - `accessAllServers`: (opcional), Predeterminada true. Cuando es false, `serverIds` es el único conjunto de servidores que el usuario puede ver. Omita `accessMode` para mantener este comportamiento heredado
+  - `accessMode`: (opcional) `all`, `servers` o `group`. Los modos son mutuamente excluyentes. Los administradores siempre se almacenan como `all`
+  - `accessGroupId`: Obligatorio cuando `accessMode` es `group`. Los grupos desconocidos son rechazados. El acceso al grupo no almacena ningún `serverIds` y sigue la pertenencia Actual en cada solicitud
+  - `serverIds`: Matriz (opcional) de ids de servidor existentes. Los ids desconocidos son rechazados. Se ignora cuando el usuario es un administrador o el acceso es `all`. Rechazado junto con un grupo
 - **Respuesta**:
 
   ```json
@@ -452,28 +472,28 @@ Con errores:
   }
   ```
 
-- `temporaryPassword` solo se incluye si se generó automáticamente una contraseña
-- **Respuestas de error**:
-  - `400`: Formato de nombre de usuario inválido, violación de política de contraseña o errores de validación
-  - `401`: No autorizado - Sesión o token CSRF inválido
-  - `403`: Prohibido - Se requieren privilegios de administrador
+- `temporaryPassword` solo se incluye si la contraseña se generó automáticamente
+- **Errores**: 
+  - `400`: Formato de nombre de usuario no válido, infracción de la política de contraseñas o errores de validación
+  - `401`: No autorizado - Sesión o token CSRF no válido
+  - `403`: Prohibido - Se requieren privilegios de Administración
   - `409`: El nombre de usuario ya existe
   - `500`: Error interno del servidor
 - **Notas**:
-  - Solo accesible para usuarios administradores
-  - El nombre de usuario no distingue mayúsculas y se almacena en minúsculas
-  - Si no se proporciona contraseña, se genera una contraseña segura de 12 caracteres
+  - Solo accesible para usuarios con rol de Administración
+  - El nombre de usuario no distingue entre mayúsculas y minúsculas y se almacena en minúsculas
+  - Si no se proporciona una contraseña, se genera una contraseña segura de 12 caracteres
   - Las contraseñas temporales generadas solo se devuelven una vez en la respuesta
-  - La creación de usuarios se registra en el registro de auditoría
+  - La creación de usuarios se registra en el Registro de auditoría
 
 ### Actualizar usuario - `/api/users/:id` {/* #update-user---apiusersid */}
 - **Endpoint**: `/api/users/:id`
 - **Método**: PATCH
-- **Descripción**: Actualiza la información del usuario incluyendo nombre de usuario, estado de administrador, requisito de cambio de contraseña y restablecimiento de contraseña.
-- **Autenticación**: Requiere privilegios de administrador, sesión válida y token CSRF
+- **Descripción**: Actualiza la información del usuario, incluyendo el nombre de usuario, el estado de Administración, el requisito de cambio de contraseña y el restablecimiento de contraseña.
+- **Autenticación**: Requiere privilegios de Administración, sesión válida y token CSRF
 - **Parámetros**:
   - `id`: ID de usuario a actualizar
-- **Cuerpo de solicitud**:
+- **Cuerpo de la solicitud**:
 
   ```json
   {
@@ -488,9 +508,9 @@ Con errores:
   ```
 
 - Todos los campos son opcionales
-  - `accessAllServers` y `serverIds`: Mismas reglas que para crear. Promover un usuario a administrador almacena acceso a todos los servidores. Degradar a un administrador comienza de nuevo en todos los servidores a menos que se envíe una lista personalizada en la misma solicitud
-  - `resetPassword`: Si es true, establece una nueva contraseña. `password`, cuando se proporciona, se utiliza después de las comprobaciones de política. Cuando se omite `password`, se genera una contraseña temporal
-  - `requirePasswordChange`: Con `resetPassword`, el valor predeterminado es true. Envíe `false` para borrar el indicador de cambio obligatorio de contraseña
+  - `accessAllServers`, `accessMode`, `accessGroupId` y `serverIds`: Mismas reglas que para la creación. Promover a un usuario a Administración otorga acceso a Todos los servidores. Degradarlo a un usuario normal restablece el acceso a Todos los servidores a menos que se envíe una lista o grupo Personalizado en la misma solicitud. Eliminar un grupo borra `accessGroupId` y deja a ese usuario sin acceso a ningún servidor
+  - `resetPassword`: Si es verdadero, establece una nueva contraseña. `password`, cuando se proporciona, se utiliza después de las comprobaciones de política. Cuando se omite `password`, se genera una contraseña temporal
+  - `requirePasswordChange`: Con `resetPassword`, el valor predeterminado es verdadero. Envíe `false` para borrar el indicador de cambio de contraseña obligatorio
 - **Respuesta** (con restablecimiento de contraseña):
 
   ```json
@@ -522,25 +542,25 @@ Con errores:
   }
   ```
 
-- **Respuestas de error**:
+- **Errores**:
   - `400`: Entrada no válida o errores de validación
-  - `401`: No autorizado: sesión o token CSRF no válido
-  - `403`: Prohibido: se requieren privilegios de administrador
+  - `401`: No autorizado - Sesión o token CSRF no válido
+  - `403`: Prohibido - Se requieren privilegios de Administración
   - `404`: Usuario no encontrado
   - `409`: El nombre de usuario ya existe (si se cambia el nombre de usuario)
   - `500`: Error interno del servidor
 - **Notas**:
-  - Solo accesible para usuarios administradores
+  - Solo accesible para usuarios con rol de Administración
   - Los cambios de nombre de usuario se validan para garantizar su unicidad
-  - Si se omite la contraseña de restablecimiento, se genera una contraseña temporal segura de 12 caracteres, que se devuelve una sola vez
-  - Una contraseña de restablecimiento proporcionada debe cumplir con la política de contraseñas y no se devuelve
-  - Todos los cambios se registran en el registro de auditoría
+  - Si se omite el restablecimiento de contraseña, se genera una contraseña temporal segura de 12 caracteres, que se devuelve una sola vez
+  - Una contraseña de restablecimiento suministrada debe cumplir con la política de contraseñas y no se devuelve
+  - Todos los cambios se registran en el Registro de auditoría
 
 ### Eliminar usuario - `/api/users/:id` {/* #delete-user---apiusersid */}
 - **Endpoint**: `/api/users/:id`
 - **Método**: DELETE
-- **Descripción**: Elimina una cuenta de usuario. Impide eliminar tu propia cuenta o la última cuenta de administrador.
-- **Autenticación**: Requiere privilegios de administrador, sesión válida y token CSRF
+- **Descripción**: Elimina una cuenta de usuario. Impide eliminarse a sí mismo o la última cuenta de administrador.
+- **Autenticación**: Requiere privilegios de Administración, sesión válida y token CSRF
 - **Parámetros**:
   - `id`: ID de usuario a eliminar
 - **Respuesta**:
@@ -552,37 +572,37 @@ Con errores:
   }
   ```
 
-- **Respuestas de error**:
-  - `400`: No se puede eliminar tu propia cuenta o la última cuenta de administrador
-  - `401`: No autorizado - Sesión o token CSRF inválido
-  - `403`: Prohibido - Se requieren privilegios de administrador
+- **Errores**:
+  - `400`: No se puede eliminar su propia cuenta o la última cuenta de administrador
+  - `401`: No autorizado - Sesión o token CSRF no válido
+  - `403`: Prohibido - Se requieren privilegios de Administración
   - `404`: Usuario no encontrado
   - `500`: Error interno del servidor
 - **Notas**:
-  - Solo accesible para usuarios administradores
-  - No puedes eliminar tu propia cuenta
+  - Solo accesible para usuarios con rol de Administración
+  - No se puede eliminar su propia cuenta
   - No se puede eliminar la última cuenta de administrador (debe permanecer al menos un administrador)
-  - La eliminación de usuarios se registra en el registro de auditoría
+  - La eliminación de usuarios se registra en el Registro de auditoría
   - Las sesiones asociadas se eliminan automáticamente (en cascada)
 
-## Gestión del registro de auditoría {/* #audit-log-management */}
+## Gestión del Registro de auditoría {/* #audit-log-management */}
 
-### Lista de Registros de Auditoría - `/api/audit-log` {/* #list-audit-logs---apiaudit-log */}
+### Listar registros de auditoría - `/api/audit-log` {/* #list-audit-logs---apiaudit-log */}
 - **Endpoint**: `/api/audit-log`
 - **Método**: GET
-- **Descripción**: Recupera entradas de registro de auditoría con capacidades de filtrado, paginación y búsqueda. Admite tanto la paginación basada en páginas como la basada en desplazamiento.
-- **Autenticación**: Requiere sesión válida y token CSRF (se requiere usuario conectado)
+- **Descripción**: Recupera entradas del Registro de auditoría con capacidades de filtrado, paginación y búsqueda. Admite paginación basada en página y basada en desplazamiento.
+- **Autenticación**: Requiere una sesión válida y un token CSRF (se requiere que el usuario haya iniciado sesión)
 - **Parámetros de consulta**:
   - `page` (opcional): Número de página para la paginación basada en páginas
   - `offset` (opcional): Desplazamiento para la paginación basada en desplazamiento (tiene prioridad sobre la página)
-  - `limit` (opcional): Elementos por página (predeterminado: 50)
-  - `startDate` (opcional): Filtrar registros desde esta fecha (formato ISO)
-  - `endDate` (opcional): Filtrar registros hasta esta fecha (formato ISO)
-  - `userId` (opcional): Filtrar por ID de usuario
-  - `username` (opcional): Filtrar por nombre de usuario
-  - `action` (opcional): Filtrar por nombre de acción
-  - `category` (opcional): Filtrar por categoría (`auth`, `user_management`, `config`, `backup`, `server`)
-  - `status` (opcional): Filtrar por estado (`success`, `failure`, `error`)
+  - `limit` (opcional): Elementos por página (Predeterminada: 50)
+  - `startDate` (opcional): Filtrar registros desde esta Fecha (formato ISO)
+  - `endDate` (opcional): Filtrar registros hasta esta Fecha (formato ISO)
+  - `userId` (opcional): Filtrar por ID de Usuario
+  - `username` (opcional): Filtrar por Nombre de usuario
+  - `action` (opcional): Filtrar por nombre de Acción
+  - `category` (opcional): Filtrar por Categoría (`auth`, `user_management`, `config`, `backup`, `server`)
+  - `status` (opcional): Filtrar por Estado (`success`, `failure`, `error`)
 - **Respuesta**:
 
   ```json
@@ -616,18 +636,18 @@ Con errores:
   ```
 
 - **Respuestas de error**:
-  - `401`: No autorizado - Sesión o token CSRF inválido
+  - `401`: No autorizado - Sesión o token CSRF no válido
   - `500`: Error interno del servidor
 - **Notas**:
-  - Admite tanto la paginación basada en páginas (`page`) como la basada en desplazamiento (`offset`)
+  - Admite paginación basada en páginas (`page`) y basada en desplazamiento (`offset`)
   - El campo `details` contiene JSON analizado con contexto adicional
-  - Todas las consultas de registros de auditoría se registran
+  - Todas las consultas al Registro de auditoría se registran
 
-### Obtener Valores de Filtro de Registro de Auditoría - `/api/audit-log/filters` {/* #get-audit-log-filter-values---apiaudit-logfilters */}
+### Obtener valores de filtro del Registro de auditoría - `/api/audit-log/filters` {/* #get-audit-log-filter-values---apiaudit-logfilters */}
 - **Endpoint**: `/api/audit-log/filters`
 - **Método**: GET
-- **Descripción**: Recupera valores de filtro únicos disponibles para filtrar registros de auditoría. Devuelve todas las acciones, categorías y estados distintos que existen en la base de datos de registros de auditoría. Útil para completar menús desplegables de filtro en la interfaz de usuario.
-- **Autenticación**: Requiere sesión válida y token CSRF (se requiere usuario conectado)
+- **Descripción**: Recupera los valores de filtro únicos disponibles para filtrar los registros de auditoría. Devuelve todas las acciones, categorías y estados distintos que existen en la base de datos del registro de auditoría. Útil para completar los menús desplegables de filtro en la interfaz de usuario.
+- **Autenticación**: Requiere una sesión válida y un token CSRF (se requiere que el usuario haya iniciado sesión)
 - **Respuesta**:
 
   ```json
@@ -655,52 +675,52 @@ Con errores:
   ```
 
 - **Respuestas de error**:
-  - `401`: No autorizado - Sesión o token CSRF inválido
+  - `401`: No autorizado - Sesión o token CSRF no válido
   - `500`: Error interno del servidor
 - **Notas**:
-  - Devuelve matrices de valores únicos de la base de datos de registros de auditoría
-  - Los valores están ordenados alfabéticamente
-  - Se devuelven matrices vacías si no existe ningún dato o en caso de error
-  - Utilizado por el visor de registros de auditoría para completar dinámicamente los menús desplegables de filtro
+  - Devuelve matrices de valores únicos de la base de datos del registro de auditoría
+  - Los valores se ordenan alfabéticamente
+  - Se devuelven matrices vacías si no existen datos o en caso de error
+  - Utilizado por el Visor de registros de auditoría para completar dinámicamente los menús desplegables de filtro
 
-### Descargar Registros de Auditoría - `/api/audit-log/download` {/* #download-audit-logs---apiaudit-logdownload */}
+### Descargar registros de auditoría - `/api/audit-log/download` {/* #download-audit-logs---apiaudit-logdownload */}
 - **Endpoint**: `/api/audit-log/download`
 - **Método**: GET
-- **Descripción**: Descarga registros de auditoría en formato CSV o JSON con filtrado opcional. Útil para análisis externos e informes.
-- **Autenticación**: Requiere sesión válida y token CSRF (se requiere usuario conectado)
+- **Descripción**: Descarga los registros de auditoría en formato CSV o JSON con filtrado opcional. Útil para análisis externo y generación de informes.
+- **Autenticación**: Requiere una sesión válida y un token CSRF (se requiere que el usuario haya iniciado sesión)
 - **Parámetros de consulta**:
-  - `format` (opcional): Formato de exportación - `csv` o `json` (predeterminado: `csv`)
-  - `startDate` (opcional): Filtrar registros desde esta fecha (formato ISO)
-  - `endDate` (opcional): Filtrar registros hasta esta fecha (formato ISO)
-  - `userId` (opcional): Filtrar por ID de usuario
-  - `username` (opcional): Filtrar por nombre de usuario
-  - `action` (opcional): Filtrar por nombre de acción
-  - `category` (opcional): Filtrar por categoría
-  - `status` (opcional): Filtrar por estado
+  - `format` (opcional): Formato de exportación - `csv` o `json` (Predeterminada: `csv`)
+  - `startDate` (opcional): Filtrar registros desde esta Fecha (formato ISO)
+  - `endDate` (opcional): Filtrar registros hasta esta Fecha (formato ISO)
+  - `userId` (opcional): Filtrar por ID de Usuario
+  - `username` (opcional): Filtrar por Nombre de usuario
+  - `action` (opcional): Filtrar por nombre de Acción
+  - `category` (opcional): Filtrar por Categoría
+  - `status` (opcional): Filtrar por Estado
 - **Respuesta** (CSV):
   - Content-Type: `text/csv`
   - Content-Disposition: `attachment; filename="audit-log-YYYY-MM-DD.csv"`
-  - Archivo CSV con encabezados: ID, Marca de tiempo, ID de usuario, Nombre de usuario, Acción, Categoría, Tipo de destino, ID de destino, Estado, Dirección IP, Agente de usuario, Detalles, Mensaje de error
+  - Archivo CSV con encabezados: ID, Marca de tiempo, ID de Usuario, Nombre de usuario, Acción, Categoría, Tipo de destino, ID de destino, Estado, Dirección IP, Agente de usuario, Detalles, Mensaje de error
 - **Respuesta** (JSON):
   - Content-Type: `application/json`
   - Content-Disposition: `attachment; filename="audit-log-YYYY-MM-DD.json"`
-  - Matriz JSON de entradas de registro de auditoría
+  - Matriz JSON de entradas del registro de auditoría
 - **Respuestas de error**:
   - `400`: No hay registros para exportar
-  - `401`: No autorizado - Sesión o token CSRF inválido
+  - `401`: No autorizado - Sesión o token CSRF no válido
   - `500`: Error interno del servidor
 - **Notas**:
-  - El límite de exportación es de 10,000 registros
+  - El límite de exportación es de 10.000 registros
   - El formato CSV escapa correctamente los caracteres especiales
-  - El campo Detalles en CSV está convertido a cadena JSON
-  - El nombre del archivo incluye la fecha actual
+  - El campo Detalles en CSV está serializado en JSON
+  - El nombre del archivo incluye la Fecha Actual
 
-### Limpiar Registros de Auditoría - `/api/audit-log/cleanup` {/* #cleanup-audit-logs---apiaudit-logcleanup */}
+### Limpiar registros de auditoría - `/api/audit-log/cleanup` {/* #cleanup-audit-logs---apiaudit-logcleanup */}
 - **Endpoint**: `/api/audit-log/cleanup`
 - **Método**: POST
-- **Descripción**: Activa manualmente la limpieza de registros de auditoría antiguos según el período de retención. Admite modo de prueba para previsualizar lo que se eliminaría.
-- **Autenticación**: Requiere privilegios de administrador, sesión válida y token CSRF
-- **Cuerpo de solicitud**:
+- **Descripción**: Activa manualmente la limpieza de registros de auditoría antiguos según el periodo de retención. Admite el modo de prueba (dry-run) para obtener una vista previa de lo que se eliminaría.
+- **Autenticación**: Requiere privilegios de Administración, sesión válida y token CSRF
+- **Cuerpo de la solicitud**:
 
   ```json
   {
@@ -709,9 +729,9 @@ Con errores:
   }
   ```
 
-- `retentionDays` (opcional): Anula los días de retención (30-365), de lo contrario usa el valor configurado
-  - `dryRun` (opcional): Si es verdadero, solo devuelve lo que se eliminaría sin eliminarlo realmente
-- **Respuesta** (ejecución simulada):
+- `retentionDays` (opcional): Anular días de retención (30-365), de lo contrario utiliza el valor configurado
+  - `dryRun` (opcional): Si es true, solo devuelve lo que se eliminaría sin llegar a borrarlo realmente
+- **Respuesta** (prueba):
 
   ```json
   {
@@ -734,22 +754,22 @@ Con errores:
   }
   ```
 
-- **Respuestas de Error**:
-  - `400`: Días de retención no válidos (debe ser 30-365)
-  - `401`: No autorizado - Sesión o token CSRF inválido
-  - `403`: Prohibido - Se requieren privilegios de Administrador
+- **Respuestas de error**:
+  - `400`: Días de retención no válidos (deben ser entre 30 y 365)
+  - `401`: No autorizado - Sesión o token CSRF no válido
+  - `403`: Prohibido - Se requieren privilegios de Administración
   - `500`: Error interno del servidor
 - **Notas**:
-  - Solo accesible para usuarios administradores
-  - La retención predeterminada es de 90 días si no está configurada
-  - La operación de limpieza se registra en el registro de auditoría
-  - El modo de ejecución simulada es útil para previsualizar el impacto de la limpieza
+  - Solo accesible para usuarios con privilegios de Administración
+  - La retención Predeterminada es de 90 días si {{not configured}}
+  - La operación de limpieza se registra en el Registro de auditoría
+  - El modo de prueba (dry-run) es útil para previsualizar el impacto de la limpieza
 
-### Obtener retención de registro de auditoría - `/api/audit-log/retention` {/* #get-audit-log-retention---apiaudit-logretention */}
+### Obtener Retención del registro de auditoría - `/api/audit-log/retention` {/* #get-audit-log-retention---apiaudit-logretention */}
 - **Endpoint**: `/api/audit-log/retention`
 - **Método**: GET
-- **Descripción**: Recupera la configuración actual de retención del registro de auditoría en días.
-- **Autenticación**: Requiere sesión válida y token CSRF (no se requiere usuario iniciado sesión)
+- **Descripción**: Recupera la configuración Actual de retención del Registro de auditoría en días.
+- **Autenticación**: Requiere una sesión válida y un token CSRF (no se requiere un Usuario conectado)
 - **Respuesta**:
 
   ```json
@@ -758,18 +778,18 @@ Con errores:
   }
   ```
 
-- **Respuestas de Error**:
+- **Respuestas de error**:
   - `500`: Error interno del servidor
 - **Notas**:
-  - La retención predeterminada es de 90 días si no está configurada
-  - Se puede acceder sin autenticación (solo lectura)
+  - La retención Predeterminada es de 90 días si {{not configured}}
+  - Se puede acceder sin autenticación (solo Lectura)
 
-### Actualizar retención de registro de auditoría - `/api/audit-log/retention` {/* #update-audit-log-retention---apiaudit-logretention */}
+### Actualizar Retención del registro de auditoría - `/api/audit-log/retention` {/* #update-audit-log-retention---apiaudit-logretention */}
 - **Endpoint**: `/api/audit-log/retention`
 - **Método**: PATCH
-- **Descripción**: Actualiza el período de retención del registro de auditoría en días. Esta configuración determina cuánto tiempo se conservan los registros de auditoría antes de la limpieza automática.
-- **Autenticación**: Requiere privilegios de administrador, sesión válida y token CSRF
-- **Cuerpo de solicitud**:
+- **Descripción**: Actualiza el periodo de retención del Registro de auditoría en días. Este ajuste determina cuánto tiempo se conservan los registros de auditoría antes de la limpieza automática.
+- **Autenticación**: Requiere privilegios de Administración, sesión válida y token CSRF
+- **Cuerpo de la solicitud**:
 
   ```json
   {
@@ -787,96 +807,98 @@ Con errores:
   }
   ```
 
-- **Respuestas de Error**:
-  - `400`: Días de retención no válidos (debe ser 30-365)
-  - `401`: No autorizado - Sesión o token CSRF inválido
-  - `403`: Prohibido - Se requieren privilegios de Administrador
+- **Respuestas de error**:
+  - `400`: Días de retención no válidos (deben ser entre 30 y 365)
+  - `401`: No autorizado - Sesión o token CSRF no válido
+  - `403`: Prohibido - Se requieren privilegios de Administración
   - `500`: Error interno del servidor
 - **Notas**:
-  - Solo accesible para usuarios administradores
-  - El cambio de configuración se registra en el registro de auditoría
-  - El período de retención afecta las operaciones de limpieza automáticas y manuales
+  - Solo accesible para usuarios con privilegios de Administración
+  - El cambio de configuración se registra en el Registro de auditoría
+  - El periodo de retención afecta a las operaciones de limpieza automática y manual
 
-## Claves de API {/* #api-keys */}
+## Claves API {/* #api-keys */}
 
-### Listar claves de API - `/api/api-keys` {/* #list-api-keys---apiapi-keys */}
+### Listar Claves API - `/api/api-keys` {/* #list-api-keys---apiapi-keys */}
 - **Endpoint**: `/api/api-keys`
 - **Método**: GET
-- **Descripción**: Lista todas las claves de API. Los secretos nunca se devuelven; cada clave incluye una huella digital (`Qk7v…3xTa`).
-- **Autenticación**: Requiere privilegios de administrador, sesión válida y token CSRF
-- **Respuestas de Error**:
-  - `401`: No autorizado - Sesión o token CSRF inválido
-  - `403`: Prohibido - Se requieren privilegios de Administrador
+- **Descripción**: Lista Todos las claves API. Los secretos Nunca se devuelven; cada clave incluye una Huella digital (`Qk7v…3xTa`).
+- **Autenticación**: Requiere privilegios de Administración, sesión válida y token CSRF
+- **Respuestas de error**:
+  - `401`: No autorizado - Sesión o token CSRF no válido
+  - `403`: Prohibido - Se requieren privilegios de Administración
   - `500`: Error interno del servidor
 
-### Crear clave de API - `/api/api-keys` {/* #create-api-key---apiapi-keys */}
+### Crear clave API - `/api/api-keys` {/* #create-api-key---apiapi-keys */}
 - **Endpoint**: `/api/api-keys`
 - **Método**: POST
-- **Descripción**: Crea una clave de API con ámbito. El secreto en texto plano se devuelve solo en esta respuesta.
-- **Autenticación**: Requiere privilegios de administrador, sesión válida y token CSRF
-- **Cuerpo de solicitud**:
+- **Descripción**: Crea una clave API con un Ámbito definido. El secreto en texto plano solo se devuelve en esta respuesta.
+- **Autenticación**: Requiere privilegios de Administración, sesión válida y token CSRF
+- **Cuerpo de la solicitud**:
 
   ```json
   {
     "name": "Duplicati uploads",
     "scope": "upload",
     "description": "Optional",
-    "expiresAt": null
+    "expiresAt": null,
+    "groupId": null
   }
   ```
 
+- `groupId`: Opcional. Omítalo o envíe `null` para cada servidor. Un ID de grupo limita esta nueva clave de Lectura o Subir a dicho grupo. El límite se fija en el momento de la creación.
 - **Respuestas de Error**:
-  - `400`: Nombre faltante o ámbito no válido (`upload` o `read`)
-  - `401`: No autorizado - Sesión o token CSRF inválido
-  - `403`: Prohibido - Se requieren privilegios de Administrador
+  - `400`: Falta el Nombre, ámbito no válido (`upload` o `read`), o `groupId` Desconocido
+  - `401`: No autorizado: sesión o token CSRF no válido
+  - `403`: Prohibido: se requieren privilegios de Administración
   - `500`: Error interno del servidor
 
-### Actualizar clave de API - `/api/api-keys/:id` {/* #update-api-key---apiapi-keysid */}
+### Actualizar clave API - `/api/api-keys/:id` {/* #update-api-key---apiapi-keysid */}
 - **Endpoint**: `/api/api-keys/:id`
 - **Método**: PATCH
 - **Descripción**: Habilita o deshabilita una clave.
-- **Autenticación**: Requiere privilegios de administrador, sesión válida y token CSRF
+- **Autenticación**: Requiere privilegios de Administración, sesión válida y token CSRF
 
 ### Eliminar clave API - `/api/api-keys/:id` {/* #delete-api-key---apiapi-keysid */}
 - **Endpoint**: `/api/api-keys/:id`
-- **Method**: DELETE
-- **Description**: Elimina una clave. Los clientes existentes que utilicen ese secreto pierden el acceso inmediatamente.
-- **Autenticación**: Requiere privilegios de administrador, sesión válida y token CSRF
+- **Método**: DELETE
+- **Descripción**: Elimina una clave. Los clientes existentes que utilicen ese secreto pierden el acceso inmediatamente.
+- **Autenticación**: Requiere privilegios de Administración, sesión válida y token CSRF
 
-## Gestión de base de datos {/* #database-management */}
+## Gestión de bases de datos {/* #database-management */}
 
-### Copia de seguridad de base de datos - `/api/database/backup` {/* #backup-database---apidatabasebackup */}
+### Copia de seguridad de la base de datos - `/api/database/backup` {/* #backup-database---apidatabasebackup */}
 - **Endpoint**: `/api/database/backup`
 - **Método**: GET
-- **Descripción**: Crea una copia de seguridad de la base de datos en formato binario (.db) o SQL (.sql). El archivo de copia de seguridad se descarga automáticamente con un nombre de archivo con marca de tiempo.
-- **Autenticación**: Requiere privilegios de administrador, sesión válida y token CSRF
+- **Descripción**: Crea una Copia de seguridad de la base de datos en formato binario (.db) o SQL (.sql). El archivo de copia de seguridad se descarga automáticamente con un nombre de archivo que incluye una marca de tiempo.
+- **Autenticación**: Requiere privilegios de Administración, sesión válida y token CSRF
 - **Parámetros de consulta**:
   - `format` (opcional): Formato de copia de seguridad - `db` (binario) o `sql` (volcado SQL). Predeterminada: `db`
 - **Respuesta**:
   - Content-Type: `application/octet-stream` (para .db) o `text/plain` (para .sql)
   - Content-Disposition: `attachment; filename="duplistatus-backup-YYYY-MM-DDTHH-MM-SS.db"` o `.sql`
-  - Contenido binario del archivo (para .db) o contenido de texto SQL (para .sql)
+  - Contenido de archivo binario (para .db) o contenido de texto SQL (para .sql)
 - **Respuestas de error**:
   - `400`: Formato no válido (debe ser "db" o "sql")
   - `401`: No autorizado - Sesión o token CSRF no válido
-  - `403`: Prohibido - Se requieren privilegios de administrador
-  - `500`: Error al crear la copia de seguridad de la base de datos
+  - `403`: Prohibido - Se requieren privilegios de Administración
+  - `500`: Error al crear la Copia de seguridad de base de datos
 - **Notas**:
-  - Solo accesible para usuarios administradores
-  - El formato binario utiliza el método de copia de seguridad de SQLite para integridad
+  - Solo accesible para usuarios con privilegios de Administración
+  - El formato binario utiliza el método de copia de seguridad de SQLite para garantizar la integridad
   - El formato SQL crea un volcado de texto de todo el contenido de la base de datos
-  - La marca de tiempo en el nombre de archivo usa la zona horaria local del servidor
-  - La operación de copia de seguridad se registra en el registro de auditoría
-  - Los archivos temporales se limpian automáticamente después de la descarga
+  - La Marca de tiempo en el nombre del archivo utiliza la zona horaria local del Servidor
+  - La operación de copia de seguridad se registra en el Registro de auditoría
+  - Los archivos temporales se eliminan automáticamente después de la descarga
 
 ### Restaurar base de datos - `/api/database/restore` {/* #restore-database---apidatabaserestore */}
-- **Punto final**: `/api/database/restore`
+- **Endpoint**: `/api/database/restore`
 - **Método**: POST
-- **Descripción**: Restaura la base de datos desde un archivo de copia de seguridad (formato .db o .sql). Crea una copia de seguridad de seguridad antes de restaurar y borra todas las sesiones después de restaurar por seguridad.
-- **Autenticación**: Requiere privilegios de administrador, sesión válida y token CSRF
+- **Descripción**: Restaura la base de datos desde un archivo de copia de seguridad (formato .db o .sql). Crea una copia de seguridad de seguridad antes de restaurar y borra todas las sesiones después de la restauración por seguridad.
+- **Autenticación**: Requiere privilegios de Administración, sesión válida y token CSRF
 - **Cuerpo de la solicitud**: FormData con un campo de archivo llamado `database`
   - El archivo debe ser `.db`, `.sqlite`, `.sqlite3` (formato binario) o `.sql` (formato SQL)
-  - Tamaño máximo de archivo: 200MB
+  - Tam. de archivo máximo: 200MB
 - **Respuesta**:
 
   ```json
@@ -889,29 +911,29 @@ Con errores:
   ```
 
 - **Respuestas de error**:
-  - `400`: No se proporcionó archivo, el tamaño del archivo excede el límite, formato de archivo no válido o verificación de integridad de la base de datos fallida
+  - `400`: No se proporcionó ningún archivo, el Tam. de archivo supera el límite, formato de archivo no válido o error en la comprobación de integridad de la base de datos
   - `401`: No autorizado - Sesión o token CSRF no válido
-  - `403`: Prohibido - Se requieren privilegios de administrador
-  - `500`: Error al restaurar la base de datos (la base de datos original se restaura desde la copia de seguridad de seguridad si falla la restauración)
+  - `403`: Prohibido - Se requieren privilegios de Administración
+  - `500`: Error al restaurar la base de datos (la base de datos original se restaura desde la copia de seguridad de seguridad si la restauración falla)
 - **Notas**:
-  - Solo accesible para usuarios administradores
+  - Solo accesible para usuarios con privilegios de Administración
   - Crea automáticamente una copia de seguridad de seguridad antes de restaurar
-  - Compatible con ambos formatos binario (.db) y SQL (.sql)
-  - Valida la integridad de la base de datos después de restaurar
-  - Si la restauración falla, restaura automáticamente desde la copia de seguridad de seguridad
-  - Todas las sesiones se borran después de una restauración exitosa por seguridad
-  - Devuelve `requiresReauth: true` para indicar que el usuario necesita iniciar sesión nuevamente
-  - La operación de restauración se registra en el registro de auditoría
+  - Admite formatos binarios (.db) y SQL (.sql)
+  - Valida la integridad de la base de datos después de la restauración
+  - Si la restauración falla, se restaura automáticamente desde la copia de seguridad de seguridad
+  - Todas las sesiones se borran después de una restauración correcta por seguridad
+  - Devuelve `requiresReauth: true` para indicar que el Usuario debe Iniciar sesión de nuevo
+  - La operación de restauración se registra en el Registro de auditoría
   - Para el formato SQL, valida el contenido SQL antes de la ejecución
-  - La conexión a la base de datos se reinicializa después de restaurar
-  - Todas las cachés se invalidan después de restaurar
+  - La conexión a la base de datos se reinicializa después de la restauración
+  - Todas las cachés se invalidan después de la restauración
 
 ## Marcas de tiempo de copia de seguridad {/* #backup-timestamps */}
 
-### Obtener marcas de tiempo de la última copia de seguridad - `/api/backups/last-timestamps` {/* #get-last-backup-timestamps---apibackupslast-timestamps */}
-- **Punto final**: `/api/backups/last-timestamps`
+### Obtener Últ. copia de seguridad Marcas de tiempo - `/api/backups/last-timestamps` {/* #get-last-backup-timestamps---apibackupslast-timestamps */}
+- **Endpoint**: `/api/backups/last-timestamps`
 - **Método**: GET
-- **Descripción**: Recupera la marca de tiempo de la última copia de seguridad para cada combinación servidor-copia de seguridad. Devuelve un mapa para búsqueda fácil.
+- **Descripción**: Recupera la Marca de tiempo de la última copia de seguridad para cada combinación de servidor y copia de seguridad. Devuelve un mapa para facilitar la búsqueda.
 - **Autenticación**: Requiere sesión válida y token CSRF
 - **Respuesta**:
 
@@ -937,21 +959,21 @@ Con errores:
   - `401`: No autorizado - Sesión o token CSRF no válido
   - `500`: Error al obtener las marcas de tiempo de la última copia de seguridad
 - **Notas**:
-  - Devuelve tanto un mapa (para búsqueda fácil por `server_id:backup_name`) como formato de matriz sin procesar
+  - Devuelve tanto un mapa (para facilitar la búsqueda por `server_id:backup_name`) como un formato de matriz sin procesar
   - Incluye encabezados de control de caché para evitar el almacenamiento en caché
-  - Útil para rastrear los tiempos de la última copia de seguridad en todas las combinaciones servidor-copia de seguridad
+  - Útil para realizar un seguimiento de las horas de la última copia de seguridad en todas las combinaciones de servidor y copia de seguridad
   - Las marcas de tiempo están en formato ISO
 
-## Gestión de Registros de la Aplicación {/* #application-logs-management */}
+## Gestión de Registros de la aplicación {/* #application-logs-management */}
 
-### Obtener Registros de la Aplicación - `/api/application-logs` {/* #get-application-logs---apiapplication-logs */}
-- **Punto final**: `/api/application-logs`
+### Obtener Registros de la aplicación - `/api/application-logs` {/* #get-application-logs---apiapplication-logs */}
+- **Endpoint**: `/api/application-logs`
 - **Método**: GET
-- **Descripción**: Recupera entradas de registro de la aplicación desde archivos de registro. Compatible con la lectura de archivos de registro actuales y rotados con funcionalidad de cola.
-- **Autenticación**: Requiere privilegios de administrador, sesión válida y token CSRF
+- **Descripción**: Recupera entradas de los Registros de la aplicación desde archivos de registro. Admite la lectura de archivos de registro actuales y rotados con funcionalidad de seguimiento (tail).
+- **Autenticación**: Requiere privilegios de Administración, sesión válida y token CSRF
 - **Parámetros de consulta**:
   - `file` (opcional): Nombre del archivo de registro a leer - `application.log`, `application.log.1`, `application.log.2`, etc. Si no se proporciona, devuelve la lista de archivos disponibles
-  - `tail` (opcional): Número de líneas a devolver desde el final del archivo (predeterminado: 1000, mín: 1, máx: 10000)
+  - `tail` (opcional): Número de líneas a devolver desde el final del archivo (predeterminada: 1000, min: 1, max: 10000)
 - **Respuesta** (con parámetro de archivo):
 
   ```json
@@ -978,46 +1000,46 @@ Con errores:
   }
   ```
 
-- **Respuestas de Error**:
-  - `400`: Parámetro de cola no válido (debe ser 1-10000) o formato de parámetro de archivo no válido
-  - `401`: No autorizado - Sesión o token CSRF inválido
-  - `403`: Prohibido - Se requieren privilegios de administrador
+- **Error**: 
+  - `400`: Parámetro tail no válido (debe ser 1-10000) o formato de parámetro de archivo no válido
+  - `401`: No autorizado - Sesión o token CSRF no válido
+  - `403`: Prohibido - Se requieren privilegios de Administración
   - `404`: Archivo de registro no encontrado
   - `500`: Error al leer el archivo de registro
 - **Notas**:
-  - Solo accesible para usuarios administradores
-  - Admite la lectura del archivo de registro actual y archivos de registro rotados (hasta 10 archivos rotados)
-  - Devuelve las últimas N líneas (cola) del archivo de registro especificado
-  - El nombre del archivo de registro se determina mediante una variable de entorno (predeterminada: `application.log`)
-  - Devuelve la lista de archivos de registro disponibles cuando no se proporciona el parámetro de archivo
-  - Los nombres de archivo se validan para prevenir ataques de traversía de directorio
+  - Solo accesible para usuarios con privilegios de Administración
+  - Admite la lectura del archivo de registro Actual y de archivos de registro rotados (hasta 10 archivos rotados)
+  - Devuelve las últimas N líneas (tail) del archivo de registro especificado
+  - El Nombre del archivo de registro se determina mediante la variable de entorno (Predeterminada: `application.log`)
+  - Devuelve una lista de Archivos de registro disponibles cuando no se proporciona el parámetro de archivo
+  - Los nombres de archivo se validan para evitar ataques de recorrido de directorios
   - Los archivos rotados se numeran secuencialmente (`.1`, `.2`, etc.)
 
-### Exportar Registros de la Aplicación - `/api/application-logs/export` {/* #export-application-logs---apiapplication-logsexport */}
-- **Punto final**: `/api/application-logs/export`
+### Exportar Registros de la aplicación - `/api/application-logs/export` {/* #export-application-logs---apiapplication-logsexport */}
+- **Endpoint**: `/api/application-logs/export`
 - **Método**: GET
-- **Descripción**: Exporta entradas de registro de la aplicación en formato de texto filtrado. Admite filtrado por nivel de registro y cadena de búsqueda.
-- **Autenticación**: Requiere privilegios de administrador, sesión válida y token CSRF
+- **Descripción**: Exporta las entradas de los registros de la aplicación en formato de texto filtrado. Admite el filtrado por nivel de registro y cadena de Buscar.
+- **Autenticación**: Requiere privilegios de Administración, sesión válida y token CSRF
 - **Parámetros de consulta**:
   - `file` (obligatorio): Nombre del archivo de registro a exportar - `application.log`, `application.log.1`, `application.log.2`, etc.
-  - `logLevels` (opcional): Lista separada por comas de niveles de registro a incluir - `INFO`, `WARN`, `ERROR` (predeterminado: `INFO,WARN,ERROR`)
-  - `search` (opcional): Cadena de búsqueda para filtrar líneas de registro (no distingue mayúsculas/minúsculas)
+  - `logLevels` (opcional): Lista separada por comas de los niveles de registro a incluir - `INFO`, `WARN`, `ERROR` (Predeterminada: `INFO,WARN,ERROR`)
+  - `search` (opcional): Cadena de Buscar para filtrar líneas de registro (sin distinción entre mayúsculas y minúsculas)
 - **Respuesta**:
   - Content-Type: `text/plain`
   - Content-Disposition: `attachment; filename="duplistatus-logs-YYYY-MM-DDTHH-MM-SS.txt"`
-  - Contenido de registro filtrado como texto plano
-- **Respuestas de Error**:
-  - `400`: El parámetro de archivo es obligatorio o formato de parámetro de archivo no válido
-  - `401`: No autorizado - Sesión o token CSRF inválido
-  - `403`: Prohibido - Se requieren privilegios de administrador
+  - Contenido del registro filtrado como Texto sin formato
+- **Error Responses**:
+  - `400`: El parámetro de archivo es obligatorio o tiene un formato no válido
+  - `401`: No autorizado - Sesión o token CSRF no válido
+  - `403`: Prohibido - Se requieren privilegios de Administración
   - `500`: Error al exportar los registros
 - **Notas**:
-  - Solo accesible para usuarios administradores
-  - Exporta entradas de registro filtradas según criterios de nivel de registro y búsqueda
-  - Admite filtrado por niveles de registro: `INFO`, `WARN`, `ERROR`
-  - El filtrado por cadena de búsqueda no distingue mayúsculas/minúsculas
+  - Solo accesible para usuarios con privilegios de Administración
+  - Exporta entradas de registro filtradas según el nivel de registro y los criterios de Buscar
+  - Admite el filtrado por niveles de registro: `INFO`, `WARN`, `ERROR`
+  - El filtrado por cadena de Buscar no distingue entre mayúsculas y minúsculas
   - Las líneas vacías se filtran automáticamente
-  - El nombre del archivo de registro se determina mediante una variable de entorno (predeterminada: `application.log`)
-  - Los nombres de archivo se validan para prevenir ataques de traversía de directorio
-  - El archivo exportado incluye marca de tiempo en el nombre de archivo
-  - Útil para análisis externos y resolución de problemas
+  - El Nombre del archivo de registro se determina mediante la variable de entorno (Predeterminada: `application.log`)
+  - Los nombres de archivo se validan para evitar ataques de recorrido de directorios
+  - El archivo exportado incluye la Marca de tiempo en el nombre del archivo
+  - Útil para análisis externo y resolución de problemas

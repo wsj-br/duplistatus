@@ -1,33 +1,33 @@
 # Pruebas de Podman {/* #podman-testing */}
 
-Copiar y ejecutar los scripts ubicados en `scripts/podman_testing` en el servidor de pruebas de Podman.
+Copiar y ejecutar los scripts ubicados en `scripts/podman_testing` en el Servidor de pruebas de Podman.
 
 ## Configuración inicial y gestión {/* #initial-setup-and-management */}
 
-1. `copy.docker.duplistatus.local`: Copia la imagen de Docker desde el daemon de Docker local a Podman (para pruebas locales).
+1. `copy.docker.duplistatus.local`: Copia la imagen de Docker desde el demonio de Docker local a Podman (para pruebas locales).
 2. `copy.docker.duplistatus.remote`: Copia la imagen de Docker desde un servidor de desarrollo remoto a Podman (requiere acceso SSH).
    - Cree la imagen en el servidor de desarrollo usando: `docker build . -t wsj-br/duplistatus:devel`
-3. `start.duplistatus`: Inicia el contenedor en modo sin raíz.
-4. `pod.testing`: Prueba el contenedor dentro de un pod de Podman (con privilegios de raíz).
+3. `start.duplistatus`: Inicia el contenedor en modo rootless (sin privilegios de root).
+4. `pod.testing`: Prueba el contenedor dentro de un pod de Podman (con privilegios de root).
 5. `stop.duplistatus`: Detiene el pod y elimina el contenedor.
-6. `clean.duplistatus`: Detiene contenedores, elimina pods y limpia imágenes antiguas.
+6. `clean.duplistatus`: Detiene los contenedores, elimina los pods y limpia las imágenes antiguas.
 
 ## Configuración de DNS {/* #dns-configuration */}
 
-Los scripts detectan y configuran automáticamente los parámetros de DNS del sistema host:
+Los scripts detectan y configuran automáticamente la configuración de DNS del sistema anfitrión:
 
-- **Detección automática**: Usa `resolvectl status` (systemd-resolved) para extraer servidores DNS y dominios de búsqueda
-- **Soporte alternativo**: Recurre al análisis de `/etc/resolv.conf` en sistemas sin systemd
-- **Filtrado inteligente**: Filtra automáticamente direcciones de localhost y servidores de nombres IPv6
+- **Detección automática**: Usos `resolvectl status` (systemd-resolved) para extraer servidores DNS y dominios de búsqueda
+- **Soporte de reserva**: Utiliza el análisis de `/etc/resolv.conf` en sistemas que no son systemd
+- **Filtrado inteligente**: Filtra automáticamente las direcciones de localhost y los servidores de nombres IPv6
 - **Funciona con**:
   - Tailscale MagicDNS (100.100.100.100)
   - Servidores DNS corporativos
   - Configuraciones de red estándar
-  - Configuraciones DNS personalizadas
+  - Configuraciones de DNS Personalizado
 
-No se requiere configuración manual de DNS: ¡los scripts lo manejan automáticamente!
+No se necesita configuración manual de DNS: ¡los scripts lo gestionan automáticamente!
 
-## Monitoreo y comprobaciones de estado {/* #monitoring-and-health-checks */}
+## Monitorización y comprobaciones de estado {/* #monitoring-and-health-checks */}
 
 - `check.duplistatus`: Comprueba los registros, la conectividad y el estado de la aplicación.
 
@@ -41,30 +41,30 @@ No se requiere configuración manual de DNS: ¡los scripts lo manejan automátic
 
 ### Servidor de desarrollo {/* #development-server */}
 
-Crear la imagen de Docker en el servidor de desarrollo:
+Cree la imagen de Docker en el servidor de desarrollo:
 
 ```bash
 docker build . -t wsj-br/duplistatus:devel
 ```
 
-### Servidor de Podman {/* #podman-server */}
+### Servidor: Podman {/* #podman-server */}
 
 1. Transfiera la imagen de Docker:
    - Use `./copy.docker.duplistatus.local` si Docker y Podman están en la misma máquina
-   - Use `./copy.docker.duplistatus.remote` si copia desde un servidor de desarrollo remoto (requiere archivo `.env` con `REMOTE_USER` y `REMOTE_HOST`)
-2. Inicie el contenedor con `./start.duplistatus` (independiente, sin raíz)
-   - O use `./pod.testing` para probar en modo pod (con raíz)
-3. Supervise con `./check.duplistatus` y `./logs.duplistatus`
-4. Detenga con `./stop.duplistatus` cuando haya terminado
-5. Use `./restart.duplistatus` para un ciclo completo de reinicio (detener, copiar imagen, iniciar)
-   - **Nota**: Este script actualmente hace referencia a `copy.docker.duplistatus` que debería sustituirse por la variante `.local` o `.remote`
+   - Use `./copy.docker.duplistatus.remote` si copia desde un servidor de desarrollo remoto (requiere el archivo `.env` con `REMOTE_USER` y `REMOTE_HOST`)
+2. Inicie el contenedor con `./start.duplistatus` (independiente, rootless)
+   - O use `./pod.testing` para probar en modo pod (con root)
+3. Monitorice con `./check.duplistatus` y `./logs.duplistatus`
+4. Detenga con `./stop.duplistatus` cuando termine
+5. Use `./restart.duplistatus` para un ciclo de reinicio completo (detener, copiar imagen, iniciar)
+   - **Nota**: Este script hace referencia actualmente a `copy.docker.duplistatus`, que debe reemplazarse por la variante `.local` o `.remote`
 6. Use `./clean.duplistatus` para eliminar contenedores, pods e imágenes antiguas
 
 # Prueba de la aplicación {/* #testing-the-application */}
 
-Si ejecutas el servidor Podman en la misma máquina, utiliza `http://localhost:9666`.
+Si está ejecutando el servidor de Podman en la misma máquina, utilice `http://localhost:9666`.
 
-Si estás en otro servidor, obtén la URL con:
+Si se encuentra en otro servidor, obtenga la URL con:
 
 ```bash
 echo "http://$(hostname -I | awk '{print $1}'):9666"
@@ -72,18 +72,18 @@ echo "http://$(hostname -I | awk '{print $1}'):9666"
 
 ## Notas importantes {/* #important-notes */}
 
-### Redes de Podman Pod {/* #podman-pod-networking */}
+### Redes de pods de Podman {/* #podman-pod-networking */}
 
-Cuando se ejecuta en pods de Podman, la aplicación requiere:
-- Configuración explícita de DNS (manejada automáticamente por el script `pod.testing`)
-- Vinculación de puerto a todas las interfaces (`0.0.0.0:9666`)
+Al ejecutarse en pods de Podman, la aplicación requiere:
+- Configuración de DNS explícita (gestionada automáticamente por el script `pod.testing`)
+- Enlace de puerto a Todos los interfaces (`0.0.0.0:9666`)
 
-Los scripts manejan estos requisitos automáticamente - no se necesita configuración manual.
+Los scripts gestionan estos requisitos automáticamente; no se necesita configuración manual.
 
-### Modo sin raíz frente a modo raíz {/* #rootless-vs-root-mode */}
+### Modo rootless frente a modo root {/* #rootless-vs-root-mode */}
 
-- **Modo independiente** (`start.duplistatus`): Se ejecuta sin raíz con `--userns=keep-id`
-- **Modo pod** (`pod.testing`): Se ejecuta como raíz dentro del pod para fines de prueba
+- **Modo independiente** (`start.duplistatus`): Se ejecuta sin privilegios de root con `--userns=keep-id`
+- **Modo pod** (`pod.testing`): Se ejecuta como root dentro del pod para fines de prueba
 
 Ambos modos funcionan correctamente con la detección automática de DNS.
 
@@ -111,4 +111,4 @@ El script `start.duplistatus` requiere un archivo `.env` con al menos la variabl
 IMAGE=wsj-br/duplistatus:devel
 ```
 
-**Nota**: El mensaje de error del script menciona `REMOTE_USER` y `REMOTE_HOST`, pero estos no son realmente utilizados por `start.duplistatus`—solo se requiere `IMAGE`.
+**Nota**: El Mensaje de error del script menciona `REMOTE_USER` y `REMOTE_HOST`, pero estos no son utilizados realmente por `start.duplistatus`; solo se requiere `IMAGE`.

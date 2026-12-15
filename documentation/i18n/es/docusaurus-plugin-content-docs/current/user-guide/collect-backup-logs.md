@@ -1,66 +1,66 @@
-# Recopilar Registros de Copias de Seguridad {/* #collect-backup-logs */}
+# Recopilar registros de copia de seguridad {/* #collect-backup-logs */}
 
-**duplistatus** puede recuperar directamente los registros de copias de seguridad desde los servidores de Duplicati para poblar la base de datos o restaurar datos de registro faltantes. La aplicación omite automáticamente cualquier registro duplicado que ya exista en la base de datos.
+**duplistatus** puede recuperar registros de copia de seguridad directamente de los servidores duplicati para completar la base de datos o restaurar datos de registro faltantes. La aplicación omite automáticamente cualquier registro duplicado que ya exista en la base de datos.
 
-## Pasos para Recopilar Registros de Copias de Seguridad {/* #steps-to-collect-backup-logs */}
+## Pasos para recopilar registros de copia de seguridad {/* #steps-to-collect-backup-logs */}
 
-### Recolección Manual {/* #manual-collection */}
+### Recopilación manual {/* #manual-collection */}
 
-1.  Haga clic en el icono <IconButton icon="lucide:download" /> **Recopilar Registros de Copias de Seguridad** en la [Barra de Herramientas de Aplicación](overview.md#application-toolbar).
+1.  Haga clic en el icono <IconButton icon="lucide:download" /> **Recopilar registros de copia de seguridad** en la [Barra de herramientas de la aplicación](overview.md#application-toolbar).
 
-![Ventana Emergente de Recopilación de Registros de Copias de Seguridad](../assets/screen-collect-button-popup.png)
+![Ventana emergente de Recopilar registros de copia de seguridad](../assets/screen-collect-button-popup.png)
 
-2.  Seleccionar Servidor
+2.  Seleccionar servidor
 
-Si tiene direcciones de servidor configuradas en [Configuración → Configuración de Servidor](settings/server-settings.md), seleccione una de la lista desplegable para recolección instantánea. Si no tiene ningún servidor configurado, puede ingresar manualmente los detalles del servidor Duplicati.
+Si tiene direcciones de servidor configuradas en [Configuración → Configuración del servidor](settings/server-settings.md), seleccione una de la lista desplegable para una recopilación instantánea. Si no tiene ningún servidor configurado, puede introducir los detalles del servidor duplicati manualmente.
 
-3.  Ingrese los detalles del servidor Duplicati:
-    - **Nombre de host**: El nombre de host o dirección IP del servidor Duplicati. Puede ingresar múltiples nombres de host separados por comas, por ejemplo `192.168.1.23,someserver.local,192.168.1.89`
-    - **Puerto**: El número de puerto utilizado por el servidor Duplicati (predeterminado: `8200`).
-    - **Contraseña**: Ingrese la contraseña de autenticación si es requerida.
-    - **Descargar datos JSON recopilados**: Active esta opción para descargar los datos recopilados por duplistatus.
-4.  Haga clic en **Recopilar Copias de Seguridad**.
+3.  Introduzca los detalles del servidor duplicati:
+    - **Nombre de host**: El nombre de host o la Dirección IP del servidor duplicati. Puede introducir varios nombres de host separados por comas, por ejemplo `192.168.1.23,someserver.local,192.168.1.89`
+    - **Puerto**: El Número de puerto utilizado por el servidor duplicati (Predeterminada: `8200`).
+    - **Contraseña**: Introduzca la Contraseña de autenticación si es necesario.
+    - **Descargar datos JSON recopilados**: Habilitar esta opción para Descargar los datos recopilados por duplistatus.
+4.  Haga clic en **Recopilar copias de seguridad**.
 
 ***Notas:***
-- Si ingresa múltiples nombres de host, la recolección se realizará utilizando el mismo puerto y contraseña para todos los servidores.
-- **duplistatus** detectará automáticamente el mejor protocolo de conexión (HTTPS o HTTP). Intenta primero HTTPS (con validación SSL adecuada), luego HTTPS con certificados autofirmados y finalmente HTTP como alternativa.
+- Si introduce varios nombres de host, la recopilación se realizará utilizando el mismo puerto y contraseña para Todos los servidores.
+- **duplistatus** detectará automáticamente el mejor protocolo de conexión (HTTPS o HTTP). Primero intenta HTTPS (con una validación SSL adecuada), luego HTTPS con certificados autofirmados y, finalmente, HTTP como alternativa.
 
 :::tip
-Los botones <IconButton icon="lucide:download" /> están disponibles en [Configuración → Monitoreo de Copias de Seguridad](settings/backup-monitoring-settings.md) y [Configuración → Configuración de Servidor](settings/server-settings.md) para recolección de un solo servidor.
+Los botones <IconButton icon="lucide:download" /> están disponibles en [Configuración → Supervisión de copia de seguridad](settings/backup-monitoring-settings.md) y [Configuración → Configuración del servidor](settings/server-settings.md) para la recopilación de un solo servidor.
 :::
 
 <br/>
 
-### Recolección Masiva {/* #bulk-collection */}
+### Recopilación masiva {/* #bulk-collection */}
 
-_Haga clic derecho_ en el botón <IconButton icon="lucide:download" /> **Recopilar Registros de Copias de Seguridad** en la barra de herramientas de la aplicación para recolectar de todos los servidores configurados.
+_Haga clic con el botón derecho_ en el botón <IconButton icon="lucide:download" /> **Recopilar registros de copia de seguridad** en la barra de herramientas de la aplicación para recopilar desde Todos los servidores configurados.
 
-![Menú contextual Recopilar Todo](../assets/screen-collect-button-right-click-popup.png)
+![Menú contextual de Recopilar todo](../assets/screen-collect-button-right-click-popup.png)
 
 :::tip
-También puede usar el botón <IconButton icon="lucide:import" label="Recopilar todo"/> en las páginas [Configuración → Monitoreo de Copias de Seguridad](settings/backup-monitoring-settings.md) y [Configuración → Configuración de Servidor](settings/server-settings.md) para recolectar de todos los servidores configurados.
+También puede utilizar el botón <IconButton icon="lucide:import" label="Recopilar todo"/> en las páginas [Configuración → Supervisión de copia de seguridad](settings/backup-monitoring-settings.md) y [Configuración → Configuración del servidor](settings/server-settings.md) para recopilar desde Todos los servidores configurados.
 :::
 
-## Cómo Funciona el Proceso de Recolección {/* #how-the-collection-process-works */}
+## Cómo funciona el proceso de recopilación {/* #how-the-collection-process-works */}
 
-- **duplistatus** detecta automáticamente el mejor protocolo de conexión y se conecta al servidor Duplicati especificado.
-- Recupera historial de copias de seguridad, información de registros y configuraciones de copia de seguridad (para monitoreo de copias de seguridad).
-- Se omiten cualquier registro ya presente en la base de datos de **duplistatus**.
-- Los nuevos datos son procesados y almacenados en la base de datos local, incluyendo la versión de Duplicati reportada en cada registro de copia de seguridad. La [versión del panel](dashboard.md#duplicati-server-version) se toma del último registro almacenado — **duplistatus** no lee la versión que actualmente se ejecuta en el servidor. Después de una actualización de Duplicati, recoja o espere una nueva copia de seguridad para que el panel pueda mostrar la nueva versión.
+- **duplistatus** detecta automáticamente el mejor protocolo de conexión y se conecta al servidor duplicati especificado.
+- Recupera el Historial de copias de seguridad, la información de registro y la Configuración de copia de seguridad (para la Supervisión de copia de seguridad).
+- Se omiten los registros que ya están presentes en la base de datos de **duplistatus**.
+- Los nuevos datos se procesan y almacenan en la base de datos local, incluida la Versión de duplicati informada en cada registro de copia de seguridad. La [versión del panel](dashboard.md#duplicati-server-version) se toma del último registro almacenado: **duplistatus** no lee la versión que se está ejecutando actualmente en el servidor. Después de una actualización de duplicati, recopile o espere a una nueva copia de seguridad para que el panel pueda mostrar la nueva versión.
 - La URL utilizada (con el protocolo detectado) se almacenará o actualizará en la base de datos local.
-- **Nombre de servidor**: un servidor existente mantiene su nombre almacenado; la recopilación no lo cambia, incluso cuando duplicati informa de un nombre de máquina diferente (duplicati a menudo informa del Nombre de host del SO, por ejemplo, un ID de contenedor de Docker). Se crea un servidor nuevo con el nombre que informa duplicati; cuando otro servidor ya utiliza ese nombre, se añade un sufijo numerado (por ejemplo, `oc-micro (2)`). El nombre sigue al `--machine-name` informado en los registros de Copia de seguridad; utilice el **Alias** en [Configuración](settings/server-settings.md) del servidor para cambiar cómo se muestra el servidor.
-- Si se selecciona la opción Descargar, se descargarán los datos JSON Recopilado siempre que se reciban datos del servidor duplicati, incluso si los registros no superan la validación o no se pueden importar a la base de datos. El nombre del archivo tendrá este formato: `[serverName]_collected_[Timestamp].json`. La Marca de tiempo utiliza el formato de Fecha ISO 8601 (AAAA-MM-DDTHH:MM:SS).
+- **Nombre del servidor**: un servidor existente mantiene su nombre almacenado; la recopilación no lo cambia, incluso cuando duplicati informa un nombre de máquina diferente (duplicati a menudo informa el nombre de host del SO, por ejemplo, un ID de contenedor Docker). Se crea un nuevo servidor con el nombre que informa duplicati; cuando otro servidor ya utiliza ese nombre, se añade un sufijo numérico (por ejemplo `oc-micro (2)`). El nombre sigue al `--machine-name` informado en los registros de copia de seguridad; utilice el **Alias** en [Configuración del servidor](settings/server-settings.md) para cambiar cómo se muestra el servidor.
+- Si se selecciona la opción de descarga, se descargarán los datos JSON recopilados siempre que se reciban datos del servidor duplicati, incluso si los registros fallan en la validación o no se pueden importar a la base de datos. El nombre del archivo tendrá este formato: `[serverName]_collected_[Timestamp].json`. La Marca de tiempo utiliza el formato de Fecha ISO 8601 (YYYY-MM-DDTHH:MM:SS).
 - El panel se actualiza para reflejar la nueva información.
 
-:::note ¿Ve servidores duplicados después de recolectar?
-Si el mismo servidor aparece más de una vez después de recolectar registros de copias de seguridad (o después de reinstalar/actualizar Duplicati), generalmente está causado por un `machine_id` cambiado o por un error en la API de Duplicati que mezcla el id `identity` y el `machine_id`. La solución es alinear los ids en el servidor Duplicati (editar `identity.txt`/`machineid.txt` o configurar **Duplicati → Configuración → Opciones Avanzadas → Id de máquina**), reiniciar Duplicati, y luego combinar las entradas en **duplistatus** a través de [Configuración → Mantenimiento de Base de Datos → Combinar Servidores Duplicados](settings/database-maintenance.md#merge-duplicate-servers). Vea [Servidores Duplicados en el Panel](troubleshooting.md#duplicate-servers-on-the-dashboard) para ver los pasos completos.
+:::note ¿Ve servidores duplicados después de recopilar datos?
+Si el mismo servidor aparece más de una vez después de recopilar registros de Copia de seguridad (o tras una reinstalación/actualización de duplicati), normalmente se debe a un cambio en `machine_id` o a un error en la API de duplicati que mezcla el id de `identity` y el `machine_id`. La solución consiste en alinear los ids en el Servidor de duplicati (Editar `identity.txt`/`machineid.txt` o establecer **Duplicati → Configuración → Opciones avanzadas → Machine-id**), reiniciar duplicati y, a continuación, combinar las entradas en **duplistatus** a través de [Configuración → Mantenimiento de base de datos → Combinar servidores duplicados](settings/database-maintenance.md#merge-duplicate-servers). Consulte [Servidores duplicados en el panel de control](troubleshooting.md#duplicate-servers-on-the-dashboard) para ver los pasos completos.
 :::
 
-## Solución de Problemas de Recolección {/* #troubleshooting-collection-issues */}
+## Solución de problemas de recopilación {/* #troubleshooting-collection-issues */}
 
-La recopilación del registro de copia de seguridad requiere que el servidor Duplicati sea accesible desde la instalación de **duplistatus**. Si encuentra problemas, por favor verifique lo siguiente:
+La recopilación de registros de Copia de seguridad requiere que el servidor de duplicati sea accesible desde la instalación de **duplistatus**. Si encuentra problemas, compruebe lo siguiente:
 
-- Confirme que el nombre de host (o dirección IP) y el número de puerto son correctos. Puede probar esto accediendo a la interfaz de usuario del servidor Duplicati en su navegador (por ejemplo, `http://hostname:port`).
-- Compruebe que **duplistatus** puede conectarse al servidor Duplicati. Un problema común es la resolución de nombres DNS (el sistema no puede encontrar el servidor por su nombre de host). Vea más en [sección de solución de problemas](troubleshooting.md#collect-backup-logs-not-working).
-- Asegúrese de que la contraseña proporcionada es correcta.
-- En Duplicati 2.4+, la recopilación lee el ID de máquina desde la configuración del servidor Duplicati cuando la opción systeminfo predeterminada está vacía.
+- Confirme que el Nombre de host (o Dirección IP) y el Número de Puerto son correctos. Puede Comprobar esto accediendo a la interfaz de usuario del servidor de duplicati en su navegador (p. ej., `http://hostname:port`).
+- Compruebe que **duplistatus** puede conectarse al servidor de duplicati. Un problema común es la resolución de nombres DNS (el Sistema no puede encontrar el servidor por su Nombre de host). Consulte más información en la [sección de solución de problemas](troubleshooting.md#collect-backup-logs-not-working).
+- Asegúrese de que la Contraseña que proporcionó sea correcta.
+- En duplicati 2.4+, la recopilación lee el machine-id de la Configuración del servidor de duplicati cuando la opción Predeterminada de systeminfo está vacía.

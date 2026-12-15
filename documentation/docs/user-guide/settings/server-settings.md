@@ -26,11 +26,9 @@ will be disabled in all pages and the server will not be shown in [Duplicati Con
 
 ## Server groups {/* #server-groups */}
 
-Above the server list, **Groups** creates a named group, renames it, or deletes it. Each server belongs to one group or stays **Ungrouped**. Newly discovered servers start ungrouped. The group name is shown beside the server, and **Change group** moves that one server. Before a move or a deletion, the dialog lists users who will gain or lose access and any enabled group summary that will change.
+When at least one group contains a server, the list uses the same collapsible groups as Backup Monitoring. **Manage server groups** sits beside **Save Changes** and opens [Server Groups](server-groups-settings.md). Until a group contains a server, the page stays a plain list.
 
-Deleting a group does not delete servers, backups, or Daily Summary delivery history. Those servers become ungrouped. Users who were limited to that group see no servers until an administrator assigns access again. An enabled summary for that group is retired.
-
-The dashboard can filter by these groups. See [Server filtering](../dashboard.md#server-filtering).
+Newly discovered servers start ungrouped. The dashboard can filter by these groups. See [Server filtering](../dashboard.md#server-filtering).
 
 ## Available Actions for each server {/* #available-actions-for-each-server */}
 

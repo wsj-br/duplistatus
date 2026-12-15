@@ -1,6 +1,6 @@
-# Exemple de rapport de sauvegarde (valeurs de la base de données) {/* #sample-backup-report-database-values */}
+# Exemple de rapport de Sauvegarde (valeurs de base de données) {/* #sample-backup-report-database-values */}
 
-Ce document contient un exemple sur la charge utile JSON envoyée par Duplicati lors de l'utilisation de `--send-http-json-urls` (ou de l'ancienne option `--send-http-url` avec `--send-http-result-output-format=Json`). Il illustre la structure et les champs que duplistatus reçoit et persiste. Certains champs peuvent être effacés ou masqués dans cet exemple.
+Ce document contient un exemple de la charge utile JSON Envoyé par duplicati quand vous utilisez `--send-http-json-urls` (ou l'ancienne option `--send-http-url` avec `--send-http-result-output-format=Json`). Il illustre la structure et les champs que duplistatus reçoit et conserve. Certains champs peuvent être effacés ou expurgés dans cet exemple.
 
 ```json
 {

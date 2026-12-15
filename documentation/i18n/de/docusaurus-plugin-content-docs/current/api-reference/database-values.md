@@ -1,6 +1,6 @@
-# Beispielhafter Sicherungsbericht (Datenbankwerte) {/* #sample-backup-report-database-values */}
+# Beispiel-Sicherungsbericht (Datenbankwerte) {/* #sample-backup-report-database-values */}
 
-Dieses Dokument enthält ein Beispiel der von Duplicati bei Verwendung von `--send-http-json-urls` (oder der veralteten Option `--send-http-url` mit `--send-http-result-output-format=Json`) gesendeten JSON-Payload. Es veranschaulicht die Struktur und Felder, die duplistatus empfängt und speichert. Einige Felder können in diesem Beispiel geleert oder unkenntlich gemacht sein.
+Dieses Dokument enthält ein Beispiel der JSON-Nutzlast, die von duplicati gesendet wird, wenn `--send-http-json-urls` (oder die Legacy-Option `--send-http-url` mit `--send-http-result-output-format=Json`) verwendet wird. Es veranschaulicht die Struktur und die Felder, die duplistatus empfängt und speichert. Einige Felder können in diesem Beispiel gelöscht oder geschwärzt sein.
 
 ```json
 {

@@ -1,72 +1,72 @@
 # Server-Details {/* #server-details */}
 
-Wenn Sie auf einen Server im Dashboard klicken, öffnet sich eine Seite mit einer Liste der Sicherungen für diesen Server. Sie können alle Sicherungen anzeigen lassen oder eine bestimmte auswählen, wenn der Server mehrere konfigurierte Sicherungen hat.
+Wenn Sie auf dem Dashboard auf einen Server klicken, öffnet sich eine Seite mit einer Liste der Backups für diesen Server. Sie können alle Backups anzeigen oder ein spezifisches auswählen, falls für den Server mehrere Backups konfiguriert sind.
 
 ![Server-Details](../assets/screen-server-backup-list.png)
 
-## Server/Backup-Statistiken {/* #serverbackup-statistics */}
+## Server-/Backup-Statistiken {/* #serverbackup-statistics */}
 
-Dieser Abschnitt zeigt Statistiken entweder für alle Sicherungen auf dem Server oder für eine einzelne ausgewählte Sicherung.
+Dieser Abschnitt zeigt Statistiken entweder für alle Backups auf dem Server oder für ein einzelnes ausgewähltes Backup.
 
-- **Gesamte Backup-Jobs**: Gesamtzahl der auf diesem Server konfigurierten Backup-Jobs.
-- **Gesamte Backup-Läufe**: Gesamtzahl der ausgeführten Backup-Läufe (wie vom duplicati-Server gemeldet).
-- **Verfügbare Versionen**: Anzahl der verfügbaren Versionen (wie vom duplicati-Server gemeldet).
-- **Durchschnittliche Dauer**: Durchschnittliche (arithmetisches Mittel) Dauer der Sicherungen, die in der **duplistatus**-Datenbank aufgezeichnet wurden.
-- **Größe der letzten Sicherung**: Größe der Quelldateien aus dem letzten empfangenen Sicherungsprotokoll.
-- **Gesamter genutzter Speicher**: Speicherplatz, der am Sicherungsziel verwendet wird, wie im letzten Sicherungsprotokoll gemeldet.
-- **Insgesamt hochgeladen**: Summe aller hochgeladenen Daten, die in der **duplistatus**-Datenbank aufgezeichnet wurden.
+- **BACKUP-JOBS GESAMT**: Gesamtzahl der auf diesem Server konfigurierten Backup-Jobs.
+- **BACKUP-LÄUFE GESAMT**: Gesamtzahl der ausgeführten Backup-Läufe (wie vom duplicati-Server gemeldet).
+- **VERFÜGBARE VERSIONEN**: Anzahl der verfügbaren Versionen (wie vom duplicati-Server gemeldet).
+- **DURCHSCHNITTLICHE DAUER**: Durchschnittliche (arithmetisches Mittel) Dauer der Backups, die in der **duplistatus**-Datenbank aufgezeichnet wurden.
+- **GRÖSSE DES LETZTEN BACKUPS**: Größe der Quelldateien aus dem zuletzt empfangenen Backup-Protokoll.
+- **GESAMTSPEICHERPLATZ BELEGT**: Auf dem Backup-Ziel belegter Speicher, wie im letzten Backup-Protokoll gemeldet.
+- **GESAMT HOCHGELADEN**: Summe aller hochgeladenen Daten, die in der **duplistatus**-Datenbank erfasst sind.
 
-Wenn diese Sicherung oder eine der Sicherungen auf dem Server (wenn **Alle Sicherungen** ausgewählt ist) überfällig ist, erscheint unterhalb der Zusammenfassung eine Meldung.
+Wenn dieses Backup oder eines der Backups auf dem Server (wenn **Alle Backups** ausgewählt ist) überfällig ist, erscheint eine Meldung unter der Zusammenfassung.
 
-![Server-Details – Überfällige geplante Sicherungen](../assets/screen-server-overdue-message.png)
+![Server-Details - Überfällige geplante Backups](../assets/screen-server-overdue-message.png)
 
-Klicken Sie auf <IconButton icon="lucide:settings" href="settings/backup-monitoring-settings" label="Konfigurieren"/>, um zu [Einstellungen → Backup-Überwachung](settings/backup-monitoring-settings.md) zu gelangen. Oder klicken Sie auf <SvgButton SvgButton svgFilename="duplicati_logo.svg" href="duplicati-configuration" /> in der Symbolleiste, um die Web-Oberfläche des Duplicati-Servers zu öffnen und die Protokolle zu prüfen.
+Klicken Sie auf <IconButton icon="lucide:settings" href="settings/backup-monitoring-settings" label="Konfigurieren"/>, um zu [Einstellungen → Backup-Überwachung](settings/backup-monitoring-settings.md) zu gelangen. Oder klicken Sie auf <SvgButton SvgButton svgFilename="duplicati_logo.svg" href="duplicati-configuration" /> in der Symbolleiste, um die Weboberfläche des duplicati-Servers zu öffnen und die Protokolle zu prüfen.
 
 <br/>
 
-## Sicherungsverlauf {/* #backup-history */}
+## Backup-Verlauf {/* #backup-history */}
 
-Diese Tabelle listet die Sicherungsprotokolle für den ausgewählten Server auf.
+Diese Tabelle listet die Backup-Protokolle für den ausgewählten Server auf.
 
-![Sicherungsverlauf](../assets/screen-backup-history.png)
+![Backup-Verlauf](../assets/screen-backup-history.png)
 
-- **Backup-Name**: Der Name des Backups im duplicati-Server.
-- **Datum**: Der Zeitstempel der Sicherung und die verstrichene Zeit seit der letzten Bildschirmaktualisierung.
-- **Status**: Der Status der Sicherung (Erfolgreich, Warnung, Fehler, Fatal).
-- **Warnungen/Fehler**: Die Anzahl der im Sicherungsprotokoll gemeldeten Warnungen/Fehler.
-- **Verfügbare Versionen**: Die Anzahl der verfügbaren Sicherungsversionen am Sicherungsziel. Wenn das Symbol ausgegraut ist, wurden keine detaillierten Informationen empfangen.
-- **Anzahl der Dateien, Dateigröße, Hochgeladene Größe, Dauer, Speichergröße**: Werte wie vom Duplicati-Server gemeldet.
+- **Backup-Name**: Der Name des Backups auf dem duplicati-Server.
+- **Datum**: Der Zeitstempel des Backups und die verstrichene Zeit seit der letzten Bildschirmaktualisierung.
+- **Status**: Der Status des Backups (Erfolgreich, Warnung, Fehler, Fatal).
+- **Warnungen/Fehler**: Die Anzahl der im Backup-Protokoll gemeldeten Warnungen/Fehler.
+- **Verfügbare Versionen**: Die Anzahl der verfügbaren Backup-Versionen am Backup-Ziel. Wenn das Symbol ausgegraut ist, wurden keine detaillierten Informationen empfangen.
+- **Dateianzahl, Dateigröße, Hochgeladene Größe, Dauer, Speichergröße**: Werte, wie sie vom duplicati-Server gemeldet werden.
 
 :::tip Tipps
-• Verwenden Sie das Dropdown-Menü im Abschnitt **Sicherungsverlauf**, um **Alle Sicherungen** oder eine bestimmte Sicherung für diesen Server auszuwählen.
+• Verwenden Sie das Dropdown-Menü im Abschnitt **Backup-Verlauf**, um **Alle Backups** oder ein spezifisches Backup für diesen Server auszuwählen.
 
-• Sie können jede Spalte sortieren, indem Sie auf deren Kopfzeile klicken, klicken Sie erneut, um die Sortierreihenfolge umzukehren.
+• Sie können jede Spalte sortieren, indem Sie auf ihre Kopfzeile klicken; klicken Sie erneut, um die Sortierreihenfolge umzukehren.
  
-• Klicken Sie irgendwo in eine Zeile, um die [Sicherungsdetails](#backup-details) anzuzeigen.
+• Klicken Sie auf eine beliebige Stelle in einer Zeile, um die [Backup-Informationen](#backup-details) anzuzeigen.
 
-:::
+::: 
 
 :::note
-Wenn **Alle Sicherungen** ausgewählt ist, zeigt die Liste standardmäßig alle Sicherungen in absteigender Reihenfolge nach Alter an.
+Wenn **Alle Backups** ausgewählt ist, zeigt die Liste standardmäßig alle Backups sortiert von neuesten bis ältesten an.
 :::
 
 <br/>
 
-## Sicherungsdetails {/* #backup-details */}
+## Backup-Informationen {/* #backup-details */}
 
-Wenn Sie auf ein Statusfeld im Dashboard (Tabellenansicht) oder auf eine beliebige Zeile in der Sicherungsverlaufs-Tabelle klicken, werden die detaillierten Sicherungsinformationen angezeigt.
+Durch Klicken auf ein Status-Badge im Dashboard (Tabellenansicht) oder auf eine beliebige Zeile in der Backup-Verlaufstabelle werden die detaillierten Backup-Informationen angezeigt.
 
-![Sicherungsdetails](../assets/screen-backup-detail.png)
+![Backup-Informationen](../assets/screen-backup-detail.png)
 
-- **Serverdetails**: Servername, Alias und Notiz.
+- **Server details**: Servername, Alias und Notiz.
 - **Backup-Informationen**: Der Zeitstempel der Sicherung und deren ID.
 - **Backup-Statistiken**: Eine Zusammenfassung der gemeldeten Zähler, Größen und Dauer.
-- **Protokollzusammenfassung**: Die Anzahl der gemeldeten Nachrichten.
-- **Verfügbare Versionen**: Eine Liste verfügbarer Versionen (wird nur angezeigt, wenn die Informationen in den Protokollen empfangen wurden).
-- **Nachrichten/Warnungen/Fehler**: Die vollständigen Ausführungsprotokolle. Der Untertitel zeigt an, ob das Protokoll vom Duplicati-Server gekürzt wurde.
+- **Protokollzusammenfassung**: Die Anzahl der gemeldeten Meldungen.
+- **Verfügbare Versionen**: Eine Liste der verfügbaren Versionen (wird nur angezeigt, wenn die Informationen in den Protokollen empfangen wurden).
+- **Meldungen/Warnungen/Fehler**: Die vollständigen Ausführungsprotokolle. Der Untertitel gibt an, ob das Protokoll vom duplicati-Server gekürzt wurde.
 
 <br/>
 
 :::note
-Weitere Informationen zum Konfigurieren des Duplicati-Servers zum Senden vollständiger Ausführungsprotokolle und zum Vermeiden von Kürzungen finden Sie in den [Duplicati-Konfigurationsanweisungen](../installation/duplicati-server-configuration.md).
+Beachten Sie die [duplicati-Konfiguration-Anweisungen](../installation/duplicati-server-configuration.md), um zu erfahren, wie Sie den duplicati-Server so konfigurieren, dass er vollständige Ausführungsprotokolle sendet und eine Kürzung vermieden wird.
 :::

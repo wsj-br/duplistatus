@@ -1,10 +1,10 @@
-# Homepage-Integration (Optional) {/* #homepage-integration-optional */}
+# Homepage-Integration (optional) {/* #homepage-integration-optional */}
 
-[Homepage](https://gethomepage.dev/) ist eine anpassbare Dashboard-Anwendung. Um **duplistatus** mit Homepage zu integrieren, fügen Sie ein Widget zu Ihrer `services.yaml` Datei hinzu, indem Sie den [benutzerdefinierten API-Widget-Typ](https://gethomepage.dev/widgets/services/customapi/) verwenden.
+[Homepage](https://gethomepage.dev/) ist eine anpassbare Dashboard-Anwendung. Um **duplistatus** in Homepage zu integrieren, fügen Sie Ihrer `services.yaml`-Datei ein Widget unter Verwendung des [Custom API widget type](https://gethomepage.dev/widgets/services/customapi/) hinzu.
 
 ## Zusammenfassungs-Widget {/* #summary-widget */}
 
-Dieses Widget zeigt die Gesamt-Backup-Statistiken auf Ihrem Homepage-Dashboard an.
+Dieses Widget zeigt allgemeine Backup-Statistiken auf Ihrem Homepage-Dashboard an.
 
 ```yaml
 - Dashboard:
@@ -44,9 +44,9 @@ Dieses Widget zeigt die Gesamt-Backup-Statistiken auf Ihrem Homepage-Dashboard a
 
 ![Homepage-Zusammenfassungs-Widget](/img/homepage-summary.png)
 
-## Letzte Backup-Informationen-Widget {/* #last-backup-information-widget */}
+## Widget für Backup-Informationen {/* #last-backup-information-widget */}
 
-Dieses Widget zeigt die neuesten Backup-Informationen für einen bestimmten Computer an.
+Dieses Widget zeigt die letzten Backup-Informationen für einen bestimmten Computer an.
 
 ```yaml
 - Test Machine 1:
@@ -77,13 +77,13 @@ Dieses Widget zeigt die neuesten Backup-Informationen für einen bestimmten Comp
 
 **Widget-Anzeige:**
 
-![Homepage Letzte-Sicherung-Widget](/img/homepage-lastbackup.png)
+![Homepage-Widget für das letzte Backup](/img/homepage-lastbackup.png)
 
 ## Konfigurationshinweise {/* #configuration-notes */}
 
 - Ersetzen Sie `your-server` durch die IP-Adresse oder den Hostname Ihres Servers.
-- Passen Sie den `refreshInterval` nach Bedarf an (in Millisekunden).
-- Ersetzen Sie Leerzeichen in Computernamen durch `%20` in der URL (z.B. wird `Test Machine 1` zu `Test%20Machine%201`).
-- Die `scale` Werte wandeln Bytes in besser lesbare Einheiten um (GB, MB).
-- Verwenden Sie einen API-Schlüssel mit **Lesen**-Berechtigung, wenn [API-Schlüssel](settings/api-keys-settings.md) erforderlich sind. Lassen Sie `?api_key=` weg, wenn Schlüssel optional sind.
-- Wenn die [externe API IP-Zulassungsliste](settings/ip-allowlist-settings.md) aktiviert ist, fügen Sie den Homepage-Host hinzu.
+- Passen Sie `refreshInterval` nach Bedarf an (in Millisekunden).
+- Ersetzen Sie Leerzeichen in Computernamen durch `%20` in der URL (z. B. wird `Test Machine 1` zu `Test%20Machine%201`).
+- Die `scale`-Werte konvertieren Bytes in lesbarere Einheiten (GB, MB).
+- Verwenden Sie einen API-Schlüssel mit **Lesen**-Bereich, wenn [API-Schlüssel](settings/api-keys-settings.md) erforderlich sind. Lassen Sie `?api_key=` weg, wenn Schlüssel optional sind. Ein auf eine Servergruppe beschränkter Leseschlüssel zählt nur die Server dieser Gruppe. Eine URL für das letzte Backup eines Servers außerhalb der Gruppe sieht genauso aus wie ein fehlender Server.
+- Wenn die [IP-Zulassungsliste](settings/ip-allowlist-settings.md) für externe APIs aktiviert ist, fügen Sie den Homepage-Host hinzu.

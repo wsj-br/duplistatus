@@ -1,11 +1,11 @@
 # Sistema de Notificações {/* #notification-system */}
 
-## Notificação de Teste - `/api/notifications/test` {/* #test-notification---apinotificationstest */}
+## Testar Notificação - `/api/notifications/test` {/* #test-notification---apinotificationstest */}
 - **Endpoint**: `/api/notifications/test`
 - **Método**: POST
-- **Descrição**: Enviar notificações de teste (simples, baseadas em modelo ou e-mail) para verificar a configuração de notificações.
+- **Descrição**: Envia notificações de teste (simples, baseadas em modelo ou e-mail) para verificar a configuração de notificações.
 - **Autenticação**: Requer sessão de administrador e token CSRF
-- **Corpo da Solicitação**:
+- **Corpo da solicitação**:
   Para teste simples:
 
     ```json
@@ -74,38 +74,38 @@ Para teste de e-mail:
   ```
 
 O conteúdo do e-mail de teste exibe:
-  - Nome do servidor SMTP e porta
-  - Tipo de conexão (SMTP Simples, STARTTLS ou SSL/TLS Direto)
-  - Status de requisito de autenticação SMTP
-  - Nome de usuário SMTP (mostrado apenas quando a autenticação é necessária)
+  - Nome do host do servidor SMTP e porta
+  - Tipo de conexão (SMTP simples, STARTTLS ou SSL/TLS direto)
+  - Status do requisito de autenticação SMTP
+  - Nome de usuário (exibido apenas quando a autenticação é necessária)
   - E-mail do destinatário
-  - Endereço de origem e nome do remetente usado para o e-mail
-  - Timestamp do teste
-- **Respostas de Erro**:
-  - `401`: Não autorizado - Sessão inválida ou token CSRF inválido
-  - `400`: Configuração do NTFY é necessária, configuração inválida ou e-mail não configurado
+  - Endereço de remetente e nome do remetente usados para o e-mail
+  - Data/Hora do teste
+- **Respostas de erro**:
+  - `401`: Não autorizado - Sessão ou token CSRF inválido
+  - `400`: Configuração do NTFY é necessária, configuração inválida ou E-mail não configurado
   - `500`: Falha ao enviar notificação de teste com detalhes do erro
 - **Notas**:
   - Suporta mensagens de teste simples, notificações baseadas em modelo e testes de e-mail
-  - Testes de modelo usam dados de amostra para substituir variáveis de modelo
-  - Inclui timestamp na mensagem de teste
-  - Testes do NTFY usam a configuração do NTFY armazenada; uma URL do NTFY fornecida pelo cliente não é usada
-  - Usa campo `accessToken` para autenticação quando armazenado
-  - Para testes de modelo, envia notificações para NTFY e e-mail (se configurado)
-  - Testes de e-mail requerem que a configuração SMTP seja definida
-  - O endpoint de e-mail de teste limpa o cache de solicitação antes de ler a configuração SMTP, garantindo que scripts externos possam atualizar a configuração e tê-la imediatamente refletida em e-mails de teste
-  - Testes de modelo e envio imediato de Resumo Diário contornam a supressão por backup
+  - O teste de modelo usa dados de exemplo para substituir variáveis de modelo
+  - Inclui Data/Hora na mensagem de teste
+  - Os testes de NTFY usam a Configuração do NTFY armazenada; uma URL do NTFY fornecida pelo cliente não é usada
+  - Usa o campo `accessToken` para autenticação quando armazenado
+  - Para testes de modelo, envia notificações tanto para NTFY quanto para e-mail (se configurado)
+  - Testes de e-mail exigem que a configuração SMTP esteja definida
+  - O endpoint de e-mail de teste limpa o cache de solicitação antes de ler a configuração SMTP, garantindo que scripts externos possam atualizar a configuração e que ela seja refletida imediatamente nos e-mails de teste
+  - Testes de modelo e o envio imediato do Resumo diário ignoram a supressão por Backup
 
-## Visualização de Modelo de Notificação - `/api/notifications/preview` {/* #preview-notification-template---apinotificationspreview */}
+## Visualizar Modelo de Notificação - `/api/notifications/preview` {/* #preview-notification-template---apinotificationspreview */}
 - **Endpoint**: `/api/notifications/preview`
 - **Método**: POST
-- **Descrição**: Renderiza um modelo de notificação com o renderizador Markdown de produção sem enviar. O corpo inclui `kind` (`success`, `warning`, `overdueBackup` ou `dailySummaryEmail`) e o modelo sendo editado. Visualizações de Resumo Diário usam o snapshot real atual; outros tipos usam valores de amostra determinísticos. E-mail HTML é destinado a um iframe em sandbox. Sucesso, Aviso/Erro e Atrasado também retornam o payload do NTFY (`ntfyMessage`); qualquer cabeçalho de tabela GFM é omitido e linhas de corpo são texto simples.
-- **Autenticação**: Requer sessão válida e token CSRF
+- **Descrição**: Renderiza um modelo de notificação com o renderizador Markdown de produção sem enviar. O corpo inclui `kind` (`success`, `warning`, `overdueBackup` ou `dailySummaryEmail`) e o modelo sendo editado. As visualizações do Resumo diário usam o snapshot real Atual; outros tipos usam valores de amostra determinísticos. O HTML do e-mail destina-se a um iframe em sandbox. Sucesso, Aviso/Erro e Backups atrasados também retornam o payload do NTFY (`ntfyMessage`); qualquer cabeçalho de tabela GFM é omitido e as linhas do corpo são Texto sem formatação.
+- **Authentication**: Requer sessão válida e token CSRF
 
-## Verificar Backups Atrasados - `/api/notifications/check-overdue` {/* #check-overdue-backups---apinotificationscheck-overdue */}
+## Verificar Backups atrasados - `/api/notifications/check-overdue` {/* #check-overdue-backups---apinotificationscheck-overdue */}
 - **Endpoint**: `/api/notifications/check-overdue`
 - **Método**: POST
-- **Descrição**: Dispara manualmente a verificação de backup atrasado e envia notificações.
+- **Descrição**: Aciona manualmente a verificação de Backup atrasado e envia notificações.
 - **Autenticação**: Requer sessão válida e token CSRF
 - **Resposta**:
 
@@ -121,20 +121,20 @@ O conteúdo do e-mail de teste exibe:
   }
   ```
 
-- **Respostas de Erro**:
-  - `500`: Falha ao verificar backups atrasados
+- **Respostas de erro**:
+  - `500`: Falha ao verificar Backups atrasados
 - **Notas**:
-  - Aciona manualmente a verificação de backups atrasados
-  - Retorna estatísticas sobre o processo de verificação
-  - Envia notificações para backups atrasados encontrados
+  - Aciona manualmente a verificação de Backup atrasado
+  - Retorna Estatísticas sobre o processo de verificação
+  - Envia Notificações para Backups atrasados encontrados
 
-## Alertas do Canal de Notificação - `/api/notification-channel-alerts` {/* #notification-channel-alerts---apinotification-channel-alerts */}
+## Alertas de Canal de Notificação - `/api/notification-channel-alerts` {/* #notification-channel-alerts---apinotification-channel-alerts */}
 
 - **Endpoint**: `/api/notification-channel-alerts`
 - **Método**: GET, POST
-- **Descrição**: Lista as falhas de entrega de e-mail e NTFY em aberto para o administrador conectado, ou limpa os canais listados até que uma nova falha seja registrada.
+- **Descrição**: Lista Falhas de entrega de e-mail e NTFY abertas para o administrador conectado, ou limpa os canais listados até que uma falha mais recente seja registrada.
 - **Autenticação**: Requer uma sessão de administrador. O POST também requer um token CSRF no cabeçalho `X-CSRF-Token`.
-- **Corpo da Requisição** (POST):
+- **Corpo da solicitação** (POST):
 
   ```json
   {
@@ -142,7 +142,7 @@ O conteúdo do e-mail de teste exibe:
   }
   ```
 
-`channels` deve conter um ou ambos: `email` e `ntfy`.
+`channels` deve conter um ou ambos `email` e `ntfy`.
 - **Resposta**:
 
   ```json
@@ -160,21 +160,21 @@ O conteúdo do e-mail de teste exibe:
   }
   ```
 
-Cada alerta inclui `channel`, `error` (no máximo 500 caracteres), `latestTimestamp`, `failureCount` e `settingsTab` (`email` ou `ntfy`). Alertas de e-mail podem incluir `host`. Alertas do NTFY podem incluir `topic`.
-- **Respostas de Erro**:
-  - `400` `INVALID_CONFIGURATION`: O corpo do POST está ausente, ou `channels` está vazio ou contém um valor desconhecido
-  - `500` `INTERNAL_ERROR`: Falha na Leitura ou ao Limpar os alertas
-- **Observações**:
-  - O GET retorna os canais que ainda estão com falha para este administrador
-  - O POST registra uma limpeza por administrador para cada canal listado que esteja atualmente aberto e, em seguida, retorna os alertas restantes
-  - Uma falha posterior mostra o canal novamente, mesmo quando o texto do erro permanece inalterado
-  - Uma entrega bem-sucedida posterior para esse canal o mantém oculto
+Cada alerta inclui `channel`, `error` (no máximo 500 caracteres), `latestTimestamp`, `failureCount` e `settingsTab` (`email` ou `ntfy`). Alertas por E-mail podem incluir `host`. Alertas NTFY podem incluir `topic`.
+- **Respostas de Falha**:
+  - `400` `INVALID_CONFIGURATION`: O corpo da requisição POST está ausente, ou `channels` está vazio ou contém um valor Desconhecido
+  - `500` `INTERNAL_ERROR`: Falha ao realizar a Leitura ou Limpar os alertas
+- **Notas**:
+  - GET retorna os canais que ainda estão com Falha para este administrador
+  - POST registra uma limpeza por administrador para cada canal listado que está aberto no momento, e então retorna os alertas restantes
+  - Uma Falha posterior mostra o canal novamente, mesmo quando o texto do erro permanece inalterado
+  - Uma entrega bem-sucedida posterior para aquele canal o mantém oculto
   - O marcador de limpeza é armazenado na configuração e não inclui segredos
 
-## Limpar Timestamps de Backups Atrasados - `/api/notifications/clear-overdue-timestamps` {/* #clear-overdue-timestamps---apinotificationsclear-overdue-timestamps */}
+## Limpar Timestamps de Backup atrasado - `/api/notifications/clear-overdue-timestamps` {/* #clear-overdue-timestamps---apinotificationsclear-overdue-timestamps */}
 - **Endpoint**: `/api/notifications/clear-overdue-timestamps`
 - **Método**: POST
-- **Descrição**: Limpa todos os timestamps de notificação de backup atrasado, permitindo que as notificações sejam enviadas novamente.
+- **Descrição**: Limpa todos os timestamps de Notificações de Backup atrasado, permitindo que as notificações sejam enviadas novamente.
 - **Autenticação**: Requer sessão válida e token CSRF
 - **Resposta**:
 
@@ -184,9 +184,9 @@ Cada alerta inclui `channel`, `error` (no máximo 500 caracteres), `latestTimest
   }
   ```
 
-- **Respostas de Erro**:
-  - `500`: Falha ao limpar os carimbos de data/hora dos backups atrasados
+- **Respostas de Falha**:
+  - `500`: Falha ao Limpar os timestamps de Backup atrasado
 - **Notas**:
-  - Limpa todos os carimbos de data/hora das notificações de backups atrasados
+  - Limpa todos os timestamps de Notificações de Backup atrasado
   - Permite que as notificações sejam enviadas novamente
-  - Útil para testar o sistema de notificações
+  - Útil para testar o Sistema de Notificações

@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useTranslation } from 'react-i18next';
 import { authenticatedRequestWithRecovery } from '@/lib/client-session-csrf';
+import { populatedServerGroups } from '@/lib/group-visibility';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
 interface VisibleGroup {
@@ -28,6 +29,27 @@ export function DashboardGroupFilter() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const [data, setData] = useState<GroupListResponse | null>(null);
+
+  useEffect(() => {
+    if (!data || data.viewer.assignedGroupId) {
+      return;
+    }
+    const selected = searchParams.get('group');
+    if (!selected) {
+      return;
+    }
+    const populated = populatedServerGroups(data.groups);
+    const valid = populated.some((group) => group.id === selected)
+      || (selected === 'ungrouped' && (data.ungroupedCount ?? 0) > 0);
+    if (valid) {
+      return;
+    }
+    const params = new URLSearchParams(searchParams.toString());
+    params.delete('group');
+    const query = params.toString();
+    router.replace(query ? `${pathname}?${query}` : pathname);
+    router.refresh();
+  }, [data, pathname, router, searchParams]);
 
   useEffect(() => {
     let cancelled = false;
@@ -57,7 +79,8 @@ export function DashboardGroupFilter() {
       </span>
     );
   }
-  if (data.groups.length === 0 && (data.ungroupedCount ?? 0) === 0) {
+  const populated = populatedServerGroups(data.groups);
+  if (populated.length === 0) {
     return null;
   }
 
@@ -71,6 +94,7 @@ export function DashboardGroupFilter() {
     }
     const query = params.toString();
     router.replace(query ? `${pathname}?${query}` : pathname);
+    router.refresh();
   };
 
   return (
@@ -80,12 +104,12 @@ export function DashboardGroupFilter() {
       </SelectTrigger>
       <SelectContent>
         <SelectItem value="all">{t('All visible servers')}</SelectItem>
-        {data.groups.map((group) => (
+        {populated.map((group) => (
           <SelectItem key={group.id} value={group.id}>
             {t('{{groupName}} ({{count}})', { groupName: group.name, count: group.serverCount })}
           </SelectItem>
         ))}
-        {data.ungroupedCount !== null && (
+        {(data.ungroupedCount ?? 0) > 0 && (
           <SelectItem value="ungrouped">{t('Ungrouped')}</SelectItem>
         )}
       </SelectContent>

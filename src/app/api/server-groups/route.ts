@@ -11,7 +11,13 @@ export const GET = withCSRF(requireAuth(async (request, authContext) => {
     const access = getServerAccess(authContext);
     const visible = listVisibleServerGroups(access);
     return NextResponse.json({
-      groups: visible.groups,
+      groups: visible.groups.map((group) => ({
+        id: group.id,
+        name: group.name,
+        createdAt: group.createdAt,
+        updatedAt: group.updatedAt,
+        serverCount: group.serverCount,
+      })),
       ungroupedCount: visible.ungroupedCount,
       viewer: {
         unrestricted: access.unrestricted,

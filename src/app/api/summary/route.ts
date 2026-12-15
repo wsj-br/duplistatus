@@ -4,13 +4,13 @@ import { requireReadApiAccess } from '@/lib/api-key-auth';
 
 export async function GET(request: NextRequest) {
   try {
-    const denied = await requireReadApiAccess(request);
-    if (denied) {
-      return denied;
+    const access = await requireReadApiAccess(request);
+    if (!access.allowed) {
+      return access.response;
     }
 
     // Get the overall summary from the database using the consolidated function
-    const summary = await getOverallSummary();
+    const summary = await getOverallSummary(access.grant.groupId);
     
     if (!summary) {
       console.error('getOverallSummary returned null or undefined');
@@ -23,7 +23,9 @@ export async function GET(request: NextRequest) {
     // Get the latest backup date across all servers
     let latestBackup: { last_backup_date: string | null } | null = null;
     try {
-      latestBackup = dbUtils.getLatestBackupDate() as { last_backup_date: string | null };
+      latestBackup = (access.grant.groupId
+        ? dbUtils.getLatestBackupDateForGroup(access.grant.groupId)
+        : dbUtils.getLatestBackupDate()) as { last_backup_date: string | null };
     } catch (error) {
       console.error('Error getting latest backup date:', error instanceof Error ? error.message : String(error));
       latestBackup = null;

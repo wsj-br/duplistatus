@@ -1,18 +1,17 @@
 ![duplistatus](documentation/static/img/duplistatus_banner.png)
 
-# duplistatus -  Surveiller plusieurs Serveurs [Duplicati](https://github.com/duplicati/duplicati) {/* #duplistatus----monitor-multiple-duplicatishttpsgithubcomduplicatiduplicati-servers */}
+# duplistatus - Surveillez plusieurs serveurs [Duplicati](https://github.com/duplicati/duplicati) {/* #duplistatus----monitor-multiple-duplicatishttpsgithubcomduplicatiduplicati-servers */}
 
 ![version](https://img.shields.io/badge/version-{VERSION}-blue) 
 [![GitHub](https://img.shields.io/badge/GitHub-Repository-181717?logo=github)](https://github.com/wsj-br/duplistatus)
 
 <br/>
 
-Cette application web surveille et visualise les opérations de sauvegarde de [Duplicati](https://github.com/duplicati/duplicati). **duplistatus** fournit un tableau de bord complet pour suivre les statuts des sauvegardes, notifier les sauvegardes en retard, l'historique des tâches,
-les métriques et les performances sur plusieurs serveurs.
+Cette application web surveille et visualise les opérations de sauvegarde de [Duplicati](https://github.com/duplicati/duplicati). **duplistatus** fournit un tableau de bord complet pour suivre les états de sauvegarde, notifier les Sauvegardes en retard, l'historique des tâches, les Métriques et les performances sur plusieurs serveurs.
 
-Facile à déployer avec Docker, Podman ou Portainer et disponible en 7 langues (anglais, allemand, français, espagnol, portugais, hindi et chinois simplifié), avec une documentation complète dans chaque langue.
+Facile à déployer avec Docker, Podman ou Portainer et disponible en 7 langues (anglais, allemand, français, espagnol, portugais, hindi et chinois simplifié), avec une documentation complète dans chaque Langue.
 
-[More information](https://wsj-br.github.io/duplistatus)        |
+[Plus d'informations](https://wsj-br.github.io/duplistatus)        |
 [Mehr informationen](https://wsj-br.github.io/duplistatus/de/)  | 
 [Plus d'informations](https://wsj-br.github.io/duplistatus/fr/) | 
 [Más información](https://wsj-br.github.io/duplistatus/es/)     |
@@ -20,7 +19,7 @@ Facile à déployer avec Docker, Podman ou Portainer et disponible en 7 langues 
 [Adhik jaankari](https://wsj-br.github.io/duplistatus/hi/) |
 [更多信息](https://wsj-br.github.io/duplistatus/zh-Hans/)
 
-[Install guide](https://wsj-br.github.io/duplistatus/installation)        |
+[Guide d'installation](https://wsj-br.github.io/duplistatus/installation)        |
 [Installationsleitfaden](https://wsj-br.github.io/duplistatus/de/installation)  | 
 [Guide d'Installation](https://wsj-br.github.io/duplistatus/fr/installation) | 
 [Guía de Instalación](https://wsj-br.github.io/duplistatus/es/installation)     |

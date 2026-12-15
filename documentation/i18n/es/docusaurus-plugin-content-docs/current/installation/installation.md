@@ -1,40 +1,40 @@
 # Guía de instalación {/* #installation-guide */}
 
-La aplicación se puede implementar usando Docker, [Portainer Stacks](https://docs.portainer.io/user/docker/stacks) o Podman. Después de la instalación, es posible que desee configurar la ZONA HORARIA, como se describe en [Configurar zona horaria](./configure-tz.md) y debe configurar los servidores Duplicati para enviar registros de copia de seguridad a **duplistatus**, como se indica en la sección [Configuración de Duplicati](./duplicati-server-configuration.md).
+La aplicación puede desplegarse utilizando Docker, [Portainer Stacks](https://docs.portainer.io/user/docker/stacks) o Podman. Tras la instalación, es posible que desee configurar la TIMEZONE, tal como se describe en [Configurar zona horaria](./configure-tz.md), y deberá configurar los servidores de Duplicati para enviar los registros de copia de seguridad a **duplistatus**, como se detalla en la sección de [Configuración de duplicati](./duplicati-server-configuration.md).
 
-## Requisitos Previos {/* #prerequisites */}
+## Requisitos previos {/* #prerequisites */}
 
-Asegúrese de tener lo siguiente instalado:
+Asegúrese de tener instalado lo siguiente:
 
-- Docker Engine - [Guía de instalación para Debian](https://docs.docker.com/engine/install/debian/)
-- Docker Compose - [Guía de instalación para Linux](https://docs.docker.com/compose/install/linux/)
-- Portainer (opcional) - [Guía de instalación para Docker](https://docs.portainer.io/start/install-ce/server/docker/linux)
+- Docker Engine - [Guía de instalación en Debian](https://docs.docker.com/engine/install/debian/)
+- Docker Compose - [Guía de instalación en Linux](https://docs.docker.com/compose/install/linux/)
+- Portainer (opcional) - [Guía de instalación en Docker](https://docs.portainer.io/start/install-ce/server/docker/linux)
 - Podman (opcional) - [Guía de instalación](http://podman.io/docs/installation#debian)
 
 ## Autenticación {/* #authentication */}
 
-**duplistatus** desde la versión 0.9.x requiere autenticación de usuario. Se crea automáticamente una cuenta `admin` predeterminada cuando se instala la aplicación por primera vez o se actualiza desde una versión anterior: 
-    - nombre de usuario: `admin`
-    - contraseña: `Duplistatus09`
+**duplistatus** desde la versión 0.9.x requiere autenticación de usuario. Se crea automáticamente una cuenta `admin` predeterminada al instalar la aplicación por primera vez o al actualizar desde una versión anterior: 
+    - Nombre de usuario: `admin`
+    - Contraseña: `Duplistatus09`
 
 Puede crear cuentas de usuario adicionales en [Configuración > Usuarios](../user-guide/settings/user-management-settings.md) después del primer inicio de sesión.
 
-Los administradores también pueden requerir opcionalmente [claves de API](../user-guide/settings/api-keys-settings.md) para Duplicati y Homepage, y restringir el acceso con [listas de permitidos IP](../user-guide/settings/ip-allowlist-settings.md). Ambos están desactivados por defecto.
+Los administradores también pueden requerir opcionalmente [Claves API](../user-guide/settings/api-keys-settings.md) para Duplicati y Homepage, y restringir el acceso con [listas de permitidos de IP](../user-guide/settings/ip-allowlist-settings.md). Ambas están desactivadas de forma predeterminada.
 
 ::::info[IMPORTANTE]
-El sistema aplica una longitud mínima y complejidad de contraseña. Estos requisitos se pueden ajustar utilizando las [variables de entorno](environment-variables.md) `PWD_ENFORCE` y `PWD_MIN_LEN`. Usar una contraseña sin suficiente complejidad o con una longitud corta puede comprometer la seguridad. Por favor, utilice estas configuraciones con cuidado.
+El sistema aplica una longitud y complejidad mínima para la contraseña. Estos requisitos pueden ajustarse utilizando las `PWD_ENFORCE` y `PWD_MIN_LEN` [variables de entorno](environment-variables.md). El uso de una contraseña sin la complejidad suficiente o con una longitud corta puede comprometer la seguridad. Por favor, utilice esta configuración con precaución.
 ::::
 
 ### Imágenes de contenedor {/* #container-images */}
 
-Puede usar las imágenes de:
+Puede utilizar las imágenes desde:
 
 - **Docker Hub**: `docker.io/wsjbr/duplistatus:latest`
 - **GitHub Container Registry**: `ghcr.io/wsj-br/duplistatus:latest`
 
-### Opción 1: Usando Docker Compose {/* #option-1-using-docker-compose */}
+### Opción 1: Utilizando Docker Compose {/* #option-1-using-docker-compose */}
 
-Este es el método recomendado para implementaciones locales o cuando desea personalizar la configuración. Utiliza un archivo `docker compose` para definir y ejecutar el contenedor con todos sus ajustes.
+Este es el método recomendado para despliegues locales o cuando desea personalizar la configuración. Utiliza un archivo `docker compose` para definir y ejecutar el contenedor con toda su configuración.
 
 ```bash	
 # download the compose file
@@ -43,14 +43,14 @@ wget https://github.com/wsj-br/duplistatus/raw/refs/heads/master/production.yml 
 docker compose -f duplistatus.yml up -d
 ```
 
-Consulte la sección [Zona horaria](./configure-tz.md) para obtener más detalles sobre cómo ajustar la zona horaria y el formato de número/fecha/hora.
+Comprobar la sección de [Zona horaria](./configure-tz.md) para más detalles sobre cómo ajustar la zona horaria y el formato de número/fecha/hora.
 
-### Opción 2: Usando Portainer Stacks (Docker Compose) {/* #option-2-using-portainer-stacks-docker-compose */}
+### Opción 2: Utilizando Portainer Stacks (Docker Compose) {/* #option-2-using-portainer-stacks-docker-compose */}
 
-1. Vaya a "Stacks" en su servidor [Portainer](https://docs.portainer.io/user/docker/stacks) y haga clic en "Add stack".
-2. Nombre su stack (por ejemplo, "duplistatus").
+1. Vaya a "Stacks" en su servidor de [Portainer](https://docs.portainer.io/user/docker/stacks) y haga clic en "Añadir stack".
+2. Ponga un Nombre a su stack (p. ej., "duplistatus").
 3. Elija "Build method" como "Web editor".
-4. Copie y pegue esto en el editor web:
+4. Copiar y pegar esto en el editor web:
 
 ```yaml
 # duplistatus production compose.yml
@@ -79,20 +79,20 @@ volumes:
     name: duplistatus_data
 ``` 
 
-5. Consulte la sección [Zona horaria](./configure-tz.md) para obtener más detalles sobre cómo ajustar la zona horaria y el formato de número/fecha/hora.
+5. Comprobar la sección de [Zona horaria](./configure-tz.md) para más detalles sobre cómo ajustar la zona horaria y el formato de número/fecha/hora.
 6. Haga clic en "Deploy the stack".
 
-### Opción 3: Usando Portainer Stacks (Repositorio GitHub) {/* #option-3-using-portainer-stacks-github-repository */}
+### Opción 3: Utilizando Portainer Stacks (Repositorio de GitHub) {/* #option-3-using-portainer-stacks-github-repository */}
 
-1. En [Portainer](https://docs.portainer.io/user/docker/stacks), vaya a "Stacks" y haga clic en "Add stack".
-2. Nombre su stack (por ejemplo, "duplistatus").
+1. En [Portainer](https://docs.portainer.io/user/docker/stacks), vaya a "Stacks" y haga clic en "Añadir stack".
+2. Ponga un Nombre a su stack (p. ej., "duplistatus").
 3. Elija "Build method" como "Repository".
 4. Introduzca la URL del repositorio: `https://github.com/wsj-br/duplistatus.git`
 5. En el campo "Compose path", introduzca: `production.yml`
-6. (opcional) Establezca las variables de entorno `TZ`, `LANG`, `PWD_ENFORCE` y `PWD_MIN_LEN` en la sección "Variables de entorno". Compruebe la sección [Zona horaria](./configure-tz.md) para obtener más detalles sobre cómo ajustar la zona horaria y el formato de número/fecha/hora. 
-6. Haga clic en "Desplegar la pila".
+6. (opcional) Establezca las variables de entorno `TZ`, `LANG`, `PWD_ENFORCE` y `PWD_MIN_LEN` en la sección "Environment variables". Comprobar la sección [Timezone](./configure-tz.md) para más Detalles sobre cómo ajustar la zona horaria y el formato de Número/Fecha/Hora. 
+6. Haga clic en "Deploy the stack".
 
-### Opción 4: Usando Docker CLI {/* #option-4-using-docker-cli */}
+### Option 4: Using Docker CLI {/* #option-4-using-docker-cli */}
 
 ```bash
 # Create the volume
@@ -108,9 +108,9 @@ docker run -d \
   ghcr.io/wsj-br/duplistatus:latest
 ```
 
-- El volumen `duplistatus_data` se utiliza para almacenamiento persistente. La imagen del contenedor usa `Europe/London` como zona horaria predeterminada y `en_GB` como configuración regional predeterminada (idioma).
+- El volumen `duplistatus_data` se utiliza para el almacenamiento persistente. La imagen del contenedor utiliza `Europe/London` como zona horaria Predeterminada y `en_GB` como Idioma predeterminado.
 
-### Opción 5: Usando Podman (CLI) `rootless` {/* #option-5-using-podman-cli-rootless */}
+### Option 5: Using Podman (CLI) `rootless` {/* #option-5-using-podman-cli-rootless */}
 
 Para configuraciones básicas, puede iniciar el contenedor sin configuración de DNS:
 
@@ -127,13 +127,13 @@ podman run -d \
   ghcr.io/wsj-br/duplistatus:latest
 ```
 
-#### Configuración de DNS para contenedores Podman {/* #configuring-dns-for-podman-containers */}
+#### Configuring DNS for Podman Containers {/* #configuring-dns-for-podman-containers */}
 
-Si necesita una configuración DNS personalizada (por ejemplo, para Tailscale MagicDNS, redes corporativas o configuraciones DNS personalizadas), puede configurar manualmente los servidores DNS y dominios de búsqueda.
+Si necesita una configuración de DNS Personalizado (por ejemplo, para Tailscale MagicDNS, redes corporativas o configuraciones de DNS personalizadas), puede Configurar manualmente los Servidores DNS y los dominios de búsqueda.
 
-**Búsqueda de su configuración DNS:**
+**Finding your DNS configuration:**
 
-1. **Para sistemas con systemd-resolved** (la mayoría de distribuciones Linux modernas):
+1. **For systemd-resolved systems** (la mayoría de las distribuciones de Linux modernas):
 
    ```bash
    # Get DNS servers
@@ -143,13 +143,13 @@ Si necesita una configuración DNS personalizada (por ejemplo, para Tailscale Ma
    resolvectl status | grep "DNS Domain:" | awk '{print "--dns-search " $3}'
    ```
 
-2. **Para sistemas sin systemd** o como alternativa:
+2. **For non-systemd systems** o como alternativa:
 
    ```bash
    cat /run/systemd/resolve/resolv.conf 2>/dev/null || cat /etc/resolv.conf
    ```
 
-Busque líneas que comiencen con `nameserver` (para servidores DNS) y `search` (para dominios de búsqueda). Si no está seguro de su configuración DNS o dominios de búsqueda de red, consulte con su administrador de red para obtener esta información.
+Busque las líneas que comienzan con `nameserver` (para Servidores DNS) y `search` (para dominios de búsqueda). Si no está seguro de su Configuración de DNS o de los dominios de búsqueda de red, consulte a su administrador de red para obtener esta información.
 
 **Ejemplo con configuración de DNS:**
 
@@ -168,27 +168,27 @@ podman run -d \
   ghcr.io/wsj-br/duplistatus:latest
 ```
 
-Puede especificar múltiples servidores DNS añadiendo múltiples banderas `--dns`:
+Puede especificar varios Servidores DNS añadiendo múltiples indicadores `--dns`:
 
 ```bash
 --dns 8.8.8.8 --dns 1.1.1.1
 ```
 
-Puede especificar múltiples dominios de búsqueda añadiendo múltiples banderas `--dns-search`:
+Puede especificar varios dominios de búsqueda añadiendo múltiples indicadores `--dns-search`:
 
 ```bash
 --dns-search example.com --dns-search internal.local
 ```
 
-**Nota**: Omita las direcciones IPv6 (que contienen `:`) y las direcciones locales (como `127.0.0.53`) al configurar servidores DNS.
+**Nota**: Omita las direcciones IPv6 (que contienen `:`) y las direcciones de localhost (como `127.0.0.53`) al Configurar los Servidores DNS.
 
-Compruebe la sección [Zona horaria](./configure-tz.md) para obtener más detalles sobre cómo ajustar la zona horaria y el formato de número/fecha/hora.
+Comprobar la sección [Timezone](./configure-tz.md) para más Detalles sobre cómo ajustar la zona horaria y el formato de Número/Fecha/Hora.
 
-### Opción 6: Usando Pods Podman {/* #option-6-using-podman-pods */}
+### Option 6: Using Podman Pods {/* #option-6-using-podman-pods */}
 
-Los pods Podman le permiten ejecutar múltiples contenedores en un espacio de nombres de red compartido. Esto es útil para pruebas o cuando necesita ejecutar duplistatus junto con otros contenedores.
+Los pods de Podman le permiten ejecutar varios contenedores en un espacio de nombres de red compartido. Esto es útil para realizar pruebas o Cuándo necesita ejecutar duplistatus junto con otros contenedores.
 
-**Configuración básica de pod:**
+**Basic pod setup:**
 
 ```bash
 mkdir -p ~/duplistatus_data
@@ -209,9 +209,9 @@ podman create --name duplistatus \
 podman pod start duplistatus-pod
 ```
 
-#### Configuración de DNS para Pods Podman {/* #configuring-dns-for-podman-pods */}
+#### Configuring DNS for Podman Pods {/* #configuring-dns-for-podman-pods */}
 
-Al usar pods, la configuración de DNS debe establecerse a nivel de pod, no a nivel de contenedor.
+Al utilizar pods, la configuración de DNS debe establecerse a nivel de pod, no a nivel de contenedor.
 Utilice los mismos métodos descritos en la Opción 5 para encontrar sus servidores DNS y dominios de búsqueda.
 
 **Ejemplo con configuración de DNS:**
@@ -238,7 +238,7 @@ podman create --name duplistatus \
 podman pod start duplistatus-pod
 ```
 
-**Gestión del pod:**
+**Administración del pod:**
 
 ```bash
 # Stop the pod (stops all containers in the pod)
@@ -253,12 +253,12 @@ podman pod rm -f duplistatus-pod
 
 ## Configuración esencial {/* #essential-configuration */}
 
-1. Configure sus [servidores Duplicati](duplicati-server-configuration.md) para enviar mensajes de registro de copia de seguridad a duplistatus (obligatorio). En Duplicati 2.0.9.106 y versiones posteriores, utilice `--send-http-json-urls` como se describe en esa guía.
-2. Inicie sesión en duplistatus: consulte las instrucciones en la [Guía de usuario](../user-guide/overview.md#accessing-the-dashboard).
-3. Recopile registros iniciales de copia de seguridad: utilice la función [Recopilar registros de copias de seguridad](../user-guide/collect-backup-logs.md) para poblar la base de datos con datos históricos de copia de seguridad de todos sus servidores Duplicati. Esto también actualiza automáticamente los intervalos de monitoreo de copias de seguridad según la configuración de cada servidor.
-4. Configure ajustes del servidor: configure alias y notas del servidor en [Configuración → Servidor](../user-guide/settings/server-settings.md) para hacer que su panel sea más informativo.
-5. Configure la configuración de NTFY: configure notificaciones a través de NTFY en [Configuración → NTFY](../user-guide/settings/ntfy-settings.md).
-6. Configure la configuración de correo electrónico: configure notificaciones por correo electrónico en [Configuración → Correo electrónico](../user-guide/settings/email-settings.md).
-7. Configure notificaciones de copia de seguridad: configure notificaciones por copia de seguridad o por servidor en [Configuración → Notificaciones de Copia de Seguridad](../user-guide/settings/backup-notifications-settings.md).
+1. Configure sus [servidores duplicati](duplicati-server-configuration.md) para enviar mensajes de registro de copia de seguridad a duplistatus (obligatorio). En duplicati 2.0.9.106 y versiones posteriores, utilice `--send-http-json-urls` como se describe en esa guía.
+2. Iniciar sesión en duplistatus: consulte las instrucciones en la [Guía del usuario](../user-guide/overview.md#accessing-the-dashboard).
+3. Recopilar registros de copia de seguridad iniciales: utilice la función [Recopilar registros de copia de seguridad](../user-guide/collect-backup-logs.md) para completar la base de datos con datos históricos de copia de seguridad de todos sus servidores duplicati. Esto también actualiza automáticamente los intervalos de Supervisión de copia de seguridad según la configuración de cada servidor.
+4. Configurar ajustes del servidor: establezca alias y notas del servidor en [Configuración → Servidor](../user-guide/settings/server-settings.md) para que su panel sea más informativo.
+5. Configurar ajustes de NTFY: establezca notificaciones a través de NTFY en [Configuración → NTFY](../user-guide/settings/ntfy-settings.md).
+6. Configurar configuración de correo electrónico: establezca Notificaciones por correo electrónico en [Configuración → Correo electrónico](../user-guide/settings/email-settings.md).
+7. Configurar notificaciones de copia de seguridad: establezca notificaciones por copia de seguridad o por servidor en [Configuración → Notificaciones de copia de seguridad](../user-guide/settings/backup-notifications-settings.md).
 
-Consulte las siguientes secciones para configurar la configuración opcional, como la zona horaria, el formato de número y la [configuración de seguridad](security-configuration.md).
+Consulte las siguientes secciones para configurar ajustes opcionales como la zona horaria, el formato de Número y la [configuración de seguridad](security-configuration.md).

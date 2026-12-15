@@ -20,18 +20,14 @@
       "translationModels": [
         "google/gemini-3.1-flash-lite-preview",
         "google/gemma-4-31b-it",
-        "google/gemini-2.5-flash",
         "deepseek/deepseek-v4-flash",
         "deepseek/deepseek-chat-v3.1",
         "deepseek/deepseek-v3.2-exp",
-        "google/gemma-3-27b-it",
         "openai/gpt-5-mini",
+        "google/gemma-3-27b-it",
         "z-ai/glm-4.5-air",
-        "meta-llama/llama-3.3-70b-instruct"
-      ],
-      "uiModels": [
-        "~anthropic/claude-sonnet-latest",
-        "qwen/qwen3.7-max"
+        "meta-llama/llama-3.3-70b-instruct",
+        "amazon/nova-pro-v1"
       ],
       "maxTokens": 8192,
       "temperature": 0.2,

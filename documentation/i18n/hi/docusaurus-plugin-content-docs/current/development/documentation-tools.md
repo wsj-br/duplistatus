@@ -1,6 +1,6 @@
-# प्रलेखन उपकरण {/* #documentation-tools */}
+# Documentation Tools {/* #documentation-tools */}
 
-प्रलेखन का निर्माण [Docusaurus](https://docusaurus.io/) का उपयोग करके किया गया है और यह `documentation` फ़ोल्डर में स्थित है। प्रलेखन को [GitHub Pages](https://wsj-br.github.io/duplistatus/) पर होस्ट किया जाता है और इसे अब डॉकर कंटेनर छवि में शामिल नहीं किया जाता है।
+यह दस्तावेज़ीकरण [Docusaurus](https://docusaurus.io/) का उपयोग करके बनाया गया है और `documentation` फ़ोल्डर में स्थित है। यह दस्तावेज़ीकरण [GitHub Pages](https://wsj-br.github.io/duplistatus/) पर होस्ट किया गया है और अब इसे Docker कंटेनर इमेज में शामिल नहीं किया गया है।
 
 ## फ़ोल्डर संरचना {/* #folder-structure */}
 
@@ -32,21 +32,21 @@ documentation/
 └── package.json       # Dependencies and scripts
 ```
 
-### अंतरराष्ट्रीयकरण (i18n) {/* #internationalization-i18n */}
+### अंतर्राष्ट्रीयकरण (i18n) {/* #internationalization-i18n */}
 
-प्रलेखन डिफ़ॉल्ट लोकेल के रूप में अंग्रेज़ी के साथ डॉकुसॉरस की बिल्ट-इन i18n प्रणाली का उपयोग करता है। अनुवादित सामग्री `i18n/{locale}/docusaurus-plugin-content-docs/current/` में रहती है, जो `docs/` फ़ोल्डर की संरचना को दर्पित करती है।
+यह दस्तावेज़ीकरण Docusaurus के इन-बिल्ट i18n सिस्टम का उपयोग करता है, जिसमें अंग्रेज़ी डिफ़ॉल्ट लोकेल है। अनुवादित सामग्री `i18n/{locale}/docusaurus-plugin-content-docs/current/` में रहती है, जो `docs/` फ़ोल्डर की संरचना को दर्शाती है।
 
-- **स्रोत फ़ाइलें**: `docs/**/*.md` (अंग्रेज़ी)
-- **अनुवादित फ़ाइलें**: `i18n/{locale}/docusaurus-plugin-content-docs/current/**/*.md`
-- **यूआई अनुवाद**: `i18n/{locale}/docusaurus-theme-classic/*.json` और अन्य JSON फ़ाइलें
-- **स्थानीयकृत स्क्रीनशॉट**: `i18n/{locale}/docusaurus-plugin-content-docs/current/**/assets`, जिसे बेसडायर में `pnpm take-screenhots` द्वारा उत्पन्न किया गया है।
+- **Source files**: `docs/**/*.md` (अंग्रेज़ी)
+- **Translated files**: `i18n/{locale}/docusaurus-plugin-content-docs/current/**/*.md`
+- **UI translations**: `i18n/{locale}/docusaurus-theme-classic/*.json` और अन्य JSON फ़ाइलें
+- **Localised Screenshots**: `i18n/{locale}/docusaurus-plugin-content-docs/current/**/assets`, जिसे basedir में `pnpm take-screenhots` द्वारा जनरेट किया जाता है।
 
-`pnpm write-translations` कमांड UI स्ट्रिंग्स (Docusaurus थीम और कस्टम कॉम्पोनेंट्स से) को JSON अनुवाद फ़ाइलों में निकालता है। `pnpm translate` स्क्रिप्ट (`documentation/` से, जो रेपो रूट को डेलिगेट करता है) `ai-i18n-tools.config.json` के अनुसार मार्कडाउन, JSON, SVGs और लैंडिंग HTML का अनुवाद करने के लिए **ai-i18n-tools** चलाता है।
+`pnpm write-translations` कमांड UI स्ट्रिंग्स (Docusaurus थीम और कस्टम घटकों से) को JSON अनुवाद फ़ाइलों में निकालती है। `pnpm translate` स्क्रिप्ट (`documentation/` से, रेपो रूट को डेलिगेट करती है) मार्कडाउन, JSON, SVG और लैंडिंग HTML का अनुवाद करने के लिए `ai-i18n-tools.config.json` के अनुसार **ai-i18n-tools** चलाती है।
 
-डॉक्स होमपेज `src/pages/index.tsx` द्वारा रैप किया गया `src/landing/landing.html` है। कॉपी के लिए HTML फ़ाइल संपादित करें; लोकेल कॉपीज़ `src/landing/i18n/` के अंतर्गत रहती हैं और `pnpm i18n:translate:docs` द्वारा जनरेट की जाती हैं।
+दस्तावेज़ों का Homepage `src/landing/landing.html` है जिसे `src/pages/index.tsx` द्वारा रैप किया गया है। कॉपी के लिए HTML फ़ाइल को संपादित करें; लोकेल प्रतियां `src/landing/i18n/` के अंतर्गत रहती हैं और `pnpm i18n:translate:docs` द्वारा जनरेट की जाती हैं।
 
 :::important
-केवल `docs/` में मौजूद फ़ाइलों, लैंडिंग सोर्स `src/landing/landing.html` और `i18n/en-GB/` में मौजूद सोर्स JSON फ़ाइलों को ही संपादित करें। `i18n/{other-locales}/` के अंतर्गत ट्रांसलेटेड मार्कडाउन और `src/landing/i18n/` के अंतर्गत लैंडिंग कॉपीज़ अपने आप जनरेट होती हैं और इन्हें मैन्युअल रूप से संपादित नहीं किया जाना चाहिए।
+केवल `docs/`, लैंडिंग स्रोत `src/landing/landing.html`, और `i18n/en-GB/` में मौजूद स्रोत JSON फ़ाइलों को ही संपादित करें। `i18n/{other-locales}/` के अंतर्गत अनुवादित मार्कडाउन और `src/landing/i18n/` के अंतर्गत लैंडिंग प्रतियां जनरेट की जाती हैं और उन्हें मैन्युअल रूप से संपादित नहीं किया जाना चाहिए।
 :::
 
 ### समर्थित लोकेल {/* #supported-locales */}
@@ -56,22 +56,22 @@ documentation/
 | `en-GB`  | अंग्रेज़ी (डिफ़ॉल्ट)    | `docs/` (स्रोत)                                      |
 | `de`     | जर्मन               | `i18n/de/docusaurus-plugin-content-docs/current/`     |
 | `es`     | स्पेनिश              | `i18n/es/docusaurus-plugin-content-docs/current/`     |
-| `fr`     | फ्रेंच               | `i18n/fr/docusaurus-plugin-content-docs/current/`     |
+| `fr`     | फ़्रेंच               | `i18n/fr/docusaurus-plugin-content-docs/current/`     |
 | `hi`     | हिंदी        | `i18n/hi/docusaurus-plugin-content-docs/current/`     |
-| `pt-BR`  | ब्राजीलियाई पुर्तगाली | `i18n/pt-BR/docusaurus-plugin-content-docs/current/`  |
+| `pt-BR`  | ब्राज़ीलियाई पुर्तगाली | `i18n/pt-BR/docusaurus-plugin-content-docs/current/`  |
 | `zh-Hans`| सरलीकृत चीनी   | `i18n/zh-Hans/docusaurus-plugin-content-docs/current/`|
 
-## प्रलेखन का अनुवाद करें {/* #translate-the-documentation */}
+## दस्तावेज़ीकरण का अनुवाद करें {/* #translate-the-documentation */}
 
-प्रलेखन एक एआई-संचालित अनुवाद प्रणाली का उपयोग करता है जो सामग्री (मार्कडाउन फ़ाइलें) और यूआई स्ट्रिंग्स (डॉकुसॉरस और कस्टम घटकों से) दोनों का अनुवाद करता है। स्रोत सामग्री अंग्रेज़ी में है (`docs/`), और जर्मन, फ्रेंच, स्पेनिश, ब्राजीलियाई पुर्तगाली, हिंदी, और सरलीकृत चीनी के लिए अनुवाद उत्पन्न किए जाते हैं।
+यह दस्तावेज़ीकरण सामग्री (मार्कडाउन फ़ाइलें) और UI स्ट्रिंग्स (Docusaurus और कस्टम घटकों से) दोनों का अनुवाद करने के लिए AI-संचालित अनुवाद सिस्टम का उपयोग करता है। स्रोत सामग्री अंग्रेज़ी (`docs/`) में है, और जर्मन, फ़्रेंच, स्पेनिश, ब्राज़ीलियाई पुर्तगाली, हिंदी और सरलीकृत चीनी के लिए अनुवाद जनरेट किए जाते हैं।
 
 ### अनुवाद कैसे काम करता है {/* #how-translation-works */}
 
-1. **डॉकुसॉरस यूआई स्ट्रिंग्स**: `pnpm write-translations` थीम/कस्टम स्ट्रिंग्स को `i18n/en/*.json` में निकालता है।
-2. **एआई अनुवाद** (OpenRouter; कॉन्फ़िग `ai-i18n-tools.config.json` में रेपो रूट पर): `documentation/` से, `pnpm translate` रूट `i18n:translate` स्क्रिप्ट चलाता है (यूआई स्ट्रिंग्स, एसवीजी, डॉकुसॉरस मार्कडाउन/JSON, और डिफ़ॉल्ट अधिसूचना टेम्पलेट) को `documentation/i18n/`, `src/locales/`, और `src/locales/templates/` में जैसा कॉन्फ़िगर किया गया है।
-3. **निर्माण**: `pnpm build` `documentation/build/` के अधीन सभी लोकेल के लिए स्थैतिक HTML उत्पन्न करता है।
+1. **Docusaurus UI strings**: `pnpm write-translations` थीम/कस्टम स्ट्रिंग्स को `i18n/en/*.json` में निकालता है।
+2. **AI translation** (OpenRouter; रेपो रूट पर `ai-i18n-tools.config.json` में कॉन्फ़िगरेशन): `documentation/` से, `pnpm translate` रूट `i18n:translate` स्क्रिप्ट (UI स्ट्रिंग्स, SVGs, Docusaurus markdown/JSON, और डिफ़ॉल्ट नोटिफिकेशन टेम्पलेट्स) को कॉन्फ़िगर किए अनुसार `documentation/i18n/`, `src/locales/`, और `src/locales/templates/` में चलाता है।
+3. **Build**: `pnpm build` `documentation/build/` के अंतर्गत सभी लोकेल के लिए स्टैटिक HTML जनरेट करता है।
 
-### अनुवाद चल रहा है {/* #running-translation */}
+### अनुवाद चलाना {/* #running-translation */}
 
 ```bash
 cd documentation
@@ -83,19 +83,19 @@ pnpm translate:ui
 pnpm translate:status
 ```
 
-सीएलआई झंडियाँ **ai-i18n-tools** द्वारा परिभाषित की गई हैं; रेपो रूट से `pnpm exec ai-i18n-tools --help` चलाएं या [अनुवाद कार्यप्रवाह](translation-workflow.md) देखें।
+CLI फ़्लैग **ai-i18n-tools** द्वारा परिभाषित किए गए हैं; रेपो रूट से `pnpm exec ai-i18n-tools --help` चलाएं या [Translation Workflow](translation-workflow.md) देखें।
 
-### मैनुअल अनुवाद ओवरराइड {/* #manual-translation-overrides */}
+### मैन्युअल अनुवाद ओवरराइड {/* #manual-translation-overrides */}
 
-`documentation/glossary-user.csv` संपादित करें (और वैकल्पिक रूप से रेपो रूट पर `.translation-cache/` के तहत स्टेल प्रविष्टियां साफ़ करें), फिर संबंधित `pnpm translate:*` कमांड पुनः चलाएं।
+`documentation/glossary-user.csv` को संपादित करें (और वैकल्पिक रूप से रेपो रूट पर `.translation-cache/` के अंतर्गत पुरानी प्रविष्टियों को साफ़ करें), फिर संबंधित `pnpm translate:*` कमांड को फिर से चलाएं।
 
 ## सामान्य कमांड {/* #common-commands */}
 
-सभी कमांड को `documentation` निर्देशिका से चलाया जाना चाहिए:
+सभी कमांड `documentation` डायरेक्टरी से चलाए जाने चाहिए:
 
-### विकास {/* #development */}
+### डेवलपमेंट {/* #development */}
 
-किसी विशिष्ट लोकेल के लिए हॉट-रीलोड के साथ विकास सर्वर प्रारंभ करें:
+किसी विशिष्ट लोकेल के लिए हॉट-रीलोड के साथ डेवलपमेंट सर्वर शुरू करें:
 
 ```bash
 cd documentation
@@ -106,39 +106,39 @@ pnpm start:es    # Spanish
 pnpm start:pt-br # Brazilian Portuguese
 ```
 
-साइट `http://localhost:3000/duplistatus/` पर उपलब्ध होगी (या अगला उपलब्ध पोर्ट)। `/duplistatus/` पथ गिटहब पेजेस `baseUrl` और ऐप के भीतर सहायता बटन लिंक्स से मेल खाता है।
+साइट `http://localhost:3000/duplistatus/` (या अगले उपलब्ध पोर्ट) पर उपलब्ध होगी। `/duplistatus/` पथ GitHub Pages `baseUrl` और इन-ऐप सहायता बटन लिंक से मेल खाता है।
 
 ### बिल्ड {/* #build */}
 
-उत्पादन के लिए दस्तावेज़ीकरण साइट बनाएं:
+प्रोडक्शन के लिए दस्तावेज़ीकरण साइट बनाएं:
 
 ```bash
 cd documentation
 pnpm build
 ```
 
-यह `documentation/build` निर्देशिका में स्थैतिक एचटीएमएल फ़ाइलें उत्पन्न करता है।
+यह `documentation/build` डायरेक्टरी में स्टैटिक HTML फ़ाइलें जनरेट करता है।
 
-### सर्व करें उत्पादन बिल्ड {/* #serve-production-build */}
+### प्रोडक्शन बिल्ड सर्व करें {/* #serve-production-build */}
 
-स्थानीय रूप से उत्पादन बिल्ड का पूर्वावलोकन करें:
+स्थानीय रूप से प्रोडक्शन बिल्ड का पूर्वावलोकन करें:
 
 ```bash
 cd documentation
 pnpm serve
 ```
 
-यह `documentation/build` निर्देशिका से बनाई गई साइट को सर्व करता है।
+यह `documentation/build` डायरेक्टरी से बिल्ड की गई साइट को सर्व करता है।
 
 ### अन्य उपयोगी कमांड {/* #other-useful-commands */}
 
-- `pnpm clear` - डोकुसॉरस कैश साफ़ करें
-- `pnpm typecheck` - टाइपस्क्रिप्ट टाइप जांच चलाएं
-- `pnpm write-heading-ids` - डोकुसॉरस एमडीएक्स टिप्पणी सिंटैक्स का उपयोग करके मार्कडाउन में स्पष्ट `{/* #id */}` शीर्षक एंकर लिखें (अनुवादों के पार स्थिर लिंक के लिए `documentation/` से चलाएं)। सीएलआई `h1` शीर्षकों को छोड़ देता है, जिसका उपयोग डोकुसॉरस साइडबार लेबल के रूप में करता है।
+- `pnpm clear` - Docusaurus कैश साफ़ करें
+- `pnpm typecheck` - TypeScript टाइप चेकिंग चलाएं
+- `pnpm write-heading-ids` - Docusaurus MDX कमेंट सिंटैक्स का उपयोग करके मार्कडाउन में स्पष्ट `{/* #id */}` हेडिंग एंकर लिखें (अनुवादों के बीच स्थिर (Stable) लिंक के लिए `documentation/` से चलाएं)। CLI उन `h1` शीर्षकों को छोड़ देता है, जिनका उपयोग Docusaurus साइडबार लेबल के रूप में करता है।
 
-## जनरेटिंग README.md {/* #generating-readmemd */}
+## README.md जनरेट करना {/* #generating-readmemd */}
 
-प्रोजेक्ट की `README.md` फ़ाइल स्वचालित रूप से `documentation/docs/intro.md` से उत्पन्न होती है ताकि गिटहब रिपॉजिटरी का रीडमी डोकुसॉरस दस्तावेज़ीकरण के साथ सिंक्रनाइज़ रहे।
+प्रोजेक्ट की `README.md` फ़ाइल को GitHub रिपॉजिटरी README को Docusaurus दस्तावेज़ीकरण के साथ सिंक्रनाइज़ रखने के लिए `documentation/docs/intro.md` से स्वचालित रूप से जनरेट किया जाता है।
 
 README.md फ़ाइल बनाने या अपडेट करने के लिए:
 
@@ -149,36 +149,36 @@ README.md फ़ाइल बनाने या अपडेट करने �
 यह स्क्रिप्ट:
 - `package.json` से वर्तमान संस्करण निकालती है और एक संस्करण बैज जोड़ती है
 - `documentation/docs/intro.md` से सामग्री कॉपी करती है
-- डॉकुसॉरस सलाह (नोट, टिप, चेतावनी, आदि) को गिटहब शैली के अलर्ट में परिवर्तित करती है
-- Docusaurus के सभी सापेक्ष लिंक को GitHub docs के निरपेक्ष URL में बदलता है (`https://wsj-br.github.io/duplistatus/...`)
-- GitHub संगतता के लिए इमेज पाथ को `/img/` से `documentation/static/img/` में बदलता है
-- Docusaurus हेडिंग एंकर (`{#id}` और `{/* #id */}`) को हटाता है ताकि GitHub अपनी स्वयं की ID जनरेट कर सके
-- माइग्रेशन IMPORTANT ब्लॉक को हटाता है और Docusaurus docs के लिंक के साथ एक माइग्रेशन जानकारी अनुभाग जोड़ता है
-- `doctoc` का उपयोग करके सामग्री की तालिका (table of contents) बनाता है
-- Docker Hub-संगत स्वरूपण के साथ `README_dockerhub.md` बनाता है (संस्करण बैज को हटाता है, छवियों और लिंक को निरपेक्ष URL में परिवर्तित करता है, GitHub अलर्ट को इमोजी-आधारित प्रारूप में परिवर्तित करता है)
-- `documentation/docs/release-notes/VERSION.md` से GitHub रिलीज़ नोट्स (`RELEASE_NOTES_github_VERSION.md`) बनाता है (लिंक और छवियों को निरपेक्ष URL में परिवर्तित करता है)
+- Docusaurus एडमोनिशन (नोट, टिप, चेतावनी, आदि) को GitHub-शैली के अलर्ट में बदलती है
+- सभी सापेक्ष Docusaurus लिंक को पूर्ण GitHub डॉक्स URL (`https://wsj-br.github.io/duplistatus/...`) में बदलती है
+- GitHub संगतता के लिए इमेज पाथ को `/img/` से `documentation/static/img/` में बदलती है
+- Docusaurus हेडिंग एंकर (`{#id}` और `{/* #id */}`) को हटाती है ताकि GitHub अपनी स्वयं की ID बना सके
+- माइग्रेशन IMPORTANT ब्लॉक को हटाती है और Docusaurus डॉक्स के लिंक के साथ एक माइग्रेशन जानकारी अनुभाग जोड़ती है
+- `doctoc` का उपयोग करके सामग्री की तालिका बनाती है
+- Docker Hub-संगत फ़ॉर्मेटिंग के साथ `README_dockerhub.md` बनाती है (संस्करण बैज को हटाती है, इमेज और लिंक को पूर्ण URL में बदलती है, GitHub अलर्ट को इमोजी-आधारित फ़ॉर्मेट में बदलती है)
+- `documentation/docs/release-notes/VERSION.md` से GitHub रिलीज़ नोट्स (`RELEASE_NOTES_github_VERSION.md`) बनाती है (लिंक और इमेज को पूर्ण URL में बदलती है)
 
 ## डॉकर हब के लिए रीडमी अपडेट करें {/* #update-readme-for-docker-hub */}
 
-`generate-readme-from-intro.sh` स्क्रिप्ट स्वचालित रूप से Docker Hub-संगत स्वरूपण के साथ `README_dockerhub.md` बनाती है। यह:
+`generate-readme-from-intro.sh` स्क्रिप्ट स्वचालित रूप से Docker Hub-संगत फ़ॉर्मेटिंग के साथ `README_dockerhub.md` बनाती है। यह:
 - `README.md` को `README_dockerhub.md` में कॉपी करती है
 - संस्करण बैज (`![version](https://img.shields.io/badge/version-…)`) को हटाती है। GitHub रिपॉजिटरी बैज बना रहता है
-- सापेक्ष छवि पथों को निरपेक्ष GitHub raw URL में परिवर्तित करती है
-- सापेक्ष दस्तावेज़ लिंक को निरपेक्ष GitHub blob URL में परिवर्तित करता है
-- बेहतर Docker Hub संगतता के लिए GitHub-शैली के अलर्ट (`[!NOTE]`, `[!WARNING]`, आदि) को इमोजी-आधारित प्रारूप में परिवर्तित करता है
-- सुनिश्चित करता है कि सभी छवियां और लिंक Docker Hub पर सही ढंग से काम करें
+- सापेक्ष इमेज पाथ को पूर्ण GitHub रॉ URL में बदलती है
+- सापेक्ष दस्तावेज़ लिंक को पूर्ण GitHub ब्लब URL में बदलती है
+- बेहतर Docker Hub संगतता के लिए GitHub-शैली के अलर्ट (`[!NOTE]`, `[!WARNING]`, आदि) को इमोजी-आधारित फ़ॉर्मेट में बदलती है
+- सुनिश्चित करती है कि सभी इमेज और लिंक Docker Hub पर सही ढंग से काम करें
 
 ## गिटहब रिलीज नोट्स उत्पन्न करें {/* #generate-github-release-notes */}
 
-`generate-readme-from-intro.sh` स्क्रिप्ट चलाए जाने पर स्वचालित रूप से GitHub रिलीज़ नोट्स जनरेट करती है। यह:
+`generate-readme-from-intro.sh` स्क्रिप्ट चलने पर स्वचालित रूप से GitHub रिलीज़ नोट्स बनाती है। यह:
 - `documentation/docs/release-notes/VERSION.md` से रिलीज़ नोट्स पढ़ती है (जहाँ VERSION को `package.json` से निकाला जाता है)
-- शीर्षक को "# Version xxxx" से "# Release Notes - Version xxxxx" में बदलती है
+- शीर्षक को "# Version xxxx" से बदलकर "# Release Notes - Version xxxxx" करती है
 - Docusaurus हेडिंग एंकर (`{#id}` और `{/* #id */}`) को हटाती है
-- सापेक्ष मार्कडाउन लिंक को एब्सोल्यूट GitHub डॉक्स URL (`https://wsj-br.github.io/duplistatus/...`) में बदलता है
-- रिलीज़ विवरण में उचित प्रदर्शन के लिए इमेज पाथ को GitHub रॉ URL (`https://raw.githubusercontent.com/wsj-br/duplistatus/master/documentation/static/img/...`) में बदलता है। डिफ़ॉल्ट ब्रांच `master` है; `main` URL को `master` में फिर से लिखा जाता है
-- `../` प्रीफ़िक्स वाले सापेक्ष पाथ और `/user-guide/overview` जैसे रूट-सापेक्ष डॉक्यूमेंटेशन पाथ को हैंडल करता है
-- एब्सोल्यूट URL (`http://` और `https://`) को अपरिवर्तित रखता है, सिवाय इस रिपॉजिटरी के लिए `blob/main` और `raw/main` लिंक के, जिन्हें `master` में फिर से लिखा जाता है
-- प्रोजेक्ट रूट में `RELEASE_NOTES_github_VERSION.md` बनाता है
+- सापेक्ष मार्कडाउन लिंक को पूर्ण GitHub डॉक्स URL (`https://wsj-br.github.io/duplistatus/...`) में बदलती है
+- रिलीज़ विवरण में उचित प्रदर्शन के लिए इमेज पाथ को GitHub रॉ URL (`https://raw.githubusercontent.com/wsj-br/duplistatus/master/documentation/static/img/...`) में बदलती है। डिफ़ॉल्ट ब्रांच `master` है; `main` URL को `master` में फिर से लिखा जाता है
+- `../` प्रीफ़िक्स वाले सापेक्ष पाथ और रूट-सापेक्ष दस्तावेज़ पाथ जैसे `/user-guide/overview` को संभालती है
+- पूर्ण URL (`http://` और `https://`) को अपरिवर्तित रखती है, सिवाय इस रिपॉजिटरी के लिए `blob/main` और `raw/main` लिंक के, जिन्हें `master` में फिर से लिखा जाता है
+- प्रोजेक्ट रूट में `RELEASE_NOTES_github_VERSION.md` बनाती है
 
 **उदाहरण:**
 
@@ -187,7 +187,7 @@ README.md फ़ाइल बनाने या अपडेट करने �
 ./scripts/generate-readme-from-intro.sh
 ```
 
-उत्पन्न रिलीज़ नोट्स फ़ाइल को सीधे GitHub रिलीज़ विवरण में कॉपी और पेस्ट किया जा सकता है। GitHub रिलीज़ संदर्भ में सभी लिंक और छवियाँ सही ढंग से काम करेंगी।
+बनाई गई रिलीज़ नोट्स फ़ाइल को कॉपी करके सीधे GitHub रिलीज़ विवरण में पेस्ट किया जा सकता है। सभी लिंक और इमेज GitHub रिलीज़ संदर्भ में सही ढंग से काम करेंगे।
 
 ## दस्तावेजीकरण के लिए स्क्रीनशॉट लें {/* #take-screenshots-for-documentation */}
 
@@ -195,23 +195,26 @@ README.md फ़ाइल बनाने या अपडेट करने �
 pnpm take-screenshots
 ```
 
-या सीधे चलाएं: `pnpm take-screenshots` (यदि आवश्यक हो तो वातावरण चर के लिए `--env-file=.env` का उपयोग करें)।
+या सीधे चलाएँ: `pnpm take-screenshots` (यदि एनवायरनमेंट वेरिएबल्स के लिए आवश्यक हो तो `--env-file=.env` का उपयोग करें)।
 
-यह स्क्रिप्ट स्वचालित रूप से दस्तावेजीकरण उद्देश्यों के लिए एप्लिकेशन के स्क्रीनशॉट लेती है। यह:
-- ईएनवी और स्वास्थ्य जांच के बाद, चलाता है `pnpm exec playwright install` ताकि प्लेव्राइट ब्राउज़र मौजूद रहें
-- एक हेडलेस ब्राउज़र (प्लेव्राइट क्रोमियम) लॉन्च करता है
-- एडमिन और सामान्य उपयोगकर्ता के रूप में लॉग इन करता है
-- विभिन्न पृष्ठों के माध्यम से नेविगेट करता है (डैशबोर्ड, सर्वर विवरण, सेटिंग्स, आदि)
-- विभिन्न व्यूपोर्ट आकारों पर स्क्रीनशॉट लेता है
-- स्क्रीनशॉट को `documentation/static/assets/` (अंग्रेजी) या `documentation/i18n/{locale}/docusaurus-plugin-content-docs/current/assets` (अन्य लोकेल) में सहेजता है
+यह स्क्रिप्ट दस्तावेज़ीकरण उद्देश्यों के लिए एप्लिकेशन का स्क्रीनशॉट स्वचालित रूप से लेती है। यह:
+- जाँच करती है कि ऐप सही है और डेटाबेस रीसेट करने से पहले Playwright इंस्टॉल करती है
+- एक हेडलेस ब्राउज़र (Playwright Chromium) लॉन्च करती है
+- एडमिन और सामान्य उपयोगकर्ता के रूप में लॉग इन करती है
+- विभिन्न पृष्ठों (डैशबोर्ड, सर्वर विवरण, और प्रत्येक सेटिंग्स पृष्ठ, सर्वर समूह सहित) के माध्यम से नेविगेट करती है
+- सेटिंग्स → बैकअप सूचनाएं, बैकअप मॉनिटरिंग, सर्वर, और सर्वर समूह को तब कैप्चर करती है जब सभी बनाए गए सर्वर अभी भी मौजूद होते हैं, ताकि वे सूचियाँ समूहों को दिखा सकें। अन्य सेटिंग्स पृष्ठों को डेटासेट को तीन सर्वर तक कम करने के बाद कैप्चर किया जाता है। वह कमी केवल तब चलती है जब उन बाद के स्क्रीनशॉट में से एक चुना जाता है
+- `pnpm generate-test-data` द्वारा बनाए गए प्रोडक्शन, इंफ्रास्ट्रक्चर, और ऑफ़िस समूहों का उपयोग करती है। डेटासेट को तीन सर्वर तक कम करने के बाद, यह उस सेट में कम से कम दो समूहों को रखती है, जिसमें एक सर्वर अनग्रुप किया गया छोड़ दिया जाता है जब शेष सर्वर अन्यथा सभी एक समूह साझा करते
+- विभिन्न व्यूपोर्ट आकारों पर स्क्रीनशॉट लेती है
+- स्क्रीनशॉट को `documentation/static/assets/` (अंग्रेज़ी) या `documentation/i18n/{locale}/docusaurus-plugin-content-docs/current/assets` (अन्य लोकेल) में सहेजती है
+- प्रति स्क्रीनशॉट एक परिणाम पंक्ति प्रिंट करती है, जिसमें पूर्णता प्रतिशत और समय का अनुमान होता है, जैसे `[00:16:08] 272/287 (94.8%) | ETA ~55s | B 7/7 zh-Hans | Saved screen-settings-notifications-server.png`। पूर्ण-डेटा चरण के दौरान अनुमान को `Phase ETA` लेबल किया जाता है क्योंकि कम-डेटा वाले शॉट्स में अधिक समय लगता है। यह `Estimating…` दिखाता है जब तक कि वर्तमान चरण में कुछ शॉट्स पूरे नहीं हो जाते। पाथ और डायग्नोस्टिक विवरण `dev/` के अंतर्गत लॉग फ़ाइल में रहते हैं
 
 **आवश्यकताएं:**
-- विकास सर्वर `http://localhost:8666` पर चल रहा होना चाहिए
-- वातावरण चर सेट किए जाने चाहिए, अपनी `.env` फ़ाइल में इन्हें जोड़ें या निर्यात करें:
-  - `ADMIN_PASSWORD`: एडमिन खाते के लिए पासवर्ड
-  - `USER_PASSWORD`: सामान्य उपयोगकर्ता खाते के लिए पासवर्ड
+- डेवलपमेंट सर्वर `http://localhost:8666` पर चल रहा होना चाहिए। जब यह किसी अन्य URL पर लिसन कर रहा हो, तो `SCREENSHOT_BASE_URL` सेट करें
+- एनवायरनमेंट वेरिएबल्स सेट होने चाहिए, इन्हें अपनी `.env` फ़ाइल में जोड़ें या एक्सपोर्ट करें:
+  - `ADMIN_PASSWORD`: एडमिन अकाउंट के लिए पासवर्ड
+  - `USER_PASSWORD`: सामान्य उपयोगकर्ता अकाउंट के लिए पासवर्ड
 
-**विकल्प:** `--locale` एक या अधिक लोकेल (अल्पविराम द्वारा अलग) तक स्क्रीनशॉट सीमित करता है। यदि छोड़ दिया जाता है, तो सभी लोकेल कैप्चर किए जाते हैं। मान्य लोकेल: `en-GB`, `de`, `fr`, `es`, `pt-BR`, `hi`, `zh-Hans`। उपयोग प्रिंट करने के लिए `-h` या `--help` का उपयोग करें।
+**विकल्प:** `--locale` स्क्रीनशॉट को एक या अधिक लोकेल (अल्पविराम से अलग) तक सीमित करता है। यदि छोड़ दिया जाए, तो सभी लोकेल कैप्चर किए जाते हैं। मान्य लोकेल: `en-GB`, `de`, `fr`, `es`, `pt-BR`, `hi`, `zh-Hans`। `-s` या `--screenshots` केवल नामित फ़ाइलों को रजिस्ट्री क्रम में कैप्चर करता है, और उन पृष्ठों को छोड़ देता है जिनकी उन फ़ाइलों को आवश्यकता नहीं है। `--dry-run` उस योजना को प्रिंट करता है और डेटाबेस या छवियों को बदले बिना बाहर निकल जाता है। उपयोग प्रिंट करने के लिए `-h` या `--help` का उपयोग करें।
 
 **उदाहरण:**
 
@@ -229,51 +232,51 @@ pnpm take-screenshots --locale en-GB,de,pt-BR
 
 ## दस्तावेज़ीकरण को डिप्लॉय करना {/* #deploying-the-documentation */}
 
-दस्तावेज़ीकरण परिवर्तनों को `master` में कमिट और पुश करें, फिर `documentation` डायरेक्टरी से चलाएँ:
+दस्तावेज़ीकरण परिवर्तनों को `master` पर कमिट और पुश करें, फिर `documentation` डायरेक्टरी से चलाएं:
 
 ```bash
 pnpm run deploy
 ```
 
-यह **Deploy documentation** GitHub Actions वर्कफ़्लो को शुरू करता है, जो Node 24 पर Docusaurus को बनाता है और `actions/upload-pages-artifact@v5` के साथ GitHub Pages पर प्रकाशित करता है। यह साइट [https://wsj-br.github.io/duplistatus/](https://wsj-br.github.io/duplistatus/) पर उपलब्ध है। GitHub Pages को अपने स्रोत के रूप में **GitHub Actions** का उपयोग करना चाहिए (`gh-pages` शाखा का नहीं)।
+यह **Deploy documentation** GitHub क्रियाएं वर्कफ़्लो शुरू करता है, जो Node 24 पर Docusaurus बनाता है और `actions/upload-pages-artifact@v5` के साथ GitHub Pages पर प्रकाशित करता है। साइट [https://wsj-br.github.io/duplistatus/](https://wsj-br.github.io/duplistatus/) पर उपलब्ध है। GitHub Pages को अपने स्रोत के रूप में **GitHub Actions** का उपयोग करना चाहिए (न कि `gh-pages` ब्रांच)।
 
-## दस्तावेज़ीकरण के साथ काम करना {/* #working-with-documentation */}
+## दस्तावेज़ीकरण के साथ कार्य करना {/* #working-with-documentation */}
 
-पूर्ण अनुवाद कार्यप्रवाह (शब्दावली प्रबंधन, एआई अनुवाद, कैश प्रबंधन) के लिए, [अनुवाद कार्यप्रवाह](translation-workflow.md) देखें।
+पूर्ण अनुवाद वर्कफ़्लो (ग्लोसरी प्रबंधन, AI अनुवाद, कैश प्रबंधन) के लिए, [Translation Workflow](translation-workflow.md) देखें।
 
 ### स्रोत फ़ाइलें {/* #source-files */}
 
 - **दस्तावेज़ीकरण सामग्री**: `documentation/docs/` में अंग्रेजी मार्कडाउन फ़ाइलें
-- **यूआई अनुवाद**: `documentation/i18n/en/` में अंग्रेजी JSON फ़ाइलें (`pnpm write-translations` द्वारा स्वतः उत्पन्न)
+- **UI अनुवाद**: `documentation/i18n/en/` में अंग्रेजी JSON फ़ाइलें (`pnpm write-translations` द्वारा स्वतः-जनरेटेड)
 - **साइडबार नेविगेशन**: `documentation/sidebars.ts`
-- **डोकुसॉरस कॉन्फ़िगरेशन**: `documentation/docusaurus.config.ts`
-- **कस्टम रिएक्ट घटक**: `documentation/src/components/`
-- **स्थैतिक संपत्तियाँ**: `documentation/static/`
-- **मुख्य मुखपृष्ठ**: `documentation/docs/intro.md` (`README.md` उत्पन्न करने के लिए स्रोत)
+- **Docusaurus कॉन्फ़िगरेशन**: `documentation/docusaurus.config.ts`
+- **कस्टम React घटक**: `documentation/src/components/`
+- **स्टैटिक एसेट**: `documentation/static/`
+- **मुख्य Homepage**: `documentation/docs/intro.md` (`README.md` जनरेट करने के लिए स्रोत)
 
 ### नए घटक जोड़ना {/* #adding-new-components */}
 
-1. `documentation/src/components/` में अपना रिएक्ट घटक बनाएँ
-2. एमडीएक्स में उपलब्ध बनाने के लिए इसे `documentation/src/theme/MDXComponents.js` से निर्यात करें
-3. यदि घटक में अनुवाद योग्य यूआई स्ट्रिंग्स शामिल हैं, तो उन्हें निकालने के लिए `pnpm write-translations` चलाएँ
-4. सभी स्थानीय भाषाओं में नई स्ट्रिंग्स का अनुवाद करने के लिए `pnpm translate` चलाएँ
+1. अपना React घटक `documentation/src/components/` में बनाएं
+2. इसे MDX में उपलब्ध कराने के लिए `documentation/src/theme/MDXComponents.js` से एक्सपोर्ट करें
+3. यदि घटक में अनुवाद योग्य UI स्ट्रिंग्स शामिल हैं, तो उन्हें निकालने के लिए `pnpm write-translations` चलाएं
+4. नई स्ट्रिंग्स को सभी लोकेल में अनुवादित करने के लिए `pnpm translate` चलाएं
 
 ### नए दस्तावेज़ीकरण पृष्ठ जोड़ना {/* #adding-new-documentation-pages */}
 
-1. `documentation/docs/` में एक नई `.md` फ़ाइल बनाएँ (या एक उपनिर्देशिका में)
-2. `documentation/sidebars.ts` में साइडबार में इसे जोड़ें
-3. अनुवाद फ़ाइल संरचना को अपडेट करने के लिए `pnpm write-translations` चलाएँ
-4. शीर्षक आईडी (एंकर) उत्पन्न करने के लिए `pnpm write-heading-ids` चलाएँ
-5. सभी स्थानीय भाषाओं में नए पृष्ठ का अनुवाद करने के लिए `pnpm translate` चलाएँ
-6. बिल्ड करें और जाँचें: `pnpm build`
+1. `documentation/docs/` (या सबडायरेक्टरी) में एक नई `.md` फ़ाइल बनाएं
+2. इसे `documentation/sidebars.ts` में साइडबार में जोड़ें
+3. अनुवाद फ़ाइल संरचना को अपडेट करने के लिए `pnpm write-translations` चलाएं
+4. हेडिंग ID (एंकर) जनरेट करने के लिए `pnpm write-heading-ids` चलाएं
+5. नए पृष्ठ को सभी लोकेल में अनुवादित करने के लिए `pnpm translate` चलाएं
+6. बिल्ड और परीक्षण: `pnpm build`
 
-### स्थैतिक संपत्तियाँ {/* #static-assets */}
+### स्टैटिक एसेट {/* #static-assets */}
 
-- **छवियाँ**: `documentation/static/img/` में रखें और मार्कडाउन में `/img/filename.png` के साथ संदर्भित करें
-- **डाउनलोड/पीडीएफ**: `documentation/static/` में रखें और `/filename.pdf` के साथ संदर्भित करें
-- **स्थानीय भाषा के अनुसार संपत्तियाँ**: यदि किसी संपत्ति को स्थानीय भाषा विशिष्ट होने की आवश्यकता है (उदाहरण के लिए, स्क्रीनशॉट), तो इसे `documentation/i18n/{locale}/docusaurus-plugin-content-docs/current/assets/` में रखें
+- **छवियां**: `documentation/static/img/` में रखें और मार्कडाउन में `/img/filename.png` के साथ संदर्भ दें
+- **डाउनलोड/PDF**: `documentation/static/` में रखें और `/filename.pdf` के साथ संदर्भ दें
+- **प्रति-लोकेल एसेट**: यदि किसी एसेट को लोकेल-विशिष्ट होने की आवश्यकता है (जैसे, स्क्रीनशॉट), तो इसे `documentation/i18n/{locale}/docusaurus-plugin-content-docs/current/assets/` में रखें
 
-### बिल्ड और जाँचें {/* #build--test */}
+### बिल्ड और परीक्षण {/* #build--test */}
 
 ```bash
 cd documentation
@@ -283,4 +286,4 @@ pnpm start:en         # Development server for English
 pnpm start:pt-br      # Development server for Portuguese
 ```
 
-हमेशा डिफ़ॉल्ट अंग्रेजी स्थानीय भाषा और कम से कम एक अन्य स्थानीय भाषा में अपने परिवर्तनों का परीक्षण करें ताकि सुनिश्चित हो सके कि अनुवाद सही ढंग से प्रकट हो रहे हैं।
+हमेशा अपने परिवर्तनों का परीक्षण कम से कम डिफ़ॉल्ट अंग्रेजी लोकेल और एक अन्य लोकेल में करें ताकि यह सुनिश्चित हो सके कि अनुवाद सही ढंग से दिखाई देते हैं।

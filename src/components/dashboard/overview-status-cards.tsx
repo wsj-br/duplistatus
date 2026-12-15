@@ -15,6 +15,7 @@ import { BackupTooltipContent } from "@/components/ui/backup-tooltip-content";
 interface OverviewStatusPanelProps {
   servers: ServerSummary[];
   totalBackups: number;
+  groupName?: string | null;
 }
 
 interface BackupWithServer {
@@ -37,10 +38,19 @@ interface BackupWithServer {
   notificationEvent?: NotificationEvent;
 }
 
-export function OverviewStatusPanel({ servers, totalBackups }: OverviewStatusPanelProps) {
+export function OverviewStatusPanel({ servers, totalBackups, groupName = null }: OverviewStatusPanelProps) {
   const router = useRouter();
   const relativeTimeLocale = useRelativeTimeLocale();
   const { t } = useTranslation();
+  const successLabel = groupName
+    ? t("Success in {{groupName}}", { groupName })
+    : t("Success");
+  const overdueLabel = groupName
+    ? t("Overdue Backups in {{groupName}}", { groupName })
+    : t("Overdue Backups");
+  const warningsLabel = groupName
+    ? t("Warnings & Errors in {{groupName}}", { groupName })
+    : t("Warnings & Errors");
 
   // Helper function to calculate percentage
   const calculatePercentage = (count: number): number => {
@@ -161,11 +171,11 @@ export function OverviewStatusPanel({ servers, totalBackups }: OverviewStatusPan
         <Card variant="modern" hover={true} className="flex-shrink-0">
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 min-w-0">
                 <ColoredIcon icon={CheckCheck} color="green" size="md" />
-                <span className="text-sm font-medium">{t("Success")}</span>
+                <span className="min-w-0 text-sm font-medium leading-snug">{successLabel}</span>
               </div>
-              <div className="text-right">
+              <div className="text-right shrink-0">
                 <span className="text-lg font-bold text-green-500">{successCount}</span>
                 <div className="text-xs text-muted-foreground">{calculatePercentage(successCount)}%</div>
               </div>
@@ -177,15 +187,15 @@ export function OverviewStatusPanel({ servers, totalBackups }: OverviewStatusPan
         <Card variant="modern" hover={true} className="flex-1 min-h-0 flex flex-col" style={{ maxHeight: '40vh' }}>
           <CardHeader className="pb-2 pt-3 px-4 flex-shrink-0">
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 min-w-0">
                 {overdueBackups.length > 0 ? (
                   <ColoredIcon icon={AlertTriangle} color="red" size="md" />
                 ) : (
                   <ColoredIcon icon={ThumbsUp} color="green" size="md" />
                 )}
-                <CardTitle className="text-sm font-medium">{t("Overdue Backups")}</CardTitle>
+                <CardTitle className="min-w-0 text-sm font-medium leading-snug">{overdueLabel}</CardTitle>
               </div>
-              <div className="text-right">
+              <div className="text-right shrink-0">
                 <span className={`text-lg font-bold ${overdueBackups.length > 0 ? 'text-red-500' : 'text-green-500'}`}>{overdueBackups.length}</span>
                 <div className="text-xs text-muted-foreground">{calculatePercentage(overdueBackups.length)}%</div>
               </div>
@@ -281,11 +291,11 @@ export function OverviewStatusPanel({ servers, totalBackups }: OverviewStatusPan
         <Card variant="modern" hover={true} className="flex-1 min-h-0 flex flex-col" style={{ maxHeight: '40vh' }}>
           <CardHeader className="pb-2 pt-3 px-4 flex-shrink-0">
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 min-w-0">
                 <ColoredIcon icon={OctagonAlert} color={warningErrorBackups.length > 0 ? "yellow" : "gray"} size="md" />
-                <CardTitle className="text-sm font-medium">{t("Warnings & Errors")}</CardTitle>
+                <CardTitle className="min-w-0 text-sm font-medium leading-snug">{warningsLabel}</CardTitle>
               </div>
-              <div className="text-right">
+              <div className="text-right shrink-0">
                 <span className={`text-lg font-bold ${warningErrorBackups.length > 0 ? 'text-yellow-500' : 'text-gray-500'}`}>{warningErrorBackups.length}</span>
                 <div className="text-xs text-muted-foreground">{calculatePercentage(warningErrorBackups.length)}%</div>
               </div>

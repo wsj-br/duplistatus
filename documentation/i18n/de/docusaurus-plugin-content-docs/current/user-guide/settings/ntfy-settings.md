@@ -1,14 +1,14 @@
 # NTFY {/* #ntfy */}
 
-[NTFY](https://github.com/binwiederhier/ntfy) ist ein einfacher Benachrichtigungsdienst, der Push-Benachrichtigungen an Ihr Telefon oder Desktop senden kann. Dieser Abschnitt ermöglicht es Ihnen, Ihre Verbindung zum Benachrichtigungsserver und die Authentifizierung einzurichten.
+[NTFY](https://github.com/binwiederhier/ntfy) ist ein einfacher Benachrichtigungsdienst, der Push-Benachrichtigungen an Ihr Telefon oder Ihren Desktop senden kann. In diesem Abschnitt können Sie die Verbindung zu Ihrem Benachrichtigungsserver und die Authentifizierung konfigurieren.
 
-![Ntfy-Einstellungen](../../assets/screen-settings-ntfy.png)
+![NTFY-Einstellungen](../../assets/screen-settings-ntfy.png)
 
-| Einstellung           | Beschreibung                                                                                                                                                        |
-|:----------------------|:--------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **NTFY-URL**          | Die URL Ihres NTFY-Servers (Standard ist der öffentliche `https://ntfy.sh/`).                                                                                        |
-| **NTFY-Topic**        | Eine eindeutige Kennung für Ihre Benachrichtigungen. Das System generiert automatisch ein zufälliges Topic, wenn das Feld leer gelassen wird, oder Sie können ein eigenes angeben. Der Link „view this topic“ öffnet dieses Topic unter der oben angegebenen NTFY-URL. |
-| **NTFY-Zugriffstoken** | Ein optionales Zugriffstoken für authentifizierte NTFY-Server. Lassen Sie dieses Feld leer, wenn Ihr Server keine Authentifizierung erfordert.                           |
+| Einstellung               | Beschreibung                                                                                                                                   |
+|:----------------------|:----------------------------------------------------------------------------------------------------------------------------------------------|
+| **NTFY-URL**          | Die URL Ihres NTFY-Servers (standardmäßig die öffentliche `https://ntfy.sh/`).                                                                      |
+| **NTFY-Thema**        | Ein eindeutiger Bezeichner für Ihre Benachrichtigungen. Das System generiert automatisch ein zufälliges Thema, wenn das Feld leer bleibt, oder Sie können Ihr eigenes angeben. Der Link „Dieses Thema anzeigen“ öffnet das Thema unter der oben angegebenen NTFY-URL. |
+| **NTFY-Zugriffstoken** | Ein optionales Zugriffstoken für authentifizierte NTFY-Server. Lassen Sie dieses Feld leer, wenn Ihr Server keine Authentifizierung erfordert.               |
 
 <br/>
 
@@ -17,17 +17,17 @@ Wann die Konfiguration nicht gültig ist, sind auch die NTFY-Kontrollkästchen i
 
 ## Verfügbare Aktionen {/* #available-actions */}
 
-| Taste                                                                 | Beschreibung                                                                                                 |
+| Schaltfläche                                                                | Beschreibung                                                                                                  |
 |:----------------------------------------------------------------------|:-------------------------------------------------------------------------------------------------------------|
-| <IconButton label="Einstellungen speichern" />                                  | Alle Änderungen an den NTFY-Einstellungen speichern.                                                         |
-| <IconButton icon="lucide:send-horizontal" label="Testnachricht senden"/> | Eine Testnachricht an Ihren NTFY-Server senden, um Ihre Konfiguration zu überprüfen.                          |
-| <IconButton icon="lucide:qr-code" label="Gerät konfigurieren"/>          | Einen QR-Code anzeigen, mit dem Sie Ihr mobiles Gerät oder Desktop schnell für NTFY-Benachrichtigungen konfigurieren können. |
+| <IconButton label="Einstellungen speichern" />                                  | Speichern Sie alle an den NTFY-Einstellungen vorgenommenen Änderungen.                                                                  |
+| <IconButton icon="lucide:send-horizontal" label="Test senden"/> | Senden Sie eine Testnachricht an Ihren NTFY-Server, um Ihre Konfiguration zu prüfen.                                         |
+| <IconButton icon="lucide:qr-code" label="Gerät konfigurieren"/>          | Zeigen Sie einen QR-Code an, mit dem Sie Ihr Mobilgerät oder Ihren Desktop schnell für NTFY-Benachrichtigungen konfigurieren können. |
 
-Wenn eine spätere ntfy-Zustellung fehlschlägt, sehen Administratoren eine rote Sirene in der Symbolleiste. Siehe [Zustellungsfehler](../delivery-failures.md).
+Wenn eine spätere NTFY-Zustellung fehlschlägt, sehen Administratoren eine rote Sirene in der Symbolleiste. Siehe [Zustellungsfehler](../delivery-failures.md).
 
-## Gerätekonfiguration {/* #device-configuration */}
+## Gerät konfigurieren {/* #device-configuration */}
 
-Sie sollten die NTFY-Anwendung auf Ihrem Gerät installieren, bevor Sie sie konfigurieren ([siehe hier](https://ntfy.sh/)). Durch Klicken auf die <IconButton icon="lucide:qr-code" label="Gerät konfigurieren"/>-Taste oder Rechtsklick auf das <SvgButton svgFilename="ntfy.svg" />-Symbol in der Anwendungsleiste wird ein QR-Code angezeigt. Durch Scannen dieses QR-Codes wird Ihr Gerät automatisch mit dem richtigen NTFY-Thema für Benachrichtigungen konfiguriert.
+Sie sollten die NTFY-Anwendung auf Ihrem Gerät installieren, bevor Sie es konfigurieren ([siehe hier](https://ntfy.sh/)). Durch Klicken auf die Schaltfläche <IconButton icon="lucide:qr-code" label="Gerät konfigurieren"/> oder Rechtsklick auf das Symbol <SvgButton svgFilename="ntfy.svg" /> in der Anwendungs-Symbolleiste wird ein QR-Code angezeigt. Das Scannen dieses QR-Codes konfiguriert Ihr Gerät automatisch mit dem korrekten NTFY-Thema für Benachrichtigungen.
 
 <br/>
 
@@ -35,19 +35,19 @@ Sie sollten die NTFY-Anwendung auf Ihrem Gerät installieren, bevor Sie sie konf
 
 :::caution
 Wenn Sie den öffentlichen **ntfy.sh**-Server ohne Zugriffstoken verwenden, kann jeder mit Ihrem Themennamen Ihre
-Benachrichtigungen sehen. 
+Benachrichtigungen einsehen. 
  
-Um einen gewissen Grad an Privatsphäre zu gewährleisten, wird ein zufälliges 12-stelliges Thema generiert, das über
-3 Sextillionen (3.000.000.000.000.000.000.000) mögliche Kombinationen bietet, wodurch es schwer zu erraten ist.
+Um ein gewisses Maß an Privatsphäre zu gewährleisten, wird ein zufälliges 12-stelliges Thema generiert, das über
+3 Trilliarden (3.000.000.000.000.000.000.000) mögliche Kombinationen bietet, was das Erraten erschwert.
 
-Für verbesserte Sicherheit sollten Sie [Zugriffstoken-Authentifizierung](https://docs.ntfy.sh/config/#access-tokens) und [Zugriffssteuerungslisten](https://docs.ntfy.sh/config/#access-control-list-acl) verwenden, um Ihre Themen zu schützen, oder [NTFY selbst hosten](https://docs.ntfy.sh/install/#docker), um vollständige Kontrolle zu haben.
+Für eine verbesserte Sicherheit sollten Sie [Zugriffstoken-Authentifizierung](https://docs.ntfy.sh/config/#access-tokens) und [Zugriffssteuerungslisten](https://docs.ntfy.sh/config/#access-control-list-acl) in Betracht ziehen, um Ihre Themen zu schützen, oder [NTFY selbst hosten](https://docs.ntfy.sh/install/#docker), um die volle Kontrolle zu behalten.
 
-⚠️ **Sie sind dafür verantwortlich, Ihre NTFY-Themen zu sichern. Bitte nutzen Sie diesen Dienst nach eigenem Ermessen.**
+⚠️ **Sie sind für die Sicherung Ihrer NTFY-Themen verantwortlich. Bitte nutzen Sie diesen Dienst nach eigenem Ermessen.**
 :::
 
 <br/>
 <br/>
 
 :::note
- Alle Produktnamen, Logos und Marken sind Eigentum ihrer jeweiligen Inhaber. Symbole und Namen werden nur zu Identifikationszwecken verwendet und implizieren keine Billigung.
+ Alle Produktnamen, Logos und Marken sind Eigentum ihrer jeweiligen Inhaber. Symbole und Namen werden nur zu Identifikationszwecken verwendet und implizieren keine Unterstützung.
 :::

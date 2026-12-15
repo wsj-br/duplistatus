@@ -25,6 +25,16 @@ async function cleanDatabaseTables(quiet: boolean = false) {
       // Delete all servers
       const serversResult = db.prepare('DELETE FROM servers').run();
       logConsole(`  🗑️  Deleted ${serversResult.changes} server records`, quiet);
+
+      // Drop group links, then the groups. Deleting a group disables its API keys.
+      db.prepare('UPDATE users SET access_group_id = NULL WHERE access_group_id IS NOT NULL').run();
+      const scopedKeys = db.prepare('UPDATE api_keys SET enabled = 0 WHERE group_id IS NOT NULL AND enabled = 1').run();
+      if (scopedKeys.changes > 0) {
+        logConsole(`  🗑️  Disabled ${scopedKeys.changes} group-scoped API key(s)`, quiet);
+      }
+      db.prepare('DELETE FROM daily_summary_group_reports').run();
+      const groupsResult = db.prepare('DELETE FROM server_groups').run();
+      logConsole(`  🗑️  Deleted ${groupsResult.changes} server group records`, quiet);
       
       // Delete backup_settings configuration specifically (so it can be recalculated)
       const backupSettingsResult = db.prepare("DELETE FROM configurations WHERE key = 'backup_settings'").run();
@@ -79,6 +89,86 @@ const servers = [
   { id: createHash('md5').update('server-29').digest('hex'), name: 'MOBILE-PROD-01', alias: 'Mobile API', note: 'Mobile application backend services', backupName: 'S29' },
   { id: createHash('md5').update('server-30').digest('hex'), name: 'COMP-PROD-01', alias: 'Compliance Server', note: 'Regulatory compliance and audit logging', backupName: 'S30' }
 ];
+
+const TEST_GROUPS = [
+  { id: 'test-group-production', name: 'Production' },
+  { id: 'test-group-infrastructure', name: 'Infrastructure' },
+  { id: 'test-group-office', name: 'Office' },
+] as const;
+
+type TestGroupName = (typeof TEST_GROUPS)[number]['name'];
+
+const INFRASTRUCTURE_PREFIXES = ['BK-DR-', 'MON-', 'LB-', 'CACHE-', 'CI-CD-', 'SEC-', 'LOG-', 'DNS-', 'VPN-', 'DEVOPS-', 'ARCH-'];
+const OFFICE_PREFIXES = ['MAIL-', 'HR-', 'DOC-', 'CRM-', 'COMP-'];
+const UNGROUPED_SERVERS = new Set(['DEV-TEST-01', 'QA-TEST-01']);
+
+function groupNameForServer(name: string): TestGroupName | null {
+  if (UNGROUPED_SERVERS.has(name)) {
+    return null;
+  }
+  if (INFRASTRUCTURE_PREFIXES.some((prefix) => name.startsWith(prefix))) {
+    return 'Infrastructure';
+  }
+  if (OFFICE_PREFIXES.some((prefix) => name.startsWith(prefix))) {
+    return 'Office';
+  }
+  return 'Production';
+}
+
+function assignGeneratedServerGroups(serverIds: string[], quiet: boolean): void {
+  if (serverIds.length === 0) {
+    return;
+  }
+
+  const present = db.prepare('SELECT id, name FROM servers WHERE id = ?');
+  const assignments: Array<{ id: string; groupName: TestGroupName | null }> = [];
+  for (const serverId of serverIds) {
+    const row = present.get(serverId) as { id: string; name: string } | undefined;
+    if (!row) {
+      continue;
+    }
+    const catalog = servers.find((server) => server.id === row.id);
+    assignments.push({
+      id: row.id,
+      groupName: groupNameForServer(catalog?.name ?? row.name),
+    });
+  }
+
+  if (assignments.length === 0) {
+    return;
+  }
+
+  const needed = new Set(assignments.map((assignment) => assignment.groupName).filter((name): name is TestGroupName => name !== null));
+  const groupIdByName = new Map<TestGroupName, string>();
+
+  const transaction = db.transaction(() => {
+    for (const group of TEST_GROUPS) {
+      if (!needed.has(group.name)) {
+        continue;
+      }
+      const existing = db.prepare('SELECT id FROM server_groups WHERE name = ? COLLATE NOCASE').get(group.name) as { id: string } | undefined;
+      if (existing) {
+        groupIdByName.set(group.name, existing.id);
+      } else {
+        dbOps.insertServerGroup.run(group.id, group.name);
+        groupIdByName.set(group.name, group.id);
+      }
+    }
+
+    for (const assignment of assignments) {
+      const groupId = assignment.groupName ? groupIdByName.get(assignment.groupName) ?? null : null;
+      dbOps.setServerGroupId.run(groupId, assignment.id);
+    }
+  });
+  transaction();
+
+  const counts = TEST_GROUPS.map((group) => {
+    const count = assignments.filter((assignment) => assignment.groupName === group.name).length;
+    return count > 0 ? `${group.name} ${count}` : null;
+  }).filter((line): line is string => line !== null);
+  const ungrouped = assignments.filter((assignment) => assignment.groupName === null).length;
+  logConsole(`\n  🗂️  Server groups: ${counts.join(', ')}; ungrouped ${ungrouped}`, quiet);
+}
 
 function formatDuplicatiReportVersion(versionNumber: string, tagName?: string | null): string {
   const tag = (tagName && tagName.trim() !== '' ? tagName : `${versionNumber}_stable`).replace(/^v/i, '');
@@ -780,6 +870,8 @@ async function sendTestData(useUpload: boolean = false, serverCount: number, por
 
   // Delete recent backups from 2 random servers to create overdue backups
   await deleteRecentBackupsForOverdue(quiet);
+
+  assignGeneratedServerGroups(generationPlan.map((plan) => plan.server.id), quiet);
 }
 
 // Function to update server URLs for 90% of generated servers
@@ -1051,6 +1143,7 @@ logConsole('     • Odd servers: Daily for 1 week, then weekly for 2 months, th
 logConsole('     • Even servers: Daily for 1 week, then weekly for 6 months, then monthly for 2 years', quiet);
 logConsole('     • Random backup jobs per server (1-3 jobs from: Files, Databases, System)', quiet);
 logConsole('     • Servers include alias and note fields for testing', quiet);
+logConsole('     • Servers are placed in Production, Infrastructure, or Office. DEV-TEST-01 and QA-TEST-01 stay ungrouped', quiet);
 logConsole('     • After generation: Cleanup backup_settings configuration', quiet);
 logConsole('     • 90% of servers will get random URLs (http://192.168.1.100-200:8200) and password "test-password"', quiet);
 logConsole('     • 70–80% of servers use the latest cached stable Duplicati version; the rest use a previous stable (at least one older when N ≥ 2)', quiet);

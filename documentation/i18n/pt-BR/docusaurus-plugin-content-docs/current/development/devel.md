@@ -1,24 +1,24 @@
 # Comandos mais usados {/* #most-used-commands */}
 
-## Executar em modo de desenvolvimento {/* #run-in-dev-mode */}
+## Executar no modo de desenvolvimento {/* #run-in-dev-mode */}
 
 ```bash
 pnpm dev
 ```
 
-Isso inicia tanto o aplicativo Next.js (porta 8666) quanto o serviço cron (porta 8667). CTRL-C interrompe ambos. Use `pnpm dev:next` ou `pnpm cron:dev` para executar qualquer um dos processos individualmente.
+Isso inicia o aplicativo Next.js (Porta 8666) e o serviço cron (Porta 8667). CTRL-C interrompe ambos. Use `pnpm dev:next` ou `pnpm cron:dev` para executar cada processo individualmente.
 
-- **Armazenamento de Arquivos JSON**: Todos os dados de backup recebidos são armazenados como arquivos JSON no diretório `data`. Esses arquivos são nomeados usando o timestamp de quando foram recebidos, no formato `YYYY-MM-DDTHH-mm-ss-sssZ.json` (hora UTC). Esse recurso fica ativo apenas no modo de desenvolvimento e ajuda na depuração, preservando os dados brutos recebidos do Duplicati.
+- **Armazenamento de arquivos JSON**: Todos os dados de backup recebidos são armazenados como arquivos JSON no diretório `data`. Esses arquivos são nomeados usando o Timestamp de Quando foram recebidos, no formato `YYYY-MM-DDTHH-mm-ss-sssZ.json` (Hora UTC). Esse recurso está Ativado apenas no modo de desenvolvimento e ajuda na depuração, preservando os dados brutos recebidos do duplicati.
 
-- **Logs Detalhados**: O aplicativo registra informações mais detalhadas sobre operações de banco de dados e requisições de API quando executado em modo de desenvolvimento.
+- **Logs detalhados**: O aplicativo registra Logs do aplicativo mais detalhados sobre operações de banco de dados e solicitações de API quando executado no modo de desenvolvimento.
 
-- **Atualização de Versão**: O servidor de desenvolvimento atualiza automaticamente as informações de versão antes de iniciar, garantindo que a versão mais recente seja exibida no aplicativo.
+- **Atualização de Versão**: O Servidor de desenvolvimento atualiza automaticamente as informações de Versão antes de iniciar, garantindo que a Versão mais recente seja exibida no aplicativo.
 
-- **Exclusão de Backup**: Na página de detalhes do servidor, um botão de exclusão é exibido na tabela de backups permitindo excluir backups individuais. Esse recurso é especialmente útil para testar e depurar a funcionalidade de backups atrasados.
+- **Exclusão de Backup**: Na Página de detalhes do Servidor:, um botão Excluir aparece na tabela de backups, permitindo que você exclua backups individuais. Esse recurso é especialmente útil para Testar e depurar a funcionalidade de Backups atrasados.
 
 ## Iniciar o servidor de produção (no ambiente de desenvolvimento) {/* #start-the-production-server-in-development-environment */}
 
-Primeiro, faça o build do aplicativo para produção local:
+Primeiro, compile o aplicativo para produção local:
 
 ```bash
 pnpm build-local
@@ -30,7 +30,7 @@ Em seguida, inicie o servidor de produção:
 pnpm start-local
 ```
 
-## Iniciar uma stack do Docker (Docker Compose) {/* #start-a-docker-stack-docker-compose */}
+## Iniciar uma stack Docker (Docker Compose) {/* #start-a-docker-stack-docker-compose */}
 
 ```bash
 pnpm docker:up
@@ -42,7 +42,7 @@ Ou manualmente:
 docker compose up --build -d
 ```
 
-## Parar uma stack do Docker (Docker Compose) {/* #stop-a-docker-stack-docker-compose */}
+## Parar uma stack Docker (Docker Compose) {/* #stop-a-docker-stack-docker-compose */}
 
 ```bash
 pnpm docker:down
@@ -54,7 +54,7 @@ Ou manualmente:
 docker compose down
 ```
 
-## Limpar o ambiente do Docker {/* #clean-docker-environment */}
+## Limpar ambiente Docker {/* #clean-docker-environment */}
 
 ```bash
 pnpm docker:clean
@@ -68,11 +68,11 @@ Ou manualmente:
 
 Este script realiza uma limpeza completa do Docker, o que é útil para:
 - Liberar espaço em disco
-- Remover artefatos antigos/não utilizados do Docker
-- Fazer a limpeza após sessões de desenvolvimento ou testes
-- Manter um ambiente do Docker limpo
+- Remover artefatos do Docker antigos/não utilizados
+- Limpar após sessões de desenvolvimento ou Teste
+- Manter um ambiente Docker limpo
 
-## Criar uma imagem de desenvolvimento (para testar localmente ou com o Podman) {/* #create-a-development-image-to-test-locally-or-with-podman */}
+## Criar uma imagem de desenvolvimento (para Testar localmente ou com Podman) {/* #create-a-development-image-to-test-locally-or-with-podman */}
 
 ```bash
 export $(grep -v '^#' .env | xargs) && docker build . -t wsj-br/duplistatus:devel-$VERSION

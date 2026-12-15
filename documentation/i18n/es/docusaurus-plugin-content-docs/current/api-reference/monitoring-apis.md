@@ -1,9 +1,9 @@
-# Monitoreo y Salud {/* #monitoring--health */}
+# Supervisión y estado {/* #monitoring--health */}
 
-## Comprobación de Salud - `/api/health` {/* #health-check---apihealth */}
+## Comprobar estado - `/api/health` {/* #health-check---apihealth */}
 - **Endpoint**: `/api/health`
 - **Método**: GET
-- **Descripción**: Comprobación de disponibilidad económica para la aplicación y la conexión SQLite. Docker `HEALTHCHECK` y el bucle de punto de entrada utilizan esta URL en localhost.
+- **Descripción**: Comprobación de disponibilidad básica para la aplicación y la conexión a SQLite. El `HEALTHCHECK` de Docker y el bucle de espera del punto de entrada utilizan esta URL en localhost.
 - **Respuesta** (saludable):
 
   ```json
@@ -45,17 +45,17 @@
   ```
 
 - **Notas**:
-  - Devuelve 200 cuando la inicialización se completó y `SELECT 1` tiene éxito
-  - Devuelve 503 cuando falla la inicialización o la comprobación de conexión
-  - No enumera nombres de tablas ni ejecuta consultas de panel
+  - Devuelve 200 cuando se completa la inicialización y `SELECT 1` se realiza correctamente
+  - Devuelve 503 cuando la inicialización o la comprobación de conexión fallan
+  - No enumera nombres de tablas ni ejecuta consultas del panel
   - Nunca requiere una clave de API
-  - Cuando está habilitada alguna lista de IPs permitidas, la IP del cliente debe ser de loopback o estar incluida en la lista de CIDR de administrador o externa (`403` `IP_NOT_ALLOWED` de lo contrario)
-  - Los clientes que no son de loopback tienen limitación de frecuencia (`429` `PROBE_RATE_LIMITED`, 30 por minuto y 120 por hora). El loopback (`127.0.0.1`, `::1`) nunca se limita
+  - Cuándo se habilita cualquier Lista blanca de IP, la IP del cliente debe ser de bucle invertido o estar incluida en la lista de Administración o en la lista CIDR externa (`403` `IP_NOT_ALLOWED` en caso contrario)
+  - Los clientes que no son de bucle invertido tienen límite de velocidad (`429` `PROBE_RATE_LIMITED`, 30/minuto y 120/hora). El bucle invertido (`127.0.0.1`, `::1`) nunca se limita
 
-## Sonda de Conectividad - `/api/ping` {/* #connectivity-probe---apiping */}
+## Sonda de conectividad - `/api/ping` {/* #connectivity-probe---apiping */}
 - **Endpoint**: `/api/ping`
 - **Método**: GET
-- **Descripción**: Respuesta `{ "ok": true }` diminuta utilizada por la comprobación de conectividad del panel de control (cada 30 segundos).
+- **Descripción**: Pequeña respuesta `{ "ok": true }` utilizada por la comprobación de conectividad del panel (cada 30 segundos).
 - **Respuesta**:
 
   ```json
@@ -65,6 +65,6 @@
   ```
 
 - **Notas**:
-  - Nunca requiere una clave de API o una cookie de sesión
-  - Las mismas reglas de unión de lista de permitidos y loopback que `/api/health`
-  - Los clientes que no son loopback tienen límite de velocidad (`429` `PROBE_RATE_LIMITED`, 60/minuto y 600/hora)
+  - Nunca requiere una clave de API ni una cookie de sesión
+  - Mismas reglas de unión de lista blanca y bucle invertido que `/api/health`
+  - Los clientes que no son de bucle invertido tienen límite de velocidad (`429` `PROBE_RATE_LIMITED`, 60/minuto y 600/hora)

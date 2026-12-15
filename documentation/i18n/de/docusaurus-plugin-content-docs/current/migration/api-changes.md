@@ -1,88 +1,88 @@
-# Rückwärtsinkompatible API-Änderungen {/* #backward-incompatible-api-changes */}
+# Rückwärts-inkompatible API-Änderungen {/* #backward-incompatible-api-changes */}
 
-Dieses Dokument beschreibt die Änderungen an externen API-Endpunkten über verschiedene Versionen von duplistatus hinweg. Externe API-Endpunkte sind solche, die für die Verwendung durch andere Anwendungen und Integrationen konzipiert sind (z.B. Homepage-Integration).
+Dieses Dokument beschreibt Breaking Changes an externen API-Endpunkten über verschiedene Versionen von duplicati hinweg. Externe API-Endpunkte sind solche, die für die Verwendung durch andere Anwendungen und Integrationen (z. B. Homepage-Integration) konzipiert sind.
 
 ## Übersicht {/* #overview */}
 
-Dieses Dokument behandelt Änderungen an externen API-Endpunkten, die Integrationen, Skripte und Anwendungen betreffen, die diese Endpunkte nutzen. Für interne API-Endpunkte, die von der Weboberfläche verwendet werden, werden Änderungen automatisch behandelt und erfordern keine manuellen Aktualisierungen.
+Dieses Dokument behandelt Breaking Changes an externen API-Endpunkten, die Integrationen, Skripte und Anwendungen betreffen, welche diese Endpunkte nutzen. Änderungen an internen API-Endpunkten, die von der Weboberfläche verwendet werden, werden automatisch gehandhabt und erfordern keine manuellen Aktualisierungen.
 
 :::note
-Externe API-Endpunkte werden nach Möglichkeit rückwärtskompatibel gehalten. Breaking Changes werden nur dann eingeführt, wenn sie aus Gründen der Konsistenz, Sicherheit oder Funktionsverbesserungen erforderlich sind.
+Externe API-Endpunkte werden nach Möglichkeit abwärtskompatibel gehalten. Breaking Changes werden nur eingeführt, wenn dies für Konsistenz, Sicherheit oder Funktionsverbesserungen erforderlich ist.
 :::
 
-## Versionsabhängige Änderungen {/* #version-specific-changes */}
+## Versionsspezifische Änderungen {/* #version-specific-changes */}
 
 ### Version 1.3.0 {/* #version-130 */}
 
-**Keine Breaking Changes bei externen API-Endpunkten**
+**Keine Breaking Changes an externen API-Endpunkten**
 
 ### Version 1.2.1 {/* #version-121 */}
 
-**Keine Breaking Changes bei externen API-Endpunkten**
+**Keine Breaking Changes an externen API-Endpunkten**
 
 ### Version 1.1.x {/* #version-11x */}
 
-**Keine Breaking Changes bei externen API-Endpunkten**
+**Keine Breaking Changes an externen API-Endpunkten**
 
 ### Version 1.0.x {/* #version-10x */}
 
-**Keine Breaking Changes bei externen API-Endpunkten**
+**Keine Breaking Changes an externen API-Endpunkten**
 
 ### Version 0.9.x {/* #version-09x */}
 
-**Keine Breaking Changes bei externen API-Endpunkten**
+**Keine Breaking Changes an externen API-Endpunkten**
 
-Version 0.9.x führt Authentifizierung ein und erfordert, dass sich alle Benutzer anmelden. Beim Upgrade von Version 0.8.x:
+Version 0.9.x führt eine Authentifizierung ein und erfordert, dass sich alle Benutzer anmelden. Beim Upgrade von Version 0.8.x:
 
-1. **Authentifizierung erforderlich**: Alle Seiten und internen API-Endpunkte erfordern nun eine Authentifizierung
-2. **Standard-Admin-Konto**: Ein Standard-Admin-Konto wird automatisch erstellt:
+1. **Authentifizierung erforderlich**: Alle Seiten und internen API-Endpunkte erfordern jetzt eine Authentifizierung
+2. **Standard Admin-Konto**: Ein Standard Admin-Konto wird automatisch erstellt:
    - Benutzername: `admin`
    - Passwort: `Duplistatus09` (muss bei der ersten Anmeldung geändert werden)
-3. **Sitzungsinvalidierung**: Alle bestehenden Sitzungen werden ungültig
-4. **Zugriff auf externe APIs**: Externe API-Endpunkte (`/api/summary`, `/api/lastbackup`, `/api/lastbackups`, `/api/upload`) bleiben weiterhin ohne Authentifizierung zugänglich, um die Kompatibilität mit Integrationen und Duplicati zu gewährleisten
+3. **Sitzungs-Invalidierung**: Alle bestehenden Sitzungen werden ungültig gemacht
+4. **Externer API-Zugriff**: Externe API-Endpunkte (`/api/summary`, `/api/lastbackup`, `/api/lastbackups`, `/api/upload`) bleiben zur Kompatibilität mit Integrationen und duplicati ohne Authentifizierung
 
 ### Version 0.8.x {/* #version-08x */}
 
-**Keine Breaking Changes bei externen API-Endpunkten**
+**Keine Breaking Changes an externen API-Endpunkten**
 
-Version 0.8.x führt keine Breaking Changes bei externen API-Endpunkten ein. Die folgenden Endpunkte bleiben unverändert:
+Version 0.8.x führt keine Breaking Changes an externen API-Endpunkten ein. Die folgenden Endpunkte bleiben unverändert:
 
-- `/api/summary` - Antwortstruktur unverändert
-- `/api/lastbackup/{serverId}` - Antwortstruktur unverändert
-- `/api/lastbackups/{serverId}` - Antwortstruktur unverändert
-- `/api/upload` - Anfrage/Antwort-Format unverändert
+- `/api/summary` – Antwortstruktur unverändert
+- `/api/lastbackup/{serverId}` – Antwortstruktur unverändert
+- `/api/lastbackups/{serverId}` – Antwortstruktur unverändert
+- `/api/upload` – Anforderungs-/Antwortformat unverändert
 
 #### Sicherheitsverbesserungen {/* #security-enhancements */}
 
-Obwohl keine Breaking Changes an externen API-Endpunkten vorgenommen wurden, enthält Version 0.8.x Sicherheitsverbesserungen:
+Obwohl keine Breaking Changes an Externe APIs vorgenommen wurden, enthält Version 0.8.x Sicherheitsverbesserungen:
 
-- **CSRF-Schutz**: Die CSRF-Token-Validierung wird für API-Anfragen, die den Zustand ändern, erzwungen, aber externe APIs bleiben kompatibel
-- **Passwortsicherheit**: Passwort-Endpunkte sind aus Sicherheitsgründen auf die Benutzeroberfläche beschränkt
+- **CSRF-Schutz**: Die CSRF-Token-Validierung wird für zustandsändernde API-Anfragen erzwungen, aber Externe APIs bleiben kompatibel
+- **Passwort-Sicherheit**: Passwort-Endpunkte sind aus Sicherheitsgründen auf die Benutzeroberfläche beschränkt
 
 :::note
-Diese Sicherheitsverbesserungen beeinflussen nicht die externen API-Endpunkte, die zum Lesen von Sicherungsdaten verwendet werden. Wenn Sie benutzerdefinierte Skripte verwenden, die interne Endpunkte nutzen, benötigen diese möglicherweise die Behandlung von CSRF-Tokens.
+Diese Sicherheitsverbesserungen wirken sich nicht auf Externe APIs aus, die zum Lesen von Sicherung-Daten verwendet werden. Wenn Sie Benutzerdefinierte Skripte verwenden, die interne Endpunkte nutzen, erfordern diese möglicherweise eine CSRF-Token-Verarbeitung.
 :::
 
 ### Version 0.7.x {/* #version-07x */}
 
-Version 0.7.x führt mehrere Breaking Changes für externe API-Endpunkte ein, die Aktualisierungen der externen Integrationen erfordern.
+Version 0.7.x führt mehrere Breaking Changes an Externe APIs ein, die Aktualisierungen an externen Integrationen erfordern.
 
 #### Breaking Changes {/* #breaking-changes */}
 
 ##### Umbenennung von Feldern {/* #field-renaming */}
 
-- `totalMachines` → `totalServers` im `/api/summary`-Endpunkt
+- `totalMachines` → `totalServers` im `/api/summary` Endpunkt
 - `machine` → `server` in API-Antwortobjekten
-- `backup_types_count` → `backup_jobs_count` im `/api/lastbackups/{serverId}`-Endpunkt
+- `backup_types_count` → `backup_jobs_count` im `/api/lastbackups/{serverId}` Endpunkt
 
-##### Änderungen am Endpunktpfad {/* #endpoint-path-changes */}
+##### Änderungen an Endpunkt-Pfaden {/* #endpoint-path-changes */}
 
-- Alle API-Endpunkte, die zuvor `/api/machines/...` verwendeten, verwenden jetzt `/api/servers/...`
-- Parameternamen geändert von `machine_id` zu `server_id` (URL-Codierung funktioniert weiterhin mit beiden)
+- Alle API-Endpunkte, die zuvor `/api/machines/...` verwendeten, nutzen jetzt `/api/servers/...`
+- Parameternamen wurden von `machine_id` in `server_id` geändert (URL-Kodierung funktioniert weiterhin mit beiden)
 
 #### Änderungen an der Antwortstruktur {/* #response-structure-changes */}
 
-Die Antwortstruktur für mehrere Endpunkte wurde zur Vereinheitlichung aktualisiert:
+Die Antwortstruktur für mehrere Endpunkte wurde zur Konsistenz aktualisiert:
 
 ##### `/api/summary` {/* #apisummary */}
 
@@ -196,36 +196,36 @@ Die Antwortstruktur für mehrere Endpunkte wurde zur Vereinheitlichung aktualisi
 }
 ```
 
-## Migrationschritte {/* #migration-steps */}
+## Migrationsschritte {/* #migration-steps */}
 
-Wenn Sie von einer Version vor 0.7.x aktualisieren, führen Sie diese Schritte aus:
+Wenn Sie ein Upgrade von einer Version vor 0.7.x durchführen, befolgen Sie diese Schritte:
 
 1. **Feldreferenzen aktualisieren**: Ersetzen Sie alle Referenzen auf alte Feldnamen durch neue
    - `totalMachines` → `totalServers`
    - `backup_types_count` → `backup_jobs_count`
 
-2. **Objektschlüssel aktualisieren**: Ändern Sie `machine` zu `server` beim Parsen der Antwort
-   - Aktualisieren Sie jeden Code, der auf `response.machine` zugreift, zu `response.server`
+2. **Objektschlüssel aktualisieren**: Ändern Sie `machine` zu `server` bei der Antwortanalyse
+   - Aktualisieren Sie jeglichen Code, der auf `response.machine` zugreift, zu `response.server`
 
 3. **Endpunktpfade aktualisieren**: Ändern Sie alle Endpunkte, die `/api/machines/...` verwenden, zu `/api/servers/...`
    - Hinweis: Parameter können weiterhin alte Bezeichner akzeptieren; Pfade sollten aktualisiert werden
 
-4. **Integration testen**: Stellen Sie sicher, dass Ihre Integration mit der neuen API-Struktur funktioniert
-   - Testen Sie alle Endpunkte, die Ihre Anwendung verwendet
-   - Überprüfen Sie, dass das Parsen der Antworten die neuen Feldnamen korrekt verarbeitet
+4. **Integration testen**: Überprüfen Sie, ob Ihre Integration mit der neuen API-Struktur funktioniert
+   - Alle Endpunkte testen, die Ihre Anwendung verwendet
+   - Überprüfen Sie, ob die Antwortanalyse neue Feldnamen korrekt verarbeitet
 
-5. **Dokumentation aktualisieren**: Aktualisieren Sie jegliche interne Dokumentation, die auf die alte API verweist
-   - Aktualisieren Sie API-Beispiele und Referenzen zu Feldnamen
+5. **Dokumentation aktualisieren**: Aktualisieren Sie alle internen Dokumentationen, die auf die alte API verweisen
+   - API-Beispiele und Feldnamensreferenzen aktualisieren
 
 ## Kompatibilität {/* #compatibility */}
 
 ### Abwärtskompatibilität {/* #backward-compatibility */}
 
-- **Version 1.2.1**: Vollständig abwärtskompatibel mit 1.1.x API-Struktur
-- **Version 1.1.x**: Vollständig abwärtskompatibel mit 1.0.x API-Struktur
-- **Version 1.0.x**: Vollständig abwärtskompatibel mit 0.9.x API-Struktur
-- **Version 0.9.x**: Vollständig abwärtskompatibel mit 0.8.x API-Struktur
-- **Version 0.8.x**: Vollständig abwärtskompatibel mit 0.7.x API-Struktur
+- **Version 1.2.1**: Vollständig abwärtskompatibel mit der 1.1.x API-Struktur
+- **Version 1.1.x**: Vollständig abwärtskompatibel mit der 1.0.x API-Struktur
+- **Version 1.0.x**: Vollständig abwärtskompatibel mit der 0.9.x API-Struktur
+- **Version 0.9.x**: Vollständig abwärtskompatibel mit der 0.8.x API-Struktur
+- **Version 0.8.x**: Vollständig abwärtskompatibel mit der 0.7.x API-Struktur
 - **Version 0.7.x**: Nicht abwärtskompatibel mit Versionen vor 0.7.x
   - Alte Feldnamen funktionieren nicht
   - Alte Endpunktpfade funktionieren nicht
@@ -234,25 +234,25 @@ Wenn Sie von einer Version vor 0.7.x aktualisieren, führen Sie diese Schritte a
 
 - Alte Feldnamen aus Versionen vor 0.7.x werden nicht unterstützt
 - Alte Endpunktpfade aus Versionen vor 0.7.x werden nicht unterstützt
-- Zukünftige Versionen werden die aktuelle API-Struktur beibehalten, es sei denn, Breaking Changes sind notwendig
+- Zukünftige Versionen behalten die Aktuell API-Struktur bei, sofern keine Breaking Changes erforderlich sind
 
 ## Zusammenfassung der externen API-Endpunkte {/* #summary-of-external-api-endpoints */}
 
-Die folgenden externen API-Endpunkte werden zur Abwärtskompatibilität beibehalten und bleiben unauthentifiziert:
+Die folgenden externen API-Endpunkte werden zur Abwärtskompatibilität beibehalten und bleiben nicht authentifiziert:
 
-| Endpunkt | Methode | Beschreibung | Breaking Changes |
-|----------|---------|---------------|------------------|
-| `/api/summary` | GET | Gesamtübersicht der Sicherungsoperationen | 0.7.x: `totalMachines` → `totalServers` |
+| Endpoint | Method | Beschreibung | Breaking Changes |
+|----------|--------|-------------|------------------|
+| `/api/summary` | GET | Allgemeine Zusammenfassung von Sicherung-Vorgängen | 0.7.x: `totalMachines` → `totalServers` |
 | `/api/lastbackup/{serverId}` | GET | Neueste Sicherung für einen Server | 0.7.x: `machine` → `server` |
 | `/api/lastbackups/{serverId}` | GET | Aktuelle Sicherungen für alle Sicherungsaufträge | 0.7.x: `machine` → `server`, `backup_types_count` → `backup_jobs_count` |
-| `/api/upload` | POST | Sicherungsdaten von duplicati hochladen | Keine nicht abwärtskompatiblen Änderungen |
+| `/api/upload` | POST | Sicherungsdaten von duplicati Hochladen | Keine Breaking Changes |
 
 ## Hilfe benötigt? {/* #need-help */}
 
 Wenn Sie Unterstützung bei der Aktualisierung Ihrer Integration benötigen:
 
-- **API-Referenz**: Prüfen Sie die [API-Referenz](../api-reference/overview.md) für aktuelle Endpunktdokumentation
-- **Externe APIs**: Siehe [Externe APIs](../api-reference/external-apis.md) für detaillierte Endpunktdokumentation
-- **Migrationsanleitung**: Lesen Sie die [Migrationsanleitung](version_upgrade.md) für allgemeine Migrationsinformationen
-- **Versionshinweise**: Lesen Sie versionspezifische [Versionshinweise](../release-notes/0.8.x.md) für zusätzlichen Kontext
-- **Support**: Öffnen Sie ein Issue auf [GitHub](https://github.com/wsj-br/duplistatus/issues) für Support
+- **API-Referenz**: Prüfen Sie die [API-Referenz](../api-reference/overview.md) für die aktuelle Endpunkt-Dokumentation
+- **Externe APIs**: Siehe [Externe APIs](../api-reference/external-apis.md) für eine detaillierte Endpunkt-Dokumentation
+- **Migrationsleitfaden**: Lesen Sie den [Migrationsleitfaden](version_upgrade.md) für allgemeine Migrationsinformationen
+- **Versionshinweise**: Lesen Sie die versionsspezifischen [Versionshinweise](../release-notes/0.8.x.md) für zusätzlichen Kontext
+- **Support**: Erstellen Sie ein Issue auf [GitHub](https://github.com/wsj-br/duplistatus/issues) für Support

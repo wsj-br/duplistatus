@@ -1,11 +1,11 @@
 # Konfigurationsverwaltung {/* #configuration-management */}
 
 ## E-Mail-Konfiguration abrufen - `/api/configuration/email` {/* #get-email-configuration---apiconfigurationemail */}
-- **Endpunkt**: `/api/configuration/email`
-- **Methode**: GET
-- **Beschreibung**: Ruft die aktuelle Konfiguration der E-Mail-Benachrichtigungen ab und gibt an, ob E-Mail-Benachrichtigungen aktiviert/konfiguriert sind.
-- **Authentifizierung**: Erfordert eine gültige Sitzung und ein CSRF-Token
-- **Antwort** (konfiguriert):
+- **Endpoint**: `/api/configuration/email`
+- **Method**: GET
+- **Description**: Ruft die Aktuell E-Mail-Benachrichtigungen-Konfiguration ab und gibt an, ob E-Mail-Benachrichtigungen Aktiviert oder nicht konfiguriert sind.
+- **Authentication**: Erfordert eine gültige Sitzung und einen CSRF-Token
+- **Response** (konfiguriert):
 
   ```json
   {
@@ -25,7 +25,7 @@
   }
   ```
 
-- **Antwort** (nicht konfiguriert):
+- **Response** (nicht konfiguriert):
 
   ```json
   {
@@ -35,23 +35,23 @@
   }
   ```
 
-- **Fehlerantworten**:
-  - `400`: Master-Schlüssel ist ungültig - Alle verschlüsselten Passwörter und Einstellungen müssen neu konfiguriert werden
+- **Error Responses**:
+  - `400`: Hauptschlüssel ist ungültig - Alle verschlüsselten Passwörter und Einstellungen müssen neu konfiguriert werden
   - `401`: Nicht autorisiert - Ungültige Sitzung oder CSRF-Token
-  - `500`: E-Mail-Konfiguration konnte nicht abgerufen werden
-- **Hinweise**:
-  - Gibt Konfiguration ohne Passwort aus Sicherheitsgründen zurück
-  - Enthält `hasPassword`-Feld, um anzuzeigen, ob ein Passwort festgelegt ist
-  - Enthält `connectionType` (plain|starttls|ssl), `senderName`, `fromAddress`- und `requireAuth`-Felder
-  - Zeigt an, ob E-Mail-Benachrichtigungen für Test- und Produktionsgebrauch verfügbar sind
-  - Handhabt Master-Schlüssel-Validierungsfehler ordnungsgemäß
+  - `500`: Fehler beim Abrufen der E-Mail-Konfiguration
+- **Notes**:
+  - Gibt die Konfiguration aus Sicherheitsgründen ohne Passwort zurück
+  - Enthält das Feld `hasPassword`, um anzuzeigen, ob ein Passwort festgelegt ist
+  - Enthält die Felder `connectionType` (plain|starttls|ssl), `senderName`, `fromAddress` und `requireAuth`
+  - Zeigt an, ob E-Mail-Benachrichtigungen für Test- und Produktionszwecke verfügbar sind
+  - Behandelt Fehler bei der Validierung des Hauptschlüssels ordnungsgemäß
 
 ## E-Mail-Konfiguration aktualisieren - `/api/configuration/email` {/* #update-email-configuration---apiconfigurationemail */}
-- **Endpunkt**: `/api/configuration/email`
-- **Methode**: POST
-- **Beschreibung**: Aktualisiert die SMTP-E-Mail-Benachrichtigungskonfiguration.
-- **Authentifizierung**: Erfordert eine gültige Sitzung und ein CSRF-Token
-- **Anforderungstext**:
+- **Endpoint**: `/api/configuration/email`
+- **Method**: POST
+- **Description**: Aktualisiert die SMTP-E-Mail-Benachrichtigungen-Konfiguration.
+- **Authentication**: Erfordert eine gültige Sitzung und einen CSRF-Token
+- **Request Body**:
 
   ```json
   {
@@ -73,22 +73,22 @@
   }
   ```
 
-- **Fehlerantworten**:
-  - `400`: Erforderliche Felder fehlen oder ungültige Portnummer
+- **Error Responses**:
+  - `400`: Fehlende erforderliche Felder oder ungültige Port-Nummer
   - `401`: Nicht autorisiert - Ungültige Sitzung oder CSRF-Token
-  - `500`: SMTP-Konfiguration konnte nicht gespeichert werden
-- **Hinweise**:
+  - `500`: Fehler beim Speichern der SMTP-Konfiguration
+- **Notes**:
   - Alle Felder (Host, Port, Benutzername, Passwort, Mailto) sind erforderlich
   - Port muss eine gültige Zahl zwischen 1 und 65535 sein
-  - Secure-Feld ist boolesch (true für SSL/TLS)
-  - Passwort wird separat über den Passwort-Endpunkt verwaltet
+  - Das Feld „Secure“ ist ein boolescher Wert (true für SSL/TLS)
+  - Das Passwort wird separat über den Passwort-Endpoint verwaltet
 
 ## E-Mail-Konfiguration löschen - `/api/configuration/email` {/* #delete-email-configuration---apiconfigurationemail */}
-- **Endpunkt**: `/api/configuration/email`
-- **Methode**: DELETE
-- **Beschreibung**: Löscht die SMTP-E-Mail-Benachrichtigungskonfiguration.
-- **Authentifizierung**: Erfordert eine gültige Sitzung und ein CSRF-Token
-- **Antwort**:
+- **Endpoint**: `/api/configuration/email`
+- **Method**: DELETE
+- **Description**: Löscht die SMTP-E-Mail-Benachrichtigungen-Konfiguration.
+- **Authentication**: Erfordert eine gültige Sitzung und ein CSRF-Token
+- **Response**:
 
   ```json
   {
@@ -97,21 +97,21 @@
   }
   ```
 
-- **Fehlerantworten**:
+- **Error Responses**:
   - `401`: Nicht autorisiert - Ungültige Sitzung oder CSRF-Token
-  - `404`: Keine zu löschende SMTP-Konfiguration gefunden
-  - `500`: SMTP-Konfiguration konnte nicht gelöscht werden
-- **Hinweise**:
+  - `404`: Keine SMTP-Konfiguration zum Löschen gefunden
+  - `500`: Fehler beim Löschen der SMTP-Konfiguration
+- **Notes**:
   - Dieser Vorgang entfernt die SMTP-Konfiguration dauerhaft
-  - Gibt 404 zurück, wenn keine zu löschende Konfiguration existiert
-  - Gibt 400 zurück, während der tägliche Zusammenfassungsmodus aktiviert ist, da dieser Modus SMTP erfordert
+  - Gibt 404 zurück, wenn keine Konfiguration zum Löschen vorhanden ist
+  - Gibt 400 zurück, während der Modus Tägliche Zusammenfassung aktiviert ist, da dieser Modus SMTP erfordert
 
 ## E-Mail-Passwort aktualisieren - `/api/configuration/email/password` {/* #update-email-password---apiconfigurationemailpassword */}
-- **Endpunkt**: `/api/configuration/email/password`
-- **Methode**: PATCH
-- **Beschreibung**: Aktualisiert das E-Mail-Passwort für die SMTP-Authentifizierung.
-- **Authentifizierung**: Erfordert eine gültige Sitzung und ein CSRF-Token
-- **Anforderungstext**:
+- **Endpoint**: `/api/configuration/email/password`
+- **Method**: PATCH
+- **Description**: Aktualisiert das E-Mail-Passwort für die SMTP-Authentifizierung.
+- **Authentication**: Erfordert eine gültige Sitzung und einen CSRF-Token
+- **Request Body**:
 
   ```json
   {
@@ -134,22 +134,22 @@
   }
   ```
 
-- **Fehlerantworten**:
-  - `400`: Passwort muss eine Zeichenkette sein oder erforderliche Konfigurationsfelder fehlen
+- **Error Responses**:
+  - `400`: Passwort muss ein String sein oder erforderliche Konfigurationsfelder fehlen
   - `401`: Nicht autorisiert - Ungültige Sitzung oder CSRF-Token
-  - `500`: E-Mail-Passwort konnte nicht aktualisiert werden
-- **Hinweise**:
-  - Passwort kann eine leere Zeichenkette sein, um das Passwort zu löschen
-  - Wenn keine SMTP-Konfiguration existiert, wird eine minimale Konfiguration aus den bereitgestellten Daten erstellt
-  - Config-Parameter ist erforderlich, wenn keine vorhandene SMTP-Konfiguration existiert
-  - Passwort wird sicher unter Verwendung von Verschlüsselung gespeichert
+  - `500`: Fehler beim Aktualisieren des E-Mail-Passworts
+- **Notes**:
+  - Das Passwort kann ein leerer String sein, um das Passwort zu Löschen
+  - Wenn keine SMTP-Konfiguration vorhanden ist, wird eine minimale Konfiguration aus den bereitgestellten Daten erstellt
+  - Der Konfigurationsparameter ist erforderlich, wenn keine bestehende SMTP-Konfiguration vorhanden ist
+  - Das Passwort wird sicher verschlüsselt gespeichert
 
 ## E-Mail-Passwort-CSRF-Token abrufen - `/api/configuration/email/password` {/* #get-email-password-csrf-token---apiconfigurationemailpassword */}
-- **Endpunkt**: `/api/configuration/email/password`
-- **Methode**: GET
-- **Beschreibung**: Ruft ein CSRF-Token für E-Mail-Passwort-Operationen ab.
-- **Authentifizierung**: Erfordert eine gültige Sitzung
-- **Antwort**:
+- **Endpoint**: `/api/configuration/email/password`
+- **Method**: GET
+- **Description**: Ruft einen CSRF-Token für E-Mail-Passwort-Vorgänge ab.
+- **Authentication**: Erfordert eine gültige Sitzung
+- **Response**:
 
   ```json
   {
@@ -157,19 +157,19 @@
   }
   ```
 
-- **Fehlerantworten**:
+- **Fehler**:
   - `401`: Ungültige oder abgelaufene Sitzung
   - `500`: CSRF-Token konnte nicht generiert werden
 - **Hinweise**:
-  - Gibt CSRF-Token für die Verwendung bei Passwortaktualisierungsoperationen zurück
-  - Die Sitzung muss gültig sein, um Token zu generieren
+  - Gibt ein CSRF-Token zur Verwendung bei Passwortaktualisierungsvorgängen zurück
+  - Die Sitzung muss gültig sein, um ein Token zu generieren
 
-## Einheitliche Konfiguration abrufen - `/api/configuration/unified` {/* #get-unified-configuration---apiconfigurationunified */}
+## Vereinheitlichte Konfiguration abrufen - `/api/configuration/unified` {/* #get-unified-configuration---apiconfigurationunified */}
 - **Endpoint**: `/api/configuration/unified`
-- **Methode**: GET
-- **Beschreibung**: Ruft ein einheitliches Konfigurationsobjekt ab, das alle Konfigurationsdaten einschließlich Cron-Einstellungen, Benachrichtigungshäufigkeit und Server mit Sicherungen enthält.
-- **Authentifizierung**: Erfordert eine gültige Sitzung und ein CSRF-Token
-- **Antwort**:
+- **Method**: GET
+- **Description**: Ruft ein vereinheitlichtes Konfigurationsobjekt ab, das alle Konfigurationsdaten enthält, einschließlich Cron-Einstellungen, Benachrichtigungshäufigkeit und Server mit Backups.
+- **Authentication**: Erfordert eine gültige Sitzung und ein CSRF-Token
+- **Response**:
 
   ```json
   {
@@ -255,20 +255,20 @@
   }
   ```
 
-- **Fehlerantworten**:
+- **Error Responses**:
   - `500`: Serverfehler beim Abrufen der vereinheitlichten Konfiguration
-- **Hinweise**:
+- **Notes**:
   - Gibt alle Konfigurationsdaten in einer einzigen Antwort zurück
-  - Enthält Cron-Einstellungen, Benachrichtigungshäufigkeit und Server mit Sicherungen
-  - E-Mail-Konfiguration enthält `hasPassword`-Feld, aber nicht das tatsächliche Passwort
-  - Ruft alle Daten parallel ab, um bessere Leistung zu erzielen
+  - Enthält Cron-Einstellungen, Benachrichtigungshäufigkeit und Server mit Backups
+  - Die E-Mail-Konfiguration enthält das Feld `hasPassword`, jedoch nicht das tatsächliche Passwort
+  - Ruft alle Daten parallel ab, um die Leistung zu verbessern
 
 ## NTFY-Konfiguration abrufen - `/api/configuration/ntfy` {/* #get-ntfy-configuration---apiconfigurationntfy */}
 - **Endpoint**: `/api/configuration/ntfy`
-- **Methode**: GET
-- **Beschreibung**: Ruft die aktuellen NTFY-Konfigurationseinstellungen ab.
-- **Authentifizierung**: Erfordert eine gültige Sitzung und ein CSRF-Token
-- **Antwort**:
+- **Method**: GET
+- **Description**: Ruft die Aktuell NTFY-Konfigurationseinstellungen ab.
+- **Authentication**: Erfordert eine gültige Sitzung und ein CSRF-Token
+- **Response**:
 
   ```json
   {
@@ -280,20 +280,20 @@
   }
   ```
 
-- **Fehlerantworten**:
+- **Error Responses**:
   - `401`: Nicht autorisiert - Ungültige Sitzung oder CSRF-Token
-  - `500`: NTFY-Konfiguration konnte nicht abgerufen werden
-- **Hinweise**:
-  - Gibt aktuelle NTFY-Konfigurationseinstellungen zurück
-  - Wird für Benachrichtigungssystemverwaltung verwendet
-  - Erfordert Authentifizierung zum Zugriff auf Konfigurationsdaten
+  - `500`: Fehler beim Abrufen der NTFY-Konfiguration
+- **Notes**:
+  - Gibt die Aktuell NTFY-Konfigurationseinstellungen zurück
+  - Wird für die Verwaltung des Benachrichtigungssystems verwendet
+  - Erfordert eine Authentifizierung für den Zugriff auf Konfigurationsdaten
 
 ## Benachrichtigungskonfiguration abrufen - `/api/configuration/notifications` {/* #get-notification-configuration---apiconfigurationnotifications */}
 - **Endpoint**: `/api/configuration/notifications`
-- **Methode**: GET
-- **Beschreibung**: Ruft die aktuelle Benachrichtigungshäufigkeitskonfiguration ab.
-- **Authentifizierung**: Erfordert eine gültige Sitzung und ein CSRF-Token
-- **Antwort**:
+- **Method**: GET
+- **Beschreibung**: Ruft die aktuelle Konfiguration der Benachrichtigungshäufigkeit ab.
+- **Authentication**: Erfordert eine gültige Sitzung und ein CSRF-Token
+- **Response**:
 
   ```json
   {
@@ -303,18 +303,18 @@
 
 - **Fehlerantworten**:
   - `401`: Nicht autorisiert - Ungültige Sitzung oder CSRF-Token
-  - `500`: Konfiguration konnte nicht abgerufen werden
+  - `500`: Fehler beim Abrufen der Konfiguration
 - **Hinweise**:
-  - Ruft aktuelle Benachrichtigungshäufigkeitskonfiguration ab
-  - Wird für Verwaltung überfälliger Sicherungsbenachrichtigungen verwendet
+  - Ruft die aktuelle Konfiguration der Benachrichtigungshäufigkeit ab
+  - Wird für die Verwaltung von Benachrichtigungen bei überfälligen Backups verwendet
   - Gibt einen der folgenden Werte zurück: `"onetime"`, `"every_day"`, `"every_week"`, `"every_month"`
 
 ## Benachrichtigungskonfiguration aktualisieren - `/api/configuration/notifications` {/* #update-notification-configuration---apiconfigurationnotifications */}
 - **Endpoint**: `/api/configuration/notifications`
-- **Methode**: POST
+- **Method**: POST
 - **Beschreibung**: Aktualisiert die Benachrichtigungskonfiguration (NTFY-Einstellungen oder Benachrichtigungshäufigkeit).
-- **Authentifizierung**: Erfordert gültige Sitzung und CSRF-Token
-- **Anforderungstext**:
+- **Authentifizierung**: Erfordert eine gültige Sitzung und ein CSRF-Token
+- **Anfragetext**:
   Für NTFY-Konfiguration:
 
   ```json
@@ -362,24 +362,24 @@ Für Benachrichtigungshäufigkeit:
 - **Verfügbare Werte**: `"onetime"`, `"every_day"`, `"every_week"`, `"every_month"`
 - **Fehlerantworten**:
   - `401`: Nicht autorisiert - Ungültige Sitzung oder CSRF-Token
-  - `400`: NTFY-Konfiguration ist erforderlich oder ungültiger Wert
-  - `500`: Serverfehler bei Aktualisierung der Benachrichtigungskonfiguration
+  - `400`: NTFY-Konfiguration ist erforderlich oder enthält einen ungültigen Wert
+  - `500`: Serverfehler beim Aktualisieren der Benachrichtigungskonfiguration
 - **Hinweise**:
-  - Unterstützt sowohl NTFY-Konfiguration als auch Aktualisierung der Benachrichtigungshäufigkeit
-  - Aktualisiert nur die NTFY-Konfiguration, wenn das ntfy-Feld bereitgestellt wird
-  - Aktualisiert Benachrichtigungshäufigkeit, wenn das value-Feld bereitgestellt wird
-  - Generiert Standard-Thema, wenn keines bereitgestellt wird
-  - Erhält bestehende Konfigurationseinstellungen bei
-  - Verwendet `accessToken`-Feld anstelle separater Benutzername/Passwort-Felder
-  - Validiert Benachrichtigungshäufigkeitswert gegen zulässige Optionen
-  - Beeinflusst, wie oft überfällige Benachrichtigungen gesendet werden
+  - Unterstützt sowohl die Aktualisierung der NTFY-Konfiguration als auch der Benachrichtigungshäufigkeit
+  - Aktualisiert nur die NTFY-Konfiguration, wenn das Feld ntfy bereitgestellt wird
+  - Aktualisiert die Benachrichtigungshäufigkeit, wenn das Feld value bereitgestellt wird
+  - Generiert ein Standard-Topic, falls keines angegeben ist
+  - Behält bestehende Konfigurationseinstellungen bei
+  - Verwendet das Feld `accessToken` anstelle von separaten Benutzername/Passwort-Feldern
+  - Validiert den Wert der Benachrichtigungshäufigkeit anhand der zulässigen Optionen
+  - Beeinflusst, wie oft Benachrichtigungen über überfällige Backups gesendet werden
 
-## Sicherungseinstellungen aktualisieren - `/api/configuration/backup-settings` {/* #update-backup-settings---apiconfigurationbackup-settings */}
+## Backup-Einstellungen aktualisieren - `/api/configuration/backup-settings` {/* #update-backup-settings---apiconfigurationbackup-settings */}
 - **Endpoint**: `/api/configuration/backup-settings`
-- **Methode**: POST
-- **Beschreibung**: Aktualisiert die Benachrichtigungseinstellungen für Sicherungen auf bestimmten Servern.
-- **Authentifizierung**: Erfordert eine gültige Sitzung und ein CSRF-Token
-- **Anforderungstext**:
+- **Method**: POST
+- **Beschreibung**: Aktualisiert die Backup-Benachrichtigungseinstellungen für bestimmte Server/Backups.
+- **Authentication**: Erfordert eine gültige Sitzung und einen CSRF-Token
+- **Request Body**:
 
   ```json
   {
@@ -405,18 +405,18 @@ Für Benachrichtigungshäufigkeit:
 - **Fehlerantworten**:
   - `401`: Nicht autorisiert - Ungültige Sitzung oder CSRF-Token
   - `400`: backupSettings ist erforderlich
-  - `500`: Serverfehler bei Aktualisierung der Sicherungseinstellungen
+  - `500`: Serverfehler beim Aktualisieren der Backup-Einstellungen
 - **Hinweise**:
-  - Aktualisiert Sicherungsbenachrichtigungseinstellungen für bestimmte Server/Sicherungen
-  - Bereinigt überfällige Sicherungsbenachrichtigungen für deaktivierte Sicherungen
-  - Löscht Benachrichtigungen, wenn Timeout-Einstellungen geändert werden
+  - Aktualisiert Backup-Benachrichtigungseinstellungen für bestimmte Server/Backups
+  - Bereinigt Benachrichtigungen über überfällige Backups für deaktivierte Backups
+  - Löscht Benachrichtigungen, wenn sich die Timeout-Einstellungen ändern
 
-## Vorlagen für Benachrichtigungen aktualisieren - `/api/configuration/templates` {/* #update-notification-templates---apiconfigurationtemplates */}
-- **Endpunkt**: `/api/configuration/templates`
-- **Methode**: POST
-- **Beschreibung**: Aktualisiert die Vorlagen für Benachrichtigungen.
-- **Authentifizierung**: Erfordert eine gültige Sitzung und ein CSRF-Token
-- **Anforderungstext**:
+## Benachrichtigungsvorlagen aktualisieren - `/api/configuration/templates` {/* #update-notification-templates---apiconfigurationtemplates */}
+- **Endpoint**: `/api/configuration/templates`
+- **Method**: POST
+- **Beschreibung**: Aktualisiert die Benachrichtigungsvorlagen.
+- **Authentication**: Erfordert eine gültige Sitzung und einen CSRF-Token
+- **Request Body**:
 
   ```json
   {
@@ -441,46 +441,57 @@ Für Benachrichtigungshäufigkeit:
 
 - **Fehlerantworten**:
   - `401`: Nicht autorisiert - Ungültige Sitzung oder CSRF-Token
-  - `400`: Vorlagen sind erforderlich
+  - `400`: templates sind erforderlich
   - `500`: Serverfehler beim Aktualisieren der Benachrichtigungsvorlagen
 - **Hinweise**:
-  - Aktualisiert Benachrichtigungsvorlagen für verschiedene Sicherungsstatus
-  - Erhält vorhandene Konfigurationseinstellungen
-  - Vorlagen unterstützen Markdown-E-Mail-Textkörper und `{placeholder}`-Ersetzung
-  - Eine `dailySummary` E-Mail-Vorlage (Betreff und Markdown-Textkörper) ist erforderlich
+  - Aktualisiert Benachrichtigungsvorlagen für verschiedene Backup-Status
+  - Behält bestehende Konfigurationseinstellungen bei
+  - Vorlagen unterstützen E-Mail-Inhalte in Markdown und `{placeholder}`-Ersetzung
+  - Eine `dailySummary`-E-Mail-Vorlage (Betreff und Markdown-Inhalt) ist erforderlich
 
 ## Tägliche Zusammenfassung - `/api/configuration/daily-summary` {/* #daily-summary---apiconfigurationdaily-summary */}
-- **Endpunkt**: `/api/configuration/daily-summary`
-- **Methode**: GET, POST
-- **Beschreibung**: Liest oder aktualisiert den Modus „Tägliche Zusammenfassung“. GET gibt bereinigte Einstellungen, den Dispatcher-Zustand, das nächste Vorkommen und den E-Mail-Zustellstatus zurück. POST speichert `enabled`, `utcTime` (`HH:mm` UTC), `timeZone` (Browser-IANA-Zeitzone von der letzten Speicherung), optionales `publicUrl` und optionales `smtpRecipient` (wenn leer, wird der SMTP-Empfänger aus den E-Mail-Einstellungen verwendet). Das Aktivieren erfordert gültiges SMTP. Das Ändern von `utcTime` aktualisiert `daily-summary-dispatch` auf `minute hour * * *` UTC und lädt den Cron-Dienst neu. Das Ändern des Zeitplans legt das nächste **zukünftige** Vorkommen fest.
-- **Authentifizierung**: GET erfordert eine gültige Sitzung und CSRF-Token. POST erfordert eine Administrator-Sitzung und CSRF-Token.
+- **Endpoint**: `/api/configuration/daily-summary`
+- **Method**: GET, POST
+- **Beschreibung**: Liest oder aktualisiert den Zusammenfassungsmodus. GET gibt bereinigte Einstellungen, den Status des Dispatchers, das nächste Ereignis und den Zustellungsstatus der E-Mail zurück. POST speichert `enabled`, `utcTime` (`HH:mm` UTC), `timeZone` (Browser-IANA-Zeitzone der letzten Speicherung), optional `publicUrl` und optional `smtpRecipient` (leer verwendet den SMTP-Empfänger der E-Mail-Einstellungen; eine durch Kommas getrennte Liste ersetzt diesen Empfänger, und jede Adresse erhält dieselbe Zusammenfassung). Die Aktivierung erfordert ein gültiges SMTP. Das Ändern von `utcTime` aktualisiert `daily-summary-dispatch` auf `minute hour * * *` UTC und lädt den Cron-Dienst neu. Das Ändern des Zeitplans legt das nächste **zukünftige** Ereignis fest.
+- **Authentifizierung**: GET erfordert eine gültige Sitzung und ein CSRF-Token. POST erfordert eine Administrator-Sitzung und ein CSRF-Token.
 - **Fehlerantworten**:
-  - `400`: Ungültige Zeit/Zeitzone, ungültige öffentliche URL, ungültiger SMTP-Empfänger oder fehlender SMTP
+  - `400`: Ungültige Zeit/Zeitzone, ungültige öffentliche URL, ungültiger SMTP-Empfänger oder fehlendes SMTP
   - `401`: Nicht autorisiert
-  - `500`: Fehlgeschlagen beim Lesen oder Aktualisieren der Täglichen Zusammenfassung
+  - `500`: Fehler beim Lesen oder Aktualisieren der täglichen Zusammenfassung
 
 ## Tägliche Zusammenfassung senden - `/api/configuration/daily-summary/send` {/* #send-daily-summary---apiconfigurationdaily-summarysend */}
-- **Endpunkt**: `/api/configuration/daily-summary/send`
-- **Methode**: POST
-- **Beschreibung**: Sendet sofort eine zusätzliche Snapshot-Aufnahme des aktuellen Status. Verbraucht nicht das nächste geplante Vorkommen. Verwendet gespeichertes SMTP. Sendet an `daily_summary.smtpRecipient`, wenn festgelegt, andernfalls an den Empfänger aus den E-Mail-Einstellungen. Akzeptiert keine Empfängeradressen in der Anfrage. Erfasst `daily_summary_sent` im Audit-Protokoll (System).
-- **Authentifizierung**: Erfordert eine Administratorsitzung und ein CSRF-Token
+- **Endpoint**: `/api/configuration/daily-summary/send`
+- **Method**: POST
+- **Description**: Sendet sofort einen zusätzlichen Snapshot des aktuellen Status. Verbraucht nicht das nächste geplante Ereignis. Verwendet gespeicherte SMTP-Einstellungen. Sendet an `daily_summary.smtpRecipient`, sofern festgelegt (eine durch Kommas getrennte Liste ersetzt den Empfänger aus den E-Mail-Einstellungen; jede Adresse erhält dieselbe Zusammenfassung), andernfalls an den Empfänger aus den E-Mail-Einstellungen. Akzeptiert keine Empfängeradressen in der Anfrage. Zeichnet `daily_summary_sent` im Überwachungsprotokoll (System) auf.
+- **Authentication**: Erfordert Admin-Sitzung und CSRF-Token
 
 ## Tägliche Zusammenfassung wiederholen - `/api/configuration/daily-summary/retry` {/* #retry-daily-summary---apiconfigurationdaily-summaryretry */}
-- **Endpunkt**: `/api/configuration/daily-summary/retry`
-- **Methode**: POST
-- **Beschreibung**: Wiederholt fehlgeschlagene Kanäle aus der persistenten Nutzlast. Optionaler Text `{ "occurrenceKey": "..." }`; andernfalls wird die letzte fehlgeschlagene E-Mail-Zustellung wiederholt.
-- **Authentifizierung**: Erfordert eine Administratorsitzung und ein CSRF-Token
+- **Endpoint**: `/api/configuration/daily-summary/retry`
+- **Method**: POST
+- **Description**: Wiederholt fehlgeschlagene Kanäle aus der gespeicherten Nutzlast. Optionaler Body `{ "occurrenceKey": "..." }`; andernfalls wird die letzte fehlgeschlagene E-Mail-Zustellung wiederholt.
+- **Authentication**: Erfordert Admin-Sitzung und CSRF-Token
 
-## Vorschau Tägliche Zusammenfassung - `/api/configuration/daily-summary/preview` {/* #preview-daily-summary---apiconfigurationdaily-summarypreview */}
+## Gruppenzusammenfassungen - `/api/configuration/daily-summary/group-reports` {/* #group-summaries---apiconfigurationdaily-summarygroup-reports */}
+- **Endpoint**: `/api/configuration/daily-summary/group-reports`
+- **Method**: GET, POST
+- **Description**: Listet einen Bericht zur Täglichen Zusammenfassung pro Servergruppe auf oder erstellt einen solchen. Der POST-Body ist `{ "groupId", "enabled", "recipients" }`. `recipients` ist eine durch Kommas, Semikolons oder Zeilenumbrüche getrennte Liste von E-Mail-Adressen. Jede Adresse wird validiert. Der Bericht verwendet die UTC-Sendezeit der vollständigen Zusammenfassung, enthält nur die Aufträge dieser Gruppe und kann ausgeführt werden, während die vollständige Zusammenfassung deaktiviert ist. Die E-Mail-Zustellung pro Auftrag wird nicht pausiert.
+- **Authentication**: Erfordert eine Admin-Sitzung und ein CSRF-Token
+- **Related routes**:
+  - `PATCH` und `DELETE` `/api/configuration/daily-summary/group-reports/:id` aktualisieren Empfänger und das Aktiviert-Flag oder deaktivieren den Bericht
+  - `POST` `.../:id/preview` rendert den aktuellen Bereich ohne Senden
+  - `POST` `.../:id/send` sendet eine Kopie an jeden gespeicherten Empfänger
+  - `POST` `.../:id/retry` sendet die gespeicherte Nutzlast erneut an Empfänger, an die sie nicht gesendet wurde. Eine geänderte Gruppenzugehörigkeit, eine geänderte Empfängerliste oder ein deaktivierter oder gelöschter Bericht blockieren diese Wiederholung
+
+## Tägliche Zusammenfassung in der Vorschau anzeigen - `/api/configuration/daily-summary/preview` {/* #preview-daily-summary---apiconfigurationdaily-summarypreview */}
 - **Endpoint**: `/api/configuration/daily-summary/preview`
 - **Method**: POST
-- **Description**: Rendert den aktuellen Snapshot, ohne ihn zu senden und ohne Zeilen in das Delivery-Ledger zu schreiben.
-- **Authentifizierung**: Erfordert eine gültige Sitzung und ein CSRF-Token
+- **Description**: Rendert den aktuellen Snapshot ohne Senden und ohne das Schreiben von Zeilen in das Zustellungsprotokoll.
+- **Authentication**: Erfordert eine gültige Sitzung und ein CSRF-Token
 
 ## Überfälligkeitstoleranz abrufen - `/api/configuration/overdue-tolerance` {/* #get-overdue-tolerance---apiconfigurationoverdue-tolerance */}
-- **Endpunkt**: `/api/configuration/overdue-tolerance`
-- **Methode**: GET
-- **Beschreibung**: Ruft die aktuelle Einstellung für die Überfälligkeitstoleranz ab.
+- **Endpoint**: `/api/configuration/overdue-tolerance`
+- **Method**: GET
+- **Description**: Ruft die aktuelle Einstellung für die Überfälligkeitstoleranz ab.
 - **Antwort**:
 
   ```json
@@ -489,18 +500,18 @@ Für Benachrichtigungshäufigkeit:
   }
   ```
 
-- **Fehlerantworten**:
-  - `500`: Abrufen der Überfällig-Toleranz fehlgeschlagen
-- **Hinweise**:
-  - Gibt die aktuelle Überfällig-Toleranz-Einstellung zurück
+- **Error Responses**:
+  - `500`: Fehler beim Abrufen der Überfälligkeitstoleranz
+- **Notes**:
+  - Gibt die aktuelle Einstellung für die Überfälligkeitstoleranz zurück
   - Wird zur Anzeige der aktuellen Konfiguration verwendet
 
 ## Überfälligkeitstoleranz aktualisieren - `/api/configuration/overdue-tolerance` {/* #update-overdue-tolerance---apiconfigurationoverdue-tolerance */}
-- **Endpunkt**: `/api/configuration/overdue-tolerance`
-- **Methode**: POST
-- **Beschreibung**: Aktualisiert die Einstellung für die Überfälligkeitstoleranz.
-- **Authentifizierung**: Erfordert eine gültige Sitzung und ein CSRF-Token
-- **Anforderungstext**:
+- **Endpoint**: `/api/configuration/overdue-tolerance`
+- **Method**: POST
+- **Description**: Aktualisiert die Einstellung für die Überfälligkeitstoleranz.
+- **Authentication**: Erfordert eine gültige Sitzung und einen CSRF-Token
+- **Request Body**:
 
   ```json
   {
@@ -516,21 +527,21 @@ Für Benachrichtigungshäufigkeit:
   }
   ```
 
-- **Fehlerantworten**:
+- **Error Responses**:
   - `401`: Nicht autorisiert - Ungültige Sitzung oder CSRF-Token
   - `400`: overdue_tolerance ist erforderlich
-  - `500`: Serverfehler beim Aktualisieren der Überfällig-Toleranz
-- **Hinweise**:
-  - Aktualisiert die Überfällig-Toleranz-Einstellung (akzeptiert Zeichenfolgenformat wie `"1h"`, `"2h"`, usw.; Standard für neue Installationen ist `2h`)
-  - Beeinflusst, wann Sicherungen als überfällig gelten
-  - Wird vom Überfällig-Sicherungsprüfer verwendet
+  - `500`: Serverfehler beim Aktualisieren der Überfälligkeitstoleranz
+- **Notes**:
+  - Aktualisiert die Einstellung für die Überfälligkeitstoleranz (akzeptiert String-Formate wie `"1h"`, `"2h"` usw.; Standard für Neuinstallationen ist `2h`)
+  - Beeinflusst, wann Backups als überfällig gelten
+  - Wird vom Überfälliges Backup-Prüfer verwendet
 
-## Externe API-Sicherheit - `/api/configuration/external-api-security` {/* #external-api-security---apiconfigurationexternal-api-security */}
-- **Endpunkt**: `/api/configuration/external-api-security`
-- **Methoden**: GET, PATCH
-- **Beschreibung**: Liest oder aktualisiert, ob Externe APIs einen Schlüssel erfordern, sowie die `/api/upload`-Größe und Ratenbegrenzungen.
-- **Authentifizierung**: Erfordert Admin-Berechtigungen, eine gültige Sitzung und ein CSRF-Token
-- **PATCH-Body**:
+## Sicherheit für externe APIs - `/api/configuration/external-api-security` {/* #external-api-security---apiconfigurationexternal-api-security */}
+- **Endpoint**: `/api/configuration/external-api-security`
+- **Methods**: GET, PATCH
+- **Description**: Liest oder aktualisiert, ob Externe APIs einen Schlüssel erfordern, sowie die Größe `/api/upload` und Ratenbegrenzungen.
+- **Authentication**: Erfordert Admin-Berechtigungen, eine gültige Sitzung und ein CSRF-Token
+- **PATCH body**:
 
   ```json
   {
@@ -545,7 +556,7 @@ Für Benachrichtigungshäufigkeit:
   ```
 
 ## IP-Zulassungsliste - `/api/configuration/ip-allowlist` {/* #ip-allowlist---apiconfigurationip-allowlist */}
-- **Endpunkt**: `/api/configuration/ip-allowlist`
-- **Methoden**: GET, PATCH
-- **Beschreibung**: Liest oder aktualisiert Vertrauenswürdige Proxies und die CIDR-Zulassungslisten für Admin / Externe APIs. Das Aktivieren der Admin-Liste schlägt fehl, es sei denn, die aktuelle Client-IP ist bereits aufgeführt (Loopback ist ausgenommen).
+- **Endpoint**: `/api/configuration/ip-allowlist`
+- **Methods**: GET, PATCH
+- **Description**: Liest oder aktualisiert Vertrauenswürdige Proxys sowie die CIDR-Zulassungslisten für Admin / Externe APIs. Das Aktivieren der Admin-Liste schlägt fehl, sofern die aktuelle Client-IP nicht bereits gelistet ist (Loopback ist ausgenommen).
 - **Authentifizierung**: Erfordert Admin-Berechtigungen, eine gültige Sitzung und ein CSRF-Token

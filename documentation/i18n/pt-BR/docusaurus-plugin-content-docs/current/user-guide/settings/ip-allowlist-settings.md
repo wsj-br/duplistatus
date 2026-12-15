@@ -1,42 +1,42 @@
-# Lista de permissões de IP {/* #ip-allowlist */}
+# Lista de permissão de IP {/* #ip-allowlist */}
 
-Os administradores podem restringir quem acessa a interface de administração e as APIs de dados externos. As duas listas são independentes. Ambas estão desativadas por padrão.
+Administradores podem restringir quem acessa a Interface de administração e as APIs de dados externas. As duas listas são independentes. Ambas estão Desativado por Padrão.
 
-![Lista de permissões de IP](../../assets/screen-settings-ip-allowlist.png)
+![Lista de permissão de IP](../../assets/screen-settings-ip-allowlist.png)
 
-O aplicativo lê o endereço de par TCP de um cabeçalho interno definido por `scripts/peer-ip.cjs`. Um cliente não pode falsificar esse cabeçalho. **IP detectado** mostra o **IP do par** TCP e o **Permitir IP** usado para decisões de acesso (eles correspondem, a menos que cabeçalhos de proxy confiáveis sejam aplicados).
+O aplicativo lê o endereço de par TCP de um cabeçalho interno definido por `scripts/peer-ip.cjs`. Um cliente não pode falsificar esse cabeçalho. **IP detectado** mostra o **IP do par** TCP e o **IP da lista de permissões** usado para decisões de acesso (eles correspondem, a menos que cabeçalhos de proxy confiáveis sejam aplicados).
 
-Solicitações negadas retornam HTTP 403 (`IP_NOT_ALLOWED` em caminhos da API). Elas não são gravadas no log de auditoria. Uma linha `console.warn` com limite de taxa é emitida para o stdout do aplicativo (por exemplo, `docker logs`) — no máximo um log por IP de cliente e superfície (admin, externo ou verificação) por minuto e dez por hora — para que scanners não possam inundar os logs.
+Solicitações negadas retornam HTTP 403 (`IP_NOT_ALLOWED` em caminhos de API). Elas não são gravadas no Log de auditoria. Uma linha `console.warn` com limite de taxa é emitida para a saída padrão do aplicativo (por exemplo, `docker logs`) — no máximo um log por IP de cliente e superfície (admin, externo ou probe) por minuto, e dez por hora — para que scanners não possam inundar os logs.
 
 ## Proxies confiáveis {/* #trusted-proxies */}
 
-Ative **Confiar em cabeçalhos de proxy reverso** somente quando o duplistatus não for acessível exceto através de um proxy reverso que **substitua** `X-Forwarded-For` / `X-Real-IP` (não adicione). Adicione cada CIDR de proxy com **Adicionar** (ou cole uma lista separada por vírgulas ou novas linhas). As entradas aparecem como chips removíveis. Quando o par TCP não está nessa lista, os cabeçalhos encaminhados são ignorados.
+Ativar **Confiar em cabeçalhos de proxy reverso** apenas quando duplistatus não estiver acessível, exceto através de um proxy reverso que **sobrescreve** `X-Forwarded-For` / `X-Real-IP` (não anexe). Adicione cada CIDR de proxy com **Adicionar** (ou cole uma lista separada por vírgulas ou novas linhas). As entradas aparecem como chips removíveis. Quando o par TCP não está nessa lista, os cabeçalhos encaminhados são ignorados.
 
 ## Interface de administração {/* #admin-interface */}
 
-Quando habilitado, páginas, login, CSRF e APIs de sessão aceitam apenas CIDRs listados. Adicione entradas com **Adicionar**; seu **Permitir IP** atual é marcado como **IP atual** quando está na lista. **127.0.0.1** e **::1** são incluídos por padrão e não podem ser removidos. **Adicionar IP atual** e **IPs de login de administrador recentes** (do Log de Auditoria) oferecem sugestões rápidas. Você não pode habilitar esta lista a menos que seu IP atual já esteja incluído (ou você esteja se conectando via loopback). Um bloqueio pode ser recuperado com:
+Quando Habilitado, páginas, login, CSRF e APIs de sessão aceitam apenas CIDRs listados. Adicione entradas com **Adicionar**; seu **IP da lista de permissões** atual é marcado como **IP atual** quando está na lista. **127.0.0.1** e **::1** são incluídos por Padrão e não podem ser removidos. **Adicionar IP atual** e **IPs de login administrativo recentes** (do Log de auditoria) oferecem sugestões rápidas. Você não pode ativar esta lista a menos que seu IP atual já esteja incluído (ou você esteja se conectando via loopback). Um bloqueio pode ser recuperado com:
 
 ```bash
 ADMIN_IP_ALLOWLIST_ENABLED=false
 ```
 
-ou adicionando seu CIDR ao `ADMIN_IP_ALLOWLIST`. Etapas completas de recuperação (recriação do Docker, depois corrigir Configurações e remover a substituição) estão em [Bloqueado pela lista de permissões de IP](../troubleshooting.md#locked-out-by-ip-allowlist).
+ou adicionando seu CIDR a `ADMIN_IP_ALLOWLIST`. As etapas completas de recuperação (recriar o Docker, corrigir as Configurações e remover a substituição) estão em [Locked Out by IP Allowlist](../troubleshooting.md#locked-out-by-ip-allowlist).
 
 ## APIs externas {/* #external-apis */}
 
-Quando ativadas, `/api/upload`, `/api/summary` e `/api/lastbackup*` aceitam apenas CIDRs listados.
+Quando Habilitado, `/api/upload`, `/api/summary` e `/api/lastbackup*` aceitam apenas CIDRs listados.
 
-`/api/health` e `/api/ping` não estão na lista externa sozinhos (o ping do painel vem do IP da interface de administração). Quando **qualquer uma** das listas de permissão está ativada, essas verificações aceitam loopback (`127.0.0.1`, `::1`) e CIDRs da lista **admin ou externa**. IPs não listados recebem HTTP 403. Quando ambas as listas estão desativadas, as verificações permanecem públicas.
+`/api/health` e `/api/ping` não estão na lista externa sozinhos (o ping do painel vem do IP da interface de administração). Quando **qualquer uma** das listas de permissão está ativada, essas sondas aceitam loopback (`127.0.0.1`, `::1`) e CIDRs da lista **admin ou externa**. IPs não listados recebem HTTP 403. Quando ambas as listas estão Desativado, as sondas permanecem públicas.
 
-Solicitações de verificação não-loopback também têm limite de taxa (HTTP 429, `PROBE_RATE_LIMITED`): `/api/ping` 60 por minuto e 600 por hora; `/api/health` 30 por minuto e 120 por hora. Verificações do Docker em contêineres atingem localhost e nunca são limitadas. Limites no nível do aplicativo não impedem um ataque massivo de conexões; coloque isso no proxy reverso.
+Solicitações de sonda que não são de loopback também têm limite de taxa (HTTP 429, `PROBE_RATE_LIMITED`): `/api/ping` 60/minuto e 600/hora; `/api/health` 30/minuto e 120/hora. Verificações do Docker dentro do contêiner atingem localhost e nunca são limitadas. Os limites no nível do aplicativo não impedem uma inundação de conexão volumétrica; coloque isso no proxy reverso.
 
-Esta lista é a proteção a ser usada quando chaves de API não são necessárias. Adicione CIDRs como chips, semelhante à lista de administração. **127.0.0.1** e **::1** são incluídos por padrão e não podem ser removidos. **IPs de origem de upload recente** do log de auditoria são oferecidos como sugestões rápidas.
+Esta lista é a proteção a ser usada quando Chaves de API não são necessárias. Adicione CIDRs como chips, assim como na lista de admin. **127.0.0.1** e **::1** são incluídos por Padrão e não podem ser removidos. **IPs de origem de upload recentes** do Log de auditoria são oferecidos como sugestões de adição rápida.
 
-Se tanto esta lista de permissão quanto as chaves de API forem exigidas, uma solicitação deve passar **por ambas**.
+Se esta lista de permissão e Chaves de API forem necessárias, uma solicitação deve passar por **ambas**.
 
 ## Substituições de ambiente {/* #environment-overrides */}
 
-| Variável | Finalidade |
+| Variável | Propósito |
 |----------|---------|
 | `IP_TRUSTED_PROXIES` | CIDRs de proxy confiáveis separados por vírgula (também implica trust-proxy) |
 | `ADMIN_IP_ALLOWLIST_ENABLED` | `true` / `false` |
@@ -44,4 +44,4 @@ Se tanto esta lista de permissão quanto as chaves de API forem exigidas, uma so
 | `EXTERNAL_API_IP_ALLOWLIST_ENABLED` | `true` / `false` |
 | `EXTERNAL_API_IP_ALLOWLIST` | CIDRs separados por vírgula |
 
-Os valores de ambiente substituem o banco de dados, então um bloqueio pode ser recuperado sem a interface.
+Os valores de ambiente substituem o banco de dados, portanto, um bloqueio é recuperável sem a UI.

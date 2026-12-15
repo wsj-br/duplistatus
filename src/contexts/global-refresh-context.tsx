@@ -6,7 +6,7 @@ import { useConfig } from './config-context';
 import { useConfiguration } from './configuration-context';
 import { useConnectivityError, isNetworkError } from '@/components/ui/connectivity-error-modal';
 import { authenticatedRequestWithRecovery } from '@/lib/client-session-csrf';
-import { withDashboardGroup } from '@/lib/dashboard-group-query';
+import { dashboardGroupParam, withDashboardGroup } from '@/lib/dashboard-group-query';
 import type { ServerSummary, OverallSummary } from '@/lib/types';
 
 type PageType = 'dashboard' | 'detail' | 'none';
@@ -31,6 +31,7 @@ interface GlobalRefreshState {
   dashboardData: {
     serversSummary: ServerSummary[];
     overallSummary: OverallSummary;
+    group: string | null;
   } | null;
   // Persist scroll position across data refreshes
   visibleCardIndex: number;
@@ -137,6 +138,7 @@ export const GlobalRefreshProvider = ({ children }: { children: React.ReactNode 
         dashboardData: {
           serversSummary: serversData,
           overallSummary: summaryData,
+          group: dashboardGroupParam(),
         },
       }));
     } catch (error) {

@@ -1,4 +1,4 @@
-# Entwicklungsumgebung einrichten {/* #development-setup */}
+# Entwicklungseinrichtung {/* #development-setup */}
 
 ## Voraussetzungen {/* #prerequisites */}
 
@@ -6,9 +6,9 @@
 - Node.js (siehe `engines.node` in `package.json`)
 - pnpm (siehe `engines.pnpm` / `packageManager` in `package.json`)
 - SQLite3
-- Inkscape (für die Dokumentation von SVG-Übersetzungen und PNG-Export; nur erforderlich, wenn Sie `translate` oder `translate:svg` ausführen)
-- bat/batcat (um eine ansprechende Version von `translate:help` anzuzeigen)
-- direnv (zum automatischen Laden der `.env*` Dateien)
+- Inkscape (für die Übersetzung von SVG-Dokumentationen und den PNG-Export; nur erforderlich, wenn Sie `translate` oder `translate:svg` ausführen)
+- bat/batcat (um eine schöne Version der `translate:help` anzuzeigen)
+- direnv (um die `.env*` Dateien automatisch zu laden)
 - Playwright Chromium (führen Sie `pnpm take-screenshots:install` nach `pnpm install` aus; dies führt `playwright install chromium` aus)
 
 ## Schritte {/* #steps */}
@@ -72,7 +72,7 @@ mit diesem Befehl:
     (echo "# direnv support (apt install direnv)"; echo 'eval "$(direnv hook bash)') >> ~/.bashrc
     ```
 
-im Hauptverzeichnis des Repository ausführen:
+führen Sie im Basisverzeichnis des Repositorys Folgendes aus:
 
     ```bash
     direnv allow
@@ -92,14 +92,14 @@ mit diesem Befehl:
      echo 'export BASH_ENV="$HOME/.bashrc"') >> ~/.profile
     ```
 
-:::info
-  Sie müssen das Terminal neu öffnen oder möglicherweise den Code-Editor (Visual Studio Code, 
-  Cursor, Lingma, Antigravity, Zed, ...) schließen/erneut öffnen, damit diese Änderungen wirksam werden.
-:::
+  :::info
+  Sie müssen das Terminal neu öffnen oder gegebenenfalls den Code-Editor (Visual Studio Code, 
+  Cursor, Lingma, Antigravity, Zed, ...) Schließen, damit diese Änderungen wirksam werden.
+  :::
 
-### 6. Erstellen Sie die `.env` Datei im Hauptverzeichnis des Repository mit diesen Variablen. {/* #6-create-the-env-file-at-the-repository-basedir-with-these-variables */}
+### 6. Erstellen Sie die `.env` Datei im Basisverzeichnis des Repositorys mit diesen Variablen. {/* #6-create-the-env-file-at-the-repository-basedir-with-these-variables */}
 
-- Sie können einen beliebigen Wert für `VERSION` verwenden; dieser wird beim Verwenden der Entwicklungsskripte automatisch aktualisiert.
+- Sie können einen beliebigen Wert für `VERSION` verwenden; er wird bei der Verwendung der Entwicklungsskripte automatisch aktualisiert.
 - Verwenden Sie zufällige Passwörter für `ADMIN_PASSWORD` und `USER_PASSWORD`; diese Passwörter werden im `pnpm take-screenshots` Skript verwendet.
 - Sie erhalten den `OPENROUTER_API_KEY` von [openrouter.ai](https://openrouter.ai).
 
@@ -120,54 +120,54 @@ mit diesem Befehl:
 Das Projekt enthält mehrere npm-Skripte für verschiedene Entwicklungsaufgaben:
 
 ### Entwicklungsskripte {/* #development-scripts */}
-- `pnpm dev` - Startet den Next.js-Entwicklungsserver (Port 8666) und den Cron-Service (Port 8667) gemeinsam über `concurrently` (enthält Pre-Checks). STRG-C stoppt beide. `NODE_OPTIONS` für Next.js lädt `scripts/dev-preload.cjs`, das `scripts/peer-ip.cjs` (TCP-Peer-Adresse für IP-Allowlisten) und Zeitstempel für Anforderungsprotokolle anwendet.
-- `pnpm dev:next` - Startet nur den Next.js-Entwicklungsserver auf Port 8666 (kein Cron).
-- `pnpm build` - Baut die Anwendung für die Produktion (enthält Pre-Checks)
-- `pnpm lint` - Führt ESLint aus, um die Code-Qualität zu prüfen
-- `pnpm typecheck` - Führt TypeScript-Typüberprüfung aus
-- `scripts/upgrade-dependencies.sh` — Build-sicheres Upgrade aller Workspace-Pakete (automatisch erkannt). Ermittelt neueste Versionen mit `npm-check-updates`, installiert vom Workspace-Stamm aus und behält nur Upgrades, die die `typecheck`/`lint` jedes Pakets bestehen (Peer-Gates fixieren `eslint` / `typescript`, wenn der Lint-Stack die neueste Hauptversion nicht zulässt). Führt dann `pnpm audit` / `audit --fix` aus und wendet (und meldet) zwangsweise alle Sicherheitskorrekturen an, die Code-Änderungen benötigen. Aktualisiert die Workspace-Sperrendatei und browserslist. Bevorzugen Sie `source ./scripts/upgrade-dependencies.sh`, damit **nvm** auf Ihre Shell angewendet wird; in CI oder Automatisierung verwenden Sie `CI=1` oder `UPGRADE_ALLOW_EXEC=1`, wenn Sie die Datei direkt ausführen. Siehe auch `scripts/upgrade-tools.sh` nur für Node/pnpm-Tooling.
-- `scripts/clean-workspace.sh` - Bereinigt den Workspace
-- `pnpm i18n:tools --local` / `--remote` — Verlinkt einen Geschwister-`ai-i18n-tools`-Checkout oder stellt das letzte npm-Paket wieder her (`scripts/link-ai-i18n-tools.sh`). Commiten Sie nicht den `link:`-Spezifikator.
+- `pnpm dev` – Startet den Next.js-Entwicklungsserver (Port 8666) und den Cron-Dienst (Port 8667) gemeinsam über `concurrently` (einschließlich Vorab-Prüfungen). CTRL-C beendet beide. `NODE_OPTIONS` für Next.js lädt `scripts/dev-preload.cjs`, was `scripts/peer-ip.cjs` (TCP-Peer-Adresse für IP-Allowlists) und Zeitstempel für Anforderungsprotokolle anwendet.
+- `pnpm dev:next` – Startet nur den Next.js-Entwicklungsserver auf Port 8666 (kein Cron).
+- `pnpm build` – Erstellt die Anwendung für die Produktion (einschließlich Vorab-Prüfungen)
+- `pnpm lint` – Führt ESLint aus, um die Codequalität zu Prüfen
+- `pnpm typecheck` – Führt die TypeScript-Typenprüfung aus
+- `scripts/upgrade-dependencies.sh` – Build-sicheres Upgrade jedes Workspace-Pakets (automatisch erkannt). Löst die neuesten Versionen mit `npm-check-updates` auf, installiert vom Workspace-Stammverzeichnis aus und behält nur Upgrades bei, die `typecheck`/`lint` jedes Pakets bestehen (Peer-Gates fixieren `eslint` / `typescript`, wenn der Lint-Stack die neueste Hauptversion nicht zulässt). Führt dann `pnpm audit` / `audit --fix` aus und wendet Sicherheitskorrekturen, die Codeänderungen erfordern, erzwingend an (und meldet diese). Aktualisiert die Workspace-Lockfile und browserslist. Bevorzugen Sie `source ./scripts/upgrade-dependencies.sh`, damit **nvm** auf Ihre Shell angewendet wird; verwenden Sie in CI oder Automatisierung `CI=1` oder `UPGRADE_ALLOW_EXEC=1`, wenn Sie die Datei direkt ausführen. Siehe auch `scripts/upgrade-tools.sh` nur für Node/pnpm-Tools.
+- `scripts/clean-workspace.sh` – Bereinigt den Workspace
+- `pnpm i18n:tools --local` / `--remote` – Verknüpft einen `ai-i18n-tools`-Checkout eines Geschwisterprojekts oder stellt das neueste npm-Paket wieder her (`scripts/link-ai-i18n-tools.sh`). Committen Sie nicht den `link:`-Spezifizierer.
 
-**Hinweis:** Das `preinstall`-Skript erzwingt automatisch pnpm als Paketmanager.
+**Hinweis:** Das Skript `preinstall` erzwingt automatisch pnpm als Paketmanager.
 
 ### Dokumentationsskripte {/* #documentation-scripts */}
 
-Diese Skripte müssen aus dem `documentation/`-Verzeichnis heraus ausgeführt werden:
+Diese Skripte müssen aus dem Verzeichnis `documentation/` ausgeführt werden:
 
-- `pnpm start` - Baut und startet die Dokumentationsseite im Produktionsmodus (standardmäßig Port 3000)
-- `pnpm start:en` - Startet den Dokumentationsentwicklungsserver in Englisch (Hot Reloading aktiviert)
-- `pnpm start:fr` - Startet den Dokumentationsentwicklungsserver in französischer Lokalisierung (Hot Reloading aktiviert)
-- `pnpm start:de` - Startet den Dokumentationsentwicklungsserver in deutscher Lokalisierung (Hot Reloading aktiviert)
-- `pnpm start:es` - Startet den Dokumentationsentwicklungsserver in spanischer Lokalisierung (Hot Reloading aktiviert)
-- `pnpm start:pt-br` - Startet den Dokumentationsentwicklungsserver in portugiesischer (Brasilien) Lokalisierung (Hot Reloading aktiviert)
-- `pnpm build` - Baut die Dokumentationsseite für die Produktion
-- `pnpm write-translations` - Extrahiert übersetzbare Zeichenketten aus der Dokumentation
-- `pnpm translate` - Übersetzt Dokumentationsdateien mithilfe von KI (siehe [Übersetzungsworkflow](translation-workflow))
-- `pnpm lint` - Führt ESLint auf Dokumentationsquelldateien aus
+- `pnpm start` – Erstellt und stellt die Dokumentations-Website im Produktionsmodus bereit (Standard-Port 3000)
+- `pnpm start:en` – Startet den Dokumentations-Entwicklungsserver auf Englisch (Hot Reloading Aktiviert)
+- `pnpm start:fr` – Startet den Dokumentations-Entwicklungsserver in französischer Sprache (Hot Reloading Aktiviert)
+- `pnpm start:de` – Startet den Dokumentations-Entwicklungsserver in deutscher Sprache (Hot Reloading Aktiviert)
+- `pnpm start:es` – Startet den Dokumentations-Entwicklungsserver in spanischer Sprache (Hot Reloading Aktiviert)
+- `pnpm start:pt-br` – Startet den Dokumentations-Entwicklungsserver in portugiesischer Sprache (Brasilien) (Hot Reloading Aktiviert)
+- `pnpm build` – Erstellt die Dokumentations-Website für die Produktion
+- `pnpm write-translations` – Extrahiert übersetzbare Zeichenfolgen aus der Dokumentation
+- `pnpm translate` – Übersetzt Dokumentationsdateien mithilfe von KI (siehe [Translation Workflow](translation-workflow))
+- `pnpm lint` – Führt ESLint auf den Dokumentationsquelldateien aus
 
-Die Entwicklungsserver (`start:*`) bieten Hot Module Replacement für schnelle Entwicklung. Der Standardport ist 3000.
+Die Entwicklungsserver (`start:*`) bieten Hot Module Replacement für eine schnelle Entwicklung. Der Standard-Port ist 3000.
 
 ### Produktionsskripte {/* #production-scripts */}
-- `pnpm build-local` - Baut und bereitet für lokale Produktion vor (enthält Pre-Checks, kopiert statische Dateien in eigenständiges Verzeichnis)
-- `pnpm start-local` - Startet den Produktionsserver lokal (Port 8666, enthält Pre-Checks). **Hinweis:** Führen Sie zuerst `pnpm build-local` aus. Startet den eigenständigen Server mit `--require ./scripts/peer-ip.cjs`.
-- `pnpm start` - Startet den Produktionsserver (Port 9666) mit derselben Peer-IP-Vorabladung. Docker verwendet `docker-entrypoint.sh`, um dasselbe Skript zu laden.
+- `pnpm build-local` – Erstellt und bereitet die lokale Produktion vor (einschließlich Vorab-Prüfungen, kopiert statische Dateien in das Standalone-Verzeichnis)
+- `pnpm start-local` – Startet den Produktionsserver lokal (Port 8666, einschließlich Vorab-Prüfungen). **Hinweis:** Führen Sie zuerst `pnpm build-local` aus. Startet den Standalone-Server mit `--require ./scripts/peer-ip.cjs`.
+- `pnpm start` – Startet den Produktionsserver (Port 9666) mit demselben Peer-IP-Preload. Docker verwendet `docker-entrypoint.sh`, um dasselbe Skript zu laden.
 
 ### Docker-Skripte {/* #docker-scripts */}
-- `pnpm docker:up` - Startet Docker Compose Stack
-- `pnpm docker:down` - Stoppt Docker Compose Stack
-- `pnpm docker:clean` - Bereinigt Docker-Umgebung und Cache
-- `pnpm docker:devel` - Erstellt ein Entwicklungs-Docker-Image mit dem Tag `wsj-br/duplistatus:devel`
+- `pnpm docker:up` – Startet den Docker Compose-Stack
+- `pnpm docker:down` – Stoppt den Docker Compose-Stack
+- `pnpm docker:clean` – Bereinigt die Docker-Umgebung und den Cache
+- `pnpm docker:devel` – Erstellt ein Docker-Entwicklungs-Image, das als `wsj-br/duplistatus:devel` getaggt ist
 
-### Cron-Service-Skripte {/* #cron-service-scripts */}
-- `pnpm cron:start` - Startet Cron-Service im Produktionsmodus
-- `pnpm cron:dev` - Startet nur den Cron-Service im Entwicklungsmodus mit Dateiüberwachung (Port 8667). Normalerweise unnötig, wenn `pnpm dev` verwendet wird, das Cron bereits startet.
-- `pnpm cron:start-local` - Startet Cron-Service lokal zum Testen (Port 8667)
+### Cron-Dienst-Skripte {/* #cron-service-scripts */}
+- `pnpm cron:start` – Startet den Cron-Dienst im Produktionsmodus
+- `pnpm cron:dev` – Startet nur den Cron-Dienst im Entwicklungsmodus mit Dateiüberwachung (Port 8667). Normalerweise unnötig bei Verwendung von `pnpm dev`, da dies bereits Cron startet.
+- `pnpm cron:start-local` – Startet den Cron-Dienst lokal zum Testen (Port 8667)
 
 ### Testskripte {/* #test-scripts */}
-- `pnpm generate-test-data` - Generiert Test-Sicherungsdaten (erfordert --servers=N Parameter)
-- `pnpm validate-csv-export` - Validiert CSV-Export-Funktionalität
-- `pnpm test-entrypoint` - Testet Docker-Entrypoint-Skript in lokaler Entwicklung (siehe [Testskripte](test-scripts))
-- `pnpm take-screenshots` - Erstellt Screenshots für die Dokumentation (siehe [Dokumentationswerkzeuge](documentation-tools))
+- `pnpm generate-test-data` – Generiert Test-Sicherung-Daten (erfordert den Parameter --servers=N)
+- `pnpm validate-csv-export` – Validiert die CSV-Exportfunktionalität
+- `pnpm test-entrypoint` – Testet das Docker-Entrypoint-Skript in der lokalen Entwicklung (siehe [Test Scripts](test-scripts))
+- `pnpm take-screenshots` – Erstellt Screenshots für die Dokumentation (siehe [Documentation Tools](documentation-tools))
 
-Überfällige Prüfungen, Cron-Statusprüfungen und SMTP-Tests werden über die laufende Anwendung und `curl` durchgeführt (siehe [Testskripte](test-scripts)); die alten eigenständigen `pnpm`-Helfer dafür wurden entfernt.
+Überfällig-Prüfungen, Cron-Gesundheitsprüfungen und SMTP-Tests werden über die laufende Anwendung und `curl` durchgeführt (siehe [Test Scripts](test-scripts)); die alten eigenständigen `pnpm`-Hilfsprogramme dafür wurden entfernt.

@@ -1,18 +1,17 @@
 ![duplistatus](documentation/static/img/duplistatus_banner.png)
 
-# duplistatus -  Mehrere [Duplicati](https://github.com/duplicati/duplicati)-Server überwachen {/* #duplistatus----monitor-multiple-duplicatishttpsgithubcomduplicatiduplicati-servers */}
+# duplistatus – Überwachung mehrerer [Duplicati-Server](https://github.com/duplicati/duplicati) {/* #duplistatus----monitor-multiple-duplicatishttpsgithubcomduplicatiduplicati-servers */}
 
 ![Version](https://img.shields.io/badge/version-{VERSION}-blue) 
 [![GitHub](https://img.shields.io/badge/GitHub-Repository-181717?logo=github)](https://github.com/wsj-br/duplistatus)
 
 <br/>
 
-Diese Webanwendung überwacht und visualisiert Sicherungsvorgänge von [Duplicati](https://github.com/duplicati/duplicati). **duplistatus** bietet ein umfassendes Dashboard zur Verfolgung von Sicherungsstatus, Benachrichtigungen über überfällige Backups, Auftragsverlauf,
-Metriken und Leistung über mehrere Server hinweg.
+Diese Webanwendung überwacht und visualisiert Sicherungsvorgänge von [Duplicati](https://github.com/duplicati/duplicati). **duplistatus** bietet ein umfassendes Dashboard zur Nachverfolgung von Sicherungsstatus, Überfällige Backups, Jobverlauf, Metriken und Leistung über mehrere Server hinweg.
 
 Einfach mit Docker, Podman oder Portainer bereitzustellen und in 7 Sprachen verfügbar (Englisch, Deutsch, Französisch, Spanisch, Portugiesisch, Hindi und vereinfachtes Chinesisch), mit vollständiger Dokumentation in jeder Sprache.
 
-[More information](https://wsj-br.github.io/duplistatus)        |
+[Weitere Informationen](https://wsj-br.github.io/duplistatus)        |
 [Mehr informationen](https://wsj-br.github.io/duplistatus/de/)  | 
 [Plus d'informations](https://wsj-br.github.io/duplistatus/fr/) | 
 [Más información](https://wsj-br.github.io/duplistatus/es/)     |
@@ -20,7 +19,7 @@ Einfach mit Docker, Podman oder Portainer bereitzustellen und in 7 Sprachen verf
 [Adhik jaankari](https://wsj-br.github.io/duplistatus/hi/) |
 [更多信息](https://wsj-br.github.io/duplistatus/zh-Hans/)
 
-[Install guide](https://wsj-br.github.io/duplistatus/installation)        |
+[Installationsanleitung](https://wsj-br.github.io/duplistatus/installation)        |
 [Installationsleitfaden](https://wsj-br.github.io/duplistatus/de/installation)  | 
 [Guide d'Installation](https://wsj-br.github.io/duplistatus/fr/installation) | 
 [Guía de Instalación](https://wsj-br.github.io/duplistatus/es/installation)     |

@@ -24,7 +24,7 @@ If the same server appears more than once on the dashboard, use [Settings → Da
 
 ## Server Filtering {/* #server-filtering */}
 
-You can filter the servers and backups displayed on the dashboard using the search field in the application toolbar. Click the filter icon <IconButton icon="lucide:search" /> to reveal the search field. Next to it, **Group** limits the dashboard to **All visible servers**, one [server group](settings/server-settings.md#server-groups), or **Ungrouped**. The choice stays in the page address, so it survives refresh and switching between cards and table. Search still narrows the servers inside that group. Totals and charts follow the same scope. A group that is missing or not visible shows an unavailable notice and **Clear filter**; it does not fall back to every server. An account limited to one group sees that group as a label instead of the selector.
+You can filter the servers and backups displayed on the dashboard using the search field in the application toolbar. Click the filter icon <IconButton icon="lucide:search" /> to reveal the search field. Next to it, **Group** appears when at least one group contains a server. It limits the dashboard to **All visible servers**, one [server group](settings/server-settings.md#server-groups) that contains a server, or **Ungrouped** when some servers have no group. Empty groups are omitted. The choice stays in the page address and updates the cards, table, totals, and charts immediately, and it survives refresh and switching between cards and table. Search still narrows the servers inside that group. Totals and charts follow the same scope. A group that is missing or not visible shows an unavailable notice and **Clear filter**; it does not fall back to every server. An account limited to one group sees that group as a label instead of the selector.
 
 **Filter Matches:**
 - Server ID
@@ -47,6 +47,7 @@ The cards layout shows the status of the most recent backup log received for eac
 - **Server Name**: Name of the Duplicati server (or the alias)
   - Hovering over the **Server Name** will show the server name and note
 - **Overall Status**: The status of the server. Overdue backups will show as a **Warning** status
+- **Group**: A small pill to the left of the version, showing the server's group name. Servers without a group have no pill. The pill is hidden when no group contains a server, and it can be turned off in [Display Settings](settings/display-settings.md).
 - **Version**: The Duplicati version from the latest backup log, shown to the left of the status indicator. See [Duplicati Server Version](#duplicati-server-version).
 - **Summary information**: The consolidated number of files, size and storage used for all backups of this server. Also shows the elapsed time of the most recent backup received (hover over to show the timestamp)
 - **Backups list**: A table with all the backups configured for this server, with 3 columns:
@@ -55,15 +56,15 @@ The cards layout shows the status of the most recent backup log received for eac
   - **Last backup received**: The elapsed time since the current time of the last log received. It will show a warning icon if the backup is overdue.
     - Time is shown in abbreviated format: `m` for minutes, `h` for hours, `d` for days, `w` for weeks, `mo` for months, `y` for years.
 
-The card sort order and other configurations can be set in the [Display Settings](settings/display-settings.md).
+Card order follows **Cards Sort Order** in [Display Settings](settings/display-settings.md). With **By group first** on, cards stay in group-name order, with ungrouped servers last, and that sort applies inside each group. With it off, the sort applies to the whole card list.
 
 The panel view offers two informational displays, accessible by clicking the top right button on the side panel:
 
-- Status: Show statistics of the backup jobs per status, with a list of overdue backups and backup jobs with warnings/errors status.
+- Status: Show statistics of the backup jobs per status, with a list of overdue backups and backup jobs with warnings/errors status. When a group or **Ungrouped** is selected, the headings read **Success in _group name_**, **Overdue Backups in _group name_**, and **Warnings & Errors in _group name_**. An account limited to one group sees that group's name in those headings.
 
 ![status panel](../assets/screen-overview-side-status.png)
 
-- Metrics: Show charts with duration, file size and storage size over time for the aggregated or selected server.
+- Metrics: Show charts with duration, file size and storage size over time for the aggregated or selected server. With no server selected, the caption is **All Servers** for every visible server, and **All Servers in \{group name\}** when one group or **Ungrouped** is selected. An account limited to one group sees **All Servers in \{group name\}**. The table layout uses the same caption under the server list.
 
 ![charts panel](../assets/screen-overview-side-charts.png)
 
@@ -91,6 +92,8 @@ You can also click the buttons at the bottom to open [Settings → Backup Notifi
 
 The table layout lists the most recent backup logs received for all servers and backups.
 
+When **All visible servers** is selected and at least one group contains a server, those rows sit under collapsible group headers. The group name is bold and green, with the number of visible servers beside it. Server names in an open group are indented, and **Ungrouped** is last. Choosing one group, or **Ungrouped**, in the toolbar returns to a flat list. Sorting a column orders the rows inside each open group and keeps the groups together. Which groups are collapsed is remembered for the signed-in user.
+
 ![Dashboard Table Mode](../assets/screen-main-dashboard-table-mode.png)
 
 - **Server Name**: The name of the Duplicati server (or alias)
@@ -108,6 +111,8 @@ The table layout lists the most recent backup logs received for all servers and 
   - **Duplicati configuration**: A button to open the Duplicati server's web interface
 
 You can use the [Display Settings](settings/display-settings.md) to configure the table size and other configurations.
+
+The Metrics charts under the table use the same caption as the cards side panel.
 
 
 ### Notifications Icons {/* #notifications-icons */}

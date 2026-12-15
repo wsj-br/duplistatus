@@ -1,6 +1,6 @@
 # 文档工具 {/* #documentation-tools */}
 
-文档使用 [Docusaurus](https://docusaurus.io/) 构建，位于 `documentation` 文件夹中。文档托管在 [GitHub Pages](https://wsj-br.github.io/duplistatus/) 上，不再包含在 Docker 容器镜像中。
+该文档使用 [Docusaurus](https://docusaurus.io/) 构建，位于 `documentation` 文件夹中。文档托管在 [GitHub Pages](https://wsj-br.github.io/duplistatus/) 上，不再包含在 Docker 容器镜像中。
 
 ## 文件夹结构 {/* #folder-structure */}
 
@@ -34,42 +34,42 @@ documentation/
 
 ### 国际化 (i18n) {/* #internationalization-i18n */}
 
-文档使用 Docusaurus 内置的 i18n 系统，默认语言为英语。翻译内容位于 `i18n/{locale}/docusaurus-plugin-content-docs/current/` 中，镜像 `docs/` 文件夹的结构。
+该文档使用 Docusaurus 内置的 i18n 系统，并将英语作为默认语言区域。翻译后的内容位于 `i18n/{locale}/docusaurus-plugin-content-docs/current/`，镜像了 `docs/` 文件夹的结构。
 
-- **源文件**：`docs/**/*.md`（英语）
-- **翻译文件**：`i18n/{locale}/docusaurus-plugin-content-docs/current/**/*.md`
-- **UI 翻译**：`i18n/{locale}/docusaurus-theme-classic/*.json` 和其他 JSON 文件
-- **本地化截图**：`i18n/{locale}/docusaurus-plugin-content-docs/current/**/assets`，由根目录中的 `pnpm take-screenhots` 生成。
+- **源文件**: `docs/**/*.md` (英语)
+- **翻译文件**: `i18n/{locale}/docusaurus-plugin-content-docs/current/**/*.md`
+- **UI 翻译**: `i18n/{locale}/docusaurus-theme-classic/*.json` 和其他 JSON 文件
+- **本地化截图**: `i18n/{locale}/docusaurus-plugin-content-docs/current/**/assets`，由基目录中的 `pnpm take-screenhots` 生成。
 
-`pnpm write-translations` 命令将 UI 字符串（来自 Docusaurus 主题和自定义组件）提取到 JSON 翻译文件中。`pnpm translate` 脚本（来自 `documentation/`，委托给代码仓库根目录）运行 **ai-i18n-tools**，按照 `ai-i18n-tools.config.json` 翻译 markdown、JSON、SVG 和落地页 HTML。
+`pnpm write-translations` 命令将 UI 字符串（来自 Docusaurus 主题和自定义组件）提取到 JSON 翻译文件中。`pnpm translate` 脚本（来自 `documentation/`，委托给仓库根目录）运行 **ai-i18n-tools** 来翻译 Markdown、JSON、SVG 以及每个 `ai-i18n-tools.config.json` 的落地页 HTML。
 
-文档主页是由 `src/pages/index.tsx` 包裹的 `src/landing/landing.html`。如需修改文案，请编辑该 HTML 文件；各语言区域的副本位于 `src/landing/i18n/` 下，由 `pnpm i18n:translate:docs` 生成。
+文档的 Homepage 是 `src/landing/landing.html`，由 `src/pages/index.tsx` 包装。编辑该 HTML 文件以修改文案；语言区域副本位于 `src/landing/i18n/` 下，并由 `pnpm i18n:translate:docs` 生成。
 
 :::important
-请仅编辑 `docs/` 中的文件、落地页源文件 `src/landing/landing.html` 和 `i18n/en-GB/` 中的源 JSON 文件。`i18n/{other-locales}/` 下已翻译的 markdown 和 `src/landing/i18n/` 下的落地页副本均为生成内容，请勿手动编辑。
+仅编辑 `docs/` 中的文件、落地页源文件 `src/landing/landing.html` 以及 `i18n/en-GB/` 中的源 JSON 文件。`i18n/{other-locales}/` 下的翻译版 Markdown 和 `src/landing/i18n/` 下的落地页副本均为自动生成，不应手动编辑。
 :::
 
-### 支持的语言环境 {/* #supported-locales */}
+### 支持的语言区域 {/* #supported-locales */}
 
-| 语言环境 | 语言 | 目录 |
+| 语言区域  | 语言             | 目录                                            |
 |---------|----------------------|------------------------------------------------------|
-| `en-GB` | 英语（默认） | `docs/`（源码） |
-| `de` | 德语 | `i18n/de/docusaurus-plugin-content-docs/current/` |
-| `es` | 西班牙语 | `i18n/es/docusaurus-plugin-content-docs/current/` |
-| `fr` | 法语 | `i18n/fr/docusaurus-plugin-content-docs/current/` |
-| `hi` | 印地语 | `i18n/hi/docusaurus-plugin-content-docs/current/` |
-| `pt-BR` | 巴西葡萄牙语 | `i18n/pt-BR/docusaurus-plugin-content-docs/current/` |
-| `zh-Hans` | 简体中文 | `i18n/zh-Hans/docusaurus-plugin-content-docs/current/` |
+| `en-GB`  | 英语 (默认)    | `docs/` (源)                                      |
+| `de`     | 德语               | `i18n/de/docusaurus-plugin-content-docs/current/`     |
+| `es`     | 西班牙语              | `i18n/es/docusaurus-plugin-content-docs/current/`     |
+| `fr`     | 法语               | `i18n/fr/docusaurus-plugin-content-docs/current/`     |
+| `hi`     | 印地语        | `i18n/hi/docusaurus-plugin-content-docs/current/`     |
+| `pt-BR`  | 巴西葡萄牙语 | `i18n/pt-BR/docusaurus-plugin-content-docs/current/`  |
+| `zh-Hans`| 简体中文   | `i18n/zh-Hans/docusaurus-plugin-content-docs/current/`|
 
 ## 翻译文档 {/* #translate-the-documentation */}
 
-文档使用 AI 驱动的翻译系统来翻译内容（markdown 文件）和 UI 字符串（来自 Docusaurus 和自定义组件）。源内容为英语（`docs/`），并为德语、法语、西班牙语、巴西葡萄牙语、印地语和简体中文生成翻译。
+该文档使用 AI 驱动的翻译系统来翻译内容（Markdown 文件）和 UI 字符串（来自 Docusaurus 和自定义组件）。源内容为英语（`docs/`），并为德语、法语、西班牙语、巴西葡萄牙语、印地语和简体中文生成翻译。
 
 ### 翻译工作原理 {/* #how-translation-works */}
 
 1. **Docusaurus UI 字符串**：`pnpm write-translations` 将主题/自定义字符串提取到 `i18n/en/*.json` 中。
-2. **AI 翻译**（OpenRouter；配置在仓库根目录的 `ai-i18n-tools.config.json` 中）：从 `documentation/` 开始，`pnpm translate` 运行根目录的 `i18n:translate` 脚本（UI 字符串、SVG、Docusaurus markdown/JSON 和默认通知模板）翻译到 `documentation/i18n/`、`src/locales/` 和 `src/locales/templates/`（按配置）。
-3. **构建**：`pnpm build` 在 `documentation/build/` 下为所有语言环境生成静态 HTML。
+2. **AI 翻译**（OpenRouter；配置位于仓库根目录的 `ai-i18n-tools.config.json` 中）：从 `documentation/` 开始，`pnpm translate` 运行根目录的 `i18n:translate` 脚本（UI 字符串、SVG、Docusaurus markdown/JSON 以及默认通知模板），将其转换为 `documentation/i18n/`、`src/locales/` 和 `src/locales/templates/`（根据配置）。
+3. **构建**：`pnpm build` 为 `documentation/build/` 下的所有区域设置生成静态 HTML。
 
 ### 运行翻译 {/* #running-translation */}
 
@@ -83,11 +83,11 @@ pnpm translate:ui
 pnpm translate:status
 ```
 
-CLI 标志由 **ai-i18n-tools** 定义；从仓库根目录运行 `pnpm exec ai-i18n-tools --help` 或查看 [翻译工作流程](translation-workflow.md)。
+CLI 标志由 **ai-i18n-tools** 定义；请从仓库根目录运行 `pnpm exec ai-i18n-tools --help` 或参阅 [翻译工作流](translation-workflow.md)。
 
 ### 手动翻译覆盖 {/* #manual-translation-overrides */}
 
-编辑 `documentation/glossary-user.csv`（并可选择性地清除仓库根目录下的 `.translation-cache/` 中的过时条目），然后重新运行相关的 `pnpm translate:*` 命令。
+编辑 `documentation/glossary-user.csv`（并可选择清除仓库根目录 `.translation-cache/` 下的陈旧条目），然后重新运行相关的 `pnpm translate:*` 命令。
 
 ## 常用命令 {/* #common-commands */}
 
@@ -95,7 +95,7 @@ CLI 标志由 **ai-i18n-tools** 定义；从仓库根目录运行 `pnpm exec ai-
 
 ### 开发 {/* #development */}
 
-启动具有热重载功能的特定区域设置开发服务器：
+启动带有热重载功能的开发服务器以用于特定区域设置：
 
 ```bash
 cd documentation
@@ -106,11 +106,11 @@ pnpm start:es    # Spanish
 pnpm start:pt-br # Brazilian Portuguese
 ```
 
-站点将在 `http://localhost:3000/duplistatus/` 上可用（或下一个可用端口）。`/duplistatus/` 路径与 GitHub Pages `baseUrl` 和应用内帮助按钮链接匹配。
+站点将在 `http://localhost:3000/duplistatus/`（或下一个可用端口）可用。`/duplistatus/` 路径与 GitHub Pages `baseUrl` 以及应用内“帮助”按钮链接相匹配。
 
 ### 构建 {/* #build */}
 
-为生产构建文档站点：
+为生产环境构建文档站点：
 
 ```bash
 cd documentation
@@ -128,57 +128,57 @@ cd documentation
 pnpm serve
 ```
 
-这会从 `documentation/build` 目录提供构建的站点。
+这会从 `documentation/build` 目录提供构建后的站点。
 
 ### 其他有用命令 {/* #other-useful-commands */}
 
 - `pnpm clear` - 清除 Docusaurus 缓存
 - `pnpm typecheck` - 运行 TypeScript 类型检查
-- `pnpm write-heading-ids` - 使用 Docusaurus MDX 注释语法将显式 `{/* #id */}` 标题锚点写入 markdown（从 `documentation/` 运行以在翻译间保持稳定的链接）。CLI 会跳过 `h1` 标题，Docusaurus 将其用作侧边栏标签。
+- `pnpm write-heading-ids` - 使用 Docusaurus MDX 注释语法将显式的 `{/* #id */}` 标题锚点写入 markdown（从 `documentation/` 运行以获得跨翻译的稳定链接）。CLI 会跳过 `h1` 标题，Docusaurus 将其用作侧边栏标签。
 
 ## 生成 README.md {/* #generating-readmemd */}
 
 项目的 `README.md` 文件会自动从 `documentation/docs/intro.md` 生成，以保持 GitHub 仓库 README 与 Docusaurus 文档同步。
 
-要生成或更新 README.md 文件：
+若要生成或更新 README.md 文件：
 
 ```bash
 ./scripts/generate-readme-from-intro.sh
 ```
 
 此脚本：
-- 从 `package.json` 提取当前版本并添加版本徽章
-- 复制 `documentation/docs/intro.md` 的内容
-- 将 Docusaurus 注释（注意、提示、警告等）转换为 GitHub 风格的警报
-- 将所有 Docusaurus 相对链接转换为 GitHub 文档绝对 URL（`https://wsj-br.github.io/duplistatus/...`）
-- 将图片路径从 `/img/` 转换为 `documentation/static/img/`，以实现 GitHub 兼容性
-- 移除 Docusaurus 标题锚点（`{#id}` 和 `{/* #id */}`），以便 GitHub 可以生成自己的 ID
-- 移除迁移 IMPORTANT 块，并添加包含 Docusaurus 文档链接的 Migration Information 章节
+- 从 `package.json` 中提取当前版本并添加版本徽章
+- 复制 `documentation/docs/intro.md` 中的内容
+- 将 Docusaurus 提示（注意、提示、警告等）转换为 GitHub 风格的提醒
+- 将所有相对 Docusaurus 链接转换为绝对 GitHub 文档 URL (`https://wsj-br.github.io/duplistatus/...`)
+- 将 `/img/` 中的图像路径转换为 `documentation/static/img/` 以实现 GitHub 兼容性
+- 移除 Docusaurus 标题锚点 (`{#id}` 和 `{/* #id */}`)，以便 GitHub 可以生成自己的 ID
+- 移除迁移 IMPORTANT 块并添加包含指向 Docusaurus 文档链接的迁移信息部分
 - 使用 `doctoc` 生成目录
-- 生成与 Docker Hub 兼容格式的 `README_dockerhub.md`（移除版本徽章，将图像和链接转换为绝对 URL，将 GitHub 提醒转换为基于表情符号的格式）
-- 从 `documentation/docs/release-notes/VERSION.md` 生成 GitHub 发行说明（`RELEASE_NOTES_github_VERSION.md`）（将链接和图像转换为绝对 URL）
+- 生成 `README_dockerhub.md` 并采用 Docker Hub 兼容格式（删除版本徽章，将图像和链接转换为绝对 URL，将 GitHub 提醒转换为基于表情符号的格式）
+- 从 `documentation/docs/release-notes/VERSION.md` 生成 GitHub 发行说明 (`RELEASE_NOTES_github_VERSION.md`)（将链接和图像转换为绝对 URL）
 
 ## 更新 Docker Hub 的 README {/* #update-readme-for-docker-hub */}
 
-`generate-readme-from-intro.sh` 脚本会自动生成具有 Docker Hub 兼容格式的 `README_dockerhub.md`。它：
+`generate-readme-from-intro.sh` 脚本会自动生成采用 Docker Hub 兼容格式的 `README_dockerhub.md`。它：
 - 将 `README.md` 复制到 `README_dockerhub.md`
-- 移除版本徽章（`![version](https://img.shields.io/badge/version-…)`）。保留 GitHub 仓库徽章
+- 移除版本徽章 (`![version](https://img.shields.io/badge/version-…)`)。GitHub 仓库徽章将保留
 - 将相对图像路径转换为绝对 GitHub 原始 URL
 - 将相对文档链接转换为绝对 GitHub blob URL
-- 将 GitHub 风格的提醒（`[!NOTE]`、`[!WARNING]` 等）转换为基于表情符号的格式，以实现更好的 Docker Hub 兼容性
+- 将 GitHub 风格的提醒 (`[!NOTE]`、`[!WARNING]` 等) 转换为基于表情符号的格式，以实现更好的 Docker Hub 兼容性
 - 确保所有图像和链接在 Docker Hub 上均能正常工作
 
-## 生成 GitHub 发布说明 {/* #generate-github-release-notes */}
+## 生成 GitHub 发行说明 {/* #generate-github-release-notes */}
 
-`generate-readme-from-intro.sh` 脚本在运行时会自动生成 GitHub 发行说明。它将：
-- 从 `documentation/docs/release-notes/VERSION.md` 读取发行说明（其中 VERSION 提取自 `package.json`）
-- 将标题从“# Version xxxx”更改为“# Release Notes - Version xxxxx”
-- 移除 Docusaurus 标题锚点（`{#id}` 和 `{/* #id */}`）
+`generate-readme-from-intro.sh` 脚本在运行时会自动生成 GitHub 发行说明。它：
+- 从 `documentation/docs/release-notes/VERSION.md` 读取发行说明（其中 VERSION 从 `package.json` 中提取）
+- 将标题从 "# Version xxxx" 更改为 "# Release Notes - Version xxxxx"
+- 移除 Docusaurus 标题锚点 (`{#id}` 和 `{/* #id */}`)
 - 将相对 Markdown 链接转换为绝对 GitHub 文档 URL (`https://wsj-br.github.io/duplistatus/...`)
-- 将图像路径转换为 GitHub 原始 URL (`https://raw.githubusercontent.com/wsj-br/duplistatus/master/documentation/static/img/...`)，以便在发布说明中正确显示。默认分支为 `master`；`main` URL 会被重写为 `master`
-- 处理带有 `../` 前缀的相对路径和根目录相对文档路径，例如 `/user-guide/overview`
-- 保持绝对 URL (`http://` 和 `https://`) 不变，但此仓库的 `blob/main` 和 `raw/main` 链接除外，它们会被重写为 `master`
-- 在项目根目录下创建 `RELEASE_NOTES_github_VERSION.md`
+- 将图像路径转换为 GitHub 原始 URL (`https://raw.githubusercontent.com/wsj-br/duplistatus/master/documentation/static/img/...`) 以便在发行说明中正确显示。默认分支为 `master`；`main` URL 将被重写为 `master`
+- 处理带有 `../` 前缀的相对路径以及根相对文档路径（例如 `/user-guide/overview`）
+- 保留绝对 URL (`http://` 和 `https://`) 不变，但本仓库的 `blob/main` 和 `raw/main` 链接除外，它们会被重写为 `master`
+- 在项目根目录中创建 `RELEASE_NOTES_github_VERSION.md`
 
 **示例：**
 
@@ -187,7 +187,7 @@ pnpm serve
 ./scripts/generate-readme-from-intro.sh
 ```
 
-生成的发布说明文件可以直接复制粘贴到 GitHub 发布描述中。所有链接和图像在 GitHub 发布环境中都能正常工作。
+生成的发行说明文件可以直接复制并粘贴到 GitHub 发行说明中。所有链接和图像都将在 GitHub 发行上下文中正常工作。
 
 ## 为文档截取屏幕截图 {/* #take-screenshots-for-documentation */}
 
@@ -195,23 +195,26 @@ pnpm serve
 pnpm take-screenshots
 ```
 
-或直接运行：`pnpm take-screenshots`（如需设置环境变量，请使用 `--env-file=.env`）。
+或者直接运行：`pnpm take-screenshots`（如果需要环境变量，请使用 `--env-file=.env`）。
 
-此脚本自动为文档目的截取应用程序的屏幕截图。它：
-- 在环境和健康检查后运行 `pnpm exec playwright install`，以便 Playwright 浏览器存在
-- 启动无头浏览器（Playwright Chromium）
+此脚本会自动截取应用程序的屏幕截图以用于文档。它：
+- 检查应用程序是否健康，并在重置数据库之前安装 Playwright
+- 启动无头浏览器 (Playwright Chromium)
 - 以管理员和普通用户身份登录
-- 浏览各个页面（仪表板、服务器详情、设置等）
-- 在不同视口大小下截取屏幕截图
-- 将屏幕截图保存到 `documentation/static/assets/`（英文）或 `documentation/i18n/{locale}/docusaurus-plugin-content-docs/current/assets`（其他语言环境）
+- 浏览各个页面（仪表板、服务器详细信息以及每个设置页面，包括服务器组）
+- 在所有生成的服务器仍然存在时捕获设置 → 备份通知、备份监控、服务器和服务器组，以便这些列表显示组信息。其他设置页面在数据集减少到三台服务器后进行捕获。该缩减操作仅在选择后续截图之一时运行
+- 使用由 `pnpm generate-test-data` 创建的生产、基础设施和办公组。在数据集减少到三台服务器后，它会在该集合中至少保留两个组，当剩余的服务器原本都会共享一个组时，会留下一台未分组的服务器
+- 以不同的视口尺寸截取屏幕截图
+- 将屏幕截图保存到 `documentation/static/assets/`（英语）或 `documentation/i18n/{locale}/docusaurus-plugin-content-docs/current/assets`（其他语言环境）
+- 为每个屏幕截图打印一行结果，包含完成百分比和预计时间，例如 `[00:16:08] 272/287 (94.8%) | ETA ~55s | B 7/7 zh-Hans | Saved screen-settings-notifications-server.png`。在全数据阶段，该估计值被标记为 `Phase ETA`，因为缩减数据截图需要更长时间。在当前阶段完成几次截图之前，它会显示 `Estimating…`。路径和诊断详细信息保留在 `dev/` 下的日志文件中
 
 **要求：**
-- 开发服务器必须在 `http://localhost:8666` 上运行
-- 必须设置环境变量，请将这些添加到您的 `.env` 文件或导出它们：
+- 开发服务器必须在 `http://localhost:8666` 上运行。当它在其他 URL 上监听时，请设置 `SCREENSHOT_BASE_URL`
+- 必须设置环境变量，将其添加到您的 `.env` 文件中或导出它们：
   - `ADMIN_PASSWORD`：管理员账户密码
   - `USER_PASSWORD`：普通用户账户密码
 
-**选项：** `--locale` 将屏幕截图限制为一个或多个语言环境（逗号分隔）。如果省略，则捕获所有语言环境。有效语言环境：`en-GB`、`de`、`fr`、`es`、`pt-BR`、`hi`、`zh-Hans`。使用 `-h` 或 `--help` 打印用法。
+**选项：** `--locale` 将屏幕截图限制为一个或多个语言环境（以逗号分隔）。如果省略，则捕获全部语言环境。有效的语言环境：`en-GB`、`de`、`fr`、`es`、`pt-BR`、`hi`、`zh-Hans`。`-s` 或 `--screenshots` 仅按注册顺序捕获命名文件，并跳过那些文件不需要的页面。`--dry-run` 打印该计划并退出，而不更改数据库或图像。使用 `-h` 或 `--help` 打印用法。
 
 **示例：**
 
@@ -229,51 +232,51 @@ pnpm take-screenshots --locale en-GB,de,pt-BR
 
 ## 部署文档 {/* #deploying-the-documentation */}
 
-提交文档更改并推送到 `master`，然后从 `documentation` 目录运行：
+提交并将文档更改推送到 `master`，然后从 `documentation` 目录运行：
 
 ```bash
 pnpm run deploy
 ```
 
-这将启动 **Deploy documentation** GitHub Actions 工作流，该工作流在 Node 24 上构建 Docusaurus 并使用 `actions/upload-pages-artifact@v5` 发布到 GitHub Pages。该站点可通过 [https://wsj-br.github.io/duplistatus/](https://wsj-br.github.io/duplistatus/) 访问。GitHub Pages 必须使用 **GitHub Actions** 作为其源（而不是 `gh-pages` 分支）。
+此操作将启动 **Deploy documentation** GitHub Actions 工作流，该工作流会在 Node 24 上构建 Docusaurus 并通过 `actions/upload-pages-artifact@v5` 发布到 GitHub Pages。站点可通过 [https://wsj-br.github.io/duplistatus/](https://wsj-br.github.io/duplistatus/) 访问。GitHub Pages 必须使用 **GitHub Actions** 作为其源（而非 `gh-pages` 分支）。
 
 ## 使用文档 {/* #working-with-documentation */}
 
-有关完整的翻译工作流程（术语表管理、AI 翻译、缓存管理），请参见[翻译工作流程](translation-workflow.md)。
+有关完整的翻译工作流程（术语表管理、AI 翻译、缓存管理），请参阅 [翻译工作流程](translation-workflow.md)。
 
 ### 源文件 {/* #source-files */}
 
-- **文档内容**：`documentation/docs/` 中的英文 markdown 文件
-- **UI 翻译**：`documentation/i18n/en/` 中的英文 JSON 文件（由 `pnpm write-translations` 自动生成）
+- **文档内容**：`documentation/docs/` 中的英语 Markdown 文件
+- **UI 翻译**：`documentation/i18n/en/` 中的英语 JSON 文件（由 `pnpm write-translations` 自动生成）
 - **侧边栏导航**：`documentation/sidebars.ts`
 - **Docusaurus 配置**：`documentation/docusaurus.config.ts`
 - **自定义 React 组件**：`documentation/src/components/`
 - **静态资源**：`documentation/static/`
-- **主页**：`documentation/docs/intro.md`（用于生成 `README.md` 的源文件）
+- **主 Homepage**：`documentation/docs/intro.md`（生成 `README.md` 的源）
 
 ### 添加新组件 {/* #adding-new-components */}
 
-1. 在 `documentation/src/components/` 中创建 React 组件
-2. 从 `documentation/src/theme/MDXComponents.js` 导出以使其在 MDX 中可用
-3. 如果组件包含可翻译的 UI 字符串，运行 `pnpm write-translations` 提取它们
-4. 运行 `pnpm translate` 将新字符串翻译到所有区域设置
+1. 在 `documentation/src/components/` 中创建您的 React 组件
+2. 从 `documentation/src/theme/MDXComponents.js` 导出它，使其在 MDX 中可用
+3. 如果组件包含可翻译的 UI 字符串，请运行 `pnpm write-translations` 来提取它们
+4. 运行 `pnpm translate` 将新字符串翻译为全部语言环境
 
 ### 添加新文档页面 {/* #adding-new-documentation-pages */}
 
-1. 在 `documentation/docs/`（或子目录）中创建新的 `.md` 文件
-2. 在 `documentation/sidebars.ts` 的侧边栏中添加它
-3. 运行 `pnpm write-translations` 更新翻译文件结构
-4. 运行 `pnpm write-heading-ids` 生成标题 ID（锚点）
-5. 运行 `pnpm translate` 将新页面翻译到所有区域设置
-6. 构建和测试：`pnpm build`
+1. 在 `documentation/docs/`（或子目录）中创建一个新的 `.md` 文件
+2. 将其添加到 `documentation/sidebars.ts` 的侧边栏中
+3. 运行 `pnpm write-translations` 以更新翻译文件结构
+4. 运行 `pnpm write-heading-ids` 以生成标题 ID（锚点）
+5. 运行 `pnpm translate` 将新页面翻译为全部语言环境
+6. 构建并测试：`pnpm build`
 
 ### 静态资源 {/* #static-assets */}
 
-- **图像**：放置在 `documentation/static/img/` 中并在 markdown 中使用 `/img/filename.png` 引用
-- **下载/PDF**：放置在 `documentation/static/` 中并使用 `/filename.pdf` 引用
-- **特定区域设置资源**：如果资源需要特定于区域设置（例如截图），请将其放置在 `documentation/i18n/{locale}/docusaurus-plugin-content-docs/current/assets/`
+- **图像**：放置在 `documentation/static/img/` 中，并在 Markdown 中使用 `/img/filename.png` 引用
+- **下载/PDF**：放置在 `documentation/static/` 中，并使用 `/filename.pdf` 引用
+- **特定语言环境的资源**：如果资源需要特定于语言环境（例如屏幕截图），请将其放置在 `documentation/i18n/{locale}/docusaurus-plugin-content-docs/current/assets/` 中
 
-### 构建和测试 {/* #build--test */}
+### 构建与测试 {/* #build--test */}
 
 ```bash
 cd documentation
@@ -283,4 +286,4 @@ pnpm start:en         # Development server for English
 pnpm start:pt-br      # Development server for Portuguese
 ```
 
-始终在至少默认英文区域设置和其他一个区域设置中测试更改，以确保翻译正确显示。
+请务必在至少默认的英语区域设置和其他一个区域设置中测试您的更改，以确保翻译显示正确。

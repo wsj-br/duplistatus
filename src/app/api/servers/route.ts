@@ -26,6 +26,8 @@ export const GET = withCSRF(async (request: NextRequest) => {
         server_url: string;
         alias: string;
         note: string;
+        groupId?: string | null;
+        groupName?: string | null;
         hasPassword: boolean;
       }[]).map((server) => ({
         id: server.server_id,
@@ -34,6 +36,8 @@ export const GET = withCSRF(async (request: NextRequest) => {
         server_url: server.server_url,
         alias: server.alias,
         note: server.note,
+        groupId: server.groupId ?? null,
+        groupName: server.groupName ?? null,
         hasPassword: server.hasPassword
       }));
 
@@ -43,11 +47,13 @@ export const GET = withCSRF(async (request: NextRequest) => {
       const servers = dbUtils.getAllServers(access);
       
       // Transform the data to include server information with new fields
-      const serverList = (servers as { id: string; name: string; alias: string; note: string }[]).map((server) => ({
+      const serverList = (servers as { id: string; name: string; alias: string; note: string; groupId?: string | null; groupName?: string | null }[]).map((server) => ({
         id: server.id,
         name: server.name,
         alias: server.alias,
-        note: server.note
+        note: server.note,
+        groupId: server.groupId ?? null,
+        groupName: server.groupName ?? null,
       }));
 
       return NextResponse.json(serverList);

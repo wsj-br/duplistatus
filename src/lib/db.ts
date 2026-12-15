@@ -576,11 +576,13 @@ if (!isNextProductionBuild()) {
         expires_at DATETIME,
         last_used_at DATETIME,
         usage_count INTEGER DEFAULT 0,
+        group_id TEXT,
         FOREIGN KEY (created_by) REFERENCES users(id) ON DELETE SET NULL
       );
 
       CREATE INDEX IF NOT EXISTS idx_api_keys_key_hash ON api_keys(key_hash);
       CREATE INDEX IF NOT EXISTS idx_api_keys_enabled ON api_keys(enabled);
+      CREATE INDEX IF NOT EXISTS idx_api_keys_group_id ON api_keys(group_id);
     `);
           db.exec(DAILY_SUMMARY_DELIVERIES_SCHEMA);
           db.exec(GROUP_SUMMARY_SCHEMA);
@@ -1186,10 +1188,13 @@ function createDbOps() {
       s.server_url,
       s.alias,
       s.note,
+      s.group_id,
+      g.name AS group_name,
       CASE WHEN s.server_password IS NOT NULL AND s.server_password != '' THEN 1 ELSE 0 END as has_password
     FROM servers s
+    LEFT JOIN server_groups g ON g.id = s.group_id
     JOIN backups b ON b.server_id = s.id
-    GROUP BY s.id, s.name, b.backup_name
+    GROUP BY s.id, s.name, b.backup_name, s.group_id, g.name
     ORDER BY s.name, b.backup_name
   `, 'getServersBackupNames'),
 
@@ -1307,6 +1312,46 @@ function createDbOps() {
     SELECT MAX(date) as last_backup_date
     FROM backups
   `, 'getLatestBackupDate'),
+
+  getLatestBackupDateForGroup: safePrepare(`
+    SELECT MAX(b.date) as last_backup_date
+    FROM backups b
+    INNER JOIN servers s ON s.id = b.server_id
+    WHERE s.group_id = @groupId
+  `, 'getLatestBackupDateForGroup'),
+
+  getOverallSummaryForGroup: safePrepare(`
+    SELECT
+      COUNT(DISTINCT s.id) as total_servers,
+      COUNT(b.id) as total_backups_runs,
+      COUNT(DISTINCT s.id || ':' || b.backup_name) as total_backups,
+      COALESCE(SUM(b.uploaded_size), 0) as total_uploaded_size,
+      (
+        SELECT COALESCE(SUM(b2.known_file_size), 0)
+        FROM backups b2
+        INNER JOIN (
+          SELECT backups.server_id, MAX(backups.date) as max_date
+          FROM backups
+          INNER JOIN servers scoped ON scoped.id = backups.server_id
+          WHERE scoped.group_id = @groupId
+          GROUP BY backups.server_id
+        ) latest ON b2.server_id = latest.server_id AND b2.date = latest.max_date
+      ) as total_storage_used,
+      (
+        SELECT COALESCE(SUM(b2.size_of_examined_files), 0)
+        FROM backups b2
+        INNER JOIN (
+          SELECT backups.server_id, MAX(backups.date) as max_date
+          FROM backups
+          INNER JOIN servers scoped ON scoped.id = backups.server_id
+          WHERE scoped.group_id = @groupId
+          GROUP BY backups.server_id
+        ) latest ON b2.server_id = latest.server_id AND b2.date = latest.max_date
+      ) as total_backuped_size
+    FROM servers s
+    LEFT JOIN backups b ON b.server_id = s.id
+    WHERE s.group_id = @groupId
+  `, 'getOverallSummaryForGroup'),
 
   getLastBackupTimestamps: safePrepare(`
     SELECT
@@ -1677,13 +1722,13 @@ function createDbOps() {
   `, 'deleteUserServersByServer'),
 
   listServerGroups: safePrepare(`
-    SELECT id, name, created_at, updated_at
+    SELECT id, name, notification_recipients_json, created_at, updated_at
     FROM server_groups
     ORDER BY name COLLATE NOCASE
   `, 'listServerGroups'),
 
   getServerGroupById: safePrepare(`
-    SELECT id, name, created_at, updated_at
+    SELECT id, name, notification_recipients_json, created_at, updated_at
     FROM server_groups WHERE id = ?
   `, 'getServerGroupById'),
 
@@ -1727,6 +1772,30 @@ function createDbOps() {
   countUngroupedServers: safePrepare(`
     SELECT COUNT(*) AS server_count FROM servers WHERE group_id IS NULL
   `, 'countUngroupedServers'),
+
+  setGroupNotificationRecipients: safePrepare(`
+    UPDATE server_groups
+    SET notification_recipients_json = ?, updated_at = CURRENT_TIMESTAMP
+    WHERE id = ?
+  `, 'setGroupNotificationRecipients'),
+
+  countReadKeysByGroup: safePrepare(`
+    SELECT COUNT(*) AS key_count
+    FROM api_keys
+    WHERE group_id = ? AND scope = 'read'
+  `, 'countReadKeysByGroup'),
+
+  countEnabledReadKeysByGroup: safePrepare(`
+    SELECT COUNT(*) AS key_count
+    FROM api_keys
+    WHERE group_id = ? AND scope = 'read' AND enabled = 1
+  `, 'countEnabledReadKeysByGroup'),
+
+  revokeApiKeysForGroup: safePrepare(`
+    UPDATE api_keys
+    SET enabled = 0
+    WHERE group_id = ?
+  `, 'revokeApiKeysForGroup'),
 
   listUsersByAccessGroup: safePrepare(`
     SELECT id, username FROM users
@@ -1902,31 +1971,37 @@ function createDbOps() {
   `, 'getUniqueAuditStatuses'),
 
   getAllApiKeys: safePrepare(`
-    SELECT id, name, key_hash, key_prefix, key_suffix, scope, description, enabled,
-           created_at, created_by, expires_at, last_used_at, usage_count
-    FROM api_keys
-    ORDER BY created_at DESC
+    SELECT k.id, k.name, k.key_hash, k.key_prefix, k.key_suffix, k.scope, k.description, k.enabled,
+           k.created_at, k.created_by, k.expires_at, k.last_used_at, k.usage_count, k.group_id,
+           g.name AS group_name
+    FROM api_keys k
+    LEFT JOIN server_groups g ON g.id = k.group_id
+    ORDER BY k.created_at DESC
   `, 'getAllApiKeys'),
 
   getApiKeyById: safePrepare(`
-    SELECT id, name, key_hash, key_prefix, key_suffix, scope, description, enabled,
-           created_at, created_by, expires_at, last_used_at, usage_count
-    FROM api_keys
-    WHERE id = ?
+    SELECT k.id, k.name, k.key_hash, k.key_prefix, k.key_suffix, k.scope, k.description, k.enabled,
+           k.created_at, k.created_by, k.expires_at, k.last_used_at, k.usage_count, k.group_id,
+           g.name AS group_name
+    FROM api_keys k
+    LEFT JOIN server_groups g ON g.id = k.group_id
+    WHERE k.id = ?
   `, 'getApiKeyById'),
 
   getApiKeyByHash: safePrepare(`
-    SELECT id, name, key_hash, key_prefix, key_suffix, scope, description, enabled,
-           created_at, created_by, expires_at, last_used_at, usage_count
-    FROM api_keys
-    WHERE key_hash = ?
+    SELECT k.id, k.name, k.key_hash, k.key_prefix, k.key_suffix, k.scope, k.description, k.enabled,
+           k.created_at, k.created_by, k.expires_at, k.last_used_at, k.usage_count, k.group_id,
+           g.name AS group_name
+    FROM api_keys k
+    LEFT JOIN server_groups g ON g.id = k.group_id
+    WHERE k.key_hash = ?
   `, 'getApiKeyByHash'),
 
   insertApiKey: safePrepare(`
     INSERT INTO api_keys (
-      id, name, key_hash, key_prefix, key_suffix, scope, description, enabled, created_by, expires_at
+      id, name, key_hash, key_prefix, key_suffix, scope, description, enabled, created_by, expires_at, group_id
     ) VALUES (
-      @id, @name, @key_hash, @key_prefix, @key_suffix, @scope, @description, @enabled, @created_by, @expires_at
+      @id, @name, @key_hash, @key_prefix, @key_suffix, @scope, @description, @enabled, @created_by, @expires_at, @group_id
     )
   `, 'insertApiKey'),
 

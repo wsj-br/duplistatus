@@ -16,13 +16,13 @@ import { Card } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { StatusBadge } from "@/components/status-badge";
-import { useRouter } from "next/navigation"; // Import useRouter
+import { useRouter, useSearchParams } from "next/navigation"; // Import useRouter
 import { formatRelativeTime } from "@/lib/utils"; // Import the new function
 import { formatDateTime, formatDate } from "@/lib/date-format"; // Import locale-aware date formatting
 import { SortableTableHead } from "@/components/ui/sortable-table-head";
 import { createSortedArray, type SortConfig } from "@/lib/sort-utils";
 import { useAvailableBackupsModal, AvailableBackupsIcon } from "@/components/ui/available-backups-modal";
-import { MessageSquareMore, MessageSquareOff, Settings, HardDrive, Download } from "lucide-react";
+import { ChevronDown, ChevronRight, MessageSquareMore, MessageSquareOff, Settings, HardDrive, Download } from "lucide-react";
 import {
   Tooltip,
   TooltipContent,
@@ -38,12 +38,47 @@ import { useRef } from "react";
 import { useEffectiveFormatLocale, useRelativeTimeLocale } from "@/contexts/config-context";
 import { backupRowMatchesDashboardFilter } from "@/lib/dashboard-server-filter-match";
 import { DuplicatiVersionBadge } from "@/components/dashboard/duplicati-version-badge";
+import { groupedListEntries, serversUseGroups } from "@/lib/group-visibility";
 interface DashboardTableProps {
   servers: ServerSummary[];
   serverFilter?: string;
 }
 
 const DASHBOARD_SORT_KEY = 'dashboard-table-sort';
+const DASHBOARD_COLLAPSED_GROUPS_KEY = 'dashboard-table-collapsed-groups';
+
+function DashboardGroupHeader({
+  name,
+  count,
+  open,
+  onToggle,
+  fullWidth = false,
+}: {
+  name: string;
+  count: number;
+  open: boolean;
+  onToggle: () => void;
+  fullWidth?: boolean;
+}) {
+  const { t } = useTranslation();
+  return (
+    <button
+      type="button"
+      className={`${fullWidth ? 'flex w-full' : 'flex'} items-center gap-2 text-left text-sm font-bold text-green-600 dark:text-green-400`}
+      onClick={(event) => {
+        event.stopPropagation();
+        onToggle();
+      }}
+      aria-expanded={open}
+    >
+      {open ? <ChevronDown className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
+      {name}
+      <span className="font-normal text-muted-foreground">
+        {t('{{count}} visible servers', { plurals: true, count })}
+      </span>
+    </button>
+  );
+}
 
 // Helper function to get notification icon
 function getNotificationIcon(notificationEvent: NotificationEvent | undefined) {
@@ -91,7 +126,9 @@ export function DashboardTable({ servers, serverFilter = '' }: DashboardTablePro
   // Initialize with persisted sort config from localStorage
   // We'll load user-specific config after user is available
   const [sortConfig, setSortConfig] = useState<SortConfig>({ column: '', direction: 'asc' });
+  const [collapsedGroups, setCollapsedGroups] = useState<Set<string>>(new Set());
   const [isLoaded, setIsLoaded] = useState(false);
+  const searchParams = useSearchParams();
   const hasLoadedUserConfigRef = useRef(false);
 
   // Load user-specific sort config when user is available
@@ -137,6 +174,17 @@ export function DashboardTable({ servers, serverFilter = '' }: DashboardTablePro
     } catch (error) {
       console.warn('Failed to load dashboard sort config:', error);
     }
+    try {
+      const storedGroups = getUserLocalStorageItem(DASHBOARD_COLLAPSED_GROUPS_KEY, currentUser.id);
+      if (storedGroups && storedGroups.trim() !== '') {
+        const parsedGroups: unknown = JSON.parse(storedGroups);
+        if (Array.isArray(parsedGroups) && parsedGroups.every((key) => typeof key === 'string')) {
+          setCollapsedGroups(new Set(parsedGroups));
+        }
+      }
+    } catch (error) {
+      console.warn('Failed to load dashboard group collapse:', error);
+    }
     setIsLoaded(true);
   }, [currentUser, isLoaded]);
 
@@ -156,6 +204,8 @@ export function DashboardTable({ servers, serverFilter = '' }: DashboardTablePro
           alias: server.alias,
           displayName: server.alias || server.name, // Computed field for sorting
           note: server.note,
+          groupId: server.groupId ?? null,
+          groupName: server.groupName ?? null,
           backupName: backup.name,
           lastBackupListCount: backup.lastBackupListCount || 0,
           backupCount: backup.backupCount,
@@ -210,10 +260,52 @@ export function DashboardTable({ servers, serverFilter = '' }: DashboardTablePro
     }
   }, [sortConfig, isLoaded, currentUser]);
 
+  useEffect(() => {
+    if (isLoaded && typeof window !== 'undefined' && currentUser) {
+      try {
+        setUserLocalStorageItem(
+          DASHBOARD_COLLAPSED_GROUPS_KEY,
+          currentUser.id,
+          JSON.stringify([...collapsedGroups]),
+        );
+      } catch (error) {
+        console.warn('Failed to save dashboard group collapse:', error);
+      }
+    }
+  }, [collapsedGroups, isLoaded, currentUser]);
+
   // Sort servers based on current sort configuration
   const sortedServers = useMemo(() => {
     return createSortedArray(tableData, sortConfig, columnConfig);
   }, [tableData, sortConfig, columnConfig]);
+
+  const groupParam = searchParams.get('group');
+  const showingAllServers = !groupParam || groupParam === 'all';
+  const groupsInUse = showingAllServers && serversUseGroups(servers);
+
+  const tableRows = useMemo(() => {
+    if (!groupsInUse) {
+      return sortedServers.map((item) => ({ kind: 'item' as const, item }));
+    }
+    return groupedListEntries(
+      sortedServers,
+      collapsedGroups,
+      t('Ungrouped'),
+      (rows) => new Set(rows.map((row) => row.serverId)).size,
+    );
+  }, [groupsInUse, sortedServers, collapsedGroups, t]);
+
+  const toggleGroup = (key: string) => {
+    setCollapsedGroups((current) => {
+      const next = new Set(current);
+      if (next.has(key)) {
+        next.delete(key);
+      } else {
+        next.add(key);
+      }
+      return next;
+    });
+  };
 
   const handleSort = (column: string) => {
     setSortConfig(prevConfig => {
@@ -336,7 +428,23 @@ export function DashboardTable({ servers, serverFilter = '' }: DashboardTablePro
                   </TableCell>
                 </TableRow>
               )}
-              {sortedServers.map((server) => {              
+              {tableRows.map((entry) => {
+                if (entry.kind === 'group') {
+                  const open = !collapsedGroups.has(entry.key);
+                  return (
+                    <TableRow key={`group-${entry.key}`}>
+                      <TableCell colSpan={11}>
+                        <DashboardGroupHeader
+                          name={entry.name}
+                          count={entry.count}
+                          open={open}
+                          onToggle={() => toggleGroup(entry.key)}
+                        />
+                      </TableCell>
+                    </TableRow>
+                  );
+                }
+                const server = entry.item;
                 return (
                   <TableRow 
                     key={server.id} 
@@ -344,7 +452,7 @@ export function DashboardTable({ servers, serverFilter = '' }: DashboardTablePro
                     className={`cursor-pointer hover:bg-muted/50`}
                   >
                     <TableCell 
-                      className="font-medium"
+                      className={groupsInUse ? 'pl-8 font-medium' : 'font-medium'}
                       onClick={(e) => handleServerNameClick(server.serverId, e)}
                     >
                       <div>
@@ -510,8 +618,23 @@ export function DashboardTable({ servers, serverFilter = '' }: DashboardTablePro
               </div>
             </div>
           )}
-          {sortedServers.map((server) => (
-            <Card key={server.id} className="p-4">
+          {tableRows.map((entry) => {
+            if (entry.kind === 'group') {
+              const open = !collapsedGroups.has(entry.key);
+              return (
+                <DashboardGroupHeader
+                  key={`group-${entry.key}`}
+                  name={entry.name}
+                  count={entry.count}
+                  open={open}
+                  onToggle={() => toggleGroup(entry.key)}
+                  fullWidth
+                />
+              );
+            }
+            const server = entry.item;
+            return (
+            <Card key={server.id} className={groupsInUse ? 'ml-4 p-4' : 'p-4'}>
               <div className="space-y-3">
                 {/* Header with Server, Backup Name and Status */}
                 <div className="flex items-center justify-between border-b pb-2">
@@ -678,7 +801,8 @@ export function DashboardTable({ servers, serverFilter = '' }: DashboardTablePro
                 </div>
               </div>
             </Card>
-          ))}
+            );
+          })}
         </div>
         {/* AvailableBackupsModal is now rendered globally */}
       </div>

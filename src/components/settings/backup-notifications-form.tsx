@@ -11,11 +11,13 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/components/ui/use-toast';
 import { useConfiguration } from '@/contexts/configuration-context';
+import { serversUseGroups } from '@/lib/group-visibility';
 import { useConfig } from '@/contexts/config-context';
 import { NotificationEvent, BackupNotificationConfig, BackupKey } from '@/lib/types';
 import { SortConfig, createSortedArray, sortFunctions } from '@/lib/sort-utils';
 import { defaultBackupNotificationConfig } from '@/lib/default-config';
 import { authenticatedRequestWithRecovery } from '@/lib/client-session-csrf';
+import Link from 'next/link';
 import { ChevronDown, ChevronRight, X, Search, SendHorizontal, QrCode, Link as LinkIcon, Link2Off, Settings2, ExternalLink } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
@@ -24,6 +26,7 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/components/ui/alert-dialog';
 import QRCode from 'qrcode';
 import { NtfyQrModal } from '@/components/ui/ntfy-qr-modal';
+import { useCurrentUser } from '@/hooks/use-current-user';
 interface ServerWithBackup {
   id: string;
   name: string;
@@ -31,6 +34,8 @@ interface ServerWithBackup {
   server_url: string;
   alias: string;
   note: string;
+  groupId?: string | null;
+  groupName?: string | null;
 }
 
 interface BackupNotificationsFormProps {
@@ -55,6 +60,8 @@ interface ServerGroup {
   serverAlias: string;
   serverUrl: string;
   serverNote: string;
+  membershipGroupId: string | null;
+  membershipGroupName: string | null;
   backups: ServerWithBackup[];
 }
 
@@ -62,6 +69,7 @@ export function BackupNotificationsForm({ backupSettings }: BackupNotificationsF
   const { t } = useTranslation();
   const { toast } = useToast();
   const { config, refreshConfigSilently } = useConfiguration();
+  const currentUser = useCurrentUser();
   const { refreshOverdueTolerance } = useConfig();
   const [settings, setSettings] = useState<Record<BackupKey, BackupNotificationConfig>>(backupSettings);
   const [sortConfig, setSortConfig] = useState<SortConfig>({ column: 'name', direction: 'asc' });
@@ -101,6 +109,15 @@ export function BackupNotificationsForm({ backupSettings }: BackupNotificationsF
   // Bulk selection state
   const [selectedBackups, setSelectedBackups] = useState<Set<BackupKey>>(new Set());
   const [serverNameFilter, setServerNameFilter] = useState<string>('');
+  const [groupFilter, setGroupFilter] = useState<string>('all');
+  const groupsInUse = useMemo(
+    () => serversUseGroups(config?.serversWithBackups ?? []),
+    [config?.serversWithBackups]
+  );
+  const hasUngroupedServers = useMemo(
+    () => (config?.serversWithBackups ?? []).some((server) => !server.groupId),
+    [config?.serversWithBackups]
+  );
   
   // Refs for text inputs to avoid re-renders during typing
   // Key format: `${backupKey}:${field}` or `${serverDefaultKey}:${field}`
@@ -1145,6 +1162,8 @@ export function BackupNotificationsForm({ backupSettings }: BackupNotificationsF
   // Input is uncontrolled, so we just store the value for later use
   // The value will be read by autoSaveTextInput's 5-second timeout
   // We don't set up our own timeout here - autoSaveTextInput handles that
+  const typedOr = (key: string, fallback: string): string => textInputValuesRef.current[key] ?? fallback;
+
   const storeTextInputValue = (key: string, value: string) => {
     textInputValuesRef.current[key] = value;
     // Note: We don't set up a timeout here anymore - autoSaveTextInput handles the 5-second autosave
@@ -1378,7 +1397,15 @@ export function BackupNotificationsForm({ backupSettings }: BackupNotificationsF
       });
     } else {
       // Fallback to all backups when none are selected
-      const servers = getServersWithBackupAndSettings();
+      const servers = getServersWithBackupAndSettings().filter((server) => {
+        if (groupFilter === 'all') {
+          return true;
+        }
+        if (groupFilter === 'ungrouped') {
+          return !server.groupId;
+        }
+        return server.groupId === groupFilter;
+      });
       servers.forEach(server => {
         const backupKey = `${server.id}:${server.backupName}`;
         newSettings[backupKey] = {
@@ -1408,7 +1435,15 @@ export function BackupNotificationsForm({ backupSettings }: BackupNotificationsF
       });
     } else {
       // Fallback to all backups when none are selected
-      const servers = getServersWithBackupAndSettings();
+      const servers = getServersWithBackupAndSettings().filter((server) => {
+        if (groupFilter === 'all') {
+          return true;
+        }
+        if (groupFilter === 'ungrouped') {
+          return !server.groupId;
+        }
+        return server.groupId === groupFilter;
+      });
       servers.forEach(server => {
         const backupKey = `${server.id}:${server.backupName}`;
         newSettings[backupKey] = {
@@ -1450,6 +1485,8 @@ export function BackupNotificationsForm({ backupSettings }: BackupNotificationsF
           serverAlias: server.alias,
           serverUrl: server.server_url,
           serverNote: server.note,
+          membershipGroupId: server.groupId ?? null,
+          membershipGroupName: server.groupName ?? null,
           backups: [],
         });
       }
@@ -1494,15 +1531,28 @@ export function BackupNotificationsForm({ backupSettings }: BackupNotificationsF
   }, [config?.serversWithBackups, sortConfig, getBackupSettingById]);
 
   // Get filtered and sorted server groups - memoized
+  const matchesMembershipGroup = useCallback((groupId: string | null | undefined) => {
+    if (groupFilter === 'all') {
+      return true;
+    }
+    if (groupFilter === 'ungrouped') {
+      return !groupId;
+    }
+    return groupId === groupFilter;
+  }, [groupFilter]);
+
   const filteredServerGroups = useMemo(() => {
     return serverGroups.filter(group => {
+      if (!matchesMembershipGroup(group.membershipGroupId)) {
+        return false;
+      }
       if (!serverNameFilter.trim()) return true;
       const filterLower = serverNameFilter.toLowerCase();
       const nameMatch = group.serverName.toLowerCase().includes(filterLower);
       const aliasMatch = group.serverAlias?.toLowerCase().includes(filterLower) || false;
       return nameMatch || aliasMatch;
     });
-  }, [serverGroups, serverNameFilter]);
+  }, [serverGroups, serverNameFilter, matchesMembershipGroup]);
 
   // Legacy: Get sorted servers (for backward compatibility with some logic) - memoized
   const sortedServers = useMemo(() => {
@@ -1512,13 +1562,16 @@ export function BackupNotificationsForm({ backupSettings }: BackupNotificationsF
   // Filter servers by server name/alias (for backward compatibility) - memoized
   const filteredServers = useMemo(() => {
     return sortedServers.filter(server => {
+      if (!matchesMembershipGroup(server.groupId)) {
+        return false;
+      }
       if (!serverNameFilter.trim()) return true;
       const filterLower = serverNameFilter.toLowerCase();
       const nameMatch = server.name.toLowerCase().includes(filterLower);
       const aliasMatch = server.alias?.toLowerCase().includes(filterLower) || false;
       return nameMatch || aliasMatch;
     });
-  }, [sortedServers, serverNameFilter]);
+  }, [sortedServers, serverNameFilter, matchesMembershipGroup]);
 
   // Update select-all state based on current settings
   useEffect(() => {
@@ -2388,7 +2441,34 @@ export function BackupNotificationsForm({ backupSettings }: BackupNotificationsF
         )}
         <CardContent>
           {/* Filter Input */}
-          <div className="mb-4">
+          <div className="mb-4 flex flex-wrap items-end gap-4">
+            {groupsInUse && (
+            <div className="space-y-1">
+              <Label htmlFor="notification-group-filter">{t('Show group')}</Label>
+              <Select value={groupFilter} onValueChange={setGroupFilter}>
+                <SelectTrigger id="notification-group-filter" className="w-[220px]">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">{t('All groups')}</SelectItem>
+                  {hasUngroupedServers && <SelectItem value="ungrouped">{t('Ungrouped')}</SelectItem>}
+                  {Array.from(new Map((config?.serversWithBackups ?? [])
+                    .filter((server) => server.groupId && server.groupName)
+                    .map((server) => [server.groupId as string, server.groupName as string]))
+                    .entries())
+                    .sort((a, b) => a[1].localeCompare(b[1]))
+                    .map(([id, groupName]) => (
+                      <SelectItem key={id} value={id}>{groupName}</SelectItem>
+                    ))}
+                </SelectContent>
+              </Select>
+            </div>
+            )}
+            {groupsInUse && currentUser?.isAdmin && (
+              <Button type="button" variant="outline" size="sm" asChild>
+                <Link href="/settings?tab=server-groups">{t('Manage group recipients')}</Link>
+              </Button>
+            )}
             <div className="flex items-center gap-2">
               <Label htmlFor="server-filter" className="text-sm font-medium">{t("Filter by Server Name")}</Label>
               <div className="relative w-[360px]">
@@ -2770,13 +2850,13 @@ export function BackupNotificationsForm({ backupSettings }: BackupNotificationsF
                                       ref={(el) => {
                                         const key = `${backupKey}:additionalEmails`;
                                         textInputRefs.current[key] = el;
-                                        if (el && !textInputTimeoutRefs.current[key] && document.activeElement !== el) {
+                                        if (el && !textInputTimeoutRefs.current[key] && document.activeElement !== el && textInputValuesRef.current[key] === undefined) {
                                           el.value = effectiveEmails.value;
                                         }
                                       }}
                                       type="text"
                                       placeholder={effectiveEmails.isInherited ? t("Inheriting: {{value}}", { value: effectiveEmails.value || t("Server Default") }) : t("e.g. user1@example.com, user2@example.com")}
-                                      defaultValue={effectiveEmails.value}
+                                      defaultValue={typedOr(`${backupKey}:additionalEmails`, effectiveEmails.value)}
                                       disabled={effectiveNotificationEvent.value === 'off'}
                                       onChange={(e) => {
                                         if (effectiveNotificationEvent.value === 'off') return;
@@ -2871,13 +2951,13 @@ export function BackupNotificationsForm({ backupSettings }: BackupNotificationsF
                                       ref={(el) => {
                                         const key = `${backupKey}:additionalNtfyTopic`;
                                         textInputRefs.current[key] = el;
-                                        if (el && !textInputTimeoutRefs.current[key] && document.activeElement !== el) {
+                                        if (el && !textInputTimeoutRefs.current[key] && document.activeElement !== el && textInputValuesRef.current[key] === undefined) {
                                           el.value = effectiveNtfyTopic.value;
                                         }
                                       }}
                                       type="text"
                                       placeholder={effectiveNtfyTopic.isInherited ? t("Inheriting: {{value}}", { value: effectiveNtfyTopic.value || t("Server Default") }) : t("e.g. duplistatus-user-backup-alerts")}
-                                      defaultValue={effectiveNtfyTopic.value}
+                                      defaultValue={typedOr(`${backupKey}:additionalNtfyTopic`, effectiveNtfyTopic.value)}
                                       disabled={effectiveNotificationEvent.value === 'off'}
                                       onChange={(e) => {
                                         if (effectiveNotificationEvent.value === 'off') return;
@@ -3107,7 +3187,7 @@ export function BackupNotificationsForm({ backupSettings }: BackupNotificationsF
                                 }}
                                     type="text"
                                     placeholder={t("e.g. user1@example.com, user2@example.com")}
-                                    defaultValue={serverDefaults?.additionalEmails ?? ''}
+                                    defaultValue={typedOr(`${serverDefaultKey}:additionalEmails`, serverDefaults?.additionalEmails ?? '')}
                                     disabled={serverDefaultAdditionalEvent === 'off'}
                                     onChange={(e) => {
                                       if (serverDefaultAdditionalEvent === 'off') return;
@@ -3178,7 +3258,7 @@ export function BackupNotificationsForm({ backupSettings }: BackupNotificationsF
                                     }}
                                     type="text"
                                     placeholder={t("e.g. duplistatus-user-backup-alerts")}
-                                    defaultValue={serverDefaults?.additionalNtfyTopic ?? ''}
+                                    defaultValue={typedOr(`${serverDefaultKey}:additionalNtfyTopic`, serverDefaults?.additionalNtfyTopic ?? '')}
                                     disabled={serverDefaultAdditionalEvent === 'off'}
                                     onChange={(e) => {
                                       if (serverDefaultAdditionalEvent === 'off') return;
@@ -3496,13 +3576,13 @@ export function BackupNotificationsForm({ backupSettings }: BackupNotificationsF
                                             const key = `${backupKey}:additionalEmails`;
                                             textInputRefs.current[key] = el;
                                             // Sync value when ref is set (only if user is not currently typing)
-                                            if (el && !textInputTimeoutRefs.current[key] && document.activeElement !== el) {
+                                            if (el && !textInputTimeoutRefs.current[key] && document.activeElement !== el && textInputValuesRef.current[key] === undefined) {
                                               el.value = effectiveEmails.value;
                                             }
                                           }}
                                           type="text"
                                           placeholder={effectiveEmails.isInherited ? t("Inheriting: {{value}}", { value: effectiveEmails.value || t("Server Default") }) : t("e.g. user1@example.com, user2@example.com")}
-                                          defaultValue={effectiveEmails.value}
+                                          defaultValue={typedOr(`${backupKey}:additionalEmails`, effectiveEmails.value)}
                                           disabled={effectiveNotificationEvent.value === 'off'}
                                           onChange={(e) => {
                                             if (effectiveNotificationEvent.value === 'off') return;
@@ -3610,13 +3690,13 @@ export function BackupNotificationsForm({ backupSettings }: BackupNotificationsF
                                             const key = `${backupKey}:additionalNtfyTopic`;
                                             textInputRefs.current[key] = el;
                                             // Sync value when ref is set (only if user is not currently typing)
-                                            if (el && !textInputTimeoutRefs.current[key] && document.activeElement !== el) {
+                                            if (el && !textInputTimeoutRefs.current[key] && document.activeElement !== el && textInputValuesRef.current[key] === undefined) {
                                               el.value = effectiveNtfyTopic.value;
                                             }
                                           }}
                                           type="text"
                                           placeholder={effectiveNtfyTopic.isInherited ? t("Inheriting: {{value}}", { value: effectiveNtfyTopic.value || t("Server Default") }) : t("e.g. duplistatus-user-backup-alerts")}
-                                          defaultValue={effectiveNtfyTopic.value}
+                                          defaultValue={typedOr(`${backupKey}:additionalNtfyTopic`, effectiveNtfyTopic.value)}
                                           disabled={effectiveNotificationEvent.value === 'off'}
                                           onChange={(e) => {
                                             if (effectiveNotificationEvent.value === 'off') return;
@@ -3927,13 +4007,13 @@ export function BackupNotificationsForm({ backupSettings }: BackupNotificationsF
                                     ref={(el) => {
                                       const key = `${backupKey}:additionalEmails`;
                                       textInputRefs.current[key] = el;
-                                      if (el && !textInputTimeoutRefs.current[key] && document.activeElement !== el) {
+                                      if (el && !textInputTimeoutRefs.current[key] && document.activeElement !== el && textInputValuesRef.current[key] === undefined) {
                                         el.value = effectiveEmails.value;
                                       }
                                     }}
                                     type="text"
                                     placeholder={effectiveEmails.isInherited ? t("Inheriting: {{value}}", { value: effectiveEmails.value || t("Server Default") }) : t("e.g. user1@example.com, user2@example.com")}
-                                    defaultValue={effectiveEmails.value}
+                                    defaultValue={typedOr(`${backupKey}:additionalEmails`, effectiveEmails.value)}
                                     disabled={effectiveNotificationEvent.value === 'off'}
                                     onChange={(e) => {
                                       if (effectiveNotificationEvent.value === 'off') return;
@@ -4027,13 +4107,13 @@ export function BackupNotificationsForm({ backupSettings }: BackupNotificationsF
                                     ref={(el) => {
                                       const key = `${backupKey}:additionalNtfyTopic`;
                                       textInputRefs.current[key] = el;
-                                      if (el && !textInputTimeoutRefs.current[key] && document.activeElement !== el) {
+                                      if (el && !textInputTimeoutRefs.current[key] && document.activeElement !== el && textInputValuesRef.current[key] === undefined) {
                                         el.value = effectiveNtfyTopic.value;
                                       }
                                     }}
                                     type="text"
                                     placeholder={effectiveNtfyTopic.isInherited ? t("Inheriting: {{value}}", { value: effectiveNtfyTopic.value || t("Server Default") }) : t("e.g. duplistatus-user-backup-alerts")}
-                                    defaultValue={effectiveNtfyTopic.value}
+                                    defaultValue={typedOr(`${backupKey}:additionalNtfyTopic`, effectiveNtfyTopic.value)}
                                     disabled={effectiveNotificationEvent.value === 'off'}
                                     onChange={(e) => {
                                       if (effectiveNotificationEvent.value === 'off') return;
@@ -4232,13 +4312,13 @@ export function BackupNotificationsForm({ backupSettings }: BackupNotificationsF
                                   const key = `${serverDefaultKey}:additionalEmails`;
                                   textInputRefs.current[key] = el;
                                   // Sync value when ref is set (only if user is not currently typing and not recently updated)
-                                  if (el && !textInputTimeoutRefs.current[key] && document.activeElement !== el && !recentlyUpdatedInputs.current.has(key)) {
+                                  if (el && !textInputTimeoutRefs.current[key] && document.activeElement !== el && !recentlyUpdatedInputs.current.has(key) && textInputValuesRef.current[key] === undefined) {
                                     el.value = serverDefaults?.additionalEmails ?? '';
                                   }
                                 }}
                                 type="text"
                                 placeholder={t("e.g. user1@example.com, user2@example.com")}
-                                defaultValue={serverDefaults?.additionalEmails ?? ''}
+                                defaultValue={typedOr(`${serverDefaultKey}:additionalEmails`, serverDefaults?.additionalEmails ?? '')}
                                 disabled={serverDefaultAdditionalEvent === 'off'}
                                 onChange={(e) => {
                                   if (serverDefaultAdditionalEvent === 'off') return;
@@ -4297,13 +4377,13 @@ export function BackupNotificationsForm({ backupSettings }: BackupNotificationsF
                                   const key = `${serverDefaultKey}:additionalNtfyTopic`;
                                   textInputRefs.current[key] = el;
                                   // Sync value when ref is set (only if user is not currently typing and not recently updated)
-                                  if (el && !textInputTimeoutRefs.current[key] && document.activeElement !== el && !recentlyUpdatedInputs.current.has(key)) {
+                                  if (el && !textInputTimeoutRefs.current[key] && document.activeElement !== el && !recentlyUpdatedInputs.current.has(key) && textInputValuesRef.current[key] === undefined) {
                                     el.value = serverDefaults?.additionalNtfyTopic ?? '';
                                   }
                                 }}
                                 type="text"
                                 placeholder={t("e.g. duplistatus-user-backup-alerts")}
-                                defaultValue={serverDefaults?.additionalNtfyTopic ?? ''}
+                                defaultValue={typedOr(`${serverDefaultKey}:additionalNtfyTopic`, serverDefaults?.additionalNtfyTopic ?? '')}
                                 disabled={serverDefaultAdditionalEvent === 'off'}
                                 onChange={(e) => {
                                   if (serverDefaultAdditionalEvent === 'off') return;
@@ -4634,13 +4714,13 @@ export function BackupNotificationsForm({ backupSettings }: BackupNotificationsF
                                           const key = `${backupKey}:additionalEmails`;
                                           textInputRefs.current[key] = el;
                                           // Sync value when ref is set (only if user is not currently typing)
-                                          if (el && !textInputTimeoutRefs.current[key] && document.activeElement !== el) {
+                                          if (el && !textInputTimeoutRefs.current[key] && document.activeElement !== el && textInputValuesRef.current[key] === undefined) {
                                             el.value = effectiveEmails.value;
                                           }
                                         }}
                                         type="text"
                                         placeholder={effectiveEmails.isInherited ? t("Inheriting: {{value}}", { value: effectiveEmails.value || t("Server Default") }) : t("e.g. user1@example.com, user2@example.com")}
-                                        defaultValue={effectiveEmails.value}
+                                        defaultValue={typedOr(`${backupKey}:additionalEmails`, effectiveEmails.value)}
                                         disabled={effectiveNotificationEvent.value === 'off'}
                                         onChange={(e) => {
                                           if (effectiveNotificationEvent.value === 'off') return;
@@ -4747,13 +4827,13 @@ export function BackupNotificationsForm({ backupSettings }: BackupNotificationsF
                                           const key = `${backupKey}:additionalNtfyTopic`;
                                           textInputRefs.current[key] = el;
                                           // Sync value when ref is set (only if user is not currently typing)
-                                          if (el && !textInputTimeoutRefs.current[key] && document.activeElement !== el) {
+                                          if (el && !textInputTimeoutRefs.current[key] && document.activeElement !== el && textInputValuesRef.current[key] === undefined) {
                                             el.value = effectiveNtfyTopic.value;
                                           }
                                         }}
                                         type="text"
                                         placeholder={effectiveNtfyTopic.isInherited ? t("Inheriting: {{value}}", { value: effectiveNtfyTopic.value || t("Server Default") }) : t("e.g. duplistatus-user-backup-alerts")}
-                                        defaultValue={effectiveNtfyTopic.value}
+                                        defaultValue={typedOr(`${backupKey}:additionalNtfyTopic`, effectiveNtfyTopic.value)}
                                         disabled={effectiveNotificationEvent.value === 'off'}
                                         onChange={(e) => {
                                           if (effectiveNotificationEvent.value === 'off') return;

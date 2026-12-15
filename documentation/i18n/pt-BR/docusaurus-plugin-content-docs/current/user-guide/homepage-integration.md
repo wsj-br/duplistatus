@@ -1,10 +1,10 @@
-# Integração com a Página Inicial (Opcional) {/* #homepage-integration-optional */}
+# Integração com Homepage (opcional) {/* #homepage-integration-optional */}
 
-[Página Inicial](https://gethomepage.dev/) é um aplicativo de painel personalizável. Para integrar o **duplistatus** com a Página Inicial, adicione um widget ao seu arquivo `services.yaml` usando o [tipo de widget de API personalizada](https://gethomepage.dev/widgets/services/customapi/).
+[Homepage](https://gethomepage.dev/) é um aplicativo de dashboard personalizável. Para integrar o **duplistatus** ao Homepage, adicione um widget ao seu arquivo `services.yaml` usando o [tipo de widget Custom API](https://gethomepage.dev/widgets/services/customapi/).
 
-## Widget de Resumo {/* #summary-widget */}
+## Widget de resumo {/* #summary-widget */}
 
-Este widget exibe estatísticas gerais de backup no seu painel da Página Inicial.
+Este widget exibe estatísticas gerais de backup no seu dashboard do Homepage.
 
 ```yaml
 - Dashboard:
@@ -40,13 +40,13 @@ Este widget exibe estatísticas gerais de backup no seu painel da Página Inicia
           suffix: GB
 ```
 
-**Exibição do Widget:**
+**Exibição do widget:**
 
-![Widget de Resumo da Página Inicial](/img/homepage-summary.png)
+![Widget de resumo do Homepage](/img/homepage-summary.png)
 
-## Widget de Informações do Backup {/* #last-backup-information-widget */}
+## Widget de Informações do backup mais recente {/* #last-backup-information-widget */}
 
-Este widget exibe as informações do último backup para uma máquina específica.
+Este widget exibe as informações do backup mais recente de uma máquina específica.
 
 ```yaml
 - Test Machine 1:
@@ -75,15 +75,15 @@ Este widget exibe as informações do último backup para uma máquina específi
           label: Versions
 ```
 
-**Exibição do Widget:**
+**Exibição do widget:**
 
-![Widget de Último Backup da Página Inicial](/img/homepage-lastbackup.png)
+![Widget de último backup do Homepage](/img/homepage-lastbackup.png)
 
-## Notas de Configuração {/* #configuration-notes */}
+## Notas de configuração {/* #configuration-notes */}
 
-- Substitua `your-server` pelo endereço IP ou nome do host do seu servidor.
+- Substitua `your-server` pelo endereço IP ou nome de host do seu servidor.
 - Ajuste o `refreshInterval` conforme necessário (em milissegundos).
-- Substitua espaços nos nomes das máquinas por `%20` na URL (por exemplo, `Test Machine 1` torna-se `Test%20Machine%201`).
-- Os valores `scale` convertem bytes para unidades mais legíveis (GB, MB).
-- Utilize uma chave de API com escopo de **leitura** quando [chaves de API](settings/api-keys-settings.md) forem necessárias. Remova `?api_key=` quando as chaves forem opcionais.
-- Se a [lista de permissões de IP da API externa](settings/ip-allowlist-settings.md) estiver habilitada, inclua o host da Página Inicial.
+- Substitua espaços em nomes de máquinas por `%20` na URL (por exemplo, `Test Machine 1` torna-se `Test%20Machine%201`).
+- Os valores de `scale` convertem bytes para unidades mais legíveis (GB, MB).
+- Use uma chave de API com escopo de **leitura** quando [Chaves de API](settings/api-keys-settings.md) forem necessárias. Remova `?api_key=` quando as chaves forem opcionais. Uma chave de leitura limitada a um grupo de servidores contabiliza apenas os servidores desse grupo. Uma URL de último backup para um servidor fora do grupo parece o mesmo que um servidor ausente.
+- Se a [lista de permissão de IP da API externa](settings/ip-allowlist-settings.md) estiver habilitada, inclua o host do Homepage.

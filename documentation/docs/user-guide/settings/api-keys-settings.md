@@ -15,11 +15,13 @@ Administrators can create scoped API keys for the external HTTP APIs that Duplic
 
 An upload key cannot call the read APIs, and a read key cannot upload reports.
 
+A new read or upload key can cover **All servers** or one server group. That choice is fixed when the key is created. Existing keys stay on **All servers**. A group-scoped read key sees only that group's servers: summary totals count those servers, and a server outside the group looks the same as a missing server. A group-scoped upload key can report only that group's servers. The first report for a new server creates it in the key's group. Deleting the group disables its keys. They are not widened to every server.
+
 ## Creating a key {/* #creating-a-key */}
 
 1. Open **Settings → API Keys**.
 2. Click **Create API Key** at the bottom of the API Keys card.
-3. Enter a name, choose a scope, and optionally set an expiry (`YYYY-MM-DD`).
+3. Enter a name, choose a scope, and optionally set an expiry (`YYYY-MM-DD`). Choose **Server access**. The default is **All servers**, and it cannot be changed later. The choice is hidden until a group contains a server.
 4. Generate the key and copy the secret immediately. It is shown only once in the dialog.
 5. The list afterwards shows a fingerprint such as `Qk7v…3xTa` (first and last four characters), the expiry date, and status. The same fingerprint appears in the audit log.
 
@@ -51,7 +53,7 @@ Clients that can send headers may use `X-Api-Key` or `Authorization: Bearer` ins
 
 ## Require keys {/* #require-keys */}
 
-The **Require API keys for external APIs** switch is off by default. While it is off, requests without a key are allowed. If a client still sends a key, a valid matching-scope key is accepted and recorded; an invalid, disabled, expired, or wrong-scope key is ignored and the request is still allowed. When you turn the switch on, the four external data APIs return `401` without a valid key (and reject bad keys). Enable at least one upload key and one read key first, or Duplicati uploads and Homepage widgets will stop. Changes save automatically.
+The **Require API keys for external APIs** switch is off by default. While it is off, requests without a key are allowed and can read every server. If a client still sends a key, a valid matching-scope key is accepted and recorded. A valid read or upload key that is limited to a group stays limited to that group even while keys are optional. An invalid, disabled, expired, or wrong-scope key is ignored and the request is still allowed. When you turn the switch on, the four external data APIs return `401` without a valid key (and reject bad keys). Turn it on if anonymous reads must not see every server. Enable at least one upload key and one read key first, or Duplicati uploads and Homepage widgets will stop. Changes save automatically.
 
 ## External API protection {/* #external-api-protection */}
 

@@ -3,10 +3,10 @@
 ## Test-Benachrichtigung - `/api/notifications/test` {/* #test-notification---apinotificationstest */}
 - **Endpoint**: `/api/notifications/test`
 - **Method**: POST
-- **Beschreibung**: Senden Sie Test-Benachrichtigungen (einfach, vorlagenbasiert oder E-Mail), um die Konfiguration der Benachrichtigungen zu überprüfen.
-- **Authentifizierung**: Erfordert eine Administratorensitzung und ein CSRF-Token
-- **Anforderungstext**:
-  Für einfache Tests:
+- **Description**: Sendet Test-Benachrichtigungen (einfach, vorlagenbasiert oder E-Mail), um die Benachrichtigungskonfiguration zu prüfen.
+- **Authentication**: Erfordert eine Administrator-Sitzung und ein CSRF-Token
+- **Request Body**:
+  Für einfachen Test:
 
     ```json
     {
@@ -19,7 +19,7 @@
     }
     ```
 
-Für Vorlagen-Tests:
+Für Vorlagentest:
 
     ```json
     {
@@ -38,7 +38,7 @@ Für Vorlagen-Tests:
     }
     ```
 
-Für E-Mail-Tests:
+Für E-Mail-Test:
 
     ```json
     {
@@ -46,8 +46,8 @@ Für E-Mail-Tests:
     }
     ```
 
-- **Antwort**:
-  Für einfache Tests:
+- **Response**:
+  Für einfachen Test:
 
   ```json
   {
@@ -55,7 +55,7 @@ Für E-Mail-Tests:
   }
   ```
 
-Für Vorlagen-Tests:
+Für Vorlagentest:
 
   ```json
   {
@@ -65,7 +65,7 @@ Für Vorlagen-Tests:
   }
   ```
 
-Für E-Mail-Tests:
+Für E-Mail-Test:
 
   ```json
   {
@@ -73,41 +73,41 @@ Für E-Mail-Tests:
   }
   ```
 
-Der Inhalt der Test-E-Mail zeigt an:
-  - SMTP-Server-Hostname und -Port
-  - Verbindungstyp (Einfaches SMTP, STARTTLS oder Direkte SSL/TLS)
+Der Inhalt der Test-E-Mail zeigt:
+  - SMTP-Server-Hostname und Port
+  - Verbindungstyp (Einfaches SMTP, STARTTLS oder Direktes SSL/TLS)
   - Status der SMTP-Authentifizierungsanforderung
-  - SMTP-Benutzername (nur angezeigt, wenn eine Authentifizierung erforderlich ist)
-  - Empfänger-E-Mail-Adresse
-  - Absenderadresse und Absendername, die für die E-Mail verwendet werden
-  - Test-Zeitstempel
-- **Fehlerantworten**:
-  - `401`: Unbefugt - Ungültige Sitzung oder CSRF-Token
-  - `400`: NTFY-Konfiguration ist erforderlich, ungültige Konfiguration oder E-Mail nicht konfiguriert
-  - `500`: Senden der Test-Benachrichtigung fehlgeschlagen mit Fehlerdetails
-- **Hinweise**:
-  - Unterstützt einfache Testnachrichten, vorlagenbasierte Benachrichtigungen und E-Mail-Tests
-  - Vorlagen-Tests verwenden Beispieldaten, um Vorlagenvariablen zu ersetzen
-  - Enthält Zeitstempel in der Testnachricht
+  - Benutzername (wird nur angezeigt, wenn eine Authentifizierung erforderlich ist)
+  - Empfänger-E-Mail
+  - Absenderadresse und Name des Absenders, der für die E-Mail verwendet wird
+  - Zeitstempel des Tests
+- **Error Responses**:
+  - `401`: Nicht autorisiert - Ungültige Sitzung oder ungültiges CSRF-Token
+  - `400`: NTFY-Konfiguration ist erforderlich, Konfiguration ist ungültig oder E-Mail ist nicht konfiguriert
+  - `500`: Test-Benachrichtigung konnte nicht gesendet werden mit Fehlerdetails
+- **Notes**:
+  - Unterstützt einfache Testmeldungen, vorlagenbasierte Benachrichtigungen und E-Mail-Tests
+  - Vorlagentests verwenden Beispieldaten, um Vorlagenvariablen zu ersetzen
+  - Enthält einen Zeitstempel in der Testmeldung
   - NTFY-Tests verwenden die gespeicherte NTFY-Konfiguration; eine vom Client bereitgestellte NTFY-URL wird nicht verwendet
-  - Verwendet `accessToken`-Feld für die Authentifizierung, wenn gespeichert
-  - Für Vorlagen-Tests werden Benachrichtigungen sowohl an NTFY als auch an E-Mail gesendet (wenn konfiguriert)
+  - Verwendet das Feld `accessToken` für die Authentifizierung, wenn gespeichert
+  - Bei Vorlagentests werden Benachrichtigungen sowohl an NTFY als auch per E-Mail gesendet (falls konfiguriert)
   - E-Mail-Tests erfordern eine eingerichtete SMTP-Konfiguration
-  - Der Test-E-Mail-Endpoint löscht den Anforderungs-Cache, bevor die SMTP-Konfiguration gelesen wird, um sicherzustellen, dass externe Skripte die Konfiguration aktualisieren können und diese sofort in Test-E-Mails reflektiert wird
-  - Vorlagen-Tests und Tägliche Zusammenfassungen senden jetzt ohne Unterdrückung pro Backup
+  - Der Test-E-Mail-Endpunkt leert den Anforderungscache, bevor die SMTP-Konfiguration gelesen wird, wodurch sichergestellt wird, dass externe Skripte die Konfiguration aktualisieren können und diese sofort in Test-E-Mails übernommen wird
+  - Vorlagentests und das sofortige Senden der Täglichen Zusammenfassung umgehen die Unterdrückung pro Backup
 
-## Vorschau der Benachrichtigungsvorlage - `/api/notifications/preview` {/* #preview-notification-template---apinotificationspreview */}
+## Benachrichtigungsvorlage in der Vorschau anzeigen - `/api/notifications/preview` {/* #preview-notification-template---apinotificationspreview */}
 - **Endpoint**: `/api/notifications/preview`
-- **Methode**: POST
-- **Beschreibung**: Rendert eine Benachrichtigungsvorlage mit dem Produktions-Markdown-Renderer, ohne sie zu senden. Der Text enthält `kind` (`success`, `warning`, `overdueBackup` oder `dailySummaryEmail`) und die bearbeitete Vorlage. Tägliche Zusammenfassungen verwenden den aktuellen echten Snapshot; andere Arten verwenden deterministische Beispielwerte. E-Mail HTML ist für ein sandboxed iframe gedacht. Erfolg, Warnung/Fehler und Überfällig geben ebenfalls die NTFY-Nutzlast zurück (`ntfyMessage`); jeder GFM-Tabellenkopf wird weggelassen und die Zeilen im Textkörper sind Klartext.
-- **Authentifizierung**: Erfordert eine gültige Sitzung und ein CSRF-Token
+- **Method**: POST
+- **Description**: Rendert eine Benachrichtigungsvorlage mit dem produktiven Markdown-Renderer, ohne sie zu senden. Der Body enthält `kind` (`success`, `warning`, `overdueBackup` oder `dailySummaryEmail`) und die Vorlage, die bearbeitet wird. Vorschauen der Täglichen Zusammenfassung verwenden den aktuellen echten Snapshot; andere Arten verwenden deterministische Beispielwerte. E-Mail-HTML ist für ein isoliertes Iframe vorgesehen. Erfolg, Warnung/Fehler und Überfällig geben auch das NTFY-Payload zurück (`ntfyMessage`); jeder GFM-Tabellen-Header wird weggelassen und Body-Zeilen sind Nur-Text.
+- **Authentication**: Erfordert eine gültige Sitzung und ein CSRF-Token
 
-## Überfällige Backups überprüfen - `/api/notifications/check-overdue` {/* #check-overdue-backups---apinotificationscheck-overdue */}
+## Überfällige Backups prüfen - `/api/notifications/check-overdue` {/* #check-overdue-backups---apinotificationscheck-overdue */}
 - **Endpoint**: `/api/notifications/check-overdue`
-- **Methode**: POST
-- **Beschreibung**: Manuelles Auslösen der Überprüfung überfälliger Backups und Versenden von Benachrichtigungen.
-- **Authentifizierung**: Erfordert eine gültige Sitzung und ein CSRF-Token
-- **Antwort**:
+- **Method**: POST
+- **Description**: Löst manuell die Prüfung auf überfällige Backups aus und sendet Benachrichtigungen.
+- **Authentication**: Erfordert eine gültige Sitzung und ein CSRF-Token
+- **Response**:
 
   ```json
   {
@@ -121,19 +121,19 @@ Der Inhalt der Test-E-Mail zeigt an:
   }
   ```
 
-- **Fehlerantworten**:
-  - `500`: Überprüfung überfälliger Backups fehlgeschlagen
-- **Hinweise**:
-  - Manuelles Auslösen der Überprüfung überfälliger Backups
-  - Gibt Statistiken über den Überprüfungsprozess zurück
+- **Error Responses**:
+  - `500`: Prüfung auf überfällige Backups fehlgeschlagen
+- **Notes**:
+  - Löst manuell die Prüfung auf überfällige Backups aus
+  - Gibt Statistiken über den Prüfungsprozess zurück
   - Sendet Benachrichtigungen für gefundene überfällige Backups
 
-## Warnungen zu Benachrichtigungskanälen - `/api/notification-channel-alerts` {/* #notification-channel-alerts---apinotification-channel-alerts */}
+## Benachrichtigungskanal-Warnungen - `/api/notification-channel-alerts` {/* #notification-channel-alerts---apinotification-channel-alerts */}
 
-- **Endpunkt**: `/api/notification-channel-alerts`
-- **Methode**: GET, POST
-- **Beschreibung**: Listet offene E-Mail- und NTFY-Zustellungsfehler für den angemeldeten Administrator auf oder löscht die aufgeführten Kanäle, bis ein neuerer Fehler protokolliert wird.
-- **Authentifizierung**: Erfordert eine Administratorsitzung. POST erfordert außerdem ein CSRF-Token im `X-CSRF-Token`-Header.
+- **Endpoint**: `/api/notification-channel-alerts`
+- **Method**: GET, POST
+- **Description**: Listet offene E-Mail- und NTFY-Zustellungsfehler für den angemeldeten Administrator auf oder löscht die aufgelisteten Kanäle, bis ein neuerer Fehler protokolliert wird.
+- **Authentication**: Erfordert eine Administrator-Sitzung. POST erfordert zusätzlich ein CSRF-Token im `X-CSRF-Token`-Header.
 - **Request Body** (POST):
 
   ```json
@@ -142,7 +142,7 @@ Der Inhalt der Test-E-Mail zeigt an:
   }
   ```
 
-`channels` muss einen oder beide Werte von `email` und `ntfy` enthalten.
+`channels` muss eines oder beides von `email` und `ntfy` enthalten.
 - **Antwort**:
 
   ```json
@@ -160,23 +160,23 @@ Der Inhalt der Test-E-Mail zeigt an:
   }
   ```
 
-Jede Warnung enthält `channel`, `error` (höchstens 500 Zeichen), `latestTimestamp`, `failureCount` und `settingsTab` (`email` oder `ntfy`). E-Mail-Warnungen können `host` enthalten. NTFY-Warnungen können `topic` enthalten.
+Jede Warnung enthält `channel`, `error` (maximal 500 Zeichen), `latestTimestamp`, `failureCount` und `settingsTab` (`email` oder `ntfy`). E-Mail-Benachrichtigungen können `host` enthalten. NTFY-Benachrichtigungen können `topic` enthalten.
 - **Fehlerantworten**:
   - `400` `INVALID_CONFIGURATION`: POST-Body fehlt oder `channels` ist leer oder enthält einen unbekannten Wert
-  - `500` `INTERNAL_ERROR`: Lesen oder Löschen der Warnungen fehlgeschlagen
+  - `500` `INTERNAL_ERROR`: Fehler beim Lesen oder Löschen der Warnungen
 - **Hinweise**:
-  - GET gibt die Kanäle zurück, für die bei diesem Administrator weiterhin Fehler auftreten
-  - POST protokolliert einen administratorbezogenen Löschvorgang für jeden aufgeführten Kanal, der derzeit offen ist, und gibt dann die verbleibenden Warnungen zurück
-  - Ein späterer Fehler zeigt den Kanal wieder an, selbst wenn der Fehlertext unverändert ist
-  - Eine spätere erfolgreiche Zustellung für diesen Kanal lässt ihn verborgen
-  - Die Löschmarkierung wird in der Konfiguration gespeichert und enthält keine Secrets
+  - GET gibt die Kanäle zurück, die für diesen Administrator weiterhin fehlschlagen
+  - POST protokolliert ein administratorbezogenes Löschen für jeden aufgeführten Kanal, der derzeit offen ist, und gibt dann die verbleibenden Warnungen zurück
+  - Ein späterer Fehler zeigt den Kanal erneut an, selbst wenn der Fehlertext unverändert ist
+  - Eine spätere erfolgreiche Zustellung für diesen Kanal hält ihn verborgen
+  - Die Löschmarkierung wird in der Konfiguration gespeichert und enthält keine Geheimnisse
 
-## Überfällige Zeitstempel löschen - `/api/notifications/clear-overdue-timestamps` {/* #clear-overdue-timestamps---apinotificationsclear-overdue-timestamps */}
-- **Endpoint**: `/api/notifications/clear-overdue-timestamps`
+## Überfälliges Backup Zeitstempel löschen - `/api/notifications/clear-overdue-timestamps` {/* #clear-overdue-timestamps---apinotificationsclear-overdue-timestamps */}
+- **Endpunkt**: `/api/notifications/clear-overdue-timestamps`
 - **Methode**: POST
-- **Beschreibung**: Löscht alle Zeitstempel für überfällige Backup-Benachrichtigungen, sodass Benachrichtigungen erneut gesendet werden können.
-- **Authentifizierung**: Erfordert eine gültige Sitzung und ein CSRF-Token
-- **Antwort**:
+- **Beschreibung**: Löscht alle Zeitstempel für Benachrichtigungen über ein Überfälliges Backup, wodurch Benachrichtigungen erneut gesendet werden können.
+- **Authentication**: Erfordert eine gültige Sitzung und ein CSRF-Token
+- **Response**:
 
   ```json
   {
@@ -185,8 +185,8 @@ Jede Warnung enthält `channel`, `error` (höchstens 500 Zeichen), `latestTimest
   ```
 
 - **Fehlerantworten**:
-  - `500`: Löschen der überfälligen Backup-Zeitstempel fehlgeschlagen
+  - `500`: Fehler beim Löschen der Zeitstempel für ein Überfälliges Backup
 - **Hinweise**:
-  - Löscht alle Zeitstempel für überfällige Backup-Benachrichtigungen
+  - Löscht alle Zeitstempel für Benachrichtigungen über ein Überfälliges Backup
   - Ermöglicht das erneute Senden von Benachrichtigungen
-  - Nützlich für das Testen des Benachrichtigungssystems
+  - Nützlich zum Testen des Benachrichtigungssystem

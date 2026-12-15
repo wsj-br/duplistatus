@@ -1,70 +1,70 @@
-# Datenbankverwaltung {/* #database-maintenance */}
+# Datenbankwartung {/* #database-maintenance */}
 
-Verwalten Sie Ihre Sicherungsdaten und optimieren Sie die Leistung durch Datenbankwartungsoperationen.
+Verwalten Sie Ihre Sicherungsdaten und optimieren Sie die Leistung durch Datenbankwartungsvorgänge.
 
-![Datenbankverwaltung](../../assets/screen-settings-database-maintenance.png)
+![Datenbankwartung](../../assets/screen-settings-database-maintenance.png)
 
 <br/>
 
 ## Datenbank-Backup {/* #database-backup */}
 
-Erstellen Sie eine Sicherung Ihrer gesamten Datenbank zu Aufbewahrungs- oder Migrationszwecken.
+Erstellen Sie eine Sicherung Ihrer gesamten Datenbank zur Aufbewahrung oder für Migrationszwecke.
 
-1.  Navigieren Sie zu [Einstellungen → Datenbankverwaltung](database-maintenance.md).
-2.  Wählen Sie im Abschnitt **Datenbank-Backup** ein Sicherungsformat aus:
-    - **Datenbankdatei (.db)**: Binäres Format - schnellste Sicherung, bewahrt exakt alle Datenbankstruktur erhalten
-    - **SQL-Dump (.sql)**: Textformat - menschenlesbare SQL-Anweisungen, können vor der Wiederherstellung bearbeitet werden
-3.  Klicken Sie auf <IconButton icon="lucide:download" label="Sicherung herunterladen" />.
-4.  Die Sicherungsdatei wird mit einem Zeitstempel versehen auf Ihren Computer heruntergeladen.
+1. Navigieren Sie zu [Einstellungen → Datenbankwartung](database-maintenance.md).
+2. Wählen Sie im Bereich **Datenbank-Backup** ein Backup-Format aus:
+    - **Datenbankdatei (.db)**: Binärformat – schnellste Sicherung, bewahrt die gesamte Datenbankstruktur exakt
+    - **SQL-Dump (.sql)**: Textformat – für Menschen lesbare SQL-Anweisungen, kann vor der Wiederherstellung bearbeitet werden
+3. Klicken Sie auf <IconButton icon="lucide:download" label="Backup herunterladen" />.
+4. Die Sicherungsdatei wird mit einem Zeitstempel im Dateinamen auf Ihren Computer heruntergeladen.
 
-**Sicherungsformate:**
+**Backup-Formate:**
 
-- **.db-Format**: Empfohlen für regelmäßige Sicherungen. Erstellt eine exakte Kopie der Datenbankdatei unter Verwendung der SQLite-Sicherungs-API und gewährleistet so Konsistenz, auch während die Datenbank verwendet wird.
-- **.sql-Format**: Nützlich für Migration, Prüfung oder wenn Sie die Daten vor der Wiederherstellung bearbeiten möchten. Enthält alle SQL-Anweisungen, die zum Neuerstellen der Datenbank benötigt werden.
+- **.db-Format**: Empfohlen für regelmäßige Sicherungen. Erstellt eine exakte Kopie der Datenbankdatei unter Verwendung der Backup-API von SQLite, was die Konsistenz auch während der Verwendung der Datenbank sicherstellt.
+- **.sql-Format**: Nützlich für Migrationen, Überprüfungen oder wenn Sie die Daten vor der Wiederherstellung bearbeiten müssen. Enthält alle SQL-Anweisungen, die zur Neuerstellung der Datenbank erforderlich sind.
 
 **Bewährte Methoden:**
 
-- Erstellen Sie vor wichtigen Operationen (Aufräumen, Zusammenführen usw.) regelmäßige Sicherungen
+- Erstellen Sie regelmäßige Sicherungen vor größeren Vorgängen (Bereinigung, Zusammenführung usw.)
 - Speichern Sie Sicherungen an einem sicheren Ort getrennt von der Anwendung
-- Testen Sie Wiederherstellungsverfahren regelmäßig, um sicherzustellen, dass Sicherungen gültig sind
+- Testen Sie Wiederherstellungsverfahren regelmäßig, um sicherzustellen, dass die Sicherungen gültig sind
 
 <br/>
 
-## Datenbankwiederherstellung {/* #database-restore */}
+## Datenbank wiederherstellen {/* #database-restore */}
 
 Stellen Sie Ihre Datenbank aus einer zuvor erstellten Sicherungsdatei wieder her.
 
-1.  Navigieren Sie zu [Einstellungen → Datenbankverwaltung](database-maintenance.md).
-2.  Klicken Sie im Abschnitt **Datenbankwiederherstellung** auf das Dateiauswahlfeld und wählen Sie eine Sicherung aus:
+1. Navigieren Sie zu [Einstellungen → Datenbankwartung](database-maintenance.md).
+2. Klicken Sie im Bereich **Datenbank wiederherstellen** auf die Dateieingabe und wählen Sie eine Sicherungsdatei aus:
     - Unterstützte Formate: `.db`, `.sql`, `.sqlite`, `.sqlite3`
     - Maximale Dateigröße: 200 MB
-3.  Klicken Sie auf <IconButton icon="lucide:upload" label="Datenbankwiederherstellung" />.
-4.  Bestätigen Sie die Aktion im Dialogfeld.
+3. Klicken Sie auf <IconButton icon="lucide:upload" label="Datenbank wiederherstellen" />.
+4. Bestätigen Sie die Aktion im Dialogfeld.
 
 **Wiederherstellungsprozess:**
 
-- Vor der Wiederherstellung wird automatisch eine Sicherheitskopie der aktuellen Datenbank erstellt
-- Die aktuelle Datenbank wird durch die Sicherungsdatei ersetzt
-- Alle Sitzungen werden aus Sicherheitsgründen gelöscht (Benutzer müssen sich erneut anmelden)
+- Vor der Wiederherstellung wird automatisch eine Sicherheitskopie der Aktuell Datenbank erstellt
+- Die Aktuell Datenbank wird durch die Sicherungsdatei ersetzt
+- Alle Sitzungen werden aus Sicherheitsgründen gelöscht (Benutzer müssen sich erneut Anmelden)
 - Die Datenbankintegrität wird nach der Wiederherstellung überprüft
 - Alle Caches werden gelöscht, um aktuelle Daten sicherzustellen
 
 **Wiederherstellungsformate:**
 
 - **.db-Dateien**: Die Datenbankdatei wird direkt ersetzt. Schnellste Wiederherstellungsmethode.
-- **.sql-Dateien**: SQL-Anweisungen werden ausgeführt, um die Datenbank neu zu erstellen. Ermöglicht gegebenenfalls selektive Wiederherstellung.
+- **.sql-Dateien**: SQL-Anweisungen werden ausgeführt, um die Datenbank neu zu erstellen. Ermöglicht bei Bedarf eine selektive Wiederherstellung.
 
 :::warning
-Durch die Wiederherstellung einer Datenbank werden **alle aktuellen Daten ersetzt**. Diese Aktion kann nicht rückgängig gemacht werden.  
-Automatisch wird eine Sicherungskopie erstellt, aber es wird empfohlen, vor der Wiederherstellung Ihre eigene Sicherung zu erstellen.
+Das Wiederherstellen einer Datenbank **ersetzt alle Aktuell Daten**. Diese Aktion kann nicht rückgängig gemacht werden.  
+Eine Sicherheitskopie wird automatisch erstellt, es wird jedoch empfohlen, vor der Wiederherstellung eine eigene Sicherung zu erstellen.
  
-**Wichtig:** Nach der Wiederherstellung werden aus Sicherheitsgründen alle Benutzersitzungen gelöscht. Sie müssen sich erneut anmelden.
+**Wichtig:** Nach der Wiederherstellung werden alle Benutzersitzungen aus Sicherheitsgründen gelöscht. Sie müssen sich erneut Anmelden.
 :::
 
 **Fehlerbehebung:**
 
-- Falls die Wiederherstellung fehlschlägt, wird die ursprüngliche Datenbank automatisch aus der Sicherungssicherung wiederhergestellt
-- Stellen Sie sicher, dass die Sicherungsdatei nicht beschädigt ist und dem erwarteten Format entspricht
+- Wenn die Wiederherstellung fehlschlägt, wird die ursprüngliche Datenbank automatisch aus der Sicherung wiederhergestellt
+- Stellen Sie sicher, dass die Backup-Datei nicht beschädigt ist und dem erwarteten Format entspricht
 - Bei großen Datenbanken kann der Wiederherstellungsprozess mehrere Minuten dauern
 
 <br/>
@@ -74,56 +74,56 @@ Automatisch wird eine Sicherungskopie erstellt, aber es wird empfohlen, vor der 
 <br/>
 
 :::note
-Dies gilt für alle unten aufgeführten Wartungsfunktionen: Alle Statistiken im Dashboard, Detailseiten und Diagramme werden anhand von Daten aus der **duplistatus**-Datenbank berechnet. Das Löschen alter Informationen wirkt sich auf diese Berechnungen aus.
+Dies gilt für alle unten aufgeführten Wartungsfunktionen: Alle Statistiken im Dashboard, auf Detailseiten und in Diagrammen werden anhand von Daten aus der **duplistatus**-Datenbank berechnet. Das Löschen alter Informationen wirkt sich auf diese Berechnungen aus.
  
-Falls Sie versehentlich Daten gelöscht haben, können Sie diese mithilfe der Funktion [Backup-Protokolle sammeln](../collect-backup-logs.md) wiederherstellen.
+Wenn Sie versehentlich Daten löschen, können Sie diese über die Funktion [Backup-Protokolle sammeln](../collect-backup-logs.md) wiederherstellen.
 :::
 
-Der Cron-Service **komprimiert** außerdem jede Woche am Sonntag um 04:00 UTC die Datenbank. Dieser Vorgang löscht Sicherungszeilen, deren Server nicht mehr existieren, Serverzeilen ohne verbleibende Sicherungsberichte, verbliebene Einstellungen für die Backup-Überwachung und überfällige Benachrichtigungen, alte Zeilen zur täglichen Zusammenfassung und führt SQLite `VACUUM` aus, um Dateispeicherplatz freizugeben. Das Löschen eines Servers oder Sicherungsauftrags bereinigt weiterhin sofort die zugehörigen Einstellungen.
+Der Cron-Dienst **komprimiert** die Datenbank außerdem jeden Sonntag um 04:00 Uhr UTC. Dieser Durchlauf löscht Backup-Zeilen, deren Server nicht mehr existiert, Server-Zeilen ohne verbleibende Backup-Berichte, verbliebene Einstellungen für Backup-Überwachung und überfällige Benachrichtigungen, alte Zeilen für die Tägliche Zusammenfassung und führt SQLite `VACUUM` aus, um Speicherplatz freizugeben. Das Löschen eines Servers oder Backup-Jobs bereinigt die entsprechenden Einstellungen sofort.
 
 <br/>
 
-## Daten-Bereinigungszeitraum {/* #data-cleanup-period */}
+## Datenbereinigungszeitraum {/* #data-cleanup-period */}
 
-Entfernen Sie veraltete Sicherungsdatensätze, um Speicherplatz freizugeben und die Systemleistung zu verbessern.
+Entfernen Sie veraltete Backup-Datensätze, um Speicherplatz freizugeben und die Systemleistung zu verbessern.
 
-1.  Navigieren Sie zu [Einstellungen → Datenbankverwaltung](database-maintenance.md).
+1.  Navigieren Sie zu [Einstellungen → Datenbankwartung](database-maintenance.md).
 2.  Wählen Sie einen Aufbewahrungszeitraum:
-    - **6 Monate**: Datensätze der letzten 6 Monate behalten.
-    - **1 Jahr**: Datensätze des letzten Jahres behalten.
-    - **2 Jahre**: Datensätze der letzten 2 Jahre behalten (Standard).
-    - **Alle Daten löschen**: Alle Sicherungsdatensätze und Server entfernen.
+    - **6 Monate**: Datensätze der letzten 6 Monate beibehalten.
+    - **1 Jahr**: Datensätze des letzten Jahres beibehalten.
+    - **2 Jahre**: Datensätze der letzten 2 Jahre beibehalten (Standard).
+    - **Alle Daten löschen**: Alle Backup-Datensätze und Server entfernen. 
 3.  Klicken Sie auf <IconButton icon="lucide:trash-2" label="Alte Datensätze löschen" />.
 4.  Bestätigen Sie die Aktion im Dialogfeld.
 
-**Bereinigungseffekte:**
+**Auswirkungen der Bereinigung:**
 
-- Löscht Sicherungsdatensätze, die älter als der gewählte Zeitraum sind
+- Löscht Backup-Datensätze, die älter als der ausgewählte Zeitraum sind
 - Aktualisiert alle zugehörigen Statistiken und Metriken
 
 :::warning
 
-Wenn Sie die Option „Alle Daten löschen“ auswählen, werden **alle Sicherungsdatensätze und Konfigurationseinstellungen dauerhaft aus dem System entfernt**.
+Die Auswahl der Option "Alle Daten löschen" wird **dauerhaft alle Backup-Datensätze und Konfigurationseinstellungen** aus dem System entfernen.
 
-Es wird dringend empfohlen, vor Ausführung dieser Aktion eine Datenbanksicherung zu erstellen.
+Es wird dringend empfohlen, vor diesem Vorgang ein Datenbank-Backup zu erstellen.
 
 :::
 
 <br/>
 
-## Sicherungsauftrag löschen {/* #delete-backup-job-data */}
+## Backup-Job löschen {/* #delete-backup-job-data */}
 
-Entfernen Sie Daten eines bestimmten Sicherungsauftrags (Typ).
+Entfernen Sie Daten eines bestimmten Backup-Jobs (Typ).
 
-1.  Navigieren Sie zu [Einstellungen → Datenbankverwaltung](database-maintenance.md).
-2.  Wählen Sie einen Sicherungsauftrag aus der Dropdown-Liste aus.
-    - Die Backups werden nach Server-Alias oder Name und dann nach Sicherungsname sortiert.
-3.  Klicken Sie auf <IconButton icon="lucide:folder-open" label="Sicherungsauftrag löschen" />.
+1.  Navigieren Sie zu [Einstellungen → Datenbankwartung](database-maintenance.md).
+2.  Wählen Sie einen Backup-Job aus der Dropdown-Liste.
+    - Die Backups werden nach Server-Alias oder Name und anschließend nach Backup-Name sortiert.
+3.  Klicken Sie auf <IconButton icon="lucide:folder-open" label="Backup-Job löschen" />.
 4.  Bestätigen Sie die Aktion im Dialogfeld.
 
-**Löschungseffekte:**
+**Auswirkungen der Löschung:**
 
-- Löscht dauerhaft alle mit diesem Sicherungsauftrag/Server verbundenen Daten.
+- Löscht dauerhaft alle Daten, die mit diesem Backup-Job / Server verknüpft sind.
 - Bereinigt zugehörige Konfigurationseinstellungen.
 - Aktualisiert die Dashboard-Statistiken entsprechend.
 
@@ -131,16 +131,16 @@ Entfernen Sie Daten eines bestimmten Sicherungsauftrags (Typ).
 
 ## Serverdaten löschen {/* #delete-server-data */}
 
-Entfernen Sie einen bestimmten Server und alle damit verbundenen Sicherungsdaten.
+Entfernen Sie einen bestimmten Server und alle zugehörigen Backup-Daten.
 
-1.  Navigieren Sie zu [Einstellungen → Datenbankverwaltung](database-maintenance.md).
-2.  Wählen Sie einen Server aus der Dropdown-Liste aus.
+1.  Navigieren Sie zu [Einstellungen → Datenbankwartung](database-maintenance.md).
+2.  Wählen Sie einen Server aus der Dropdown-Liste.
 3.  Klicken Sie auf <IconButton icon="lucide:server" label="Serverdaten löschen" />.
 4.  Bestätigen Sie die Aktion im Dialogfeld.
 
-**Löschungseffekte:**
+**Auswirkungen der Löschung:**
 
-- Löscht den ausgewählten Server und alle seine Sicherungsdatensätze dauerhaft
+- Löscht dauerhaft den ausgewählten Server und alle zugehörigen Backup-Datensätze
 - Bereinigt zugehörige Konfigurationseinstellungen
 - Aktualisiert die Dashboard-Statistiken entsprechend
 
@@ -148,30 +148,31 @@ Entfernen Sie einen bestimmten Server und alle damit verbundenen Sicherungsdaten
 
 ## Doppelte Server zusammenführen {/* #merge-duplicate-servers */}
 
-Erkennen und Zusammenführen doppelter Server, die denselben Namen, aber unterschiedliche IDs haben. Verwenden Sie diese Funktion, um sie zu einem einzigen Servereintrag zusammenzufassen.
+Erkennen und führen Sie doppelte Server zusammen, die denselben Namen, aber unterschiedliche IDs haben. Verwenden Sie diese Funktion, um sie in einem einzigen Servereintrag zu konsolidieren.
 
-Dies kann auftreten, wenn sich die `machine-id` von Duplicati nach einem Upgrade oder einer Neuinstallation ändert. Doppelte Server werden nur angezeigt, wenn sie vorhanden sind. Wenn keine Duplikate erkannt werden, zeigt der Abschnitt eine Meldung an, dass alle Server eindeutige Namen haben.
+Dies kann vorkommen, wenn sich die `machine-id` von duplicati nach einem Upgrade oder einer Neuinstallation ändert. Doppelte Server werden nur angezeigt, wenn sie vorhanden sind. Wenn keine Duplikate erkannt werden, zeigt der Abschnitt eine Meldung an, dass alle Server eindeutige Namen haben.
 
-1.  Navigieren Sie zu [Einstellungen → Datenbankverwaltung](database-maintenance.md).
-2.  Wenn doppelte Server erkannt werden, erscheint ein Abschnitt **Doppelte Server zusammenführen**.
-3.  Überprüfen Sie die Liste der Gruppen doppelter Server:
-    - Jede Gruppe zeigt Server mit demselben Namen, aber verschiedenen IDs
+1. Navigieren Sie zu [Einstellungen → Datenbankwartung](database-maintenance.md).
+2. Wenn doppelte Server erkannt werden, erscheint ein Abschnitt **Doppelte Server zusammenführen**.
+3. Überprüfen Sie die Liste der doppelten Servergruppen:
+    - Jede Gruppe zeigt Server mit demselben Namen, aber unterschiedlichen IDs
     - Der **Zielserver** (neuester nach Erstellungsdatum) ist hervorgehoben
     - **Alte Server-IDs**, die zusammengeführt werden, sind separat aufgelistet
-4.  Wählen Sie die Servergruppen aus, die Sie zusammenführen möchten, indem Sie das Kontrollkästchen neben jeder Gruppe aktivieren.
-5.  Klicken Sie auf <IconButton icon="lucide:git-merge" label="Ausgewählte Server zusammenführen" />.
-6.  Bestätigen Sie die Aktion im Dialogfeld.
+4. Wählen Sie die zusammenzuführenden Servergruppen aus, indem Sie das Kontrollkästchen neben der jeweiligen Gruppe aktivieren.
+5. Klicken Sie auf <IconButton icon="lucide:git-merge" label="Ausgewählte Server zusammenführen" />.
+6. Bestätigen Sie die Aktion im Dialogfeld.
 
 **Zusammenführungsprozess:**
 
-- Alle alten Server-IDs werden in den Zielservers (neuester nach Erstellungsdatum) zusammengeführt
-- Alle Sicherungsdatensätze und Konfigurationen werden auf den Zielservers übertragen
-- Doppelte `backup_id`-Werte für denselben Sicherungsnamen werden zu einer einzigen ID zusammengefasst (die neueste Sicherungszeile gewinnt)
+- Alle alten Server-IDs werden in den Zielserver (neuester nach Erstellungsdatum) zusammengeführt
+- Wenn die zusammenzuführenden Server zu mehr als einer benannten [Servergruppe](server-settings.md#server-groups) gehören, wird die Zusammenführung angehalten, bis sie eine gemeinsame Gruppe haben oder alle nicht gruppiert sind. Eine einzelne Gruppe wird auf dem verbleibenden Server beibehalten
+- Alle Sicherungsdatensätze und Konfigurationen werden auf den Zielserver übertragen
+- Doppelte `backup_id`-Werte für denselben Backup-Name werden zu einer einzigen ID konsolidiert (die aktuellste Sicherungszeile gewinnt)
 - Die alten Servereinträge werden gelöscht
-- Dashboard-Statistiken werden automatisch aktualisiert
+- Die Dashboard-Statistiken werden automatisch aktualisiert
 
 :::info[WICHTIG]
-Diese Aktion kann nicht rückgängig gemacht werden. Vor der Bestätigung wird empfohlen, ein Datenbank-Backup durchzuführen.
+Diese Aktion kann nicht rückgängig gemacht werden. Ein Datenbank-Backup wird vor der Bestätigung empfohlen.  
 :::
 
 <br/>

@@ -97,10 +97,12 @@ export const defaultUIConfig = {
   chartStyle: 'smooth-line' as const,
   autoRefreshInterval: 1 as const,
   dashboardCardsSortOrder: 'Server name (a-z)' as const,
+  dashboardCardsSortByGroup: true as const,
   startOfWeek: 'locale' as const, // Default to locale-based (en-US Sunday, en-GB Monday)
   formatLocale: 'locale-default' as FormatLocaleOverride,
   relativeTimeInUiLocale: false as const,
   showDashboardVersion: true as const,
+  showDashboardGroup: true as const,
 };
 
 // Default API configuration

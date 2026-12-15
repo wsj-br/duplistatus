@@ -335,8 +335,13 @@
 - **Authentication**: GET requires a valid session and CSRF token. POST requires an administrator session and CSRF token
 - **Related routes**:
   - `GET`, `PATCH`, and `DELETE` `/api/server-groups/:id` read deletion impact, rename, or delete. Deleting ungroups the servers, clears user group access without restoring all-server access, and retires that group's summary. Servers, backups, and delivery history remain
+  - `GET /api/server-groups/roster` returns every group with its backup email recipients and every server, including ungrouped servers. Requires an administrator session
+  - `PUT /api/server-groups/:id/recipients` with `{ "recipients" }` replaces that group's backup email addresses. The value may be empty. Addresses are comma, semicolon, or newline separated. These recipients are added to eligible backup and overdue emails and are separate from the Daily Summary
+  - `POST /api/server-groups/moves/preview` with `{ "serverIds", "groupId" }` previews a bulk move. `groupId` may be null for Ungrouped. Servers already in the destination are omitted. The response includes a `revision` of the current membership
+  - `POST /api/server-groups/moves` with `{ "serverIds", "groupId", "revision" }` commits that preview in one transaction. A stale `revision` returns `409` and writes nothing
   - `POST /api/server-groups/impact` with `{ "serverId", "groupId" }` previews who gains or loses access
   - `PATCH /api/servers/:serverId/group` with `{ "groupId" }` (or `null` for ungrouped) moves one server. This is separate from the server metadata update, which still clears omitted URL, alias, and note fields
+  - Deleting a group also disables read and upload API keys scoped to it. Their stored group id is kept, so they cannot be re-enabled as unrestricted keys
   - Merging servers fails when the target and sources belong to more than one named group
 
 ### List Users - `/api/users` {/* #list-users---apiusers */}
@@ -768,11 +773,13 @@
     "name": "Duplicati uploads",
     "scope": "upload",
     "description": "Optional",
-    "expiresAt": null
+    "expiresAt": null,
+    "groupId": null
   }
   ```
+  - `groupId`: Optional. Omit it or send `null` for every server. A group id limits this new read or upload key to that group. The limit is fixed at creation.
 - **Error Responses**:
-  - `400`: Missing name or invalid scope (`upload` or `read`)
+  - `400`: Missing name, invalid scope (`upload` or `read`), or unknown `groupId`
   - `401`: Unauthorized - Invalid session or CSRF token
   - `403`: Forbidden - Admin privileges required
   - `500`: Internal server error

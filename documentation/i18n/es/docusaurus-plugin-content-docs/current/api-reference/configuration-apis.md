@@ -1,10 +1,10 @@
-# Gestión de la configuración {/* #configuration-management */}
+# Gestión de configuración {/* #configuration-management */}
 
 ## Obtener configuración de correo electrónico - `/api/configuration/email` {/* #get-email-configuration---apiconfigurationemail */}
 - **Endpoint**: `/api/configuration/email`
 - **Método**: GET
-- **Descripción**: Recupera la configuración actual de notificaciones por correo electrónico y si las notificaciones por correo electrónico están habilitadas/configuradas.
-- **Autenticación**: Requiere una sesión y un token CSRF válidos
+- **Descripción**: Recupera la configuración Actual de las Notificaciones por correo electrónico y si estas están habilitadas/configuradas.
+- **Autenticación**: Requiere una sesión válida y un token CSRF
 - **Respuesta** (configurado):
 
   ```json
@@ -36,22 +36,22 @@
   ```
 
 - **Respuestas de Error**:
-  - `400`: La clave maestra no es válida - Todas las contraseñas y configuraciones cifradas deben volver a configurarse
-  - `401`: No autorizado - Sesión inválida o token CSRF
+  - `400`: La clave maestra no es válida - Todos los cifrados de Contraseña y la Configuración deben volver a configurarse
+  - `401`: No autorizado - Sesión o token CSRF no válido
   - `500`: Error al obtener la configuración de correo electrónico
 - **Notas**:
-  - Devuelve la configuración sin contraseña por seguridad
-  - Incluye el campo `hasPassword` para indicar si se ha establecido una contraseña
+  - Devuelve la configuración sin la Contraseña por seguridad
+  - Incluye el campo `hasPassword` para indicar si la Contraseña está establecida
   - Incluye los campos `connectionType` (plain|starttls|ssl), `senderName`, `fromAddress` y `requireAuth`
-  - Indica si las notificaciones por correo electrónico están disponibles para uso de prueba y producción
-  - Maneja errores de validación de clave maestra correctamente
+  - Indica si las Notificaciones por correo electrónico están disponibles para pruebas y uso en producción
+  - Maneja los errores de validación de la clave maestra correctamente
 
-## Actualizar la configuración de correo electrónico - `/api/configuration/email` {/* #update-email-configuration---apiconfigurationemail */}
+## Actualizar configuración de correo electrónico - `/api/configuration/email` {/* #update-email-configuration---apiconfigurationemail */}
 - **Endpoint**: `/api/configuration/email`
 - **Método**: POST
-- **Descripción**: Actualiza la configuración de notificaciones por correo electrónico SMTP.
-- **Autenticación**: Requiere sesión válida y token CSRF
-- **Cuerpo de la solicitud**:
+- **Descripción**: Actualiza la configuración de Notificaciones por correo electrónico SMTP.
+- **Authentication**: Requiere una sesión válida y un token CSRF
+- **Request Body**:
 
   ```json
   {
@@ -74,19 +74,19 @@
   ```
 
 - **Respuestas de Error**:
-  - `400`: Faltan campos obligatorios o número de puerto no válido
-  - `401`: No autorizado - Sesión inválida o token CSRF
+  - `400`: Faltan campos obligatorios o el Número de Puerto no es válido
+  - `401`: No autorizado - Sesión o token CSRF no válido
   - `500`: Error al guardar la configuración SMTP
 - **Notas**:
-  - Todos los campos (host, puerto, nombre de usuario, contraseña, mailto) son obligatorios
-  - El puerto debe ser un número válido entre 1 y 65535
-  - El campo seguro es booleano (verdadero para SSL/TLS)
-  - La contraseña se gestiona por separado a través del punto final de contraseña
+  - Todos los campos (Servidor, Puerto, Nombre de usuario, Contraseña, correo electrónico) son obligatorios
+  - El Puerto debe ser un Número válido entre 1 y 65535
+  - El campo seguro es booleano (true para SSL/TLS)
+  - La Contraseña se gestiona por separado a través del endpoint de Contraseña
 
 ## Eliminar configuración de correo electrónico - `/api/configuration/email` {/* #delete-email-configuration---apiconfigurationemail */}
 - **Endpoint**: `/api/configuration/email`
 - **Método**: DELETE
-- **Descripción**: Elimina la configuración de notificaciones por correo electrónico SMTP.
+- **Descripción**: Elimina la configuración de Notificaciones por correo electrónico SMTP.
 - **Autenticación**: Requiere sesión válida y token CSRF
 - **Respuesta**:
 
@@ -98,20 +98,20 @@
   ```
 
 - **Respuestas de Error**:
-  - `401`: No autorizado - Sesión inválida o token CSRF
-  - `404`: No se encontró configuración SMTP para eliminar
-  - `500`: Error al eliminar la configuración SMTP
+  - `401`: No autorizado - Sesión o token CSRF no válido
+  - `404`: No se encontró ninguna configuración SMTP para Eliminar
+  - `500`: Error al Eliminar la configuración SMTP
 - **Notas**:
   - Esta operación elimina permanentemente la configuración SMTP
-  - Devuelve 404 si no existe ninguna configuración para eliminar
-  - Devuelve 400 mientras el modo Resumen Diario esté habilitado, porque ese modo requiere SMTP
+  - Devuelve 404 si no existe ninguna configuración para Eliminar
+  - Devuelve 400 mientras el modo Resumen diario está habilitado, porque ese modo requiere SMTP
 
-## Actualizar la contraseña de correo electrónico - `/api/configuration/email/password` {/* #update-email-password---apiconfigurationemailpassword */}
+## Actualizar Contraseña de correo electrónico - `/api/configuration/email/password` {/* #update-email-password---apiconfigurationemailpassword */}
 - **Endpoint**: `/api/configuration/email/password`
 - **Método**: PATCH
-- **Descripción**: Actualiza la contraseña de correo electrónico para la autenticación SMTP.
-- **Autenticación**: Requiere sesión válida y token CSRF
-- **Cuerpo de la solicitud**:
+- **Descripción**: Actualiza la Contraseña de correo electrónico para la autenticación SMTP.
+- **Authentication**: Requiere una sesión válida y un token CSRF
+- **Request Body**:
 
   ```json
   {
@@ -135,20 +135,20 @@
   ```
 
 - **Respuestas de Error**:
-  - `400`: La contraseña debe ser una cadena o faltan campos de configuración obligatorios
-  - `401`: No autorizado - Sesión inválida o token CSRF
-  - `500`: Error al actualizar la contraseña de correo electrónico
+  - `400`: La Contraseña debe ser una cadena o faltan campos de configuración obligatorios
+  - `401`: No autorizado - Sesión o token CSRF no válido
+  - `500`: Error al actualizar la Contraseña de correo electrónico
 - **Notas**:
-  - La contraseña puede ser una cadena vacía para borrar la contraseña
-  - Si no existe configuración SMTP, crea una mínima a partir de la configuración proporcionada
-  - El parámetro de configuración es obligatorio cuando no existe configuración SMTP existente
-  - La contraseña se almacena de forma segura mediante cifrado
+  - La Contraseña puede ser una cadena vacía para Borrar la Contraseña
+  - Si no existe ninguna configuración SMTP, crea una mínima a partir de la configuración proporcionada
+  - El parámetro de configuración es obligatorio cuando no existe ninguna configuración SMTP
+  - La Contraseña se almacena de forma segura mediante cifrado
 
-## Obtener token CSRF de contraseña de correo electrónico - `/api/configuration/email/password` {/* #get-email-password-csrf-token---apiconfigurationemailpassword */}
-- **Punto de conexión**: `/api/configuration/email/password`
+## Obtener token CSRF de Contraseña de correo electrónico - `/api/configuration/email/password` {/* #get-email-password-csrf-token---apiconfigurationemailpassword */}
+- **Endpoint**: `/api/configuration/email/password`
 - **Método**: GET
-- **Descripción**: Recupera un token CSRF para operaciones de contraseña de correo electrónico.
-- **Autenticación**: Requiere sesión válida
+- **Descripción**: Recupera un token CSRF para las operaciones de Contraseña de correo electrónico.
+- **Autenticación**: Requiere una sesión válida
 - **Respuesta**:
 
   ```json
@@ -157,17 +157,17 @@
   }
   ```
 
-- **Respuestas de Error**:
-  - `401`: Sesión no válida o expirada
+- **Respuestas de error**:
+  - `401`: Sesión no válida o Caducado
   - `500`: Error al generar el token CSRF
 - **Notas**:
-  - Devuelve el token CSRF para su uso con operaciones de actualización de contraseña
+  - Devuelve un token CSRF para usar con operaciones de actualización de Contraseña
   - La sesión debe ser válida para generar el token
 
 ## Obtener configuración unificada - `/api/configuration/unified` {/* #get-unified-configuration---apiconfigurationunified */}
-- **Punto de conexión**: `/api/configuration/unified`
+- **Endpoint**: `/api/configuration/unified`
 - **Método**: GET
-- **Descripción**: Recupera un objeto de configuración unificado que contiene todos los datos de configuración, incluida la configuración de cron, la frecuencia de notificación y los servidores con copias de seguridad.
+- **Descripción**: Recupera un objeto de configuración unificado que contiene Todos los datos de Configuración, incluidos los ajustes de cron, la frecuencia de Notificaciones y los Servidores con copias de seguridad.
 - **Autenticación**: Requiere sesión válida y token CSRF
 - **Respuesta**:
 
@@ -256,17 +256,17 @@
   ```
 
 - **Respuestas de Error**:
-  - `500`: Error del servidor al recuperar la configuración unificada
+  - `500`: Error del Sistema al obtener la configuración unificada
 - **Notas**:
-  - Devuelve todos los datos de configuración en una sola respuesta
-  - Incluye configuración de cron, frecuencia de notificaciones y servidores con copias de seguridad
-  - La configuración de correo electrónico incluye el campo `hasPassword` pero no la contraseña real
-  - Recupera todos los datos en paralelo para un mejor rendimiento
+  - Devuelve Todos los datos de Configuración en una única respuesta
+  - Incluye ajustes de cron, frecuencia de Notificaciones y Servidores con copias de seguridad
+  - La configuración de correo electrónico incluye el campo `hasPassword` pero no la Contraseña real
+  - Obtiene Todos los datos en paralelo para un mejor rendimiento
 
 ## Obtener Configuración de NTFY - `/api/configuration/ntfy` {/* #get-ntfy-configuration---apiconfigurationntfy */}
 - **Endpoint**: `/api/configuration/ntfy`
-- **Method**: GET
-- **Descripción**: Recupera la configuración actual de NTFY.
+- **Método**: GET
+- **Descripción**: Recupera los ajustes de la Configuración de NTFY Actuales.
 - **Autenticación**: Requiere sesión válida y token CSRF
 - **Respuesta**:
 
@@ -281,17 +281,17 @@
   ```
 
 - **Respuestas de Error**:
-  - `401`: No autorizado - Sesión inválida o token CSRF
-  - `500`: Error al recuperar la configuración de NTFY
+  - `401`: No autorizado - Sesión o token CSRF no válido
+  - `500`: Error al obtener la Configuración de NTFY
 - **Notas**:
-  - Devuelve la configuración actual de NTFY
-  - Se utiliza para la gestión del sistema de notificaciones
-  - Requiere autenticación para acceder a los datos de configuración
+  - Devuelve los ajustes de la Configuración de NTFY Actuales
+  - Se utiliza para la gestión del Sistema de Notificaciones
+  - Requiere autenticación para acceder a los datos de Configuración
 
-## Obtener configuración de notificación - `/api/configuration/notifications` {/* #get-notification-configuration---apiconfigurationnotifications */}
-- **Punto de conexión**: `/api/configuration/notifications`
+## Obtener configuración de notificaciones - `/api/configuration/notifications` {/* #get-notification-configuration---apiconfigurationnotifications */}
+- **Endpoint**: `/api/configuration/notifications`
 - **Método**: GET
-- **Descripción**: Recupera la configuración de frecuencia de notificación actual.
+- **Descripción**: Recupera la configuración actual de frecuencia de notificación.
 - **Autenticación**: Requiere sesión válida y token CSRF
 - **Respuesta**:
 
@@ -302,20 +302,20 @@
   ```
 
 - **Respuestas de Error**:
-  - `401`: No autorizado - Sesión inválida o token CSRF
-  - `500`: Error al recuperar la configuración
+  - `401`: No autorizado - Sesión o token CSRF no válido
+  - `500`: Error al obtener la configuración
 - **Notas**:
-  - Recupera la configuración actual de frecuencia de notificaciones
-  - Se utiliza para la gestión de notificaciones de copia de seguridad vencida
-  - Devuelve uno de: `"onetime"`, `"every_day"`, `"every_week"`, `"every_month"`
+  - Recupera la configuración actual de frecuencia de notificación
+  - Se utiliza para la gestión de notificaciones de Copia de seguridad atrasada
+  - Devuelve uno de los siguientes: `"onetime"`, `"every_day"`, `"every_week"`, `"every_month"`
 
-## Actualizar Configuración de Notificaciones - `/api/configuration/notifications` {/* #update-notification-configuration---apiconfigurationnotifications */}
+## Actualizar configuración de notificaciones - `/api/configuration/notifications` {/* #update-notification-configuration---apiconfigurationnotifications */}
 - **Endpoint**: `/api/configuration/notifications`
-- **Method**: POST
-- **Descripción**: Actualiza la configuración de notificaciones (Configuración de NTFY o frecuencia de notificaciones).
+- **Método**: POST
+- **Descripción**: Actualiza la configuración de notificaciones (Configuración de NTFY o frecuencia de notificación).
 - **Autenticación**: Requiere una sesión válida y un token CSRF
 - **Cuerpo de la solicitud**:
-  Para la Configuración de NTFY:
+  Para Configuración de NTFY:
 
   ```json
   {
@@ -328,7 +328,7 @@
   }
   ```
 
-Para la Frecuencia de notificación:
+Para frecuencia de notificación:
 
   ```json
   {
@@ -337,7 +337,7 @@ Para la Frecuencia de notificación:
   ```
 
 - **Respuesta**:
-  Para la Configuración de NTFY:
+  Para Configuración de NTFY:
 
   ```json
   {
@@ -351,7 +351,7 @@ Para la Frecuencia de notificación:
   }
   ```
 
-Para la Frecuencia de notificación:
+Para frecuencia de notificación:
 
   ```json
   {
@@ -359,27 +359,27 @@ Para la Frecuencia de notificación:
   }
   ```
 
-- **Valores Disponibles**: `"onetime"`, `"every_day"`, `"every_week"`, `"every_month"`
+- **Valores disponibles**: `"onetime"`, `"every_day"`, `"every_week"`, `"every_month"`
 - **Respuestas de Error**:
-  - `401`: No autorizado - Sesión inválida o token CSRF
-  - `400`: Se requiere la configuración de NTFY o valor no válido
-  - `500`: Error del servidor al actualizar la configuración de notificaciones
+  - `401`: No autorizado - Sesión o token CSRF no válido
+  - `400`: La Configuración de NTFY es obligatoria o el valor no es válido
+  - `500`: Error del Servidor al actualizar la configuración de notificaciones
 - **Notas**:
-  - Admite actualizaciones tanto de configuración de NTFY como de frecuencia de notificaciones
-  - Actualiza solo la configuración de NTFY cuando se proporciona el campo ntfy
+  - Admite actualizaciones tanto de la Configuración de NTFY como de la frecuencia de notificación
+  - Actualiza solo la Configuración de NTFY cuando se proporciona el campo ntfy
   - Actualiza la frecuencia de notificación cuando se proporciona el campo value
-  - Genera un tema predeterminado si no se proporciona ninguno
-  - Conserva la configuración existente de configuración
-  - Utiliza el campo `accessToken` en lugar de campos separados de nombre de usuario/contraseña
-  - Valida el valor de frecuencia de notificación contra opciones permitidas
-  - Afecta la frecuencia con que se envían las notificaciones vencidas
+  - Genera un tema Predeterminada si no se proporciona ninguno
+  - Conserva los ajustes de configuración existentes
+  - Utiliza el campo `accessToken` en lugar de campos separados de Nombre de usuario/Contraseña
+  - Valida el valor de la frecuencia de notificación frente a las opciones permitidas
+  - Afecta a la frecuencia con la que se envían las notificaciones de Copia de seguridad atrasada
 
-## Actualizar la configuración de la Copia de seguridad - `/api/configuration/backup-settings` {/* #update-backup-settings---apiconfigurationbackup-settings */}
+## Actualizar ajustes de copia de seguridad - `/api/configuration/backup-settings` {/* #update-backup-settings---apiconfigurationbackup-settings */}
 - **Endpoint**: `/api/configuration/backup-settings`
 - **Método**: POST
-- **Descripción**: Actualiza la configuración de las Notificaciones de Copia de Seguridad para Servidores/copias de seguridad específicos.
-- **Autenticación**: Requiere sesión válida y token CSRF
-- **Cuerpo de la solicitud**:
+- **Descripción**: Actualiza los ajustes de Notificaciones de copia de seguridad para Servidores/Copias de seguridad específicos.
+- **Authentication**: Requiere una sesión válida y un token CSRF
+- **Request Body**:
 
   ```json
   {
@@ -403,20 +403,20 @@ Para la Frecuencia de notificación:
   ```
 
 - **Respuestas de Error**:
-  - `401`: No autorizado - Sesión inválida o token CSRF
+  - `401`: No autorizado - Sesión o token CSRF no válido
   - `400`: backupSettings es obligatorio
-  - `500`: Error del servidor al actualizar la configuración de copia de seguridad
+  - `500`: Error del Servidor al actualizar los ajustes de copia de seguridad
 - **Notas**:
-  - Actualiza la configuración de notificaciones de copia de seguridad para servidores/copias de seguridad específicos
-  - Limpia las notificaciones de copia de seguridad vencida para copias de seguridad deshabilitadas
+  - Actualiza los ajustes de Notificaciones de copia de seguridad para Servidores/Copias de seguridad específicos
+  - Elimina las notificaciones de Copia de seguridad atrasada para las Copias de seguridad en estado Deshabilitado
   - Borra las notificaciones cuando cambian los ajustes de tiempo de espera
 
-## Actualizar Plantillas de Notificaciones - `/api/configuration/templates` {/* #update-notification-templates---apiconfigurationtemplates */}
+## Actualizar Plantillas de notificación - `/api/configuration/templates` {/* #update-notification-templates---apiconfigurationtemplates */}
 - **Endpoint**: `/api/configuration/templates`
 - **Método**: POST
 - **Descripción**: Actualiza las Plantillas de notificación.
-- **Autenticación**: Requiere sesión válida y token CSRF
-- **Cuerpo de la solicitud**:
+- **Authentication**: Requiere una sesión válida y un token CSRF
+- **Request Body**:
 
   ```json
   {
@@ -440,47 +440,58 @@ Para la Frecuencia de notificación:
   ```
 
 - **Respuestas de Error**:
-  - `401`: No autorizado - Sesión o token CSRF inválido
-  - `400`: Las plantillas son obligatorias
-  - `500`: Error del servidor al actualizar las plantillas de notificación
+  - `401`: No autorizado - Sesión o token CSRF no válido
+  - `400`: templates es obligatorio
+  - `500`: Error del Servidor al actualizar las Plantillas de notificación
 - **Notas**:
-  - Actualiza las plantillas de notificación para diferentes estados de copia de seguridad
-  - Conserva la configuración existente
-  - Las plantillas admiten cuerpos de correo electrónico en formato Markdown y sustitución de `{placeholder}`
-  - Se requiere una plantilla de correo electrónico `dailySummary` (asunto y cuerpo en formato Markdown)
+  - Actualiza las Plantillas de notificación para diferentes estados de copia de seguridad
+  - Conserva los ajustes de configuración existentes
+  - Las Plantillas admiten cuerpos de Correo electrónico en Markdown y sustitución de `{placeholder}`
+  - Se requiere una plantilla de Correo electrónico `dailySummary` (Asunto y cuerpo en Markdown)
 
-## Resumen Diario - `/api/configuration/daily-summary` {/* #daily-summary---apiconfigurationdaily-summary */}
+## Resumen diario - `/api/configuration/daily-summary` {/* #daily-summary---apiconfigurationdaily-summary */}
 - **Endpoint**: `/api/configuration/daily-summary`
 - **Método**: GET, POST
-- **Descripción**: Lee o actualiza el Modo resumen diario. GET devuelve la configuración saneada, el estado del despachador, la Siguiente ejecución y el Estado de entrega del Correo electrónico. POST guarda `enabled`, `utcTime` (`HH:mm` UTC), `timeZone` (zona horaria IANA del navegador del último Guardar), `publicUrl` opcional y `smtpRecipient` opcional (si está vacío, utiliza el Destinatario SMTP de la Configuración de correo electrónico). La activación requiere un SMTP válido. Modificar `utcTime` actualiza `daily-summary-dispatch` a `minute hour * * *` UTC y recarga el servicio cron. Modificar la programación establece la **próxima** ejecución futura.
-- **Autenticación**: GET requiere una sesión válida y token CSRF. POST requiere una sesión de administrador y token CSRF.
+- **Descripción**: Realiza la Lectura o actualización del Modo resumen del Resumen diario. GET devuelve los ajustes saneados, el estado del despachador, la Siguiente ocurrencia y el Estado de entrega del Correo electrónico. POST guarda `enabled`, `utcTime` (`HH:mm` UTC), `timeZone` (zona horaria IANA del navegador desde la última vez que se guardó), `publicUrl` opcional y `smtpRecipient` opcional (si está vacío, utiliza el Destinatario SMTP de la Configuración de correo electrónico; una lista separada por comas reemplaza a ese destinatario y cada dirección recibe el mismo resumen). La habilitación requiere un SMTP válido. Cambiar la `utcTime` actualiza la `daily-summary-dispatch` a `minute hour * * *` UTC y recarga el servicio cron. Cambiar la programación establece la Siguiente ocurrencia **futura**.
+- **Autenticación**: GET requiere una sesión válida y un token CSRF. POST requiere una sesión de administrador y un token CSRF.
 - **Respuestas de Error**:
-  - `400`: Hora/zona horaria inválida, URL pública inválida, destinatario SMTP inválido o falta SMTP
+  - `400`: Hora/zona horaria no válida, URL pública no válida, Destinatario SMTP no válido o falta SMTP
   - `401`: No autorizado
-  - `500`: Falló al leer o actualizar el Resumen Diario
+  - `500`: Error al realizar la Lectura o actualización del Resumen diario
 
-## Enviar Resumen Diario - `/api/configuration/daily-summary/send` {/* #send-daily-summary---apiconfigurationdaily-summarysend */}
+## Enviar Resumen diario - `/api/configuration/daily-summary/send` {/* #send-daily-summary---apiconfigurationdaily-summarysend */}
 - **Endpoint**: `/api/configuration/daily-summary/send`
-- **Método**: POST
-- **Descripción**: Envía una instantánea de estado actual adicional inmediatamente. No consume la siguiente ocurrencia programada. Utiliza SMTP almacenado. Envía a `daily_summary.smtpRecipient` cuando está configurado, de lo contrario al destinatario de configuración de correo electrónico. No acepta direcciones de destinatarios en la solicitud. Registra `daily_summary_sent` en el registro de auditoría (sistema).
-- **Autenticación**: Requiere sesión de administrador y token CSRF
+- **Method**: POST
+- **Description**: Envía una instantánea del estado Actual adicional de inmediato. No consume la siguiente aparición programada. Usos SMTP almacenado. Envía a `daily_summary.smtpRecipient` cuando se establece (una lista separada por comas reemplaza al destinatario de la Configuración de correo electrónico; cada dirección recibe el mismo resumen), de lo contrario, al destinatario de la Configuración de correo electrónico. No acepta direcciones de destinatarios en la solicitud. Registra `daily_summary_sent` en el Registro de auditoría (Sistema).
+- **Authentication**: Requiere sesión de Administración y token CSRF
 
-## Reintentar Resumen Diario - `/api/configuration/daily-summary/retry` {/* #retry-daily-summary---apiconfigurationdaily-summaryretry */}
+## Reintentar Resumen diario - `/api/configuration/daily-summary/retry` {/* #retry-daily-summary---apiconfigurationdaily-summaryretry */}
 - **Endpoint**: `/api/configuration/daily-summary/retry`
-- **Método**: POST
-- **Descripción**: Reintenta canales fallidos de la carga persistida. Cuerpo opcional `{ "occurrenceKey": "..." }`; de lo contrario, reintenta el último envío de correo electrónico fallido.
-- **Autenticación**: Requiere sesión de administrador y token CSRF
+- **Method**: POST
+- **Description**: Reintenta los canales con Error desde la carga útil persistida. Cuerpo opcional `{ "occurrenceKey": "..." }`; de lo contrario, reintenta la última entrega de correo electrónico fallida.
+- **Authentication**: Requiere sesión de Administración y token CSRF
 
-## Vista previa de Resumen Diario - `/api/configuration/daily-summary/preview` {/* #preview-daily-summary---apiconfigurationdaily-summarypreview */}
+## Resúmenes de grupo - `/api/configuration/daily-summary/group-reports` {/* #group-summaries---apiconfigurationdaily-summarygroup-reports */}
+- **Endpoint**: `/api/configuration/daily-summary/group-reports`
+- **Method**: GET, POST
+- **Description**: Enumera o crea un informe de Resumen diario por Grupo de servidores. El cuerpo de POST es `{ "groupId", "enabled", "recipients" }`. `recipients` es una lista de Direcciones de correo electrónico separada por comas, puntos y coma o nuevas líneas. Cada dirección se valida. El informe utiliza la Hora de envío UTC del resumen completo, incluye solo las Tareas de ese grupo y puede ejecutarse mientras el resumen completo está Desactivado. No pausa el correo electrónico por tarea.
+- **Authentication**: Requiere una sesión de Administración y token CSRF
+- **Related routes**:
+  - `PATCH` y `DELETE` `/api/configuration/daily-summary/group-reports/:id` actualizan los destinatarios y la marca de Habilitado, o retiran el informe
+  - `POST` `.../:id/preview` renderiza el Ámbito de grupo actual sin enviar
+  - `POST` `.../:id/send` envía una Copiar a cada destinatario Guardado
+  - `POST` `.../:id/retry` reenvía la carga útil almacenada a los destinatarios a los que no se envió. Un cambio en la pertenencia al grupo, una lista de destinatarios modificada o un informe Deshabilitado o eliminado bloquean ese reintento
+
+## Vista previa Resumen diario - `/api/configuration/daily-summary/preview` {/* #preview-daily-summary---apiconfigurationdaily-summarypreview */}
 - **Endpoint**: `/api/configuration/daily-summary/preview`
-- **Método**: POST
-- **Descripción**: Representa la instantánea actual sin enviar y sin escribir filas del registro de entrega.
-- **Autenticación**: Requiere sesión válida y token CSRF
+- **Method**: POST
+- **Description**: Renderiza la instantánea actual sin enviar y sin escribir filas en el libro mayor de entregas.
+- **Authentication**: Requiere sesión válida y token CSRF
 
-## Obtener Tolerancia de Vencimiento - `/api/configuration/overdue-tolerance` {/* #get-overdue-tolerance---apiconfigurationoverdue-tolerance */}
+## Obtener tolerancia de atraso - `/api/configuration/overdue-tolerance` {/* #get-overdue-tolerance---apiconfigurationoverdue-tolerance */}
 - **Endpoint**: `/api/configuration/overdue-tolerance`
-- **Método**: GET
-- **Descripción**: Recupera la configuración de tolerancia de vencimiento actual.
+- **Method**: GET
+- **Description**: Recupera la configuración actual de tolerancia de atraso.
 - **Respuesta**:
 
   ```json
@@ -489,18 +500,18 @@ Para la Frecuencia de notificación:
   }
   ```
 
-- **Respuestas de Error**:
-  - `500`: Falló al obtener la tolerancia de vencimiento
-- **Notas**:
-  - Devuelve la configuración actual de tolerancia de vencimiento
-  - Utilizado para mostrar la configuración actual
+- **Error Responses**:
+  - `500`: Error al obtener la tolerancia de atraso
+- **Notes**:
+  - Devuelve la configuración actual de tolerancia de atraso
+  - Se utiliza para mostrar la Configuración actual
 
-## Actualizar Tolerancia de Vencimiento - `/api/configuration/overdue-tolerance` {/* #update-overdue-tolerance---apiconfigurationoverdue-tolerance */}
+## Actualizar tolerancia de atraso - `/api/configuration/overdue-tolerance` {/* #update-overdue-tolerance---apiconfigurationoverdue-tolerance */}
 - **Endpoint**: `/api/configuration/overdue-tolerance`
-- **Método**: POST
-- **Descripción**: Actualiza la configuración de tolerancia de vencimiento.
-- **Autenticación**: Requiere sesión válida y token CSRF
-- **Cuerpo de la solicitud**:
+- **Method**: POST
+- **Description**: Actualiza la configuración de tolerancia de atraso.
+- **Authentication**: Requiere una sesión válida y un token CSRF
+- **Request Body**:
 
   ```json
   {
@@ -516,21 +527,21 @@ Para la Frecuencia de notificación:
   }
   ```
 
-- **Respuestas de Error**:
-  - `401`: No autorizado - Sesión o token CSRF inválido
-  - `400`: Se requiere overdue_tolerance
-  - `500`: Error del servidor al actualizar la tolerancia de vencimiento
-- **Notas**:
-  - Actualiza la configuración de tolerancia de vencimiento (acepta formato de cadena como `"1h"`, `"2h"`, etc.; el valor predeterminado para nuevas instalaciones es `2h`)
-  - Afecta cuándo se consideran vencidas las copias de seguridad
-  - Utilizado por el verificador de copias de seguridad vencidas
+- **Error Responses**:
+  - `401`: No autorizado - Sesión o token CSRF no válido
+  - `400`: overdue_tolerance es obligatorio
+  - `500`: Error del Sistema al actualizar la tolerancia de atraso
+- **Notes**:
+  - Actualiza la configuración de tolerancia de atraso (acepta formato de cadena como `"1h"`, `"2h"`, etc.; la Predeterminada para instalaciones nuevas es `2h`)
+  - Afecta a Cuándo se consideran las copias de seguridad como Copia de seguridad atrasada
+  - Utilizado por el verificador de copias de seguridad atrasadas
 
-## Seguridad de APIs Externas - `/api/configuration/external-api-security` {/* #external-api-security---apiconfigurationexternal-api-security */}
+## Seguridad de API externas - `/api/configuration/external-api-security` {/* #external-api-security---apiconfigurationexternal-api-security */}
 - **Endpoint**: `/api/configuration/external-api-security`
-- **Métodos**: GET, PATCH
-- **Descripción**: Lee o actualiza si las APIs externas requieren una clave, además del tamaño de `/api/upload` y límites de velocidad.
-- **Autenticación**: Requiere privilegios de administrador, sesión válida y token CSRF
-- **Cuerpo PATCH**:
+- **Methods**: GET, PATCH
+- **Description**: Lee o actualiza si las API externas requieren una clave, además del tamaño de `/api/upload` y los límites de tasa.
+- **Authentication**: Requiere privilegios de Administración, sesión válida y token CSRF
+- **PATCH body**:
 
   ```json
   {
@@ -544,8 +555,8 @@ Para la Frecuencia de notificación:
   }
   ```
 
-## Lista de IPs permitidas - `/api/configuration/ip-allowlist` {/* #ip-allowlist---apiconfigurationip-allowlist */}
+## Lista blanca de IP - `/api/configuration/ip-allowlist` {/* #ip-allowlist---apiconfigurationip-allowlist */}
 - **Endpoint**: `/api/configuration/ip-allowlist`
-- **Métodos**: GET, PATCH
-- **Descripción**: Lee o actualiza proxies de confianza y listas CIDR de permitidos para administrador / API externa. Habilitar la lista de administrador falla a menos que la IP del cliente actual ya esté en la lista (loopback está exento).
-- **Autenticación**: Requiere privilegios de administrador, sesión válida y token CSRF
+- **Methods**: GET, PATCH
+- **Description**: Lee o actualiza los Proxies de confianza y las listas blancas CIDR de Administración / API externas. Habilitar la lista de Administración fallará a menos que la IP del cliente actual ya esté listada (el loopback está exento).
+- **Autenticación**: Requiere privilegios de Administración, sesión válida y token CSRF

@@ -7,6 +7,7 @@
 
 - **Quick Setup**: Simple containerised deployment, with images available on Docker Hub and GitHub.
 - **Unified Dashboard**: View backup status, history, Duplicati version, and details for all servers in one place.
+- **Server Groups**: Put each server in one named group or leave it ungrouped. Filter the dashboard, limit a user account to a group, send that group's Daily Summary, and scope a new API key to the group.
 - **Backup Monitoring**: Automated checking and alerting for overdue scheduled backups.
 - **Data Visualisation & Logs**: Interactive charts and automatic log collection from Duplicati servers.
 - **Notifications & Alerts**: Integrated NTFY and SMTP email support for backup alerts, including overdue backup notifications.

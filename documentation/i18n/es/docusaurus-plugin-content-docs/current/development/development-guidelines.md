@@ -4,47 +4,47 @@
 
 - **Componentes**: `src/components/` con subdirectorios:
   - `ui/` - componentes de shadcn/ui y elementos de interfaz reutilizables
-  - `dashboard/` - componentes específicos del panel de control
-  - `settings/` - componentes de la página de configuración
-  - `server-details/` - componentes de la página de detalles del servidor
-- **Rutas de API**: `src/app/api/` con estructura de punto final RESTful (ver [Referencia de API](../api-reference/overview))
+  - `dashboard/` - Componentes específicos del panel
+  - `settings/` - Componentes de la página de Configuración
+  - `server-details/` - Componentes de la página de detalles del Servidor
+- **Rutas de API**: `src/app/api/` con estructura de endpoints RESTful (consulte la [Referencia de API](../api-reference/overview))
 - **Base de datos**: SQLite con better-sqlite3, utilidades en `src/lib/db-utils.ts`, migraciones en `src/lib/db-migrations.ts`
 - **Tipos**: interfaces de TypeScript en `src/lib/types.ts`
-- **Configuración**: configuraciones predeterminadas en `src/lib/default-config.ts`
-- **Servicio Cron**: `src/cron-service/` (se ejecuta en puerto 8667 desarrollo, 9667 producción)
+- **Configuración**: configuraciones Predeterminada en `src/lib/default-config.ts`
+- **Servicio Cron**: `src/cron-service/` (se ejecuta en el Puerto 8667 en desarrollo, 9667 en producción)
 - **Scripts**: scripts de utilidad en el directorio `scripts/`
-- **Seguridad**: protección CSRF en `src/lib/csrf-middleware.ts`, usa middleware `withCSRF` para puntos finales protegidos
+- **Seguridad**: protección CSRF en `src/lib/csrf-middleware.ts`, utilice el middleware `withCSRF` para endpoints protegidos
 
 ## Pruebas y depuración {/* #testing--debugging */}
 
 - Generación de datos de prueba: `pnpm generate-test-data --servers=N`
-- Pruebas de notificaciones: punto final `/api/notifications/test`
-- Comprobaciones de salud de Cron: `curl http://localhost:8667/health` o `curl http://localhost:8666/api/cron/health`
-- Pruebas de copias de seguridad vencidas: **Configuración → Monitoreo de copias de seguridad** (**Probar copias de seguridad vencidas**), o `POST /api/notifications/check-overdue` con autenticación
-- Modo de desarrollo: registro detallado y almacenamiento en archivo JSON
-- Mantenimiento de base de datos: usa el menú de mantenimiento para operaciones de limpieza
+- Pruebas de notificaciones: endpoint `/api/notifications/test`
+- Comprobaciones de estado de Cron: `curl http://localhost:8667/health` o `curl http://localhost:8666/api/cron/health`
+- Pruebas de Copia de seguridad atrasada: **Configuración → Supervisión de copia de seguridad** (**Probar copias de seguridad atrasadas**), o `POST /api/notifications/check-overdue` con autenticación
+- Modo de desarrollo: registro detallado y almacenamiento de archivos JSON
+- Mantenimiento de base de datos: utilice el menú de Mantenimiento de base de datos para operaciones de limpieza
 - Comprobaciones previas: `scripts/pre-checks.sh` para solucionar problemas de inicio
 
 ## Referencias de desarrollo {/* #development-references */}
 
-- Puntos finales de API: consulta [Referencia de API](../api-reference/overview)
-- Esquema de base de datos: consulta [Esquema de base de datos](database)
-- Sigue los patrones en `src/lib/db-utils.ts` para operaciones de base de datos
+- Endpoints de API: consulte [Referencia de API](../api-reference/overview)
+- Esquema de base de datos: consulte [Esquema de base de datos](database)
+- Siga los patrones en `src/lib/db-utils.ts` para operaciones de base de datos
 
-## Marcos de trabajo y bibliotecas {/* #frameworks--libraries */}
+## Frameworks y bibliotecas {/* #frameworks--libraries */}
 
 :::info
-Para versiones exactas, consulta [`package.json`](https://github.com/wsj-br/duplistatus/blob/master/package.json) (`dependencies`, `devDependencies`, `engines` y `packageManager`). La siguiente lista es intencionalmente ligera en versiones para mantenerse precisa en futuras actualizaciones de dependencias.
+Para ver las versiones exactas, consulte [`package.json`](https://github.com/wsj-br/duplistatus/blob/master/package.json) (`dependencies`, `devDependencies`, `engines` y `packageManager`). La lista a continuación es deliberadamente ligera en cuanto a versiones para que siga siendo precisa tras las actualizaciones de dependencias.
 :::
 
 ### Entorno de ejecución y gestión de paquetes {/* #runtime--package-management */}
-- Node.js (consulta `engines.node`)
-- pnpm (aplicado mediante el script `preinstall`; consulta `engines.pnpm` / `packageManager`)
+- Node.js (consulte `engines.node`)
+- pnpm (aplicado mediante el script `preinstall`; consulte `engines.pnpm` / `packageManager`)
 
-### Marcos de trabajo y bibliotecas principales {/* #core-frameworks--libraries */}
+### Frameworks y bibliotecas principales {/* #core-frameworks--libraries */}
 - Next.js (App Router)
 - React y React-DOM
-- Radix UI (primitivos `@radix-ui/react-*`)
+- Radix UI (primitivas de `@radix-ui/react-*`)
 - Tailwind CSS v4 + tailwindcss-animate
 - better-sqlite3
 - Recharts, react-day-picker, react-hook-form, react-datepicker
@@ -53,20 +53,20 @@ Para versiones exactas, consulta [`package.json`](https://github.com/wsj-br/dupl
 - bcrypt
 - express (servicio cron), node-cron
 - nodemailer, qrcode
-- ai-i18n-tools, i18next, react-i18next (canalización de traducción de interfaz de usuario y documentación)
+- ai-i18n-tools, i18next, react-i18next (canalización de traducción de interfaz y documentación)
 
-### Verificación de tipos y linting {/* #type-checking--linting */}
+### Comprobación de tipos y Linting {/* #type-checking--linting */}
 - TypeScript (modo estricto)
 - TSX (para ejecutar scripts de TypeScript)
-- ESLint (configuración plana `eslint.config.mjs` + `eslint-config-next`; ejecuta mediante `pnpm lint` → `eslint .`)
+- ESLint (configuración plana `eslint.config.mjs` + `eslint-config-next`; ejecutar mediante `pnpm lint` → `eslint .`)
 - webpack
 
-### Compilación e implementación {/* #build--deployment */}
-- Salida independiente de Next.js (`output: 'standalone'`) con punto de entrada del contenedor iniciando `server.js`. El rastreo de archivos aún se ejecuta para la imagen de tiempo de ejecución de Docker; `outputFileTracingExcludes` en `next.config.ts` elimina paquetes solo de compilación (webpack, nativos del compilador SWC, esbuild, minificadores de CSS) y compilaciones previas de `better-sqlite3` que no sean Linux. No excluyas `@swc/helpers`, `sharp` o compilaciones previas de sqlite para Linux.
-- Docker (base node:alpine) con compilaciones de múltiples arquitecturas (AMD64, ARM64). La imagen compila solo la aplicación Next.js (no el sitio Docusaurus); la versión de pnpm se toma de `packageManager` en `package.json`
-- Flujos de trabajo de GitHub Actions para CI/CD
+### Compilación y despliegue {/* #build--deployment */}
+- Salida independiente de Next.js (`output: 'standalone'`) con punto de entrada de contenedor que inicia `server.js`. El seguimiento de archivos sigue ejecutándose para la imagen de tiempo de ejecución de Docker; `outputFileTracingExcludes` en `next.config.ts` elimina los paquetes solo de compilación (webpack, nativos del compilador SWC, esbuild, minificadores CSS) y precompilaciones de `better-sqlite3` que no sean de Linux. No excluya `@swc/helpers`, `sharp` ni las precompilaciones de sqlite para Linux.
+- Docker (base node:alpine) con compilaciones multiarquitectura (AMD64, ARM64). La imagen compila solo la aplicación Next.js (no el sitio Docusaurus); la Versión de pnpm se toma de `packageManager` en `package.json`
+- Flujos de trabajo de GitHub Acciones para CI/CD
 - Inkscape para logotipos e imágenes
-- Docusaurus para documentación
+- Docusaurus para la documentación
 - Greenfish Icon Editor para iconos
 
 ### Configuración del proyecto {/* #project-configuration */}
@@ -75,6 +75,6 @@ Para versiones exactas, consulta [`package.json`](https://github.com/wsj-br/dupl
 
 ## Características del Sistema {/* #system-features */}
 
-- **Cron Service**: Servicio independiente para tareas programadas, iniciado por `docker-entrypoint.sh` en implementaciones de Docker
-- **Notificaciones**: Integración de ntfy.sh y correo electrónico SMTP (nodemailer), plantillas configurables
-- **Actualización automática**: Actualización automática configurable para el panel de control y páginas de detalle
+- **Servicio Cron**: Servicio independiente para tareas programadas, iniciado por `docker-entrypoint.sh` en despliegues de Docker
+- **Notificaciones**: Integración con ntfy.sh y correo electrónico SMTP (nodemailer), Plantillas configurables
+- **Actualización automática**: Actualización automática configurable para el panel y las páginas de detalles

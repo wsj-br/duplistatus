@@ -1,4 +1,4 @@
-# Manutenção do Banco de Dados {/* #database-maintenance */}
+# Manutenção do banco de dados {/* #database-maintenance */}
 
 Gerencie seus dados de backup e otimize o desempenho por meio de operações de manutenção do banco de dados.
 
@@ -6,64 +6,64 @@ Gerencie seus dados de backup e otimize o desempenho por meio de operações de 
 
 <br/>
 
-## Backup do Banco de Dados {/* #database-backup */}
+## Backup de banco de dados {/* #database-backup */}
 
-Crie um backup de todo o seu banco de dados para segurança ou fins de migração.
+Crie um backup de todo o seu banco de dados para fins de segurança ou migração.
 
-1.  Navegue até [Configurações → Manutenção do Banco de Dados](database-maintenance.md).
-2.  Na seção **Backup do Banco de Dados**, selecione um formato de backup:
-    - **Arquivo de Banco de Dados (.db)**: Formato binário - backup mais rápido, preserva exatamente toda a estrutura do banco de dados
-    - **Despejo SQL (.sql)**: Formato texto - instruções SQL legíveis, podem ser editadas antes da restauração
-3.  Clique em <IconButton icon="lucide:download" label="Baixar Backup" />.
-4.  O arquivo de backup será baixado para seu computador com um nome de arquivo contendo carimbo de data/hora.
+1.  Navegue até [Configurações → Manutenção do banco de dados](database-maintenance.md).
+2.  Na seção **Backup de banco de dados**, selecione um Formato de backup:
+    - **Arquivo de banco de dados (.db)**: Formato binário - backup mais rápido, preserva toda a estrutura do banco de dados exatamente como está
+    - **Dump SQL (.sql)**: Formato de texto - instruções SQL legíveis por humanos, podem ser editadas antes da restauração
+3.  Clique em <IconButton icon="lucide:download" label="Download Backup" />.
+4.  O arquivo de backup será baixado para o seu computador com um nome de arquivo contendo a data e hora.
 
-**Formatos de Backup:**
+**Formatos de backup:**
 
-- **formato .db**: Recomendado para backups regulares. Cria uma cópia exata do arquivo do banco de dados usando a API de backup do SQLite, garantindo consistência mesmo enquanto o banco de dados está em uso.
-- **formato .sql**: Útil para migração, inspeção ou quando você precisa editar os dados antes de restaurar. Contém todas as instruções SQL necessárias para recriar o banco de dados.
+- **Formato .db**: Recomendado para backups regulares. Cria uma cópia exata do arquivo de banco de dados usando a API de backup do SQLite, garantindo consistência mesmo enquanto o banco de dados está em uso.
+- **Formato .sql**: Útil para migração, inspeção ou quando você precisa editar os dados antes de restaurar. Contém todas as instruções SQL necessárias para recriar o banco de dados.
 
-**Práticas Recomendadas:**
+**Melhores práticas:**
 
 - Crie backups regulares antes de operações importantes (limpeza, mesclagem, etc.)
-- Armazene backups em um local seguro separado do aplicativo
-- Teste periodicamente os procedimentos de restauração para garantir que os backups sejam válidos
+- Armazene os backups em um local seguro separado da aplicação
+- Teste os procedimentos de restauração periodicamente para garantir que os backups sejam válidos
 
 <br/>
 
-## Restauração do Banco de Dados {/* #database-restore */}
+## Restauração de banco de dados {/* #database-restore */}
 
 Restaure seu banco de dados a partir de um arquivo de backup criado anteriormente.
 
-1.  Navegue até [Configurações → Manutenção do Banco de Dados](database-maintenance.md).
-2.  Na seção **Restauração do Banco de Dados**, clique no campo de arquivo e selecione um arquivo de Backup:
+1.  Navegue até [Configurações → Manutenção do banco de dados](database-maintenance.md).
+2.  Na seção **Restauração de banco de dados**, clique na entrada de arquivo e selecione um arquivo de backup:
     - Formatos suportados: `.db`, `.sql`, `.sqlite`, `.sqlite3`
-    - Tamanho máximo do arquivo: 200MB
-3.  Clique em <IconButton icon="lucide:upload" label="Restaurar Banco de Dados" />.
+    - Tam. do arquivo: 200MB
+3.  Clique em <IconButton icon="lucide:upload" label="Restauração de banco de dados" />.
 4.  Confirme a ação na caixa de diálogo.
 
-**Processo de Restauração:**
+**Processo de restauração:**
 
-- Um backup de segurança do banco de dados atual é criado automaticamente antes da restauração
-- O banco de dados atual é substituído pelo arquivo de backup
-- Todas as sessões são limpas por segurança (os usuários devem entrar novamente)
+- Um backup de segurança do banco de dados Atual é criado automaticamente antes da restauração
+- O banco de dados Atual é substituído pelo arquivo de backup
+- Todos os Usuários são desconectados por segurança (os usuários devem Entrar novamente)
 - A integridade do banco de dados é verificada após a restauração
 - Todos os caches são limpos para garantir dados atualizados
 
-**Formatos de Restauração:**
+**Formatos de restauração:**
 
-- **arquivos .db**: O arquivo do banco de dados é substituído diretamente. Método de restauração mais rápido.
-- **arquivos .sql**: As instruções SQL são executadas para recriar o banco de dados. Permite restauração seletiva se necessário.
+- **Arquivos .db**: O arquivo de banco de dados é substituído diretamente. Método de restauração mais rápido.
+- **Arquivos .sql**: As instruções SQL são executadas para recriar o banco de dados. Permite a restauração seletiva, se necessário.
 
 :::warning
-Restaurar um banco de dados irá **substituir todos os dados atuais**. Esta ação não pode ser desfeita.  
-Um backup de segurança é criado automaticamente, mas recomenda-se criar seu próprio backup antes de restaurar.
+Restaurar um banco de dados **substituirá todos os dados atuais**. Esta ação não pode ser desfeita.  
+Um backup de segurança é criado automaticamente, mas é recomendável criar seu próprio backup antes de restaurar.
  
-**Importante:** Após a restauração, todas as sessões de usuário são limpas por segurança. Você precisará entrar novamente.
+**Importante:** Após a restauração, todas as sessões de usuário são encerradas por segurança. Você precisará Entrar novamente.
 :::
 
-**Solução de Problemas:**
+**Solução de problemas:**
 
-- Se a restauração falhar, o banco de dados original é automaticamente restaurado a partir do backup de segurança
+- Se a restauração falhar, o banco de dados original será restaurado automaticamente a partir do backup de segurança
 - Certifique-se de que o arquivo de backup não esteja corrompido e corresponda ao formato esperado
 - Para bancos de dados grandes, o processo de restauração pode levar vários minutos
 
@@ -74,104 +74,105 @@ Um backup de segurança é criado automaticamente, mas recomenda-se criar seu pr
 <br/>
 
 :::note
-Isto se aplica a todas as funções de manutenção abaixo: todas as estatísticas no painel, páginas de detalhes e gráficos são calculadas usando dados do banco de dados **duplistatus**. A exclusão de informações antigas afetará esses cálculos.
+Isso se aplica a todas as funções de manutenção abaixo: todas as estatísticas no painel, páginas de detalhes e gráficos são calculadas usando dados do banco de dados **duplistatus**. Excluir informações antigas afetará esses cálculos.
  
-Se você excluir dados acidentalmente, poderá restaurá-los usando o recurso [Coletar Logs de Backup](../collect-backup-logs.md).
+Se você excluir dados acidentalmente, poderá restaurá-los usando o recurso [Coletar logs de backup](../collect-backup-logs.md).
 :::
 
-O serviço cron também **compacta** o banco de dados todo domingo às 04:00 UTC. Essa operação exclui linhas de backup cujo servidor já não existe, linhas de servidor sem relatórios de backup restantes, configurações de monitoramento de backup e notificações pendentes sobrando, linhas antigas de entrega de Resumo Diário e executa `VACUUM` do SQLite para recuperar espaço de arquivo. A exclusão de um servidor ou tarefa de backup ainda limpa as configurações correspondentes imediatamente.
+O serviço cron também **compacta** o banco de dados todo Domingo às 04:00 UTC. Essa operação exclui linhas de backup cujo servidor não existe mais, linhas de servidor sem relatórios de backup restantes, configurações remanescentes de Monitoramento de backup e notificações de atrasado, linhas antigas de entrega de Resumo diário, e executa o `VACUUM` do SQLite para recuperar espaço em disco. Excluir um servidor ou uma tarefa de backup ainda limpa as configurações correspondentes imediatamente.
 
 <br/>
 
-## Período de Limpeza de Dados {/* #data-cleanup-period */}
+## Período de limpeza de dados {/* #data-cleanup-period */}
 
-Remova registros de backup desatualizados para liberar espaço de armazenamento e melhorar o desempenho do sistema.
+Remova registros de backup obsoletos para liberar espaço de armazenamento e melhorar o desempenho do sistema.
 
-1.  Navegue até [Configurações → Manutenção do Banco de Dados](database-maintenance.md).
+1.  Navegue até [Configurações → Manutenção do banco de dados](database-maintenance.md).
 2.  Escolha um período de retenção:
-    - **6 meses**: Mantém registros dos últimos 6 meses.
-    - **1 ano**: Mantém registros do último ano.
-    - **2 anos**: Mantém registros dos últimos 2 anos (padrão).
-    - **Excluir todos os dados**: Remove todos os registros de backup e servidores. 
-3.  Clique em <IconButton icon="lucide:trash-2" label="Limpar Registros Antigos" />.
+    - **6 meses**: Reter registros dos últimos 6 meses.
+    - **1 ano**: Reter registros do último ano.
+    - **2 anos**: Reter registros dos últimos 2 anos (Padrão).
+    - **Excluir todos os dados**: Remover todos os registros de backup e servidores. 
+3.  Clique em <IconButton icon="lucide:trash-2" label="Limpar registros antigos" />.
 4.  Confirme a ação na caixa de diálogo.
 
-**Efeitos da Limpeza:**
+**Efeitos da limpeza:**
 
-- Exclui registros de backup anteriores ao período selecionado
-- Atualiza todas as estatísticas e métricas relacionadas
+- Exclui registros de backup mais antigos que o período selecionado
+- Atualiza todas as estatísticas e Métricas relacionadas
 
 :::warning
 
-Selecionar a opção "Excluir todos os dados" irá **remover permanentemente todos os registros de backup e configurações** do sistema.
+Selecionar a opção "Excluir todos os dados" **removerá permanentemente todos os registros de backup e configurações** do sistema.
 
-É fortemente recomendável criar um backup do banco de dados antes de prosseguir com esta ação.
+É altamente recomendável criar um Backup de banco de dados antes de prosseguir com esta ação.
 
 :::
 
 <br/>
 
-## Excluir Dados da Tarefa de Backup {/* #delete-backup-job-data */}
+## Excluir dados da tarefa de backup {/* #delete-backup-job-data */}
 
-Remover dados de uma tarefa de backup específica (tipo).
+Remova dados de uma tarefa de backup (tipo) específica.
 
-1.  Navegue até [Configurações → Manutenção do Banco de Dados](database-maintenance.md).
-2.  Selecione uma Tarefa de Backup na lista suspensa.
-    - Os backups serão ordenados por alias ou nome do servidor e, em seguida, pelo nome do backup.
-3.  Clique em <IconButton icon="lucide:folder-open" label="Excluir Tarefa de Backup" />.
+1.  Navegue até [Configurações → Manutenção do banco de dados](database-maintenance.md).
+2.  Selecione uma tarefa de backup na lista suspensa.
+    - Os backups serão ordenados por Alias do servidor ou Nome, e depois pelo Nome do backup.
+3.  Clique em <IconButton icon="lucide:folder-open" label="Excluir tarefa de backup" />.
 4.  Confirme a ação na caixa de diálogo.
 
-**Efeitos da Exclusão:**
+**Efeitos da exclusão:**
 
-- Exclui permanentemente todos os dados associados a esta Tarefa de Backup / Servidor.
-- Limpa as configurações de configuração associadas.
-- Atualiza as estatísticas do painel conforme necessário.
+- Exclui permanentemente todos os dados associados a esta tarefa de backup / Servidor.
+- Limpa as configurações associadas.
+- Atualiza as estatísticas do painel adequadamente.
 
 <br/>
 
-## Excluir Dados do Servidor {/* #delete-server-data */}
+## Excluir dados do servidor {/* #delete-server-data */}
 
-Remover um servidor específico e todos os seus dados de backup associados.
+Remova um servidor específico e todos os seus dados de backup associados.
 
-1.  Navegue até [Configurações → Manutenção do Banco de Dados](database-maintenance.md).
+1.  Navegue até [Configurações → Manutenção do banco de dados](database-maintenance.md).
 2.  Selecione um servidor na lista suspensa.
-3.  Clique em <IconButton icon="lucide:server" label="Excluir Dados do Servidor" />.
+3.  Clique em <IconButton icon="lucide:server" label="Excluir dados do servidor" />.
 4.  Confirme a ação na caixa de diálogo.
 
-**Efeitos da Exclusão:**
+**Efeitos da exclusão:**
 
 - Exclui permanentemente o servidor selecionado e todos os seus registros de backup
-- Limpa as configurações de configuração associadas
-- Atualiza as estatísticas do painel conforme necessário
+- Limpa as configurações associadas
+- Atualiza as estatísticas do painel adequadamente
 
 <br/>
 
-## Mesclar Servidores Duplicados {/* #merge-duplicate-servers */}
+## Mesclar servidores duplicados {/* #merge-duplicate-servers */}
 
-Detectar e mesclar servidores duplicados que tenham o mesmo nome, mas IDs diferentes. Use este recurso para consolidá-los em uma única entrada de servidor.
+Detecte e mescle servidores duplicados que possuem o mesmo nome, mas IDs diferentes. Use este recurso para consolidá-los em uma única entrada de servidor.
 
-Isto pode ocorrer quando o `machine-id` do Duplicati muda após uma atualização ou reinstalação. Servidores duplicados são mostrados apenas quando existem. Se nenhuma duplicata for detectada, a seção exibirá uma mensagem indicando que todos os servidores possuem nomes exclusivos.
+Isso pode ocorrer quando o `machine-id` do duplicati muda após uma atualização ou reinstalação. Servidores duplicados só são exibidos quando existem. Se nenhuma duplicata for detectada, a seção exibirá uma mensagem indicando que todos os servidores possuem nomes exclusivos.
 
-1.  Navegue até [Configurações → Manutenção do Banco de Dados](database-maintenance.md).
-2.  Se forem detectados servidores duplicados, aparecerá uma seção **Mesclar Servidores Duplicados**.
+1.  Navegue até [Configurações → Manutenção do banco de dados](database-maintenance.md).
+2.  Se servidores duplicados forem detectados, uma seção **Mesclar servidores duplicados** aparecerá.
 3.  Revise a lista de grupos de servidores duplicados:
     - Cada grupo mostra servidores com o mesmo nome, mas IDs diferentes
-    - O **Servidor Destino** (mais recente por data de criação) é destacado
-    - Os **IDs de Servidores Antigos** que serão mesclados são listados separadamente
+    - O **Servidor de destino** (o mais recente por Data de criação) é destacado
+    - **IDs de servidor antigos** que serão mesclados são listados separadamente
 4.  Selecione os grupos de servidores que deseja mesclar marcando a caixa de seleção ao lado de cada grupo.
-5.  Clique em <IconButton icon="lucide:git-merge" label="Mesclar Servidores Selecionados" />.
+5.  Clique em <IconButton icon="lucide:git-merge" label="Mesclar servidores selecionados" />.
 6.  Confirme a ação na caixa de diálogo.
 
-**Processo de Mesclagem:**
+**Processo de mesclagem:**
 
-- Todos os IDs antigos de servidores são mesclados ao servidor destino (mais recente por data de criação)
-- Todos os registros e configurações de backup são transferidos para o servidor destino
-- Valores duplicados de `backup_id` para o mesmo nome de backup são consolidados em um único ID (prevalece a linha de backup mais recente)
-- As entradas antigas de servidores são excluídas
-- As estatísticas do painel são atualizadas automaticamente
+- Todos os IDs de servidor antigos são mesclados no servidor de destino (o mais recente por Data de criação)
+- Se os servidores sendo mesclados pertencerem a mais de um [Grupo de servidores](server-settings.md#server-groups), a mesclagem para até que eles compartilhem um grupo ou estejam todos Sem grupo. Um único grupo é mantido no servidor sobrevivente
+- Todos os registros de Backup e Configurações são transferidos para o servidor de destino
+- Valores de `backup_id` duplicados para o mesmo Nome do backup são consolidados em um único ID (a linha de backup mais recente prevalece)
+- As entradas de servidor antigas são excluídas
+- As Estatísticas do painel são atualizadas automaticamente
 
 :::info[IMPORTANTE]
-Esta ação não pode ser desfeita. É recomendável fazer um backup do banco de dados antes de confirmar.
+Esta ação não pode ser desfeita. Um Backup de banco de dados é recomendado antes de confirmar.
 :::
 
 <br/>

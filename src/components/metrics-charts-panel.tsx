@@ -33,6 +33,7 @@ import { ChartTimeRangeSelector } from "@/components/chart-time-range-selector";
 interface MetricsChartsPanelProps {
   serverId?: string;
   backupName?: string;
+  groupName?: string | null;
 }
 
 type MetricsChartsPanelCoreProps = MetricsChartsPanelProps & { t: TFunction };
@@ -307,6 +308,7 @@ function MetricsChartsPanelCore({
   t,
   serverId,
   backupName,
+  groupName = null,
 }: MetricsChartsPanelCoreProps) {
   const { chartTimeRange, chartStyle, setChartTimeRange } = useConfig();
   const dashboardGroup = useSearchParams().get('group') ?? '';
@@ -497,8 +499,10 @@ function MetricsChartsPanelCore({
       } else {
         baseText += t(" (all backups)");
       }
+    } else if (groupName) {
+      baseText = t("All Servers in {{groupName}}", { groupName });
     } else {
-      baseText = t("All Servers & Backups");
+      baseText = t("All Servers");
     }
     
     return `${baseText} (${getTimeRangeLabel(chartTimeRange, t)})`;
@@ -572,7 +576,8 @@ const MemoizedChartsCore = memo(MetricsChartsPanelCore, (prevProps, nextProps) =
   // Compare basic props
   if (prevProps.t !== nextProps.t ||
       prevProps.serverId !== nextProps.serverId ||
-      prevProps.backupName !== nextProps.backupName) {
+      prevProps.backupName !== nextProps.backupName ||
+      prevProps.groupName !== nextProps.groupName) {
     return false; // Props changed, re-render
   }
   
@@ -584,7 +589,8 @@ const MemoizedChartsCore = memo(MetricsChartsPanelCore, (prevProps, nextProps) =
 // Main wrapper component that combines charts with refresh time display
 export const MetricsChartsPanel = ({
   serverId,
-  backupName
+  backupName,
+  groupName = null,
 }: MetricsChartsPanelProps) => {
   const { t } = useTranslation();
   const { chartTimeRange, setChartTimeRange, chartStyle, setChartStyle } = useConfig();
@@ -612,6 +618,7 @@ export const MetricsChartsPanel = ({
         t={t}
         serverId={serverId}
         backupName={backupName}
+        groupName={groupName}
       />
     </div>
   );

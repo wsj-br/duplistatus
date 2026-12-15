@@ -1,10 +1,10 @@
-# Dados do Gráfico {/* #chart-data */}
+# Dados do gráfico {/* #chart-data */}
 
-## Obter Dados Agregados do Gráfico - `/api/chart-data/aggregated` {/* #get-aggregated-chart-data---apichart-dataaggregated */}
+## Obter dados agregados do gráfico - `/api/chart-data/aggregated` {/* #get-aggregated-chart-data---apichart-dataaggregated */}
 - **Endpoint**: `/api/chart-data/aggregated`
 - **Método**: GET
-- **Descrição**: Recupera dados agregados do gráfico com filtragem opcional por intervalo de tempo.
-- **Parâmetros de Consulta**:
+- **Descrição**: Recupera dados agregados do gráfico com filtragem de intervalo de tempo (opcional).
+- **Parâmetros de consulta**:
   - `startDate` (opcional): Data de início para filtragem (formato ISO)
   - `endDate` (opcional): Data de término para filtragem (formato ISO)
 - **Resposta**:
@@ -25,23 +25,23 @@
   ```
 
 - **Respostas de erro**:
-  - `400`: Parâmetros de Data Inválida
-  - `500`: Erro do Servidor ao buscar dados do gráfico
+  - `400`: Data inválida
+  - `500`: Erro do servidor ao buscar dados do gráfico
 - **Notas**:
   - Suporta filtragem de intervalo de tempo com os parâmetros startDate e endDate
   - Quando startDate e endDate são omitidos, os últimos 3 meses são retornados (o intervalo mais amplo do gráfico do painel)
-  - Valida o formato da Data antes do processamento
-  - Retorna dados agregados em Todos os servidores
+  - Valida o formato da data antes do processamento
+  - Retorna dados agregados de Todos os servidores
 
-## Obter Dados do Gráfico do Servidor - `/api/chart-data/server/:serverId` {/* #get-server-chart-data---apichart-dataserverserverid */}
+## Obter dados do gráfico do servidor - `/api/chart-data/server/:serverId` {/* #get-server-chart-data---apichart-dataserverserverid */}
 - **Endpoint**: `/api/chart-data/server/:serverId`
 - **Método**: GET
-- **Descrição**: Recupera dados do gráfico para um servidor específico com filtragem opcional por intervalo de tempo.
+- **Descrição**: Recupera dados do gráfico para um Servidor específico com filtragem de intervalo de tempo (opcional).
 - **Parâmetros**:
   - `serverId`: o identificador do servidor
-- **Parâmetros de Consulta**:
-  - `startDate` (opcional): Data inicial para filtragem (formato ISO)
-  - `endDate` (opcional): Data final para filtragem (formato ISO)
+- **Parâmetros de consulta**:
+  - `startDate` (opcional): Data de início para filtragem (formato ISO)
+  - `endDate` (opcional): Data de término para filtragem (formato ISO)
 - **Resposta**:
 
   ```json
@@ -59,24 +59,24 @@
   ]
   ```
 
-- **Respostas de Erro**:
-  - `400`: Parâmetros de data inválidos
-  - `500`: Erro de servidor ao buscar dados do gráfico
+- **Respostas de erro**:
+  - `400`: Data inválida
+  - `500`: Erro do servidor ao buscar dados do gráfico
 - **Notas**:
-  - Suporta filtragem por intervalo de tempo com parâmetros startDate e endDate
-  - Valida formato de data antes do processamento
-  - Retorna dados do gráfico para servidor específico
+  - Suporta filtragem de intervalo de tempo com os parâmetros startDate e endDate
+  - Valida o formato da data antes do processamento
+  - Retorna dados do gráfico para um servidor específico
 
-## Obter Dados do Gráfico de Backup do Servidor - `/api/chart-data/server/:serverId/backup/:backupName` {/* #get-server-backup-chart-data---apichart-dataserverserveridbackupbackupname */}
+## Obter dados do gráfico de Backup do servidor - `/api/chart-data/server/:serverId/backup/:backupName` {/* #get-server-backup-chart-data---apichart-dataserverserveridbackupbackupname */}
 - **Endpoint**: `/api/chart-data/server/:serverId/backup/:backupName`
 - **Método**: GET
-- **Descrição**: Recupera dados do gráfico para um servidor e backup específicos com filtragem opcional por intervalo de tempo.
+- **Descrição**: Recupera dados do gráfico para um Servidor e Backup específicos com filtragem de intervalo de tempo (opcional).
 - **Parâmetros**:
   - `serverId`: o identificador do servidor
-  - `backupName`: o nome do backup (codificado em URL)
-- **Parâmetros de Consulta**:
-  - `startDate` (opcional): Data inicial para filtragem (formato ISO)
-  - `endDate` (opcional): Data final para filtragem (formato ISO)
+  - `backupName`: o Nome do backup (codificado em URL)
+- **Parâmetros de consulta**:
+  - `startDate` (opcional): Data de início para filtragem (formato ISO)
+  - `endDate` (opcional): Data de término para filtragem (formato ISO)
 - **Resposta**:
 
   ```json
@@ -94,11 +94,11 @@
   ]
   ```
 
-- **Respostas de Erro**:
-  - `400`: Parâmetros de data inválidos
-  - `500`: Erro de servidor ao buscar dados do gráfico
+- **Respostas de erro**:
+  - `400`: Data inválida
+  - `500`: Erro do servidor ao buscar dados do gráfico
 - **Notas**:
-  - Suporta filtragem por intervalo de tempo com parâmetros startDate e endDate
-  - Valida formato de data antes do processamento
-  - Retorna dados do gráfico para combinação específica de servidor e backup
-  - O nome do backup deve ser codificado em URL
+  - Suporta filtragem de intervalo de tempo com os parâmetros startDate e endDate
+  - Valida o formato da data antes do processamento
+  - Retorna dados do gráfico para a combinação de servidor e backup específicos
+  - O Nome do backup deve estar codificado em URL

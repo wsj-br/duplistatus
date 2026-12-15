@@ -1,29 +1,29 @@
-# Configuração do Servidor Duplicati (obrigatório) {/* #duplicati-server-configuration-required */}
+# Configuração do servidor duplicati (obrigatório) {/* #duplicati-server-configuration-required */}
 
-Para que este aplicativo funcione corretamente, cada um de seus servidores Duplicati precisa ser configurado para enviar relatórios HTTP para cada execução de backup para o servidor **duplistatus**.
+Para que este aplicativo funcione corretamente, cada um dos seus servidores duplicati precisa ser configurado para enviar relatórios HTTP de cada execução de backup para o servidor **duplistatus**.
 
-Aplique esta configuração a cada um de seus servidores Duplicati:
+Aplique esta configuração a cada um dos seus servidores duplicati:
 
-1. **Configurar relatório de resultado de backup:** Na página de configuração do Duplicati, selecione `Settings` e, na seção `Default Options`, inclua as opções a seguir.
+1. **Configurar o relatório de resultados de backup:** Na página de Configuração do duplicati, selecione `Settings` e, na seção `Default Options`, inclua as seguintes opções.
 
-![Configuração do Duplicati](/img/duplicati-options.png)
+![Configuração do duplicati](/img/duplicati-options.png)
 
-Substitua `my.local.server` pelo nome do host ou endereço IP que o servidor Duplicati usa para alcançar **duplistatus**. Consulte [Duplicati e duplistatus no mesmo host](#duplicati-and-duplistatus-on-the-same-host) se ambos forem executados em uma máquina.
+Substitua `my.local.server` pelo Nome de host ou Endereço IP que o servidor duplicati usa para alcançar o **duplistatus**. Consulte [Duplicati and duplistatus on the same host](#duplicati-and-duplistatus-on-the-same-host) se ambos estiverem sendo executados na mesma máquina.
 
-Consulte a documentação de [notificações HTTP](https://docs.duplicati.com/monitoring-and-notifications/sending-reports-via-email/sending-http-notifications) do Duplicati para a referência de opções.
+Consulte a documentação de [HTTP notifications](https://docs.duplicati.com/monitoring-and-notifications/sending-reports-via-email/sending-http-notifications) do duplicati para obter a referência das opções.
 
-### Opções recomendadas (Duplicati 2.0.9.106 e posterior) {/* #recommended-options-duplicati-209106-and-later */}
+### Opções recomendadas (duplicati 2.0.9.106 e posterior) {/* #recommended-options-duplicati-209106-and-later */}
 
-`--send-http-json-urls` já envia JSON, portanto `--send-http-result-output-format=Json` não é obrigatório (e é ignorado para essas URLs).
+`--send-http-json-urls` já envia JSON, portanto `--send-http-result-output-format=Json` não é necessário (e é ignorado para essas URLs).
 
 | Opção avançada              | Valor                                    |
     | ---------------------------- | ---------------------------------------- |
-    | `send-http-json-urls`        | `http://my.local.server:9666/api/upload` (Adicionar `?api_key=` quando Chaves de API forem necessárias) |
+    | `send-http-json-urls`        | `http://my.local.server:9666/api/upload` (adicionar `?api_key=` quando Chaves de API forem necessárias) |
     | `send-http-log-level`            | `Information`                            |
     | `send-http-max-log-lines`        | `500`                                    |
     | `allow-paths-in-log-messages` | `true`                                  |
 
-Alternativamente, você pode clicar em `Edit as text` e copiar as linhas abaixo, substituindo `my.local.server` pelo endereço do seu servidor.
+Alternativamente, você pode clicar em `Edit as text` e Copiar as linhas abaixo, substituindo `my.local.server` pelo seu Endereço do servidor real.
 
 ```bash
 --send-http-json-urls=http://my.local.server:9666/api/upload
@@ -32,19 +32,19 @@ Alternativamente, você pode clicar em `Edit as text` e copiar as linhas abaixo,
 --allow-paths-in-log-messages=true
 ```
 
-Quando [chaves de API](../user-guide/settings/api-keys-settings.md) forem obrigatórias, acrescente a chave de escopo de carregamento à URL:
+Quando [API keys](../user-guide/settings/api-keys-settings.md) são necessárias, anexe a chave de Escopo de Upload à URL:
 
 ```bash
 --send-http-json-urls=http://my.local.server:9666/api/upload?api_key=YOUR_UPLOAD_KEY
 ```
 
-O Duplicati não pode definir cabeçalhos HTTP personalizados. O parâmetro de consulta é a forma suportada de enviar a chave. Os logs de acesso do proxy reverso conterão o segredo, portanto restrinja quem pode ler esses logs.
+O duplicati não pode definir cabeçalhos HTTP personalizados. O parâmetro de consulta é a maneira suportada de enviar a chave. Os logs de acesso do proxy reverso conterão o segredo, portanto, restrinja quem pode fazer a Leitura desses logs.
 
-`--send-http-max-log-lines=500` mantém o relatório JSON bem abaixo do limite de tamanho de carregamento padrão de 5 MB. `--send-http-max-log-lines=0` (ilimitado) pode exceder esse limite e retornar HTTP 413. Aumente o limite em Configurações → Chaves de API se precisar de relatórios maiores.
+`--send-http-max-log-lines=500` mantém o relatório JSON bem abaixo do limite Padrão de tamanho de upload de 5 MB. `--send-http-max-log-lines=0` (ilimitado) pode exceder esse limite e retornar HTTP 413. Aumente o limite em Configurações → Chaves de API se precisar de relatórios maiores.
 
-### Versões do Duplicati mais antigas {/* #older-duplicati-versions */}
+### Versões do duplicati mais antigas {/* #older-duplicati-versions */}
 
-Se seu servidor Duplicati for anterior à versão 2.0.9.106, use a opção de URL herdada e defina o formato de resultado como JSON:
+Se o seu servidor duplicati for anterior à versão 2.0.9.106, use a opção de URL legada e defina o formato do resultado como JSON:
 
 | Opção avançada                  | Valor                                    |
     | -------------------------------- | ---------------------------------------- |
@@ -60,25 +60,25 @@ Se seu servidor Duplicati for anterior à versão 2.0.9.106, use a opção de UR
 --send-http-max-log-lines=500
 ```
 
-### Linhas de log e versões disponíveis {/* #log-lines-and-available-versions */}
+### Log lines and Versões disponíveis {/* #log-lines-and-available-versions */}
 
-**Notas importantes sobre mensagens enviadas pelo Duplicati:**
+**Observações importantes sobre as mensagens enviadas pelo duplicati:**
 
-- Se você omitir `--send-http-log-level=Information`, nenhuma mensagem de log será enviada para **duplistatus**, apenas estatísticas. Isso impedirá que a lista de **versões disponíveis** funcione.
-- O padrão do Duplicati é `--send-http-max-log-lines=100`. O valor recomendado é `500`. O Duplicati mantém as **primeiras** N linhas de log. As linhas usadas para a lista de versões disponíveis (`Backups to consider`) geralmente estão nessas primeiras centenas de linhas; `100` geralmente é muito pouco.
-- `--send-http-max-log-lines=0` significa ilimitado. Use isso apenas se a lista de versões ainda estiver faltando e você **não** estiver também enviando relatórios para [Duplicati Monitoring](https://www.duplicati-monitoring.com/). Logs ilimitados podem fazer com que esse serviço retorne HTTP 500 em trabalhos grandes.
-- A **contagem** de versões disponíveis ainda vem das estatísticas JSON (`BackupListCount`) mesmo quando a lista de timestamp detalhada está faltando. Se o ícone da lista estiver esmaecido, aumente o limite (ou use `0` ao relatar apenas para **duplistatus**).
-- Em duplicati 2.4.1.0 e versões posteriores, defina `--allow-paths-in-log-messages=true`. Sem isso, o duplicati substitui as datas de retenção em `Backups to consider` por `-redacted-`, e a **lista** de Versões Disponíveis permanece vazia. A opção também inclui caminhos de arquivos locais de Avisos e Erros no relatório HTTP. Deixe `--reduced-reporting` desmarcado, pois essa opção remove o texto da mensagem. `--http-report-status-allow-paths-in-log-messages` aplica-se apenas ao relator de Status em tempo real e deixa o JSON de resultado inalterado. Consulte [Version list empty after Duplicati 2.4.1.0](../user-guide/troubleshooting.md#version-list-empty-after-duplicati-2410).
+- Se você omitir `--send-http-log-level=Information`, nenhuma mensagem de log será enviada para o **duplistatus**, apenas estatísticas. Isso impedirá que a **lista** de Versões disponíveis funcione.
+- O padrão do duplicati é `--send-http-max-log-lines=100`. O valor recomendado é `500`. O duplicati mantém as **primeiras** N linhas de log. As linhas usadas para a lista de Versões disponíveis (`Backups to consider`) geralmente estão nessas primeiras centenas de linhas; `100` geralmente é muito pouco.
+- `--send-http-max-log-lines=0` significa ilimitado. Use isso apenas se a lista de versões ainda estiver faltando e você **não** estiver enviando relatórios para o [Duplicati Monitoring](https://www.duplicati-monitoring.com/). Logs ilimitados podem fazer com que esse serviço retorne HTTP 500 em tarefas grandes.
+- A **contagem** de Versões disponíveis ainda vem das estatísticas JSON (`BackupListCount`) mesmo quando a lista detalhada de Data/Hora está faltando. Se o ícone da lista estiver cinza, aumente o limite (ou use `0` ao relatar apenas para o **duplistatus**).
+- No duplicati 2.4.1.0 e posterior, defina `--allow-paths-in-log-messages=true`. Sem isso, o duplicati substitui as datas de retenção em `Backups to consider` por `-redacted-`, e a **lista** de Versões disponíveis permanece vazia. A opção também inclui caminhos de arquivos locais de Avisos e Erros no relatório HTTP. Deixe `--reduced-reporting` sem definir, pois essa opção remove o texto da mensagem. `--http-report-status-allow-paths-in-log-messages` aplica-se apenas ao relator de status em tempo real e deixa o JSON de resultado inalterado. Veja [Version list empty after Duplicati 2.4.1.0](../user-guide/troubleshooting.md#version-list-empty-after-duplicati-2410).
 
 :::tip
-Após configurar o servidor **duplistatus**, colete os logs de backup de todos os seus servidores Duplicati usando [Coletar Logs de Backup](../user-guide/collect-backup-logs.md).
+Após configurar o servidor **duplistatus**, Coletar logs de backup para todos os seus Servidores duplicati usando [Collect Backup Logs](../user-guide/collect-backup-logs.md).
 :::
 
-### Relatórios para duplistatus e Duplicati Monitoring {/* #reporting-to-duplistatus-and-duplicati-monitoring */}
+### Relatando para duplistatus e Duplicati Monitoring {/* #reporting-to-duplistatus-and-duplicati-monitoring */}
 
-Você pode enviar relatórios do **mesmo** servidor Duplicati para **duplistatus** e [Duplicati Monitoring](https://www.duplicati-monitoring.com/) ao mesmo tempo. **duplistatus** deve receber JSON. Duplicati Monitoring espera relatórios codificados em formulário. Não aponte `--send-http-form-urls` para `/api/upload`.
+Você pode enviar relatórios do **mesmo** servidor duplicati para o **duplistatus** e para o [Duplicati Monitoring](https://www.duplicati-monitoring.com/) ao mesmo tempo. O **duplistatus** deve receber JSON. O Duplicati Monitoring espera relatórios codificados por formulário. Não aponte `--send-http-form-urls` para `/api/upload`.
 
-Nesse servidor Duplicati, defina as Opções Padrão para:
+Nesse servidor duplicati, defina as Opções Padrão como:
 
 ```bash
 --send-http-json-urls=http://my.local.server:9666/api/upload
@@ -88,40 +88,40 @@ Nesse servidor Duplicati, defina as Opções Padrão para:
 --allow-paths-in-log-messages=true
 ```
 
-Substitua `<your-endpoint>` pela URL da sua conta Duplicati Monitoring.
+Substitua `<your-endpoint>` pela URL da sua conta do Duplicati Monitoring.
 
-- Prefira essas opções dedicadas. Não mantenha também `--send-http-url` apontando para os mesmos destinos a menos que você ainda precise da opção legada.
-- `--send-http-log-level` e `--send-http-max-log-lines` se aplicam a **todos** os destinos HTTP. Você não pode enviar um log completo para **duplistatus** e um relatório curto para Duplicati Monitoring.
-- Use `500`, não `0`. Se Duplicati Monitoring ainda retornar HTTP 500 em trabalhos grandes, diminua o limite ainda mais (ou omita `Information`) sabendo que a **lista** de versões pode estar faltando. Se a lista estiver faltando mas Monitoring estiver bem, aumente o limite. Alternativamente, relate apenas para **duplistatus** nesses trabalhos.
+- Prefira essas opções dedicadas. Não mantenha também `--send-http-url` apontando para os mesmos destinos, a menos que você ainda precise da opção legada.
+- `--send-http-log-level` e `--send-http-max-log-lines` aplicam-se a **todos** os Destinos HTTP. Você não pode enviar um log completo para o **duplistatus** e um relatório curto para o Duplicati Monitoring.
+- Use `500`, não `0`. Se o Duplicati Monitoring ainda retornar HTTP 500 em tarefas grandes, reduza ainda mais o limite (ou omita `Information`) sabendo que a **lista** de versões pode estar faltando. Se a lista estiver faltando, mas o Monitoring estiver funcionando bem, aumente o limite. Alternativamente, relate apenas para o **duplistatus** para essas tarefas.
 
 :::caution
-Se um destino HTTP falhar (indisponibilidade ou HTTP 500), o Duplicati pode não enviar os relatórios restantes. URLs de formulário são enviadas primeiro, depois URLs JSON. Uma indisponibilidade ou 500 do Duplicati Monitoring pode, portanto, bloquear o relatório JSON para **duplistatus**.
+Se um Destino HTTP falhar (indisponibilidade ou HTTP 500), o duplicati pode não enviar os relatórios restantes. URLs de formulário são enviadas primeiro, depois URLs JSON. Uma indisponibilidade ou erro 500 do Duplicati Monitoring pode, portanto, bloquear o relatório JSON para o **duplistatus**.
 :::
 
-[Coletar Logs de Backup](../user-guide/collect-backup-logs.md) não depende de relatórios HTTP. Use-o para preencher uma execução que não foi recebida.
+[Collect Backup Logs](../user-guide/collect-backup-logs.md) não depende de relatórios HTTP. Use-o para preencher uma execução que não foi recebida.
 
-### Duplicati e duplistatus no mesmo host {/* #duplicati-and-duplistatus-on-the-same-host */}
+### duplicati e duplistatus no mesmo host {/* #duplicati-and-duplistatus-on-the-same-host */}
 
-A URL de carregamento deve ser acessível **a partir do processo Duplicati**, não do seu navegador.
+A URL de Upload deve estar acessível **a partir do processo do duplicati**, não do seu navegador.
 
-- **Duplicati no host, duplistatus no Docker com a porta `9666` publicada:** `http://127.0.0.1:9666/api/upload` (ou o IP da LAN do host).
-- **Ambos no Docker em uma rede compartilhada:** `http://duplistatus:9666/api/upload` (o nome do serviço ou contêiner do Compose). `localhost` dentro do contêiner do Duplicati é o próprio contêiner, não o **duplistatus**.
-- **Proxy reverso HTTPS no mesmo host:** use a URL HTTPS pública conforme em [Configuração de Segurança](security-configuration.md).
+- **duplicati no host, duplistatus em Docker com a Porta `9666` Publicado:** `http://127.0.0.1:9666/api/upload` (ou o IP da LAN do host).
+- **Ambos em Docker em uma rede compartilhada:** `http://duplistatus:9666/api/upload` (o serviço Compose ou nome do contêiner). `localhost` dentro do contêiner do duplicati é aquele contêiner, não o **duplistatus**.
+- **Proxy reverso HTTPS no mesmo host:** use a URL HTTPS pública como em [Security Configuration](security-configuration.md).
 
-Coletar Logs de Backup é a direção inversa: a partir do container **duplistatus**, `localhost:8200` não é Duplicati no host. Use o IP do host, `host.docker.internal` (Docker Desktop, ou um host extra que você configurou), ou o nome do container Duplicati.
+Coletar logs de backup é a direção inversa: a partir do contêiner **duplistatus**, `localhost:8200` não é o duplicati no host. Use o IP do host, `host.docker.internal` (Docker Desktop, ou um host extra que você configurou), ou o nome do contêiner do duplicati.
 
-2. **Opcional - Permitir acesso remoto à UI:** Se você quiser acessar a interface web do Duplicati diretamente dos links do painel **duplistatus**, entre em [UI do Duplicati](https://docs.duplicati.com/getting-started/set-up-a-backup-in-the-ui), selecione `Settings` e permita acesso remoto, incluindo uma lista de nomes de host (ou use `*`). Se você pular isso, **duplistatus** ainda receberá relatórios de backup, mas os links diretos para a UI do Duplicati não funcionarão.
+2. **Opcional - Permitir acesso remoto à interface:** Se você deseja acessar a interface web do Duplicati diretamente pelos links do painel do **duplistatus**, faça o Entrar no [Duplicati's UI](https://docs.duplicati.com/getting-started/set-up-a-backup-in-the-ui), selecione `Settings` e permita o acesso remoto, incluindo uma lista de nomes de host (ou use `*`). Se você pular esta etapa, o **duplistatus** ainda receberá relatórios de Backup, mas os links diretos para a interface do Duplicati não funcionarão.
 
 :::info
-Se você não ativar acesso remoto no Duplicati, os links em **Duplistatus** para acessar a __UI do Duplicati__ não funcionarão.
+Se você não Ativar o acesso remoto no Duplicati, os links no **Duplistatus** para acessar a __Duplicati UI__ não funcionarão.
 :::
 
 ![Configurações do Duplicati](/img/duplicati-settings.png)
 
 :::caution
-Ative o acesso remoto apenas se seu servidor Duplicati estiver protegido por uma rede segura
+Ativar o acesso remoto apenas se o seu Servidor Duplicati estiver protegido por uma rede segura
 (por exemplo, VPN, LAN privada ou regras de firewall). Expor a interface do Duplicati à Internet pública
 sem medidas de segurança adequadas pode levar a acesso não autorizado.
 
-Recomenda-se usar Tailscale, Headscale, NetBird, ZeroTier, Nebula, Twingate, Pritunl, Cloudflare Access, Wireguard ou soluções semelhantes para acessar com segurança seus servidores de fora de sua rede local.
+Recomenda-se usar Tailscale, Headscale, NetBird, ZeroTier, Nebula, Twingate, Pritunl, Cloudflare Access, Wireguard ou soluções similares para acessar seus Servidores com segurança fora da sua rede local.
 :::

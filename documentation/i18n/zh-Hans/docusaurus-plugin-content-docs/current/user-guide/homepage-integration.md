@@ -1,10 +1,10 @@
 # 主页集成（可选） {/* #homepage-integration-optional */}
 
-[Homepage](https://gethomepage.dev/) 是一个可自定义的仪表板应用程序。要将 **duplistatus** 与 Homepage 集成，请使用 [自定义 API 小组件类型](https://gethomepage.dev/widgets/services/customapi/) 向您的 `services.yaml` 文件中添加一个小组件。
+[Homepage](https://gethomepage.dev/) 是一款可自定义的仪表板应用程序。要将 **duplistatus** 与 Homepage 集成，请使用 [Custom API widget type](https://gethomepage.dev/widgets/services/customapi/) 将小部件添加到您的 `services.yaml` 文件中。
 
-## 摘要小组件 {/* #summary-widget */}
+## 摘要小部件 {/* #summary-widget */}
 
-此小组件在您的 Homepage 仪表板上显示整体备份统计信息。
+此小部件可在您的 Homepage 仪表板上显示整体备份统计信息。
 
 ```yaml
 - Dashboard:
@@ -40,13 +40,13 @@
           suffix: GB
 ```
 
-**小组件显示：**
+**小部件显示：**
 
-![Homepage 摘要小组件](/img/homepage-summary.png)
+![Homepage 摘要小部件](/img/homepage-summary.png)
 
-## 最后备份信息小组件 {/* #last-backup-information-widget */}
+## 上次备份信息小部件 {/* #last-backup-information-widget */}
 
-此小组件显示特定机器的最新备份信息。
+此小部件显示特定机器的上次备份信息。
 
 ```yaml
 - Test Machine 1:
@@ -75,15 +75,15 @@
           label: Versions
 ```
 
-**小组件显示：**
+**小部件显示：**
 
-![Homepage 最后备份小组件](/img/homepage-lastbackup.png)
+![Homepage 上次备份小部件](/img/homepage-lastbackup.png)
 
 ## 配置说明 {/* #configuration-notes */}
 
-- 将 `your-server` 替换为您的服务器 IP 地址或主机名。
+- 将 `your-server` 替换为您服务器的 IP 地址或主机名。
 - 根据需要调整 `refreshInterval`（以毫秒为单位）。
-- 在 URL 中用 `%20` 替换机器名称中的空格（例如，`Test Machine 1` 变为 `Test%20Machine%201`）。
-- `scale` 值将字节转换为更易读的单位（GB、MB）。
-- 当需要 [API 密钥](settings/api-keys-settings.md) 时，请使用具有 **读取** 范围的 API 密钥。当密钥为可选项时，请删除 `?api_key=`。
+- 将 URL 中机器名称的空格替换为 `%20`（例如，`Test Machine 1` 变为 `Test%20Machine%201`）。
+- `scale` 值会将字节转换为更易读的单位（GB、MB）。
+- 当需要 [API 密钥](settings/api-keys-settings.md) 时，请使用 **read** 范围的 API 密钥。当密钥为可选时，请删除 `?api_key=`。仅限于一个服务器组的读取密钥仅统计该组的服务器。组外服务器的上次备份 URL 与缺失服务器的显示相同。
 - 如果启用了 [外部 API IP 白名单](settings/ip-allowlist-settings.md)，请包含 Homepage 主机。

@@ -1216,8 +1216,8 @@ mark {
     font-size: 1.2em;
   }
 
-  /* Landing navbar: Docs beside the brand; section links + Get Started
-     sit in the remaining space before the language selector. */
+  /* Landing navbar: section links, Documentation, and Get Started are centred
+     between the brand and the language selector. */
   .navbar__items:not(.navbar__items--right) {
     min-width: 0;
   }
@@ -1236,46 +1236,38 @@ mark {
     }
   }
 
-  .navbar__link.navbar-landing-link {
+  .navbar__link.navbar-landing-link,
+  .navbar__link.navbar-docs-link {
     font-size: 0.875rem !important;
     font-weight: 500 !important;
     letter-spacing: 0 !important;
     white-space: nowrap;
   }
 
-  [data-theme='dark'] .navbar__link.navbar-landing-link {
+  [data-theme='dark'] .navbar__link.navbar-landing-link,
+  [data-theme='dark'] .navbar__link.navbar-docs-link {
     color: #9ca3af !important;
   }
 
   [data-theme='dark'] .navbar__link.navbar-landing-link:hover,
-  [data-theme='dark'] .navbar__link.navbar-landing-link.navbar__link--active {
+  [data-theme='dark'] .navbar__link.navbar-landing-link.navbar__link--active,
+  [data-theme='dark'] .navbar__link.navbar-docs-link:hover,
+  [data-theme='dark'] .navbar__link.navbar-docs-link.navbar__link--active {
     color: #e5e7eb !important;
     font-weight: 500 !important;
   }
 
-  :root:not([data-theme='dark']) .navbar__link.navbar-landing-link {
+  :root:not([data-theme='dark']) .navbar__link.navbar-landing-link,
+  :root:not([data-theme='dark']) .navbar__link.navbar-docs-link {
     color: #6b7280 !important;
   }
 
   :root:not([data-theme='dark']) .navbar__link.navbar-landing-link:hover,
-  :root:not([data-theme='dark']) .navbar__link.navbar-landing-link.navbar__link--active {
+  :root:not([data-theme='dark']) .navbar__link.navbar-landing-link.navbar__link--active,
+  :root:not([data-theme='dark']) .navbar__link.navbar-docs-link:hover,
+  :root:not([data-theme='dark']) .navbar__link.navbar-docs-link.navbar__link--active {
     color: #111827 !important;
     font-weight: 500 !important;
-  }
-
-  .navbar-docs-link {
-    display: inline-flex !important;
-    flex-shrink: 0;
-    align-items: center;
-    gap: 0.4rem;
-    font-size: 0.875rem !important;
-    font-weight: 500 !important;
-    letter-spacing: 0 !important;
-    white-space: nowrap;
-  }
-
-  .menu__link.navbar-docs-link {
-    display: flex !important;
   }
 
   .navbar-get-started {

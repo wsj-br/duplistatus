@@ -4,14 +4,14 @@
 
 These endpoints are designed for use by other applications and integrations, for instance [Homepage](../user-guide/homepage-integration.md). They are CSRF-exempt and do not use session cookies.
 
-Authentication is optional and off by default. While keys are optional, clients may omit the key or send one: a valid matching-scope key is accepted and recorded; a bad key is ignored and the request still proceeds. When **Require API keys** is enabled in [API Keys](../user-guide/settings/api-keys-settings.md), send the key as `?api_key=`, `X-Api-Key`, or `Authorization: Bearer`. Upload keys work only on `POST /api/upload`. Read keys work only on `/api/summary` and `/api/lastbackup*`. Query-string keys appear in reverse-proxy access logs.
+Authentication is optional and off by default. While keys are optional, clients may omit the key or send one: a valid matching-scope key is accepted and recorded; a bad key is ignored and the request still proceeds. A valid read key limited to one server group stays limited to that group even while keys are optional. Requests without a key can still read every server until **Require API keys** is enabled. When it is enabled in [API Keys](../user-guide/settings/api-keys-settings.md), send the key as `?api_key=`, `X-Api-Key`, or `Authorization: Bearer`. Upload keys work only on `POST /api/upload`. Read keys work only on `/api/summary` and `/api/lastbackup*`. A new upload or read key can be limited to one group, and that limit stays in place even while keys are optional. A group-scoped read key counts and returns only that group's servers. A group-scoped upload key accepts only that group's servers, and a server it reports for the first time is created in that group. A server outside the group uses the same not-found response as a missing server. Query-string keys appear in reverse-proxy access logs.
 
 An [IP allowlist](../user-guide/settings/ip-allowlist-settings.md) can also restrict these routes. `/api/health` and `/api/ping` stay public while both lists are off; when either list is enabled they accept loopback and CIDRs from the admin or external list, and non-loopback clients are rate-limited.
 
 ## Get Overall Summary - `/api/summary` {/* #get-overall-summary---apisummary */}
 - **Endpoint**: `/api/summary`
 - **Method**: GET
-- **Description**: Retrieves a summary of all backup operations across all servers.
+- **Description**: Retrieves a summary of backup operations. An unrestricted read key, or a request with no key while keys are optional, includes every server. A group-scoped read key includes only that group's servers. Totals are calculated after that filter.
 - **Response**:
   ```json
   {
@@ -41,7 +41,7 @@ An [IP allowlist](../user-guide/settings/ip-allowlist-settings.md) can also rest
 ## Get Latest Backup - `/api/lastbackup/:serverId` {/* #get-latest-backup---apilastbackupserverid */}
 - **Endpoint**: `/api/lastbackup/:serverId`
 - **Method**: GET
-- **Description**: Retrieves the latest backup information for a specific server.
+- **Description**: Retrieves the latest backup information for a specific server. A group-scoped read key receives the same not-found response for a server outside its group as for a server that does not exist.
 - **Parameters**:
   - `serverId`: the server identifier (ID or name)
 
@@ -99,7 +99,7 @@ The server identifier has to be URL Encoded.
 ## Get Latest Backups - `/api/lastbackups/:serverId` {/* #get-latest-backups---apilastbackupsserverid */}
 - **Endpoint**: `/api/lastbackups/:serverId`
 - **Method**: GET
-- **Description**: Retrieves the latest backup information for all configured backups (e.g. 'Files', 'Databases') on a specific server.
+- **Description**: Retrieves the latest backup information for all configured backups (e.g. 'Files', 'Databases') on a specific server. A group-scoped read key receives the same not-found response for a server outside its group as for a server that does not exist.
 - **Parameters**:
   - `serverId`: the server identifier (ID or name)
 
@@ -206,6 +206,7 @@ The server identifier has to be URL Encoded.
   - `400`: Missing required fields in Extra or Data sections, or invalid MainOperation
   - `401`: Missing or invalid API key when keys are required
   - `403`: Key scope is not `upload`, or the client IP is not on the external allowlist
+  - `404`: The upload key is limited to a group, and this server belongs to a different group
   - `409`: Duplicate backup data (ignored)
   - `413`: Request body exceeds the configured upload size limit (default 5 MB)
   - `429`: Upload or authentication-failure rate limit exceeded (`Retry-After` is set)

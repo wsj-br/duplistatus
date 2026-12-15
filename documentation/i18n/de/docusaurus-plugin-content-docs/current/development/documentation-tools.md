@@ -1,6 +1,6 @@
-# Dokumentationswerkzeuge {/* #documentation-tools */}
+# Dokumentations-Tools {/* #documentation-tools */}
 
-Die Dokumentation wird mit [Docusaurus](https://docusaurus.io/) erstellt und befindet sich im `documentation`-Ordner. Die Dokumentation wird auf [GitHub Pages](https://wsj-br.github.io/duplistatus/) gehostet und ist nicht mehr im Docker-Container-Image enthalten.
+Die Dokumentation wurde mit [Docusaurus](https://docusaurus.io/) erstellt und befindet sich im Ordner `documentation`. Die Dokumentation wird auf [GitHub Pages](https://wsj-br.github.io/duplistatus/) gehostet und ist nicht mehr im Docker-Container-Image enthalten.
 
 ## Ordnerstruktur {/* #folder-structure */}
 
@@ -34,16 +34,16 @@ documentation/
 
 ### Internationalisierung (i18n) {/* #internationalization-i18n */}
 
-Die Dokumentation verwendet das integrierte i18n-System von Docusaurus mit Englisch als Standard-Locale. Übersetzte Inhalte befinden sich in `i18n/{locale}/docusaurus-plugin-content-docs/current/` und spiegeln die Struktur des `docs/`-Ordners wider.
+Die Dokumentation verwendet das integrierte i18n-System von Docusaurus mit Englisch als Standard-Sprache. Übersetzte Inhalte befinden sich in `i18n/{locale}/docusaurus-plugin-content-docs/current/` und spiegeln die Struktur des Ordners `docs/` wider.
 
-- **Quell-Dateien**: `docs/**/*.md` (Englisch)
+- **Quelldateien**: `docs/**/*.md` (Englisch)
 - **Übersetzte Dateien**: `i18n/{locale}/docusaurus-plugin-content-docs/current/**/*.md`
 - **UI-Übersetzungen**: `i18n/{locale}/docusaurus-theme-classic/*.json` und andere JSON-Dateien
-- **Lokalisierte Screenshots**: `i18n/{locale}/docusaurus-plugin-content-docs/current/**/assets`, generiert von `pnpm take-screenhots` im Basisverzeichnis.
+- **Lokalisierte Screenshots**: `i18n/{locale}/docusaurus-plugin-content-docs/current/**/assets`, generiert durch `pnpm take-screenhots` im Basisverzeichnis.
 
-Der Befehl `pnpm write-translations` extrahiert UI-Zeichenfolgen (aus dem Docusaurus-Design und benutzerdefinierten Komponenten) in JSON-Übersetzungsdateien. Das Skript `pnpm translate` (aus `documentation/`, delegiert an das Repository-Root) führt **ai-i18n-tools** aus, um Markdown, JSON, SVGs und das Landing-HTML gemäß `ai-i18n-tools.config.json` zu übersetzen.
+Der Befehl `pnpm write-translations` extrahiert UI-Strings (aus dem Docusaurus-Design und benutzerdefinierten Komponenten) in JSON-Übersetzungsdateien. Das Skript `pnpm translate` (von `documentation/`, delegiert an das Repository-Root) führt **ai-i18n-tools** aus, um Markdown, JSON, SVGs und das Landing-HTML gemäß `ai-i18n-tools.config.json` zu übersetzen.
 
-Die Docs-Startseite ist `src/landing/landing.html`, umschlossen von `src/pages/index.tsx`. Bearbeiten Sie die HTML-Datei für Textinhalte; länderspezifische Kopien befinden sich unter `src/landing/i18n/` und werden durch `pnpm i18n:translate:docs` generiert.
+Die Homepage der Dokumentation ist `src/landing/landing.html`, umschlossen von `src/pages/index.tsx`. Bearbeiten Sie die HTML-Datei für den Text; Kopien für die jeweilige Sprache befinden sich unter `src/landing/i18n/` und werden durch `pnpm i18n:translate:docs` generiert.
 
 :::important
 Bearbeiten Sie nur Dateien in `docs/`, die Landing-Quelle `src/landing/landing.html` und die Quell-JSON-Dateien in `i18n/en-GB/`. Übersetztes Markdown unter `i18n/{other-locales}/` und Landing-Kopien unter `src/landing/i18n/` werden generiert und sollten nicht manuell bearbeitet werden.
@@ -51,27 +51,27 @@ Bearbeiten Sie nur Dateien in `docs/`, die Landing-Quelle `src/landing/landing.h
 
 ### Unterstützte Sprachen {/* #supported-locales */}
 
-| Locale  | Sprache              | Verzeichnis                                          |
+| Sprache | Sprache | Verzeichnis |
 |---------|----------------------|------------------------------------------------------|
-| `en-GB`  | Englisch (Standard)  | `docs/` (Quelle)                                    |
-| `de`     | Deutsch              | `i18n/de/docusaurus-plugin-content-docs/current/`     |
-| `es`     | Spanisch             | `i18n/es/docusaurus-plugin-content-docs/current/`     |
-| `fr`     | Französisch          | `i18n/fr/docusaurus-plugin-content-docs/current/`     |
-| `hi`     | Hindi                | `i18n/hi/docusaurus-plugin-content-docs/current/`     |
-| `pt-BR`  | Brasilianisches Portugiesisch | `i18n/pt-BR/docusaurus-plugin-content-docs/current/`  |
+| `en-GB` | Englisch (Standard) | `docs/` (Quelle) |
+| `de` | Deutsch | `i18n/de/docusaurus-plugin-content-docs/current/` |
+| `es` | Spanisch | `i18n/es/docusaurus-plugin-content-docs/current/` |
+| `fr` | Französisch | `i18n/fr/docusaurus-plugin-content-docs/current/` |
+| `hi` | Hindi | `i18n/hi/docusaurus-plugin-content-docs/current/` |
+| `pt-BR` | Brasilianisches Portugiesisch | `i18n/pt-BR/docusaurus-plugin-content-docs/current/` |
 | `zh-Hans`| Vereinfachtes Chinesisch | `i18n/zh-Hans/docusaurus-plugin-content-docs/current/`|
 
 ## Dokumentation übersetzen {/* #translate-the-documentation */}
 
-Die Dokumentation verwendet ein KI-gestütztes Übersetzungssystem, um sowohl Inhalte (Markdown-Dateien) als auch UI-Strings (aus Docusaurus und benutzerdefinierten Komponenten) zu übersetzen. Der Quellinhalt ist in Englisch (`docs/`), und Übersetzungen werden für Deutsch, Französisch, Spanisch, Brasilianisches Portugiesisch, Hindi und Vereinfachtes Chinesisch generiert.
+Die Dokumentation verwendet ein KI-gestütztes Übersetzungssystem, um sowohl Inhalte (Markdown-Dateien) als auch UI-Strings (aus Docusaurus und benutzerdefinierten Komponenten) zu übersetzen. Der Quellinhalt ist auf Englisch (`docs/`), und Übersetzungen werden für Deutsch, Französisch, Spanisch, Brasilianisches Portugiesisch, Hindi und Vereinfachtes Chinesisch generiert.
 
-### Wie die Übersetzung funktioniert {/* #how-translation-works */}
+### Funktionsweise der Übersetzung {/* #how-translation-works */}
 
-1. **Docusaurus UI-Strings**: `pnpm write-translations` extrahiert Design-/Benutzerdefinierte Strings in `i18n/en/*.json`.
-2. **KI-Übersetzung** (OpenRouter; Konfiguration in `ai-i18n-tools.config.json` im Repo-Wurzelverzeichnis): von `documentation/`, `pnpm translate` führt das Wurzel-`i18n:translate`-Skript (UI-Strings, SVGs, Docusaurus Markdown/JSON und Standardbenachrichtigungsvorlagen) in `documentation/i18n/`, `src/locales/` und `src/locales/templates/` aus, wie konfiguriert.
-3. **Build**: `pnpm build` generiert statisches HTML für alle Sprachen unter `documentation/build/`.
+1. **Docusaurus UI strings**: `pnpm write-translations` extrahiert Design/Benutzerdefiniert-Strings in `i18n/en/*.json`.
+2. **KI-Übersetzung** (OpenRouter; Konfiguration in `ai-i18n-tools.config.json` im Repository-Stammverzeichnis): von `documentation/` aus führt `pnpm translate` das Stamm-`i18n:translate`-Skript (UI-Strings, SVGs, Docusaurus-Markdown/JSON und Standard-Benachrichtigungsvorlagen) in `documentation/i18n/`, `src/locales/` und `src/locales/templates/` wie konfiguriert aus.
+3. **Build**: `pnpm build` generiert statisches HTML für alle Gebietsschemas unter `documentation/build/`.
 
-### Ausführen der Übersetzung {/* #running-translation */}
+### Übersetzung ausführen {/* #running-translation */}
 
 ```bash
 cd documentation
@@ -83,19 +83,19 @@ pnpm translate:ui
 pnpm translate:status
 ```
 
-CLI-Flags werden von **ai-i18n-tools** definiert; führen Sie `pnpm exec ai-i18n-tools --help` aus dem Wurzelverzeichnis des Repos aus oder sehen Sie sich [Übersetzungs-Workflow](translation-workflow.md) an.
+CLI-Flags werden durch **ai-i18n-tools** definiert; führen Sie `pnpm exec ai-i18n-tools --help` vom Repository-Stammverzeichnis aus oder lesen Sie [Translation Workflow](translation-workflow.md).
 
-### Manuelle Übersetzungsüberschreibungen {/* #manual-translation-overrides */}
+### Manuelle Übersetzungs-Overrides {/* #manual-translation-overrides */}
 
-Bearbeiten Sie `documentation/glossary-user.csv` (und optional veraltete Einträge unter `.translation-cache/` im Wurzelverzeichnis des Repos löschen), und führen Sie dann den relevanten `pnpm translate:*` Befehl erneut aus.
+Bearbeiten Sie `documentation/glossary-user.csv` (und löschen Sie optional veraltete Einträge unter `.translation-cache/` im Repository-Stammverzeichnis) und führen Sie dann den entsprechenden `pnpm translate:*`-Befehl erneut aus.
 
 ## Häufige Befehle {/* #common-commands */}
 
-Alle Befehle sollten aus dem `documentation` Verzeichnis ausgeführt werden:
+Alle Befehle sollten vom `documentation`-Verzeichnis aus ausgeführt werden:
 
 ### Entwicklung {/* #development */}
 
-Starten Sie den Entwicklungsserver mit Hot-Reload für eine bestimmte Sprache:
+Starten Sie den Entwicklung-Server mit Hot-Reload für ein bestimmtes Gebietsschema:
 
 ```bash
 cd documentation
@@ -106,20 +106,20 @@ pnpm start:es    # Spanish
 pnpm start:pt-br # Brazilian Portuguese
 ```
 
-Die Seite ist unter `http://localhost:3000/duplistatus/` (oder dem nächsten verfügbaren Port) verfügbar. Der `/duplistatus/` Pfad entspricht den GitHub Pages `baseUrl` und den Links im Hilfe-Button der App.
+Die Website ist unter `http://localhost:3000/duplistatus/` (oder dem nächsten verfügbaren Port) verfügbar. Der `/duplistatus/`-Pfad entspricht dem GitHub Pages `baseUrl` und den Links der In-App Hilfe-Schaltfläche.
 
-### Erstellen {/* #build */}
+### Build {/* #build */}
 
-Erstellen Sie die Dokumentationsseite für die Produktion:
+Erstellen Sie die Dokumentations-Website für die Produktion:
 
 ```bash
 cd documentation
 pnpm build
 ```
 
-Dies generiert statische HTML-Dateien im `documentation/build` Verzeichnis.
+Dies generiert statische HTML-Dateien im `documentation/build`-Verzeichnis.
 
-### Bereitstellen des Produktions-Builds {/* #serve-production-build */}
+### Produktions-Build bereitstellen {/* #serve-production-build */}
 
 Vorschau des Produktions-Builds lokal:
 
@@ -128,57 +128,57 @@ cd documentation
 pnpm serve
 ```
 
-Dies dient die erstellte Seite aus dem `documentation/build` Verzeichnis.
+Dies stellt die erstellte Website aus dem `documentation/build`-Verzeichnis bereit.
 
 ### Weitere nützliche Befehle {/* #other-useful-commands */}
 
 - `pnpm clear` - Docusaurus-Cache löschen
-- `pnpm typecheck` - TypeScript-Typprüfung ausführen
-- `pnpm write-heading-ids` - Schreiben Sie explizite `{/* #id */}` Überschriftenanker in Markdown unter Verwendung der Docusaurus MDX-Kommentarsyntax (aus `documentation/` ausführen für stabile Links über Übersetzungen hinweg). Die CLI überspringt `h1` Titel, die Docusaurus als Seitenleistenbeschriftungen verwendet.
+- `pnpm typecheck` - TypeScript-Typüberprüfung ausführen
+- `pnpm write-heading-ids` - Schreibt explizite `{/* #id */}`-Überschriftenanker in Markdown unter Verwendung der Docusaurus-MDX-Kommentarsyntax (ausführen von `documentation/` für stabile Links über Übersetzungen hinweg). Die CLI überspringt `h1`-Titel, die Docusaurus als Seitenleistenbeschriftungen verwendet.
 
-## Generierung von README.md {/* #generating-readmemd */}
+## README.md generieren {/* #generating-readmemd */}
 
-Die `README.md` Datei des Projekts wird automatisch aus `documentation/docs/intro.md` generiert, um das README des GitHub-Repositories mit der Docusaurus-Dokumentation synchron zu halten.
+Die `README.md`-Datei des Projekts wird automatisch aus `documentation/docs/intro.md` generiert, um die GitHub-Repository-README mit der Docusaurus-Dokumentation synchron zu halten.
 
-Um die README.md Datei zu generieren oder zu aktualisieren:
+So generieren oder aktualisieren Sie die Datei README.md:
 
 ```bash
 ./scripts/generate-readme-from-intro.sh
 ```
 
 Dieses Skript:
-- Extrahiert die aktuelle Version von `package.json` und fügt ein Versionsbadge hinzu
-- Kopiert Inhalte von `documentation/docs/intro.md`
-- Konvertiert Docusaurus-Warnungen (Notiz, Tipp, Warnung usw.) in GitHub-Stil-Alerts
-- Konvertiert alle relativen Docusaurus-Links in absolute GitHub-Dokumentations-URLs (`https://wsj-br.github.io/duplistatus/...`)
-- Konvertiert Bildpfade von `/img/` zu `documentation/static/img/` für GitHub-Kompatibilität
+- Extrahiert die Aktuell Version aus `package.json` und fügt einen Versions-Badge hinzu
+- Kopiert Inhalte aus `documentation/docs/intro.md`
+- Konvertiert Docusaurus-Admonitions (Note, Tip, Warning usw.) in GitHub-Style Alerts
+- Konvertiert alle Relativ Docusaurus-Links in absolute GitHub-Docs-URLs (`https://wsj-br.github.io/duplistatus/...`)
+- Konvertiert Bildpfade von `/img/` zu `documentation/static/img/` für die GitHub-Kompatibilität
 - Entfernt Docusaurus-Überschriftenanker (`{#id}` und `{/* #id */}`), damit GitHub eigene IDs generieren kann
-- Entfernt den WICHTIG-Block zur Migration und fügt einen Abschnitt „Migrationsinformationen“ mit einem Link zur Docusaurus-Dokumentation hinzu
-- Erstellt ein Inhaltsverzeichnis mithilfe von `doctoc`
-- Erstellt `README_dockerhub.md` mit Docker-Hub-kompativer Formatierung (entfernt das Versions-Badge, konvertiert Bilder und Links in absolute URLs, konvertiert GitHub-Alerts in ein Emoji-basiertes Format)
-- Erstellt GitHub-Release-Notes (`RELEASE_NOTES_github_VERSION.md`) aus `documentation/docs/release-notes/VERSION.md` (konvertiert Links und Bilder in absolute URLs)
+- Entfernt den Migrations-IMPORTANT-Block und fügt einen Abschnitt „Migration Information“ mit einem Link zur Docusaurus-Dokumentation hinzu
+- Generiert ein Inhaltsverzeichnis unter Verwendung von `doctoc`
+- Generiert `README_dockerhub.md` mit Docker-Hub-kompatibler Formatierung (entfernt den Versions-Badge, konvertiert Bilder und Links in absolute URLs, konvertiert GitHub-Alerts in ein Emoji-basiertes Format)
+- Generiert GitHub-Release-Notes (`RELEASE_NOTES_github_VERSION.md`) aus `documentation/docs/release-notes/VERSION.md` (konvertiert Links und Bilder in absolute URLs)
 
 ## README für Docker Hub aktualisieren {/* #update-readme-for-docker-hub */}
 
-Das `generate-readme-from-intro.sh`-Skript generiert automatisch `README_dockerhub.md` mit Docker-Hub-kompativer Formatierung. Es:
+Das Skript `generate-readme-from-intro.sh` generiert automatisch `README_dockerhub.md` mit Docker-Hub-kompatibler Formatierung. Es:
 - Kopiert `README.md` nach `README_dockerhub.md`
-- Entfernt das Versions-Badge (`![version](https://img.shields.io/badge/version-…)`). Das GitHub-Repository-Badge bleibt erhalten
+- Entfernt den Versions-Badge (`![version](https://img.shields.io/badge/version-…)`). Der GitHub-Repository-Badge bleibt erhalten
 - Konvertiert relative Bildpfade in absolute GitHub-Raw-URLs
-- Konvertiert relative Dokumentlinks in absolute GitHub-Blob-URLs
-- Konvertiert GitHub-Alerts (`[!NOTE]`, `[!WARNING]`, etc.) in ein Emoji-basiertes Format für eine bessere Docker-Hub-Kompatibilität
+- Konvertiert relative Dokument-Links in absolute GitHub-Blob-URLs
+- Konvertiert GitHub-Style Alerts (`[!NOTE]`, `[!WARNING]` usw.) in ein Emoji-basiertes Format für bessere Docker-Hub-Kompatibilität
 - Stellt sicher, dass alle Bilder und Links auf Docker Hub korrekt funktionieren
 
-## GitHub Release-Notizen generieren {/* #generate-github-release-notes */}
+## Generate GitHub Release Notes {/* #generate-github-release-notes */}
 
-Das Skript `generate-readme-from-intro.sh` generiert bei der Ausführung automatisch GitHub-Release-Notes. Es:
+Das Skript `generate-readme-from-intro.sh` generiert beim Ausführen automatisch GitHub-Release-Notes. Es:
 - Liest die Release-Notes aus `documentation/docs/release-notes/VERSION.md` (wobei VERSION aus `package.json` extrahiert wird)
 - Ändert den Titel von „# Version xxxx“ in „# Release Notes - Version xxxxx“
 - Entfernt Docusaurus-Überschriftenanker (`{#id}` und `{/* #id */}`)
-- Konvertiert relative Markdown-Links in absolute GitHub-Dokumentations-URLs (`https://wsj-br.github.io/duplistatus/...`)
+- Konvertiert relative Markdown-Links in absolute GitHub-Docs-URLs (`https://wsj-br.github.io/duplistatus/...`)
 - Konvertiert Bildpfade in GitHub-Raw-URLs (`https://raw.githubusercontent.com/wsj-br/duplistatus/master/documentation/static/img/...`) für die korrekte Anzeige in Release-Beschreibungen. Der Standard-Branch ist `master`; `main`-URLs werden zu `master` umgeschrieben
-- Verarbeitet relative Pfade mit `../`-Präfix und wurzelrelative Dokumentationspfade wie `/user-guide/overview`
-- Behält absolute URLs (`http://` und `https://`) unverändert bei, mit Ausnahme von `blob/main`- und `raw/main`-Links für dieses Repository, die zu `master` umgeschrieben werden
-- Erstellt `RELEASE_NOTES_github_VERSION.md` im Stammverzeichnis des Projekts
+- Verarbeitet relative Pfade mit dem Präfix `../` und wurzelrelative Dokumentationspfade wie `/user-guide/overview`
+- Behält absolute URLs (`http://` und `https://`) unverändert bei, außer `blob/main`- und `raw/main`-Links für dieses Repository, die zu `master` umgeschrieben werden
+- Erstellt `RELEASE_NOTES_github_VERSION.md` im Projektstammverzeichnis
 
 **Beispiel:**
 
@@ -187,31 +187,34 @@ Das Skript `generate-readme-from-intro.sh` generiert bei der Ausführung automat
 ./scripts/generate-readme-from-intro.sh
 ```
 
-Die generierte Release-Notizdatei kann direkt in die GitHub-Release-Beschreibung kopiert und eingefügt werden. Alle Links und Bilder funktionieren im Kontext der GitHub-Release korrekt.
+Die generierte Release-Notes-Datei kann direkt kopiert und in die GitHub-Release-Beschreibung eingefügt werden. Alle Links und Bilder funktionieren im Kontext des GitHub-Releases korrekt.
 
-## Screenshots für die Dokumentation erstellen {/* #take-screenshots-for-documentation */}
+## Take screenshots for documentation {/* #take-screenshots-for-documentation */}
 
 ```bash
 pnpm take-screenshots
 ```
 
-Oder direkt ausführen: `pnpm take-screenshots` (verwenden Sie `--env-file=.env`, falls erforderlich, für Umgebungsvariablen).
+Oder führen Sie es direkt aus: `pnpm take-screenshots` (verwenden Sie `--env-file=.env`, falls für Umgebungsvariablen erforderlich).
 
 Dieses Skript erstellt automatisch Screenshots der Anwendung zu Dokumentationszwecken. Es:
-- Führt nach Umgebungs- und Gesundheitsprüfungen `pnpm exec playwright install` aus, damit Playwright-Browser vorhanden sind
-- Startet einen headless Browser (Playwright Chromium)
-- Meldet sich als Admin und regulärer Benutzer an
-- Navigiert durch verschiedene Seiten (Dashboard, Serverdetails, Einstellungen usw.)
-- Macht Screenshots in verschiedenen Ansichtsgrößen
-- Speichert Screenshots in `documentation/static/assets/` (Englisch) oder `documentation/i18n/{locale}/docusaurus-plugin-content-docs/current/assets` (andere Sprachen)
+- Überprüft, ob die App fehlerfrei läuft, und installiert Playwright, bevor die Datenbank zurückgesetzt wird
+- Startet einen Headless-Browser (Playwright Chromium)
+- Meldet sich als Admin und als normaler Benutzer an
+- Navigiert durch verschiedene Seiten (Dashboard, Server-Details und jede Seite unter Einstellungen, einschließlich Servergruppen)
+- Erfasst Einstellungen → Backup-Benachrichtigungen, Backup-Überwachung, Server und Servergruppen, während alle generierten Server noch vorhanden sind, sodass diese Listen die Gruppen anzeigen. Die anderen Einstellungsseiten werden erfasst, nachdem der Datensatz auf drei Server reduziert wurde. Diese Reduzierung wird nur ausgeführt, wenn einer dieser späteren Screenshots ausgewählt wird
+- Verwendet die Gruppen Production, Infrastructure und Office, die von `pnpm generate-test-data` erstellt wurden. Nachdem der Datensatz auf drei Server reduziert wurde, behält es mindestens zwei Gruppen in diesem Satz bei, wobei ein Server als Nicht gruppiert verbleibt, wenn die verbleibenden Server ansonsten alle eine Gruppe teilen würden
+- Erstellt Screenshots in verschiedenen Viewport-Größen
+- Speichert Screenshots unter `documentation/static/assets/` (Englisch) oder `documentation/i18n/{locale}/docusaurus-plugin-content-docs/current/assets` (andere Sprachen)
+- Gibt pro Screenshot eine Ergebniszeile aus, mit dem Fortschritt in Prozent und einer geschätzten Zeit, wie z. B. `[00:16:08] 272/287 (94.8%) | ETA ~55s | B 7/7 zh-Hans | Saved screen-settings-notifications-server.png`. Während der Phase mit vollständigen Daten wird die Schätzung als `Phase ETA` bezeichnet, da die Aufnahmen mit reduzierten Daten länger dauern. Es zeigt `Estimating…` an, bis einige Aufnahmen in der aktuellen Phase abgeschlossen sind. Pfade und Diagnose-Details verbleiben in der Protokolldatei unter `dev/`
 
 **Anforderungen:**
-- Der Entwicklungsserver muss auf `http://localhost:8666` laufen
-- Umgebungsvariablen müssen gesetzt werden, fügen Sie diese Ihrer `.env`-Datei hinzu oder exportieren Sie sie:
+- Der Entwicklungsserver muss auf `http://localhost:8666` ausgeführt werden. Legen Sie `SCREENSHOT_BASE_URL` fest, wenn er auf einer anderen URL lauscht.
+- Umgebungsvariablen müssen festgelegt sein; fügen Sie diese Ihrer `.env`-Datei hinzu oder exportieren Sie sie:
   - `ADMIN_PASSWORD`: Passwort für das Admin-Konto
   - `USER_PASSWORD`: Passwort für das reguläre Benutzerkonto
 
-**Optionen:** `--locale` beschränkt Screenshots auf eine oder mehrere Sprachen (kommagetrennt). Wenn weggelassen, werden alle Sprachen erfasst. Gültige Sprachen: `en-GB`, `de`, `fr`, `es`, `pt-BR`, `hi`, `zh-Hans`. Verwenden Sie `-h` oder `--help`, um die Verwendung anzuzeigen.
+**Optionen:** `--locale` beschränkt Screenshots auf eine oder mehrere Gebietsschemata (durch Kommas getrennt). Falls weggelassen, werden alle Gebietsschemata erfasst. Gültige Gebietsschemata: `en-GB`, `de`, `fr`, `es`, `pt-BR`, `hi`, `zh-Hans`. `-s` oder `--screenshots` erfasst nur die benannten Dateien in der Registrierungsreihenfolge und überspringt Seiten, die diese Dateien nicht benötigen. `--dry-run` gibt diesen Plan aus und beendet den Vorgang, ohne die Datenbank oder die Bilder zu ändern. Verwenden Sie `-h` oder `--help`, um die Nutzung anzuzeigen.
 
 **Beispiel:**
 
@@ -227,51 +230,51 @@ pnpm take-screenshots --locale en-GB
 pnpm take-screenshots --locale en-GB,de,pt-BR
 ```
 
-## Dokumentation bereitstellen {/* #deploying-the-documentation */}
+## Bereitstellung der Dokumentation {/* #deploying-the-documentation */}
 
-Übertragen Sie die Dokumentationsänderungen mit Commit und Push nach `master` und führen Sie dann im Verzeichnis `documentation` Folgendes aus:
+Übertragen (commit) und senden (push) Sie die Dokumentationsänderungen an `master` und führen Sie dann aus dem Verzeichnis `documentation` Folgendes aus:
 
 ```bash
 pnpm run deploy
 ```
 
-Dies startet den GitHub Actions-Workflow **Deploy documentation**, der Docusaurus auf Node 24 kompiliert und mit `actions/upload-pages-artifact@v5` auf GitHub Pages veröffentlicht. Die Website ist unter [https://wsj-br.github.io/duplistatus/](https://wsj-br.github.io/duplistatus/) verfügbar. GitHub Pages muss **GitHub Actions** als Quelle verwenden (nicht den Branch `gh-pages`).
+Dies startet den **Deploy documentation** GitHub Aktionen-Workflow, der Docusaurus auf Node 24 erstellt und mit `actions/upload-pages-artifact@v5` auf GitHub Pages veröffentlicht. Die Website ist unter [https://wsj-br.github.io/duplistatus/](https://wsj-br.github.io/duplistatus/) verfügbar. GitHub Pages muss **GitHub Actions** als Quelle verwenden (nicht den `gh-pages`-Branch).
 
-## Arbeiten mit Dokumentation {/* #working-with-documentation */}
+## Arbeiten mit der Dokumentation {/* #working-with-documentation */}
 
-Für den vollständigen Übersetzungsworkflow (Glossarverwaltung, KI-Übersetzung, Cache-Verwaltung) siehe [Übersetzungsworkflow](translation-workflow.md).
+Für den vollständigen Übersetzungsworkflow (Glossarverwaltung, KI-Übersetzung, Cache-Verwaltung) siehe [Translation Workflow](translation-workflow.md).
 
 ### Quelldateien {/* #source-files */}
 
 - **Dokumentationsinhalt**: Englische Markdown-Dateien in `documentation/docs/`
-- **UI-Übersetzungen**: Englische JSON-Dateien in `documentation/i18n/en/` (automatisch generiert von `pnpm write-translations`)
-- **Sidebar-Navigation**: `documentation/sidebars.ts`
+- **UI-Übersetzungen**: Englische JSON-Dateien in `documentation/i18n/en/` (automatisch generiert durch `pnpm write-translations`)
+- **Seitenleisten-Navigation**: `documentation/sidebars.ts`
 - **Docusaurus-Konfiguration**: `documentation/docusaurus.config.ts`
-- **Benutzerdefinierte React-Komponenten**: `documentation/src/components/`
+- **Benutzerdefiniert React-Komponenten**: `documentation/src/components/`
 - **Statische Assets**: `documentation/static/`
-- **Haupt-Homepage**: `documentation/docs/intro.md` (Quelle zur Generierung von `README.md`)
+- **Haupt-Homepage**: `documentation/docs/intro.md` (Quelle für die Generierung von `README.md`)
 
-### Neue Komponenten hinzufügen {/* #adding-new-components */}
+### Hinzufügen neuer Komponenten {/* #adding-new-components */}
 
 1. Erstellen Sie Ihre React-Komponente in `documentation/src/components/`
-2. Exportieren Sie sie von `documentation/src/theme/MDXComponents.js`, um sie in MDX verfügbar zu machen
-3. Wenn die Komponente übersetzbare UI-Strings enthält, führen Sie `pnpm write-translations` aus, um sie zu extrahieren
-4. Führen Sie `pnpm translate` aus, um die neuen Strings in alle Sprachen zu übersetzen
+2. Exportieren Sie sie aus `documentation/src/theme/MDXComponents.js`, um sie in MDX verfügbar zu machen
+3. Wenn die Komponente übersetzbare UI-Zeichenfolgen enthält, führen Sie `pnpm write-translations` aus, um diese zu extrahieren
+4. Führen Sie `pnpm translate` aus, um die neuen Zeichenfolgen in alle Gebietsschemata zu übersetzen
 
-### Neue Dokumentationsseiten hinzufügen {/* #adding-new-documentation-pages */}
+### Hinzufügen neuer Dokumentationsseiten {/* #adding-new-documentation-pages */}
 
 1. Erstellen Sie eine neue `.md`-Datei in `documentation/docs/` (oder einem Unterverzeichnis)
-2. Fügen Sie sie in der Sidebar in `documentation/sidebars.ts` hinzu
+2. Fügen Sie sie der Seitenleiste in `documentation/sidebars.ts` hinzu
 3. Führen Sie `pnpm write-translations` aus, um die Struktur der Übersetzungsdateien zu aktualisieren
-4. Führen Sie `pnpm write-heading-ids` aus, um Überschrift-IDs (Anker) zu generieren
-5. Führen Sie `pnpm translate` aus, um die neue Seite in alle Sprachen zu übersetzen
-6. Erstellen und testen: `pnpm build`
+4. Führen Sie `pnpm write-heading-ids` aus, um Überschriften-IDs (Anker) zu generieren
+5. Führen Sie `pnpm translate` aus, um die neue Seite in alle Gebietsschemata zu übersetzen
+6. Erstellen und Testen: `pnpm build`
 
 ### Statische Assets {/* #static-assets */}
 
-- **Bilder**: In `documentation/static/img/` platzieren und in Markdown mit `/img/filename.png` referenzieren
-- **Downloads/PDFs**: In `documentation/static/` platzieren und mit `/filename.pdf` referenzieren
-- **Pro-Locale-Assets**: Wenn ein Asset lokal spezifisch sein muss (z. B. Screenshots), platzieren Sie es in `documentation/i18n/{locale}/docusaurus-plugin-content-docs/current/assets/`
+- **Bilder**: Platzieren Sie diese in `documentation/static/img/` und referenzieren Sie sie mit `/img/filename.png` in Markdown
+- **Downloads/PDFs**: Platzieren Sie diese in `documentation/static/` und referenzieren Sie sie mit `/filename.pdf`
+- **Gebietsspezifische Assets**: Wenn ein Asset gebietsspezifisch sein muss (z. B. Screenshots), platzieren Sie es in `documentation/i18n/{locale}/docusaurus-plugin-content-docs/current/assets/`
 
 ### Erstellen & Testen {/* #build--test */}
 
@@ -283,4 +286,4 @@ pnpm start:en         # Development server for English
 pnpm start:pt-br      # Development server for Portuguese
 ```
 
-Testen Sie Ihre Änderungen immer in mindestens der Standard-Englischsprache und einer anderen Sprache, um sicherzustellen, dass die Übersetzungen korrekt angezeigt werden.
+Testen Sie Ihre Änderungen immer mindestens im Standard-Gebietsschema Englisch und einem weiteren Gebietsschema, um sicherzustellen, dass Übersetzungen korrekt angezeigt werden.

@@ -1,9 +1,9 @@
-# Monitoramento e integridade {/* #monitoring--health */}
+# Monitoramento e Integridade {/* #monitoring--health */}
 
 ## Verificação de integridade - `/api/health` {/* #health-check---apihealth */}
 - **Endpoint**: `/api/health`
 - **Método**: GET
-- **Descrição**: Verificação de atividade de baixo custo para o aplicativo e a conexão SQLite. O `HEALTHCHECK` do Docker e o loop de espera do ponto de entrada usam esta URL no localhost.
+- **Descrição**: Verificação de liveness simples para a aplicação e conexão SQLite. O `HEALTHCHECK` do Docker e o loop de espera do entrypoint usam esta URL em localhost.
 - **Resposta** (íntegro):
 
   ```json
@@ -33,7 +33,7 @@
   }
   ```
 
-- **Resposta de Erro** (503):
+- **Resposta de erro** (503):
 
   ```json
   {
@@ -44,18 +44,18 @@
   }
   ```
 
-- **Observações**:
-  - Retorna 200 quando a inicialização é concluída e `SELECT 1` é bem-sucedido
-  - Retorna 503 quando a inicialização ou a verificação da conexão falha
-  - Não lista nomes de tabelas nem executa consultas de painel
-  - Nunca exige uma chave de API
-  - Quando qualquer lista de permissões de IP está habilitada, o IP do cliente deve ser loopback ou estar listado na lista CIDR administrativa ou externa (`403` `IP_NOT_ALLOWED` caso contrário)
-  - Clientes não loopback têm limite de taxa (`429` `PROBE_RATE_LIMITED`, 30 por minuto e 120 por hora). Loopback (`127.0.0.1`, `::1`) nunca é limitado
+- **Notas**:
+  - Retorna 200 quando a inicialização é concluída e `SELECT 1` é bem-sucedida
+  - Retorna 503 quando a inicialização ou a verificação de conexão falha
+  - Não lista nomes de tabelas nem executa consultas do painel
+  - Nunca requer uma chave de API
+  - Quando qualquer Lista de permissão de IP está Ativado, o IP do cliente deve ser loopback ou estar listado na lista CIDR de Admin ou externa (`403` `IP_NOT_ALLOWED` caso contrário)
+  - Clientes que não são loopback possuem limite de taxa (`429` `PROBE_RATE_LIMITED`, 30/minuto e 120/hora). Loopback (`127.0.0.1`, `::1`) Nunca é limitado
 
 ## Sonda de conectividade - `/api/ping` {/* #connectivity-probe---apiping */}
 - **Endpoint**: `/api/ping`
 - **Método**: GET
-- **Descrição**: Resposta `{ "ok": true }` mínima usada pela verificação de conectividade do painel (a cada 30 segundos).
+- **Descrição**: Pequena resposta `{ "ok": true }` usada pela verificação de conectividade do painel (a cada 30 segundos).
 - **Resposta**:
 
   ```json
@@ -64,7 +64,7 @@
   }
   ```
 
-- **Observações**:
+- **Notas**:
   - Nunca requer uma chave de API ou um cookie de sessão
-  - Mesma união de lista de permissões e regras de loopback que `/api/health`
-  - Clientes que não sejam de loopback têm taxa limitada (`429` `PROBE_RATE_LIMITED`, 60/minuto e 600/hora)
+  - Mesma união de lista de permissão e regras de loopback que `/api/health`
+  - Clientes que não são loopback possuem limite de taxa (`429` `PROBE_RATE_LIMITED`, 60/minuto e 600/hora)

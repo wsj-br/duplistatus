@@ -6,7 +6,9 @@
 
 ## Server Filtering {/* #server-filtering */}
 
-The server list on this page can be filtered using filter field.
+**Show group** appears when at least one group contains a server. It offers **All groups**, each group that has a visible server, and **Ungrouped** when some visible servers have no group. Empty groups are omitted. Until then, the page stays a plain list. **All groups** shows a collapsible header for each group. Collapsing a group or changing the filter keeps unsaved monitoring edits.
+
+The server list on this page can also be filtered using the filter field.
 
 When **Daily Summary** is enabled, overdue detection continues but overdue email to the default Email recipient is suppressed. Additional email destinations continue for matching events (overdue counts as a Warning). See [Daily Summary](daily-summary-settings.md).
 

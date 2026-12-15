@@ -1,20 +1,20 @@
-# Fuso Horário {/* #timezone */}
+# Fuso horário {/* #timezone */}
 
-A interface do usuário da aplicação exibirá data e hora de acordo com as configurações do navegador. O registro ainda usa a variável de ambiente `TZ`. As notificações de Resumo Diário usam o fuso horário IANA salvo em [Configurações → Resumo Diário](../user-guide/settings/daily-summary-settings.md), não `TZ`. Outros carimbos de data/hora de notificações que não são Resumo Diário ainda seguem `TZ`.
+A data e a hora da interface do usuário do aplicativo serão exibidas de acordo com as configurações do navegador. O registro de logs ainda usa a variável de ambiente `TZ`. As notificações de Resumo diário usam o fuso horário IANA salvo em [Configurações → Resumo diário](../user-guide/settings/daily-summary-settings.md), não `TZ`. Outros carimbos de data/hora de notificação que não sejam de Resumo diário ainda seguem `TZ`.
 
-O valor padrão é `TZ=Europe/London` se esta variável de ambiente não estiver definida.
+O valor Padrão é `TZ=Europe/London` se esta variável de ambiente estiver Não definido.
 
 :::note
-As configurações de idioma e localidade (formatos de número e data) para notificações podem ser configuradas em [Configurações → Modelos](../user-guide/settings/notification-templates.md).
+As configurações de Idioma e localidade (formatos de Número e Data) para notificações podem ser configuradas em [Configurações → Modelos](../user-guide/settings/notification-templates.md).
 :::
 
-## Configurando o Fuso Horário {/* #configuring-the-timezone */}
+## Configurando o Fuso horário {/* #configuring-the-timezone */}
 
-A interface do usuário da aplicação exibirá data e hora de acordo com as configurações do navegador. O registro ainda usa a variável de ambiente `TZ`. As notificações de Resumo Diário usam o fuso horário IANA salvo em [Configurações → Resumo Diário](../user-guide/settings/daily-summary-settings.md), não `TZ`. Outros carimbos de data/hora de notificações que não são Resumo Diário ainda seguem `TZ`.
+A data e a hora da interface do usuário do aplicativo serão exibidas de acordo com as configurações do navegador. O registro de logs ainda usa a variável de ambiente `TZ`. As notificações de Resumo diário usam o fuso horário IANA salvo em [Configurações → Resumo diário](../user-guide/settings/daily-summary-settings.md), não `TZ`. Outros carimbos de data/hora de notificação que não sejam de Resumo diário ainda seguem `TZ`.
 
-O valor padrão é `TZ=Europe/London` se esta variável de ambiente não estiver definida.
+O valor Padrão é `TZ=Europe/London` se esta variável de ambiente estiver Não definido.
 
-Por exemplo, para alterar o fuso horário para São Paulo, adicione estas linhas ao `compose.yml` no diretório `duplistatus`:
+Por exemplo, para alterar o fuso horário para São Paulo, Adicionar estas linhas ao `compose.yml` no diretório `duplistatus`:
 
 ```yaml
 environment:
@@ -35,6 +35,6 @@ Para obter a configuração do seu host Linux, você pode executar:
 echo TZ=\"$(</etc/timezone)\"
 ```
 
-### Lista de Fusos Horários {/* #list-of-timezones */}
+### Lista de fusos horários {/* #list-of-timezones */}
 
 Você pode encontrar uma lista de fusos horários aqui: [Wikipedia: List of tz database time zones](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones#List)

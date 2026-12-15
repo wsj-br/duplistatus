@@ -10,7 +10,7 @@ import { useToast } from '@/components/ui/use-toast';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { ServerAddress } from '@/lib/types';
 import { SortConfig, createSortedArray, sortFunctions } from '@/lib/sort-utils';
-import { Server, XCircle, Ellipsis, Loader2, Play, Globe, CheckCircle, User, FileText, RectangleEllipsis, KeyRound, FastForward, SquareX } from 'lucide-react';
+import { Server, XCircle, Ellipsis, Loader2, Play, Globe, CheckCircle, User, FileText, RectangleEllipsis, KeyRound, FastForward, SquareX, ChevronDown, ChevronRight } from 'lucide-react';
 import { ColoredIcon } from '@/components/ui/colored-icon';
 import { ServerConfigurationButton } from '@/components/ui/server-configuration-button';
 import { ServerFilterInput } from '@/components/ui/server-filter-input';
@@ -21,7 +21,8 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '
 import { getCSRFToken, authenticatedRequestWithRecovery } from '@/lib/client-session-csrf';
 import { TogglePasswordInput } from '@/components/ui/toggle-password-input';
 import { DuplicatiVersionBadge } from '@/components/dashboard/duplicati-version-badge';
-import { ServerGroupAssignButton, ServerGroupsPanel } from '@/components/settings/server-groups-settings';
+import { ManageServerGroupsLink } from '@/components/settings/server-groups-settings';
+import { serversUseGroups } from '@/lib/group-visibility';
 interface ServerSettingsFormProps {
   serverAddresses: ServerAddress[];
 }
@@ -61,6 +62,7 @@ export function ServerSettingsForm({ serverAddresses }: ServerSettingsFormProps)
   const [showPassword, setShowPassword] = useState(false);
   const passwordInputRef = useRef<HTMLInputElement>(null);
   const [serverFilter, setServerFilter] = useState<string>('');
+  const [collapsedGroups, setCollapsedGroups] = useState<Set<string>>(new Set());
 
   // Column configuration for sorting
   const columnConfig = {
@@ -732,21 +734,81 @@ export function ServerSettingsForm({ serverAddresses }: ServerSettingsFormProps)
   }, [connections, serverFilter]);
 
   const sortedConnections = createSortedArray(filteredConnections, sortConfig, columnConfig);
+  const groupsInUse = serversUseGroups(connections);
+  const serverRows = useMemo(() => {
+    if (!groupsInUse) {
+      return sortedConnections.map((connection) => ({ kind: 'server' as const, connection }));
+    }
+    const byGroup = new Map<string, ServerConnectionWithStatus[]>();
+    for (const connection of sortedConnections) {
+      const key = connection.groupId || 'ungrouped';
+      const rows = byGroup.get(key) ?? [];
+      rows.push(connection);
+      byGroup.set(key, rows);
+    }
+    const keys = [...byGroup.keys()].sort((left, right) => {
+      if (left === 'ungrouped') {
+        return 1;
+      }
+      if (right === 'ungrouped') {
+        return -1;
+      }
+      const leftName = byGroup.get(left)?.[0]?.groupName || left;
+      const rightName = byGroup.get(right)?.[0]?.groupName || right;
+      return leftName.localeCompare(rightName);
+    });
+    const entries: Array<
+      | { kind: 'group'; key: string; name: string; count: number }
+      | { kind: 'server'; connection: ServerConnectionWithStatus }
+    > = [];
+    for (const key of keys) {
+      const rows = byGroup.get(key) ?? [];
+      entries.push({
+        kind: 'group',
+        key,
+        name: key === 'ungrouped' ? t('Ungrouped') : (rows[0]?.groupName || t('Ungrouped')),
+        count: rows.length,
+      });
+      if (!collapsedGroups.has(key)) {
+        for (const connection of rows) {
+          entries.push({ kind: 'server', connection });
+        }
+      }
+    }
+    return entries;
+  }, [sortedConnections, groupsInUse, collapsedGroups, t]);
+
+  const toggleServerGroup = (key: string) => {
+    setCollapsedGroups((current) => {
+      const next = new Set(current);
+      if (next.has(key)) {
+        next.delete(key);
+      } else {
+        next.add(key);
+      }
+      return next;
+    });
+  };
 
   if (connections.length === 0) {
     return (
       <Card variant="modern">
         <CardHeader>
-          <div className="flex items-center gap-3">
-            <ColoredIcon icon={Server} color="green" size="lg" />
-            <div>
-              <CardTitle>{t("Server Addresses")}</CardTitle>
-              <CardDescription className="mt-1">{t("No servers found")}</CardDescription>
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <ColoredIcon icon={Server} color="green" size="lg" />
+              <div>
+                <CardTitle>{t("Server Addresses")}</CardTitle>
+                <CardDescription className="mt-1">{t("No servers found")}</CardDescription>
+              </div>
             </div>
           </div>
         </CardHeader>
-        <CardContent>
+        <CardContent className="space-y-4">
           <p className="text-muted-foreground">{t("No servers have been registered yet.")}</p>
+          <div className="flex justify-end">
+            <ManageServerGroupsLink />
+          </div>
         </CardContent>
       </Card>
     );
@@ -756,18 +818,19 @@ export function ServerSettingsForm({ serverAddresses }: ServerSettingsFormProps)
     <div className="space-y-6" data-screenshot-target="settings-content-card">
       <Card variant="modern">
         <CardHeader>
-          <div className="flex items-center gap-3">
-            <ColoredIcon icon={Server} color="green" size="lg" />
-            <div>
-              <CardTitle>{t("Configure Server Settings")}</CardTitle>
-              <CardDescription className="mt-1">
-                {t("Configure an optional alias or name for each server. You can also add a descriptive note. Next, provide the web interface address for each server and test the connection to ensure it's accessible.")}
-              </CardDescription>
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <ColoredIcon icon={Server} color="green" size="lg" />
+              <div>
+                <CardTitle>{t("Configure Server Settings")}</CardTitle>
+                <CardDescription className="mt-1">
+                  {t("Configure an optional alias or name for each server. You can also add a descriptive note. Next, provide the web interface address for each server and test the connection to ensure it's accessible.")}
+                </CardDescription>
+              </div>
             </div>
           </div>
         </CardHeader>
         <CardContent>
-          <ServerGroupsPanel onChanged={() => refreshConfigSilently()} />
           {/* Filter Input */}
           <div className="mb-4">
             <ServerFilterInput
@@ -836,18 +899,27 @@ export function ServerSettingsForm({ serverAddresses }: ServerSettingsFormProps)
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {sortedConnections.map((connection) => (
+                {serverRows.map((entry) => {
+                  if (entry.kind === 'group') {
+                    const open = !collapsedGroups.has(entry.key);
+                    return (
+                      <TableRow key={`group-${entry.key}`}>
+                        <TableCell colSpan={7}>
+                          <button type="button" className="flex items-center gap-2 text-sm font-bold text-green-600 dark:text-green-400" onClick={() => toggleServerGroup(entry.key)} aria-expanded={open}>
+                            {open ? <ChevronDown className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
+                            {entry.name}
+                            <span className="font-normal text-muted-foreground">{t('{{count}} servers', { plurals: true, count: entry.count })}</span>
+                          </button>
+                        </TableCell>
+                      </TableRow>
+                    );
+                  }
+                  const connection = entry.connection;
+                  return (
                   <TableRow key={connection.id}>
-                    <TableCell>
+                    <TableCell className={groupsInUse ? 'pl-8' : undefined}>
                       <div className="flex items-center gap-2">
                         <span className="font-medium truncate" title={connection.id}>{connection.name}</span>
-                        <ServerGroupAssignButton
-                          serverId={connection.id}
-                          serverName={connection.name}
-                          groupId={connection.groupId}
-                          groupName={connection.groupName}
-                          onChanged={() => refreshConfigSilently()}
-                        />
                         {connection.hasPassword && (
                           <Button
                             type="button"
@@ -985,27 +1057,33 @@ export function ServerSettingsForm({ serverAddresses }: ServerSettingsFormProps)
                       </div>
                     </TableCell>
                   </TableRow>
-                ))}
+                  );
+                })}
               </TableBody>
             </Table>
           </div>
 
           {/* Mobile Card View */}
           <div className="sm:hidden space-y-3">
-            {sortedConnections.map((connection) => (
+            {serverRows.map((entry) => {
+              if (entry.kind === 'group') {
+                const open = !collapsedGroups.has(entry.key);
+                return (
+                  <button key={`group-${entry.key}`} type="button" className="flex w-full items-center gap-2 text-sm font-bold text-green-600 dark:text-green-400" onClick={() => toggleServerGroup(entry.key)} aria-expanded={open}>
+                    {open ? <ChevronDown className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
+                    {entry.name}
+                    <span className="font-normal text-muted-foreground">{t('{{count}} servers', { plurals: true, count: entry.count })}</span>
+                  </button>
+                );
+              }
+              const connection = entry.connection;
+              return (
               <Card key={connection.id} className="p-4">
                 <div className="space-y-3">
                   {/* Header with Machine Name */}
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       <span className="font-medium text-sm" title={connection.id}>{connection.name}</span>
-                      <ServerGroupAssignButton
-                        serverId={connection.id}
-                        serverName={connection.name}
-                        groupId={connection.groupId}
-                        groupName={connection.groupName}
-                        onChanged={() => refreshConfigSilently()}
-                      />
                       {connection.hasPassword && (
                         <Button
                           type="button"
@@ -1163,10 +1241,11 @@ export function ServerSettingsForm({ serverAddresses }: ServerSettingsFormProps)
                   </div>
                 </div>
               </Card>
-            ))}
+              );
+            })}
           </div>
 
-          <div className="flex flex-col sm:flex-row justify-between pt-6 gap-4">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between pt-6 gap-4">
             <div className="flex gap-3">
               <Button
                 onClick={handleSave}
@@ -1233,6 +1312,7 @@ export function ServerSettingsForm({ serverAddresses }: ServerSettingsFormProps)
                 }}
               />
             </div>
+            <ManageServerGroupsLink />
           </div>
         </CardContent>
       </Card>

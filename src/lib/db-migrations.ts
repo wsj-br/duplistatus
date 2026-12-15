@@ -1042,10 +1042,35 @@ const migrations: Migration[] = [
       }
       db.exec(GROUP_SUMMARY_SCHEMA);
     }
+  },
+  {
+    version: '4.5',
+    description: 'Add group backup email recipients and optional read API key group scope',
+    up: (db: Database.Database) => {
+      const groupsExist = db.prepare(
+        "SELECT name FROM sqlite_master WHERE type='table' AND name='server_groups'"
+      ).get();
+      if (!groupsExist) {
+        throw new Error('MIGRATION_PREREQUISITE_MISSING');
+      }
+      addColumnIfMissing(
+        db,
+        'server_groups',
+        'notification_recipients_json',
+        "notification_recipients_json TEXT NOT NULL DEFAULT '[]'"
+      );
+      const keysExist = db.prepare(
+        "SELECT name FROM sqlite_master WHERE type='table' AND name='api_keys'"
+      ).get();
+      if (keysExist) {
+        addColumnIfMissing(db, 'api_keys', 'group_id', 'group_id TEXT');
+        db.exec('CREATE INDEX IF NOT EXISTS idx_api_keys_group_id ON api_keys(group_id)');
+      }
+    }
   }
 ];
 
-export const LATEST_SCHEMA_VERSION = '4.4';
+export const LATEST_SCHEMA_VERSION = '4.5';
 
 function addColumnIfMissing(
   db: Database.Database,
@@ -1063,6 +1088,7 @@ export const SERVER_GROUPS_SCHEMA = `
         CREATE TABLE IF NOT EXISTS server_groups (
           id TEXT PRIMARY KEY,
           name TEXT NOT NULL,
+          notification_recipients_json TEXT NOT NULL DEFAULT '[]',
           created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
           updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
         );

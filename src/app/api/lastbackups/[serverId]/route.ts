@@ -1,7 +1,7 @@
 import { NextRequest } from 'next/server';
 import { dbOps, formatDurationFromSeconds } from '@/lib/db';
 import type { Backup, BackupStatus } from '@/lib/types';
-import { requireReadApiAccess } from '@/lib/api-key-auth';
+import { requireReadApiAccess, serverMatchesReadGrant } from '@/lib/api-key-auth';
 
 interface ServerRow {
   id: string;
@@ -59,9 +59,9 @@ function mapBackupToJob(backup: BackupRecord): Backup {
 }
 
 export async function GET(request: NextRequest) {
-  const denied = await requireReadApiAccess(request);
-  if (denied) {
-    return denied;
+  const access = await requireReadApiAccess(request);
+  if (!access.allowed) {
+    return access.response;
   }
 
   const { pathname } = new URL(request.url);
@@ -87,22 +87,31 @@ export async function GET(request: NextRequest) {
     const identifier = serverId ? decodeURIComponent(serverId) : undefined;
 
     // First try to find server by ID
-    let server = dbOps.getServerById.get(identifier) as ServerRow | null;
-    
-    // If not found by ID, try to find by name
-    if (!server) {
-      // Check for duplicate server names
-      const serversWithSameName = dbOps.getAllServersByName.all(identifier) as ServerRow[];
-      
+    const serverById = dbOps.getServerById.get(identifier) as ServerRow | null;
+    let server: ServerRow | null = null;
+
+    if (serverById) {
+      if (!serverMatchesReadGrant(serverById.id, access.grant)) {
+        return jsonResponse({
+          error: 'Server not found',
+          message: `No server found with identifier: ${identifier}`,
+          status: 404
+        }, 404);
+      }
+      server = serverById;
+    } else {
+      const serversWithSameName = (dbOps.getAllServersByName.all(identifier) as ServerRow[])
+        .filter((candidate) => serverMatchesReadGrant(candidate.id, access.grant));
+
       if (serversWithSameName.length > 1) {
-        return jsonResponse({ 
+        return jsonResponse({
           error: 'Multiple servers found with the same name',
           message: `Multiple servers found with name "${identifier}". Please use the server ID instead of the name. Available IDs: ${serversWithSameName.map(s => s.id).join(', ')}`,
           status: 400,
           duplicate_servers: serversWithSameName.map(s => ({ id: s.id, name: s.name }))
         }, 400);
       }
-      
+
       server = serversWithSameName[0] || null;
     }
 

@@ -13,6 +13,7 @@ duplistatus is a powerful monitoring dashboard designed specifically for Duplica
 - Automated overdue backup detection with configurable alerts
 - Comprehensive metrics and visualisation of backup performance
 - Flexible notification system via NTFY and email
+- [Server groups](settings/server-groups-settings.md) for the dashboard, user access, group email, and a separate Daily Summary
 - Optional [security configuration](../installation/security-configuration.md) features
 - Multi-language support (English, French, German, Spanish, Brazilian Portuguese, Hindi and Simplified Chinese).
 

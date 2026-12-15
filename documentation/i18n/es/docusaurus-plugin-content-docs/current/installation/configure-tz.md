@@ -1,20 +1,20 @@
 # Zona horaria {/* #timezone */}
 
-La interfaz de usuario de la aplicación mostrará la fecha y hora según la configuración del navegador. El registro aún utiliza la variable de entorno `TZ`. Las notificaciones del Resumen Diario utilizan la zona horaria IANA guardada en [Configuración → Resumen Diario](../user-guide/settings/daily-summary-settings.md), no `TZ`. Otras marcas de tiempo de notificaciones que no sean Resumen Diario aún siguen `TZ`.
+La fecha y hora de la interfaz de usuario de la aplicación se mostrarán según la configuración del navegador. El registro sigue utilizando la variable de entorno `TZ`. Las notificaciones de Resumen diario utilizan la zona horaria IANA guardada en [Configuración → Resumen diario](../user-guide/settings/daily-summary-settings.md), no `TZ`. Otras marcas de tiempo de notificaciones que no sean del Resumen diario siguen utilizando `TZ`.
 
-El valor predeterminado es `TZ=Europe/London` si esta variable de entorno no está establecida.
+El valor Predeterminada es `TZ=Europe/London` si esta variable de entorno no está establecida.
 
 :::note
-La configuración de idioma y configuración regional (formatos de número y fecha) para las notificaciones se puede configurar en [Configuración → Plantillas](../user-guide/settings/notification-templates.md).
+La configuración de Idioma y configuración regional (formatos de Número y Fecha) para las notificaciones se puede configurar en [Configuración → Plantillas](../user-guide/settings/notification-templates.md).
 :::
 
-## Configurar la zona horaria {/* #configuring-the-timezone */}
+## Configuración de la zona horaria {/* #configuring-the-timezone */}
 
-La interfaz de usuario de la aplicación mostrará la fecha y hora según la configuración del navegador. El registro aún utiliza la variable de entorno `TZ`. Las notificaciones del Resumen Diario utilizan la zona horaria IANA guardada en [Configuración → Resumen Diario](../user-guide/settings/daily-summary-settings.md), no `TZ`. Otras marcas de tiempo de notificaciones que no sean Resumen Diario aún siguen `TZ`.
+La fecha y hora de la interfaz de usuario de la aplicación se mostrarán según la configuración del navegador. El registro sigue utilizando la variable de entorno `TZ`. Las notificaciones de Resumen diario utilizan la zona horaria IANA guardada en [Configuración → Resumen diario](../user-guide/settings/daily-summary-settings.md), no `TZ`. Otras marcas de tiempo de notificaciones que no sean del Resumen diario siguen utilizando `TZ`.
 
-El valor predeterminado es `TZ=Europe/London` si esta variable de entorno no está establecida.
+El valor Predeterminada es `TZ=Europe/London` si esta variable de entorno no está establecida.
 
-Por ejemplo, para cambiar la zona horaria a São Paulo, añada estas líneas al `compose.yml` en el directorio `duplistatus`:
+Por ejemplo, para cambiar la zona horaria a São Paulo, Añadir estas líneas al `compose.yml` en el directorio `duplistatus`:
 
 ```yaml
 environment:
@@ -27,7 +27,7 @@ o pase la variable de entorno en la línea de comandos (Docker o Podman):
   --env TZ=America/Sao_Paulo
 ```
 
-### Usando su configuración de Linux {/* #using-your-linux-configuration */}
+### Uso de su configuración de Linux {/* #using-your-linux-configuration */}
 
 Para obtener la configuración de su host Linux, puede ejecutar:
 
@@ -37,4 +37,4 @@ echo TZ=\"$(</etc/timezone)\"
 
 ### Lista de zonas horarias {/* #list-of-timezones */}
 
-Puede encontrar una lista de zonas horarias aquí: [Wikipedia: Lista de zonas horarias de la base de datos tz](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones#List)
+Puede encontrar una lista de zonas horarias aquí: [Wikipedia: List of tz database time zones](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones#List)

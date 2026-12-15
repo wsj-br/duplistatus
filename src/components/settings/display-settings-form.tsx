@@ -16,7 +16,7 @@ import { useConfig, useRelativeTimeLocale, type ChartTimeRange } from '@/context
 import { CHART_TIME_RANGES, getTimeRangeLabel } from '@/lib/chart-utils';
 import { useTheme } from '@/contexts/theme-context';
 import type { FormatLocaleOverride, StartOfWeek } from '@/lib/types';
-import { MonitorCog, Table, BarChart3, RefreshCw, SortDesc, Moon, Sun, Calendar1, Languages, Check, ChevronsUpDown, SunMoon, LineChart, GitCompare } from 'lucide-react';
+import { MonitorCog, Table, BarChart3, RefreshCw, SortDesc, Moon, Sun, Calendar1, Languages, Check, ChevronsUpDown, SunMoon, LineChart, GitCompare, Group } from 'lucide-react';
 import { Checkbox } from '@/components/ui/checkbox';
 import { ColoredIcon } from '@/components/ui/colored-icon';
 import type { ChartStyle, TablePageSize } from '@/contexts/config-context';
@@ -56,6 +56,8 @@ export function DisplaySettingsForm() {
     setAutoRefreshInterval,
     dashboardCardsSortOrder,
     setDashboardCardsSortOrder,
+    dashboardCardsSortByGroup,
+    setDashboardCardsSortByGroup,
     startOfWeek,
     setStartOfWeek,
     formatLocale,
@@ -64,6 +66,8 @@ export function DisplaySettingsForm() {
     setRelativeTimeInUiLocale,
     showDashboardVersion,
     setShowDashboardVersion,
+    showDashboardGroup,
+    setShowDashboardGroup,
   } = useConfig();
   
   const { themePreference, resolvedTheme, setThemePreference } = useTheme();
@@ -253,41 +257,36 @@ export function DisplaySettingsForm() {
                 <ColoredIcon icon={SortDesc} color="yellow" size="sm" />
                 {t("Cards Sort Order")}
               </Label>
-              <Select
-                value={dashboardCardsSortOrder}
-                onValueChange={(value) => setDashboardCardsSortOrder(value as 'Server name (a-z)' | 'Status (error>warnings>success)' | 'Last backup received (new>old)')}
-              >
-                <SelectTrigger id="dashboard-cards-sort-order">
-                  <SelectValue placeholder={t("Select sort order")} />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="Server name (a-z)">{t("Server name (a-z)")}</SelectItem>
-                  <SelectItem value="Status (error>warnings>success)">{t("Status (error > warning > success)")}</SelectItem>
-                  <SelectItem value="Last backup received (new>old)">{t("Last backup received (new > old)")}</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-
-          </div> {/* end of Left Column ---------------------------------------------------------------------------------------- */}
-
-          {/* Right Column ----------------------------------------------------------------------------------------------------- */}
-          <div className="flex flex-col gap-y-8 mt-8 md:mt-0">
-
-            {/* Show dashboard version */}
-            <div className="grid gap-2">
-              <Label htmlFor="show-dashboard-version" className="flex items-center gap-2">
-                <ColoredIcon icon={GitCompare} color="blue" size="sm" />
-                {t("Show version on dashboard")}
-              </Label>
-              <div className="flex items-center space-x-2">
-                <Checkbox
-                  id="show-dashboard-version"
-                  checked={showDashboardVersion}
-                  onCheckedChange={(checked) => setShowDashboardVersion(checked === true)}
-                />
-                <Label htmlFor="show-dashboard-version" className="text-sm font-normal cursor-pointer">
-                  {t("Show the Duplicati version in dashboard card view")}
-                </Label>
+              <div className="flex items-center gap-4">
+                <div className="min-w-0 flex-1">
+                  <Select
+                    value={dashboardCardsSortOrder}
+                    onValueChange={(value) => setDashboardCardsSortOrder(value as 'Server name (a-z)' | 'Status (error>warnings>success)' | 'Last backup received (new>old)')}
+                  >
+                    <SelectTrigger id="dashboard-cards-sort-order" className="w-full">
+                      <SelectValue placeholder={t("Select sort order")} />
+                    </SelectTrigger>
+                    <SelectContent className="min-w-80">
+                      <SelectItem value="Server name (a-z)">{t("Server name (a-z)")}</SelectItem>
+                      <SelectItem value="Status (error>warnings>success)">{t("Status (error > warning > success)")}</SelectItem>
+                      <SelectItem value="Last backup received (new>old)">{t("Last backup received (new > old)")}</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div className="flex shrink-0 items-center gap-2">
+                  <Checkbox
+                    id="dashboard-cards-sort-by-group"
+                    checked={dashboardCardsSortByGroup}
+                    onCheckedChange={(checked) => setDashboardCardsSortByGroup(checked === true)}
+                  />
+                  <Label
+                    htmlFor="dashboard-cards-sort-by-group"
+                    className="cursor-pointer text-sm font-normal"
+                    title={t("Keep groups together and apply the sort inside each group. Clear this to sort the whole card list.")}
+                  >
+                    {t("By group first")}
+                  </Label>
+                </div>
               </div>
             </div>
 
@@ -360,7 +359,47 @@ export function DisplaySettingsForm() {
               </div>
             </div>
 
-            
+          </div> {/* end of Left Column ---------------------------------------------------------------------------------------- */}
+
+          {/* Right Column ----------------------------------------------------------------------------------------------------- */}
+          <div className="flex flex-col gap-y-8 mt-8 md:mt-0">
+
+            {/* Show dashboard version */}
+            <div className="grid gap-2">
+              <Label htmlFor="show-dashboard-version" className="flex items-center gap-2">
+                <ColoredIcon icon={GitCompare} color="blue" size="sm" />
+                {t("Show version on dashboard")}
+              </Label>
+              <div className="flex items-center space-x-2">
+                <Checkbox
+                  id="show-dashboard-version"
+                  checked={showDashboardVersion}
+                  onCheckedChange={(checked) => setShowDashboardVersion(checked === true)}
+                />
+                <Label htmlFor="show-dashboard-version" className="text-sm font-normal cursor-pointer">
+                  {t("Show the Duplicati version in dashboard card view")}
+                </Label>
+              </div>
+            </div>
+
+            {/* Show dashboard group */}
+            <div className="grid gap-2">
+              <Label htmlFor="show-dashboard-group" className="flex items-center gap-2">
+                <ColoredIcon icon={Group} color="green" size="sm" />
+                {t("Show group on dashboard")}
+              </Label>
+              <div className="flex items-center space-x-2">
+                <Checkbox
+                  id="show-dashboard-group"
+                  checked={showDashboardGroup}
+                  onCheckedChange={(checked) => setShowDashboardGroup(checked === true)}
+                />
+                <Label htmlFor="show-dashboard-group" className="text-sm font-normal cursor-pointer">
+                  {t("Show the server group on dashboard cards")}
+                </Label>
+              </div>
+            </div>
+
             {/* Start of Week */}
             <div className="grid gap-2">
               <Label htmlFor="start-of-week" className="flex items-center gap-2">

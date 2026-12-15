@@ -910,6 +910,8 @@ export function getAllServers(access?: ServerAccess) {
         name: server.name,
         alias: server.alias || '',
         note: server.note || '',
+        groupId: server.group_id ?? null,
+        groupName: server.group_name ?? null,
         backups: formattedBackups,
         chartData
       };
@@ -927,7 +929,7 @@ interface OverallSummaryRow {
 }
 
 // Helper function to count overdue backups from configuration
-async function countOverdueBackups(): Promise<number> {
+async function countOverdueBackups(serverIds?: ReadonlySet<string>): Promise<number> {
   try {
     // Get backup settings to check which backups have overdue check enabled
     const backupSettings = await getConfigBackupSettings();
@@ -956,6 +958,11 @@ async function countOverdueBackups(): Promise<number> {
     const backupKeys = Object.keys(backupSettings);
     
     for (const backupKey of backupKeys) {
+      const separator = backupKey.indexOf(':');
+      const serverId = separator === -1 ? backupKey : backupKey.slice(0, separator);
+      if (serverIds && !serverIds.has(serverId)) {
+        continue;
+      }
       // Get the backup configuration
       const backupConfig = backupSettings[backupKey];
       
@@ -1071,10 +1078,15 @@ export async function getOverallSummaryFromServers(serversSummary: Awaited<Retur
 }
 
 // Original function kept for backward compatibility
-export async function getOverallSummary() {
+export async function getOverallSummary(groupId?: string | null) {
   try {
     const result = await withDb(async () => {
-      const summary = safeDbOperation(() => dbOps.getOverallSummary.get(), 'getOverallSummary') as OverallSummaryRow | undefined;
+      const summary = safeDbOperation(
+        () => groupId
+          ? dbOps.getOverallSummaryForGroup.get({ groupId })
+          : dbOps.getOverallSummary.get(),
+        'getOverallSummary'
+      ) as OverallSummaryRow | undefined;
       
       if (!summary) {
         return {
@@ -1090,7 +1102,10 @@ export async function getOverallSummary() {
 
       let overdueCount = 0;
       try {
-        overdueCount = await countOverdueBackups();
+        const scopedServerIds = groupId
+          ? new Set((dbOps.listServerIdsByGroup.all(groupId) as Array<{ id: string }>).map((row) => row.id))
+          : undefined;
+        overdueCount = await countOverdueBackups(scopedServerIds);
       } catch (overdueError) {
         console.error('[getOverallSummary] Error counting overdue backups:', overdueError instanceof Error ? overdueError.message : String(overdueError));
         // Continue with overdueCount = 0
@@ -1336,7 +1351,8 @@ export async function getServersSummary(
         errors: number;
         backend_version: string | null;
         status_history: string | null;
-        group_id?: string | null;
+        group_id: string | null;
+        group_name: string | null;
       }>;
       const accessRows = !access || access.unrestricted
         ? rows
@@ -1354,6 +1370,8 @@ export async function getServersSummary(
         server_url: string;
         alias: string;
         note: string;
+        groupId: string | null;
+        groupName: string | null;
         hasPassword: boolean;
         backupInfo: Array<{
           name: string;
@@ -1410,6 +1428,8 @@ export async function getServersSummary(
             server_url: row.server_url,
             alias: row.alias || '',
             note: row.note || '',
+            groupId: row.group_id ?? null,
+            groupName: row.group_name ?? null,
             hasPassword: Boolean(row.has_password),
             backupInfo: [],
             totalBackupCount: 0,
@@ -1643,6 +1663,7 @@ export const dbUtils = {
   getAllServers: (access?: ServerAccess) => getAllServers(access),
   getOverallSummary: () => getOverallSummary(),
   getLatestBackupDate: () => withDb(() => safeDbOperation(() => dbOps.getLatestBackupDate.get(), 'getLatestBackupDate')),
+  getLatestBackupDateForGroup: (groupId: string) => withDb(() => safeDbOperation(() => dbOps.getLatestBackupDateForGroup.get({ groupId }), 'getLatestBackupDateForGroup')),
   getAggregatedChartDataWithTimeRange: (startDate: Date, endDate: Date) => getAggregatedChartDataWithTimeRange(startDate, endDate),
   getServerChartData: (serverId: string) => getServerChartData(serverId),
   getServerChartDataWithTimeRange: (serverId: string, startDate: Date, endDate: Date) => 
@@ -2809,7 +2830,7 @@ export async function getOverdueBackupsForServer(serverIdentifier: string): Prom
 // Function to get all server and their respective backup names
 export function getServersBackupNames(access?: ServerAccess) {
   return withDb(() => safeDbOperation(() => {
-    const results = dbOps.getServersBackupNames.all() as Array<{ server_id: string; server_name: string; backup_name: string; server_url: string; alias: string; note: string; has_password: number }>;
+    const results = dbOps.getServersBackupNames.all() as Array<{ server_id: string; server_name: string; backup_name: string; server_url: string; alias: string; note: string; group_id: string | null; group_name: string | null; has_password: number }>;
     const visibleResults = !access || access.unrestricted
       ? results
       : results.filter((row) => access.serverIds.has(row.server_id));
@@ -2821,6 +2842,8 @@ export function getServersBackupNames(access?: ServerAccess) {
       server_url: row.server_url,
       alias: row.alias || '',
       note: row.note || '',
+      groupId: row.group_id ?? null,
+      groupName: row.group_name ?? null,
       hasPassword: Boolean(row.has_password)
     }));
   }, 'getServersBackupNames', []));

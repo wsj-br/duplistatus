@@ -46,6 +46,7 @@ import { formatDateTime } from '@/lib/date-format';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { ColoredIcon } from '@/components/ui/colored-icon';
 import { usePasswordPolicy, type PasswordPolicy } from '@/hooks/use-password-policy';
+import { populatedServerGroups } from '@/lib/group-visibility';
 
 function suggestResetPassword(policy: PasswordPolicy | null): string {
   const uppercase = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
@@ -77,6 +78,7 @@ interface ServerOption {
   id: string;
   name: string;
   alias: string;
+  groupId?: string | null;
 }
 
 function serverLabel(server: ServerOption): string {
@@ -328,6 +330,32 @@ export function UserManagementForm({ currentUserId }: UserManagementFormProps) {
       cancelled = true;
     };
   }, []);
+
+  const assignableGroups = populatedServerGroups(serverGroups);
+  const groupsFor = (selectedId: string | null | undefined) => {
+    if (selectedId && !assignableGroups.some((group) => group.id === selectedId)) {
+      const current = serverGroups.find((group) => group.id === selectedId);
+      return current ? [...assignableGroups, current] : assignableGroups;
+    }
+    return assignableGroups;
+  };
+  const groupMembers = (groupId: string | null | undefined) => availableServers.filter((server) => server.groupId === groupId);
+  const renderGroupMembership = (groupId: string | null | undefined, count: number) => (
+    <div className="space-y-2">
+      <span className="text-sm text-muted-foreground">
+        {t("{{count}} servers in this group now", { plurals: true, count })}
+      </span>
+      {groupMembers(groupId).length > 0 && (
+        <div className="flex flex-wrap gap-2">
+          {groupMembers(groupId).map((server) => (
+            <span key={server.id} className="rounded-md border border-border bg-background/80 px-2 py-1 text-sm dark:bg-white/5">
+              {serverLabel(server)}
+            </span>
+          ))}
+        </div>
+      )}
+    </div>
+  );
 
   const accessModeOf = (account: User): 'all' | 'servers' | 'group' => {
     if (account.isAdmin || account.accessMode === 'all' || account.accessAllServers !== false) {
@@ -891,7 +919,9 @@ export function UserManagementForm({ currentUserId }: UserManagementFormProps) {
                       <SelectContent>
                         <SelectItem value="all">{t("All servers")}</SelectItem>
                         <SelectItem value="servers">{t("Selected servers")}</SelectItem>
-                        <SelectItem value="group">{t("One group")}</SelectItem>
+                        {(assignableGroups.length > 0 || accessModeOf(user) === 'group') && (
+                          <SelectItem value="group">{t("One group")}</SelectItem>
+                        )}
                       </SelectContent>
                     </Select>
                   </TableCell>
@@ -986,7 +1016,7 @@ export function UserManagementForm({ currentUserId }: UserManagementFormProps) {
                                   <SelectValue placeholder={t("Choose a group")} />
                                 </SelectTrigger>
                                 <SelectContent>
-                                  {serverGroups.map((group) => (
+                                  {groupsFor(draftGroupId).map((group) => (
                                     <SelectItem key={group.id} value={group.id}>{group.name}</SelectItem>
                                   ))}
                                 </SelectContent>
@@ -994,9 +1024,7 @@ export function UserManagementForm({ currentUserId }: UserManagementFormProps) {
                               <p className="text-xs text-muted-foreground">
                                 {t("Future servers added to this group become visible automatically. Moving a server out hides it on the next request.")}
                               </p>
-                              <p className="text-sm text-muted-foreground">
-                                {t("{{count}} servers in this group now", { plurals: true, count: serverGroups.find((group) => group.id === draftGroupId)?.serverCount ?? 0 })}
-                              </p>
+                              {renderGroupMembership(draftGroupId, serverGroups.find((group) => group.id === draftGroupId)?.serverCount ?? 0)}
                             </div>
                           ) : (
                           <ServerAccessPicker
@@ -1052,9 +1080,7 @@ export function UserManagementForm({ currentUserId }: UserManagementFormProps) {
                             </div>
                             <div className="flex flex-wrap gap-2">
                               {accessModeOf(user) === 'group' ? (
-                                <span className="text-sm text-muted-foreground">
-                                  {t("{{count}} servers in this group now", { plurals: true, count: serverGroups.find((group) => group.id === user.accessGroupId)?.serverCount ?? 0 })}
-                                </span>
+                                renderGroupMembership(user.accessGroupId, serverGroups.find((group) => group.id === user.accessGroupId)?.serverCount ?? 0)
                               ) : selectedServerLabels(user).length === 0 ? (
                                 <span className="text-sm text-muted-foreground">{t("No servers")}</span>
                               ) : selectedServerLabels(user).map((server) => (
@@ -1125,7 +1151,9 @@ export function UserManagementForm({ currentUserId }: UserManagementFormProps) {
                             <SelectContent>
                               <SelectItem value="all">{t("All servers")}</SelectItem>
                               <SelectItem value="servers">{t("Selected servers")}</SelectItem>
-                              <SelectItem value="group">{t("One group")}</SelectItem>
+                              {(assignableGroups.length > 0 || accessModeOf(user) === 'group') && (
+                          <SelectItem value="group">{t("One group")}</SelectItem>
+                        )}
                             </SelectContent>
                           </Select>
                         </div>
@@ -1241,7 +1269,7 @@ export function UserManagementForm({ currentUserId }: UserManagementFormProps) {
                                   <SelectValue placeholder={t("Choose a group")} />
                                 </SelectTrigger>
                                 <SelectContent>
-                                  {serverGroups.map((group) => (
+                                  {groupsFor(draftGroupId).map((group) => (
                                     <SelectItem key={group.id} value={group.id}>{group.name}</SelectItem>
                                   ))}
                                 </SelectContent>
@@ -1249,6 +1277,7 @@ export function UserManagementForm({ currentUserId }: UserManagementFormProps) {
                               <p className="text-xs text-muted-foreground">
                                 {t("Future servers added to this group become visible automatically. Moving a server out hides it on the next request.")}
                               </p>
+                              {renderGroupMembership(draftGroupId, serverGroups.find((group) => group.id === draftGroupId)?.serverCount ?? 0)}
                             </div>
                           ) : (
                           <ServerAccessPicker
@@ -1294,9 +1323,7 @@ export function UserManagementForm({ currentUserId }: UserManagementFormProps) {
                             </div>
                             <div className="flex flex-wrap gap-2">
                               {accessModeOf(user) === 'group' ? (
-                                <span className="text-sm text-muted-foreground">
-                                  {t("{{count}} servers in this group now", { plurals: true, count: serverGroups.find((group) => group.id === user.accessGroupId)?.serverCount ?? 0 })}
-                                </span>
+                                renderGroupMembership(user.accessGroupId, serverGroups.find((group) => group.id === user.accessGroupId)?.serverCount ?? 0)
                               ) : selectedServerLabels(user).length === 0 ? (
                                 <span className="text-sm text-muted-foreground">{t("No servers")}</span>
                               ) : selectedServerLabels(user).map((server) => (

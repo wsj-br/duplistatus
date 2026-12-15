@@ -1,160 +1,165 @@
-# Dashboard {/* #dashboard */}
+# Übersicht {/* #dashboard */}
 
-## Dashboard-Zusammenfassung {/* #dashboard-summary */}
+## Zusammenfassung der Übersicht {/* #dashboard-summary */}
 
-Dieser Abschnitt zeigt aggregierte Statistiken für die Server an, die der angemeldete Benutzer sehen kann. Administratoren sehen jeden Server. Ein Nicht-Administrator-Benutzer sieht jeden Server, es sei denn, ein Administrator schränkt dieses Konto unter [Benutzer](settings/user-management-settings.md#server-visibility) ein.
+Dieser Bereich zeigt aggregierte Statistiken für die Server an, die der angemeldete Benutzer sehen kann. Ein Administrator sieht jeden Server. Ein Nicht-Administrator sieht jeden Server, es sei denn, ein Administrator schränkt dieses Konto unter [Benutzer](settings/user-management-settings.md#server-visibility) ein. Ein Gruppenfilter schränkt die Summen, Karten, Tabellen und Diagramme weiter auf diese Gruppe ein.
 
-![Dashboard-Zusammenfassung - Übersicht](../assets/screen-dashboard-summary.png)
-![Dashboard-Zusammenfassung - Tabelle](../assets/screen-dashboard-summary-table.png)
+![Dashboard summary - overview](../assets/screen-dashboard-summary.png)
+![Dashboard summary - table](../assets/screen-dashboard-summary-table.png)
 
-- **Gesamtserver**: Die Anzahl der überwachten Server.                                                                                                             
-- **Gesamte Backup-Jobs**: Die Gesamtzahl der konfigurierten Backup-Jobs (Typen) für alle Server.                                                                                
-- **Gesamte Backup-Läufe**: Die Gesamtzahl der Backup-Protokolle von Läufen, die für alle Server empfangen oder gesammelt wurden.                                                                   
-- **Gesamte Backup-Größe**: Die kombinierte Größe aller Quelldaten basierend auf den neuesten empfangenen Backup-Protokollen.                                                                    
-- **Gesamter genutzter Speicher**: Der gesamte Speicherplatz, der von Sicherungen am Sicherungsziel verwendet wird (z. B. Cloud-Speicher, FTP-Server, lokales Laufwerk), basierend auf den neuesten Backup-Protokollen.                
-- **Gesamte hochgeladene Größe**: Die Gesamtmenge an Daten, die vom Duplicati-Server zum Ziel hochgeladen wurden (z. B. lokaler Speicher, FTP, Cloud-Anbieter).                                       
-- **Überfällige Backups** (Tabelle): Die Anzahl der überfälligen Backups. Siehe [Backup-Benachrichtigungseinstellungen](settings/backup-notifications-settings.md)                          
-- **Layout-Umschaltung**: Wechselt zwischen der Kartenansicht (Standard) und der Tabellenansicht.
+- **Server gesamt**: Die Anzahl der überwachten Server.
+- **Backup-Jobs gesamt**: Die Gesamtzahl der für alle Server konfigurierten Backup-Jobs (Typen).
+- **Backup-Läufe gesamt**: Die Gesamtzahl der Backup-Protokolle von Läufen, die für alle Server empfangen oder erfasst wurden.
+- **Gesamtgröße der Backups**: Die kombinierte Größe aller Quelldaten, basierend auf den zuletzt empfangenen Backup-Protokollen.
+- **Gesamtspeicherplatz belegt**: Der gesamte Speicherplatz, der von Backups am Backup-Ziel (z. B. Cloud-Speicher, FTP-Server, lokales Laufwerk) belegt wird, basierend auf den neuesten Backup-Protokollen.
+- **Gesamtgröße hochgeladen**: Die gesamte Datenmenge, die vom duplicati-Server zum Ziel hochgeladen wurde (z. B. lokaler Speicher, FTP, Cloud-Anbieter).
+- **Überfällige Backups** (Tabelle): Die Anzahl der überfälligen Backups. Siehe [Backup-Benachrichtigungen](settings/backup-notifications-settings.md).
+- **Layout-Umschalter**: Wechselt zwischen dem Karten-Layout (Standard) und dem Tabellen-Layout.
 
-:::tip Doppelte Server sichtbar?
-Wenn derselbe Server mehr als einmal im Dashboard erscheint, verwenden Sie [Einstellungen → Datenbankverwaltung → Doppelte Server zusammenführen](settings/database-maintenance.md#merge-duplicate-servers), um sie zusammenzuführen. Duplikate können entstehen, wenn Sie Duplicati neu installieren oder aktualisieren, da sich die `machine_id` des Servers ändern kann und **duplistatus** ihn dann als neuen Server behandelt.
+:::tip Sehen Sie doppelte Server?
+Wenn derselbe Server mehr als einmal in der Übersicht erscheint, verwenden Sie [Einstellungen → Datenbankwartung → Doppelte Server zusammenführen](settings/database-maintenance.md#merge-duplicate-servers), um sie zusammenzuführen. Duplikate können auftreten, wenn Sie duplicati neu installieren oder aktualisieren, da sich die `machine_id` des Servers ändern kann und **duplistatus** ihn dann als neuen Server behandelt.
 :::
 
-## Serverfilterung {/* #server-filtering */}
+## Server-Filterung {/* #server-filtering */}
 
-Sie können die auf dem Dashboard angezeigten Server und Sicherungen mithilfe des Suchfelds in der Anwendungssymbolleiste filtern. Klicken Sie auf das Filtersymbol <IconButton icon="lucide:search" />, um das Suchfeld anzuzeigen.
+Sie können die in der Übersicht angezeigten Server und Backups mithilfe des Suchfelds in der Anwendungs-Symbolleiste filtern. Klicken Sie auf das Filtersymbol <IconButton icon="lucide:search" />, um das Suchfeld anzuzeigen. Daneben erscheint **Gruppe**, wenn mindestens eine Gruppe einen Server enthält. Dies beschränkt die Übersicht auf **Alle sichtbaren Server**, eine [Servergruppe](settings/server-settings.md#server-groups), die einen Server enthält, oder **Nicht gruppiert**, wenn einige Server keiner Gruppe angehören. Leere Gruppen werden ausgelassen. Die Auswahl bleibt in der Seitenadresse erhalten und aktualisiert die Karten, Tabellen, Summen und Diagramme sofort; sie bleibt auch nach dem Aktualisieren und dem Wechsel zwischen Karten und Tabelle bestehen. Die Suche schränkt die Server innerhalb dieser Gruppe weiter ein. Summen und Diagramme folgen demselben Bereich. Eine Gruppe, die fehlt oder nicht sichtbar ist, zeigt einen Hinweis auf Nichtverfügbarkeit und **Filter löschen** an; sie greift nicht auf alle Server zurück. Ein Konto, das auf eine Gruppe beschränkt ist, sieht diese Gruppe als Bezeichnung anstelle des Auswahlmenüs.
 
-**Filtertreffer:**
+**Filterübereinstimmungen:**
 - Server-ID
 - Server-URL
 - Namen der Backup-Jobs
 
 **Bereich:**
-- Filtert sowohl Karten- als auch Tabellenansichten im Dashboard
-- Sitzungszustand wird über den Dashboard-Server-Filteranbieter aufrechterhalten
-- Wird gelöscht, wenn Sie das Dashboard aktualisieren oder verlassen
+- Filtert sowohl die Karten- als auch die Tabellenansicht in der Übersicht
+- Der Sitzungsstatus wird über den Dashboard Server Filter Provider beibehalten
+- Wird beim Aktualisieren oder Verlassen der Übersicht gelöscht
 
-So können Sie schnell bestimmte Server oder Sicherungen unter vielen überwachten Systemen finden.
+Dies erleichtert das schnelle Auffinden bestimmter Server oder Backups unter vielen überwachten Systemen.
 
-## Kartenlayout {/* #cards-layout */}
+## Karten-Layout {/* #cards-layout */}
 
-Das Kartenlayout zeigt den Status des zuletzt empfangenen Sicherungsprotokolls für jede Sicherung an.
+Das Karten-Layout zeigt den Status des zuletzt empfangenen Backup-Protokolls für jedes Backup an.
 
-![Kartenlayout](../assets/duplistatus_dash-cards.svg)
+![Karten-Layout](../assets/duplistatus_dash-cards.svg)
 
-- **Servername**: Name des Duplicati-Servers (oder des Alias)
-  - Beim Überfahren des **Servernamens** werden Servername und Notiz angezeigt
-- **Gesamtstatus**: Der Status des Servers. Überfällige Sicherungen werden als **Warnung**-Status angezeigt
-- **Version**: Die Duplicati-Version aus dem neuesten Sicherungsprotokoll, links neben dem Statusindikator angezeigt. Siehe [Duplicati-Serverversion](#duplicati-server-version).
-- **Zusammenfassungsinformationen**: Die zusammengefasste Anzahl von Dateien, Größe und Speicherplatznutzung für alle Sicherungen dieses Servers. Zeigt auch die vergangene Zeit des zuletzt empfangenen Backups an (überfahren Sie, um den Zeitstempel anzuzeigen)
-- **Sicherungenliste**: Eine Tabelle mit allen für diesen Server konfigurierten Sicherungen mit 3 Spalten:
-  - **Backup-Name**: Name der Sicherung im Duplicati-Server
+- **Servername**: Name des duplicati-Servers (oder der Alias)
+  - Wenn Sie mit der Maus über den **Servername** fahren, werden der Servername und die Notiz angezeigt
+- **Gesamtstatus**: Der Status des Servers. Überfällige Backups werden mit einem **Warnung**-Status angezeigt
+- **Gruppe**: Eine kleine Kennzeichnung links neben der Version, die den Gruppennamen des Servers anzeigt. Server ohne Gruppe haben keine Kennzeichnung. Die Kennzeichnung ist ausgeblendet, wenn keine Gruppe einen Server enthält, und kann in den [Anzeigeeinstellungen](settings/display-settings.md) deaktiviert werden.
+- **Version**: Die duplicati-Version aus dem neuesten Backup-Protokoll, links neben der Statusanzeige. Siehe [Version](#duplicati-server-version).
+- **Zusammenfassende Informationen**: Die konsolidierte Anzahl der Dateien, die Größe und der Speicherplatz, der für alle Sicherungen dieses Servers verwendet wird. Zeigt auch die verstrichene Zeit der zuletzt empfangenen Sicherung an (bewegen Sie den Mauszeiger darüber, um den Zeitstempel anzuzeigen).
+- **Liste der Sicherungen**: Eine Tabelle mit allen für diesen Server konfigurierten Sicherungen mit 3 Spalten:
+  - **Backup-Name**: Name des Backups auf dem duplicati-Server.
   - **Statusverlauf**: Status der letzten 10 empfangenen Sicherungen.
-  - **Zuletzt empfangene Sicherung**: Die vergangene Zeit seit der aktuellen Uhrzeit des zuletzt empfangenen Protokolls. Es wird ein Warnsymbol angezeigt, wenn die Sicherung überfällig ist.
-    - Die Zeit wird in abgekürzter Form angezeigt: `m` für Minuten, `h` für Stunden, `d` für Tage, `w` für Wochen, `mo` für Monate, `y` für Jahre.
+  - **Letztes Backup**: Die verstrichene Zeit seit dem aktuellen Zeitpunkt des letzten empfangenen Protokolls. Ein Warnsymbol wird angezeigt, wenn die Sicherung überfällig ist.
+    - Die Zeit wird im abgekürzten Format angezeigt: `m` für Minuten, `h` für Stunden, `d` für Tage, `w` für Wochen, `mo` für Monate, `y` für Jahre.
 
-Die Sortierreihenfolge der Karten und andere Konfigurationen können in den [Anzeigeeinstellungen](settings/display-settings.md) festgelegt werden.
+Die Reihenfolge der Karten folgt der **Sortierreihenfolge der Karten** in [Anzeigeeinstellungen](settings/display-settings.md). Wenn **Zuerst nach Gruppe** aktiviert ist, bleiben die Karten in der Reihenfolge der Gruppennamen, wobei nicht gruppierte Server zuletzt stehen; diese Sortierung gilt innerhalb jeder Gruppe. Wenn sie deaktiviert ist, gilt die Sortierung für die gesamte Kartenliste.
 
-Die Panelansicht bietet zwei Informationsanzeigen, auf die über die Schaltfläche oben rechts im Seitenpanel zugegriffen werden kann:
+Die Panel-Ansicht bietet zwei Informationsanzeigen, die durch Klicken auf die Schaltfläche oben rechts im Seitenbereich zugänglich sind:
 
-- Status: Zeigt Statistiken der Backup-Jobs nach Status mit einer Liste überfälliger Sicherungen und Backup-Jobs mit Warnungen/Fehler-Status an.
+- Status: Zeigt Statistiken der Sicherungsaufträge pro Status an, mit einer Liste der überfälligen Sicherungen und Sicherungsaufträge mit Warnungen/Fehlern. Wenn eine Gruppe oder **Nicht gruppiert** ausgewählt ist, lauten die Überschriften **Erfolgreich in _Gruppenname_**, **Überfällige Backups in _Gruppenname_** und **Warnungen/Fehler in _Gruppenname_**. Ein auf eine Gruppe beschränktes Konto sieht den Namen dieser Gruppe in diesen Überschriften.
 
-![Statusbereich](../assets/screen-overview-side-status.png)
+![Status-Panel](../assets/screen-overview-side-status.png)
 
-- Metriken: Zeigt Diagramme mit Dauer, Dateigröße und Speichergröße im zeitlichen Verlauf für den aggregierten oder ausgewählten Server an.
+- Metriken: Zeigt Diagramme mit Dauer, Dateigröße und Speichergröße im Zeitverlauf für den aggregierten oder ausgewählten Server an. Wenn kein Server ausgewählt ist, lautet die Beschriftung **Alle Server** für jeden sichtbaren Server und **Alle Server in {group name\}**, wenn eine Gruppe oder **Nicht gruppiert** ausgewählt ist. Ein auf eine Gruppe beschränktes Konto sieht **Alle Server in {group name\}**. Das Tabellenlayout verwendet dieselbe Beschriftung unter der Serverliste.
 
-![Diagrammbereich](../assets/screen-overview-side-charts.png)
+![Diagramm-Panel](../assets/screen-overview-side-charts.png)
 
-### Sicherungsdetails {/* #backup-details */}
+### Backup-Details {/* #backup-details */}
 
-Wenn Sie mit der Maus über eine Sicherung in der Liste fahren, werden Details des zuletzt empfangenen Sicherungsprotokolls sowie Informationen zu überfälligen Sicherungen angezeigt.
+Wenn Sie den Mauszeiger über eine Sicherung in der Liste bewegen, werden Details zum letzten empfangenen Sicherungsprotokoll und Informationen zur Überfälligkeit angezeigt.
 
-![Details zu überfälligen Sicherungen](../assets/screen-backup-tooltip.png)
+![Details zu Überfälligkeit](../assets/screen-backup-tooltip.png)
 
-- **Servername : Sicherung**: Der Name oder Alias des Duplicati-Servers und der Sicherung; zeigt auch den Servernamen und die Notiz an.
-  - Alias und Notiz können unter [Einstellungen → Servereinstellungen](settings/server-settings.md) konfiguriert werden.
-- **Benachrichtigung**: Ein Symbol, das die [konfigurierte Benachrichtigungseinstellung](#notifications-icons) für neue Sicherungsprotokolle anzeigt.
-- **Datum**: Der Zeitstempel der Sicherung und die seit der letzten Bildschirmaktualisierung vergangene Zeit.
-- **Status**: Der Status der zuletzt empfangenen Sicherung (Erfolgreich, Warnung, Fehler, Fatal).
-- **Dauer, Anzahl der Dateien, Dateigröße, Speichergröße, Hochgeladene Größe**: Werte wie vom Duplicati-Server gemeldet.
-- **Verfügbare Versionen**: Die Anzahl der auf dem Sicherungsziel zum Zeitpunkt der Sicherung gespeicherten Sicherungsversionen.
+- **Servername : Backup**: Der Name oder Alias des duplicati-Servers und der Sicherung; zeigt auch den Servernamen und die Notiz an.
+  - Der Alias und die Notiz können unter [Einstellungen → Server-Einstellungen](settings/server-settings.md) konfiguriert werden.
+- **Benachrichtigung**: Ein Symbol, das die [konfigurierte Benachrichtigung](#notifications-icons)-Einstellung für neue Sicherungsprotokolle anzeigt.
+- **Datum**: Der Zeitstempel der Sicherung und die verstrichene Zeit seit der letzten Bildschirmaktualisierung.
+- **Status**: Der Status der letzten empfangenen Sicherung (Erfolgreich, Warnung, Fehler, Fatal).
+- **Dauer, Dateianzahl, Dateigröße, Speichergröße, Hochgeladene Größe**: Werte, wie sie vom duplicati-Server gemeldet werden.
+- **Verfügbare Versionen**: Die Anzahl der Sicherungsversionen, die zum Zeitpunkt der Sicherung auf dem Sicherungsziel gespeichert waren.
 
-Wenn diese Sicherung überfällig ist, zeigt die Tooltip-Information zusätzlich an:
+Wenn diese Sicherung überfällig ist, zeigt das Tooltip zusätzlich:
 
-- **Erwartete Sicherung**: Die Zeit, zu der die Sicherung erwartet wurde, einschließlich der konfigurierten Karenzzeit (zusätzliche Zeit, bevor sie als überfällig markiert wird).
+- **Erwartetes Backup**: Der Zeitpunkt, zu dem die Sicherung erwartet wurde, einschließlich der konfigurierten Kulanzzeit (zusätzliche Zeit, die gewährt wird, bevor eine Sicherung als überfällig markiert wird).
 
-Sie können auch auf die Schaltflächen unten klicken, um [Einstellungen → Sicherungsbenachrichtigungen](settings/backup-notifications-settings.md) zu öffnen, um die Überwachungseinstellungen zu konfigurieren, oder die Web-Oberfläche des Duplicati-Servers zu öffnen.
+Sie können auch auf die Schaltflächen unten klicken, um [Einstellungen → Backup-Benachrichtigungen](settings/backup-notifications-settings.md) zu öffnen, um Überwachungseinstellungen zu konfigurieren, oder um die Weboberfläche des duplicati-Servers zu öffnen.
 
 ## Tabellenlayout {/* #table-layout */}
 
 Das Tabellenlayout listet die zuletzt empfangenen Sicherungsprotokolle für alle Server und Sicherungen auf.
 
+Wenn **Alle sichtbaren Server** ausgewählt ist und mindestens eine Gruppe einen Server enthält, befinden sich diese Zeilen unter einklappbaren Gruppenüberschriften. Der Gruppenname ist fett und grün gedruckt, mit der Anzahl der sichtbaren Server daneben. Servernamen in einer geöffneten Gruppe sind eingerückt, und **Nicht gruppiert** steht an letzter Stelle. Die Auswahl einer Gruppe oder von **Nicht gruppiert** in der Symbolleiste kehrt zu einer flachen Liste zurück. Das Sortieren einer Spalte ordnet die Zeilen innerhalb jeder geöffneten Gruppe und hält die Gruppen zusammen. Welche Gruppen eingeklappt sind, wird für den angemeldeten Benutzer gespeichert.
+
 ![Dashboard-Tabellenmodus](../assets/screen-main-dashboard-table-mode.png)
 
 - **Servername**: Der Name des duplicati-Servers (oder Alias)
   - Unter dem Namen befindet sich die Notiz zum Server
-- **Backup-Name**: Der Name des Backups auf dem duplicati-Server.
-- **Version**: Die duplicati-Version aus dem letzten Backup-Protokoll für diesen Backup-Job. Siehe [Duplicati Server Version](#duplicati-server-version).
-- **Verfügbare Versionen**: Die Anzahl der auf dem Backup-Ziel gespeicherten Backup-Versionen. Wenn das Symbol ausgegraut ist, wurden im Protokoll keine detaillierten Informationen empfangen. Siehe die [Duplicati-Konfiguration-Anweisungen](../installation/duplicati-server-configuration.md) für Details.
-- **Backup-Anzahl**: Die Anzahl der vom duplicati-Server gemeldeten Backups.
-- **Datum des letzten Backups**: Der Zeitstempel des letzten empfangenen Backup-Protokolls und die verstrichene Zeit seit der letzten Aktualisierung des Bildschirms.
-- **Status des letzten Backups**: Der Status des letzten empfangenen Backups (Erfolgreich, Warnung, Fehler, Fatal).
+- **Backup-Name**: Der Name der Sicherung auf dem duplicati-Server.
+- **Version**: Die duplicati-Version aus dem letzten Sicherungsprotokoll für diesen Sicherungsjob. Siehe [Duplicati Server Version](#duplicati-server-version).
+- **Verfügbare Versionen**: Die Anzahl der auf dem Sicherungsziel gespeicherten Sicherungsversionen. Wenn das Symbol ausgegraut ist, wurden keine detaillierten Informationen im Protokoll empfangen. Siehe die [duplicati-Konfiguration-Anweisungen](../installation/duplicati-server-configuration.md) für Details.
+- **Anzahl Backups**: Die Anzahl der vom duplicati-Server gemeldeten Backups.
+- **Datum letztes Backup**: Der Zeitstempel des letzten empfangenen Backup-Protokolls und die verstrichene Zeit seit der letzten Bildschirmaktualisierung.
+- **Status letztes Backup**: Der Status des letzten empfangenen Backups (Erfolgreich, Warnung, Fehler, Fatal).
 - **Dauer**: Die Dauer des Backups in HH:MM:SS.
-- **Warnungen/Fehler**: Die Anzahl der im Sicherungsprotokoll gemeldeten Warnungen und Fehler, angezeigt als `warnings/errors` (zum Beispiel `0/0`).
+- **Warnungen/Fehler**: Die Anzahl der im Backup-Protokoll gemeldeten Warnungen und Fehler, angezeigt als `warnings/errors` (zum Beispiel `0/0`).
 - **Einstellungen**:
-  - **Benachrichtigung**: Ein Symbol, das die konfigurierte Benachrichtigungseinstellung für neue Sicherungsprotokolle anzeigt.
-  - **Duplicati-Konfiguration**: Eine Schaltfläche zum Öffnen der Web-Oberfläche des Duplicati-Servers
+  - **Benachrichtigungen**: Ein Symbol, das die konfigurierte Benachrichtigungseinstellung für neue Backup-Protokolle anzeigt.
+  - **duplicati-Konfiguration**: Eine Schaltfläche zum Öffnen der Weboberfläche des duplicati-Servers
 
-Sie können die [Anzeigeeinstellungen](settings/display-settings.md) verwenden, um die Tabellengröße und andere Konfigurationen festzulegen.
+Sie können die [Anzeigeeinstellungen](settings/display-settings.md) verwenden, um die Tabellengröße und andere Konfigurationen anzupassen.
 
-### Benachrichtigungssymbole {/* #notifications-icons */}
+Die Metriken-Diagramme unter der Tabelle verwenden dieselbe Beschriftung wie die Seitenleiste der Karten.
 
-| Symbol                                                                                                                           | Benachrichtigungsoption | Beschreibung                                                                                       |
-|----------------------------------------------------------------------------------------------------------------------------------|-------------------------|---------------------------------------------------------------------------------------------------|
-| <IconButton icon="lucide:message-square-off" style={{border: 'none', padding: 0, color: '#9ca3af', background: 'transparent'}} />  | Aus                     | Es werden keine Benachrichtigungen gesendet, wenn ein neues Sicherungsprotokoll empfangen wird   |
-| <IconButton icon="lucide:message-square-more" style={{border: 'none', padding: 0, color: '#60a5fa', background: 'transparent'}} /> | Alle                    | Es werden Benachrichtigungen für jedes neue Sicherungsprotokoll gesendet, unabhängig vom Status. |
-| <IconButton icon="lucide:message-square-more" style={{border: 'none', padding: 0, color: '#fbbf24', background: 'transparent'}} /> | Warnungen           | Benachrichtigungen werden nur für Sicherungsprotokolle mit dem Status Warnung, Unbekannt, Fehler oder Fatal gesendet. |
-| <IconButton icon="lucide:message-square-more" style={{border: 'none', padding: 0, color: '#f87171', background: 'transparent'}} /> | Fehler              | Benachrichtigungen werden nur für Sicherungsprotokolle mit dem Status Fehler oder Fatal gesendet.                    |
+### Benachrichtigungen-Symbole {/* #notifications-icons */}
+
+| Symbol                                                                                                                               | Benachrichtigungsoption | Beschreibung                                                                                         |
+|------------------------------------------------------------------------------------------------------------------------------------|---------------------|-----------------------------------------------------------------------------------------------------|
+| <IconButton icon="lucide:message-square-off" style={{border: 'none', padding: 0, color: '#9ca3af', background: 'transparent'}} />  | Aus                 | Es werden keine Benachrichtigungen gesendet, wenn ein neues Backup-Protokoll empfangen wird                                     |
+| <IconButton icon="lucide:message-square-more" style={{border: 'none', padding: 0, color: '#60a5fa', background: 'transparent'}} /> | Alle                 | Benachrichtigungen werden für jedes neue Backup-Protokoll gesendet, unabhängig von dessen Status.                      |
+| <IconButton icon="lucide:message-square-more" style={{border: 'none', padding: 0, color: '#fbbf24', background: 'transparent'}} /> | Warnungen            | Benachrichtigungen werden nur für Backup-Protokolle mit dem Status Warnung, Unbekannt, Fehler oder Fatal gesendet. |
+| <IconButton icon="lucide:message-square-more" style={{border: 'none', padding: 0, color: '#f87171', background: 'transparent'}} /> | Fehler              | Benachrichtigungen werden nur für Backup-Protokolle mit dem Status Fehler oder Fatal gesendet.                    |
 
 :::note
-Diese Benachrichtigungseinstellung gilt nur, wenn **duplistatus** ein neues Sicherungsprotokoll von einem Duplicati-Server erhält. Überfällige Benachrichtigungen werden separat konfiguriert und unabhängig von dieser Einstellung gesendet.
+Diese Benachrichtigungseinstellung gilt nur, wenn **duplistatus** ein neues Backup-Protokoll von einem duplicati-Server empfängt. Benachrichtigungen bei Überfälligkeit werden separat konfiguriert und unabhängig von dieser Einstellung gesendet.
 :::
 
-### Details zu überfälligen Sicherungen {/* #overdue-details */}
+### Details zu Überfälligkeit {/* #overdue-details */}
 
-Wenn Sie mit der Maus auf das Symbol für überfällige Warnungen zeigen, werden Details zur überfälligen Sicherung angezeigt.
+Das Bewegen des Mauszeigers über das Symbol für die Überfälligkeitswarnung zeigt Details zum überfälligen Backup an.
 
-![Details zu überfälligen Sicherungen](../assets/screen-overdue-backup-hover-card.png)
+![Details zu Überfälligkeit](../assets/screen-overdue-backup-hover-card.png)
 
-- **Geprüft**: Wann die letzte Prüfung auf Überfälligkeiten durchgeführt wurde. Die Häufigkeit kann in den [Einstellungen für Sicherungsbenachrichtigungen](settings/backup-notifications-settings.md) konfiguriert werden.
-- **Letzte Sicherung**: Wann das letzte Sicherungsprotokoll empfangen wurde.
-- **Erwartete Sicherung**: Die Zeit, zu der die Sicherung erwartet wurde, einschließlich der konfigurierten Toleranzzeit (zusätzliche Zeit, bevor als überfällig markiert wird).
-- **Letzte Benachrichtigung**: Wann die letzte überfällige Benachrichtigung gesendet wurde.
+- **Prüfen**: Wann die letzte Überfälligkeitsprüfung durchgeführt wurde. Konfigurieren Sie die Häufigkeit in den [Backup-Benachrichtigungen Einstellungen](settings/backup-notifications-settings.md).
+- **Letztes Backup**: Wann das letzte Backup-Protokoll empfangen wurde.
+- **Überfälliges Backup**: Der Zeitpunkt, zu dem das Backup erwartet wurde, einschließlich der konfigurierten Karenzzeit (zusätzliche Zeit, die gewährt wird, bevor es als überfällig markiert wird).
+- **Gesendet**: Wann die letzte Benachrichtigung über die Überfälligkeit gesendet wurde.
 
-## Duplicati-Serverversion {/* #duplicati-server-version */}
+## duplicati Server Version {/* #duplicati-server-version */}
 
-Das Dashboard zeigt die in dem jeweils neuesten Sicherungsprotokoll gemeldete Duplicati-Version für jeden Server (Kartenansicht) oder jede Sicherungsaufgabe (Tabellenansicht) an.
+Das Dashboard zeigt die duplicati-Version an, die im letzten Backup-Protokoll für jeden Server (Kartenansicht) oder Backup-Job (Tabellenansicht) gemeldet wurde.
 
-- **Wo es erscheint**: Links vom Statusindikator auf Karten und in der **Version**-Spalte in der Tabelle (nach **Überfällig / Nächste Ausführung**). Das Kartenabzeichen kann in den [Anzeigeeinstellungen](settings/display-settings.md) oder unter [Duplicati-Versionen](settings/duplicati-versions.md) ausgeblendet werden. Die Tabellenspalte bleibt immer sichtbar.
-- **Farbe**: Grauer Text bedeutet, dass die Version mit der neuesten Veröffentlichung für diesen Kanal übereinstimmt (oder der Vergleich nicht verfügbar ist). Gelb für Warnungen bedeutet, dass die Version älter ist als die neueste Veröffentlichung für diesen Kanal.
-- **Tooltip**: Fahren Sie mit der Maus über die Versionsnummer oder klicken Sie darauf, um den Updatekanal (`stable`, `beta`, `experimental` oder `canary`), die Serverversion und die neueste verfügbare Version für diesen Kanal anzuzeigen.
+- **Wo es erscheint**: Links neben der Statusanzeige auf Karten und in der Spalte **Version** in der Tabelle (nach **Überfällig / Nächster Lauf**). Sie können das Karten-Badge über die [Anzeigeeinstellungen](settings/display-settings.md) oder [duplicati-Versionen](settings/duplicati-versions.md) ausblenden. Die Tabellenspalte bleibt immer sichtbar.
+- **Farbe**: Grauer Text bedeutet, dass die Version mit der neuesten Version für diesen Kanal übereinstimmt (oder der Vergleich nicht verfügbar ist). Gelbe Warnfarbe bedeutet, dass die Version älter ist als die neueste Version für diesen Kanal.
+- **Tooltip**: Bewegen Sie den Mauszeiger über die Versionsnummer oder klicken Sie darauf, um den Update-Kanal (`stable`, `beta`, `experimental` oder `canary`), die Serverversion und die neueste verfügbare Version für diesen Kanal zu sehen.
 
-**duplistatus** vergleicht die Version aus dem Sicherungsprotokoll mit den neuesten Duplicati-Veröffentlichungen, die auf GitHub veröffentlicht wurden. Administratoren können die zwischengespeicherten Kanalversionen anzeigen und das Prüfintervall sowie die Startzeit in [Einstellungen → Duplicati-Versionen](settings/duplicati-versions.md) konfigurieren. Der Cache wird auch beim Start aktualisiert, wenn er älter als das ausgewählte Intervall ist. Erfolgreiche und fehlgeschlagene GitHub-Aktualisierungen werden im [Audit-Protokoll](settings/audit-logs-viewer.md) als `duplicati_version_refresh` (gestartet durch `startup`, `cron` oder `manual`) aufgezeichnet.
+**duplistatus** vergleicht die Version aus dem Sicherungsprotokoll mit den neuesten auf GitHub veröffentlichten duplicati-Releases. Administratoren können die zwischengespeicherten Kanalversionen einsehen sowie das Prüfintervall und die Startzeit unter [Einstellungen → duplicati-Versionen](settings/duplicati-versions.md) konfigurieren. Der Cache wird beim Start ebenfalls aktualisiert, wenn er älter als das ausgewählte Intervall ist. Erfolgreiche und fehlgeschlagene GitHub-Aktualisierungen werden im [Überwachungsprotokoll](settings/audit-logs-viewer.md) als `duplicati_version_refresh` aufgezeichnet (gestartet durch `startup`, `cron` oder `manual`).
 
 :::important
-**duplistatus** fragt den Duplicati-Server nicht nach der aktuell laufenden Version ab. Es verwendet die Version, die im letzten empfangenen oder [gesammelten](collect-backup-logs.md) Sicherungsprotokoll gespeichert ist. Nachdem Sie Duplicati aktualisiert haben, zeigt das Dashboard weiterhin die vorherige Version an, bis ein neues Sicherungsprotokoll eintrifft.
+**duplistatus** fragt den duplicati-Server nicht nach der aktuell ausgeführten Version ab. Es verwendet die Version, die im letzten empfangenen oder [erfassten](collect-backup-logs.md) Sicherungsprotokoll gespeichert ist. Nachdem Sie duplicati aktualisiert haben, zeigt das Dashboard weiterhin die vorherige Version an, bis ein neues Sicherungsprotokoll eingeht.
 :::
 
-### Verfügbare Sicherungsversionen {/* #available-backup-versions */}
+### Verfügbare Backup-Versionen {/* #available-backup-versions */}
 
-Wenn Sie auf das blaue Uhrsymbol klicken, wird eine Liste der zum Zeitpunkt der Sicherung verfügbaren Versionen angezeigt, wie sie vom Duplicati-Server gemeldet wurden.
+Ein Klick auf das blaue Uhr-Symbol öffnet eine Liste der verfügbaren Backup-Versionen zum Zeitpunkt der Sicherung, wie vom duplicati-Server gemeldet.
 
 ![Verfügbare Versionen](../assets/screen-available-backups-modal.png)
 
-- **Sicherheitsdetails**: Zeigt den Servernamen und Alias, den Serverhinweis, den Sicherungsnamen und wann die Sicherung ausgeführt wurde.
-- **Versionsdetails**: Zeigt die Versionsnummer, das Erstellungsdatum und das Alter.
+- **Backup-Details**: Zeigt den Servernamen und Alias, die Server-Notiz, den Backup-Name und wann die Sicherung ausgeführt wurde.
+- **Version Details**: Zeigt die Versionsnummer, das Erstellungsdatum und das Alter.
 
 :::note
-Wenn das Symbol ausgegraut ist, bedeutet dies, dass keine detaillierten Informationen in den Nachrichtenprotokollen empfangen wurden.
-Weitere Einzelheiten finden Sie in den [Duplicati-Konfigurationsanweisungen](../installation/duplicati-server-configuration.md).
+Wenn das Symbol ausgegraut ist, bedeutet dies, dass in den Nachrichtenprotokollen keine detaillierten Informationen empfangen wurden.
+Weitere Informationen finden Sie in den [duplicati-Konfiguration Anweisungen](../installation/duplicati-server-configuration.md).
 :::

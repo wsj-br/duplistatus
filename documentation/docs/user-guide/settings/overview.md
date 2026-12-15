@@ -37,7 +37,8 @@ Administrators see all available settings.
           <strong id="system">System</strong>
           <ul>
             <li><a href="server-settings.md">Servers</a>: Manage Duplicati server configurations</li>
-            <li><a href="display-settings.md">Display Settings</a>: Configure theme, chart time range, chart style, format locale, auto-refresh interval, card sort order, and week start</li>
+            <li><a href="server-groups-settings.md">Server Groups</a>: Move servers between groups and set group backup email recipients (admin only)</li>
+            <li><a href="display-settings.md">Display Settings</a>: Configure theme, chart time range, chart style, format locale, auto-refresh interval, card sort order, by-group card order, the dashboard group name, and week start</li>
             <li><a href="duplicati-versions.md">Duplicati Versions</a>: View cached Duplicati release versions and configure the version check schedule</li>
             <li><a href="database-maintenance.md">Database Maintenance</a>: Perform database cleanup (admin only)</li>
             <li><a href="api-keys-settings.md">API Keys</a>: Manage scoped keys and external API protection (admin only)</li>

@@ -1,5 +1,6 @@
 import nodemailer, { type Transporter, type TransportOptions } from 'nodemailer';
 import { getConfigBackupSettings, getNtfyConfig, getServerInfoById, getSMTPConfig, getNotificationTemplates, isDailySummaryEnabled } from './db-utils';
+import { notificationRecipientsForServer } from './server-groups';
 import { NotificationTemplate, Backup, BackupStatus, BackupKey, SMTPConnectionType, SupportedTemplateLanguage, NotificationDeliveryOutcome } from './types';
 import { defaultNotificationTemplates } from './default-config';
 import { isDevelopmentMode } from './utils';
@@ -770,6 +771,82 @@ async function settlePrimaryNotificationChannels(
   return failureMessages;
 }
 
+function splitEmailAddresses(value: string | null | undefined): string[] {
+  if (!value) {
+    return [];
+  }
+  return value
+    .split(/[,;\n]/)
+    .map((part) => part.trim())
+    .filter((part) => part.includes('@'));
+}
+
+function groupRecipientExtras(serverId: string, alreadySending: string[]): string[] {
+  const seen = new Set(alreadySending.map((email) => email.toLowerCase()));
+  const extras: string[] = [];
+  for (const email of notificationRecipientsForServer(serverId)) {
+    const key = email.toLowerCase();
+    if (seen.has(key)) {
+      continue;
+    }
+    seen.add(key);
+    extras.push(email);
+  }
+  return extras;
+}
+
+function enqueueAddressedEmails(
+  notifications: Promise<void>[],
+  recordedTypes: string[],
+  addresses: string[],
+  channel: string,
+  details: Record<string, unknown>,
+  subject: string,
+  html: string,
+  text: string
+): void {
+  for (const email of addresses) {
+    const smtpConfig = getSMTPConfig();
+    notifications.push(
+      sendEmailNotification(subject, html, text, email).then(async () => {
+        if (!recordedTypes.includes(channel)) {
+          recordedTypes.push(channel);
+        }
+        if (!smtpConfig) {
+          return;
+        }
+        const connectionType = smtpConfig.connectionType || 'starttls';
+        const { AuditLogger } = await import('@/lib/audit-logger');
+        await AuditLogger.logSystem('email_sent', {
+          ...details,
+          channel,
+          recipientEmail: email,
+          host: smtpConfig.host,
+          port: smtpConfig.port,
+          connectionType,
+          secure: connectionType === 'ssl',
+          requireTLS: connectionType === 'starttls',
+          ignoreTLS: connectionType === 'plain',
+          requireAuth: smtpConfig.requireAuth !== false,
+        }, 'success');
+      }).catch(async (error) => {
+        console.error(`Failed to send ${channel} to ${email}:`, error instanceof Error ? error.message : String(error));
+        try {
+          const { AuditLogger } = await import('@/lib/audit-logger');
+          await AuditLogger.logSystem('email_failed', {
+            ...details,
+            channel,
+            recipientEmail: email,
+            error: error instanceof Error ? error.message : String(error),
+          }, 'error', error instanceof Error ? error.message : String(error));
+        } catch (auditError) {
+          console.error('Failed to log email failure to audit log:', auditError instanceof Error ? auditError.message : String(auditError));
+        }
+      })
+    );
+  }
+}
+
 export async function sendBackupNotification(
   backup: Backup,
   serverId: string,
@@ -879,6 +956,18 @@ export async function sendBackupNotification(
     console.error(`Failed to process notification template for backup ${backup.name} on server ${serverName}:`, error instanceof Error ? error.message : String(error));
     throw error;
   }
+
+  const additionalAddresses = splitEmailAddresses(backupConfig.additionalEmails);
+  const smtp = getSMTPConfig();
+  const standardEmailWillSend = shouldSendStandard && !suppressDefaultEmail && backupConfig.emailEnabled === true && Boolean(smtp);
+  const sendGroupWithStandard = shouldSendStandard && backupConfig.emailEnabled === true && Boolean(smtp);
+  const sendGroupWithAdditional = !sendGroupWithStandard && shouldSendToAdditional && additionalAddresses.length > 0 && Boolean(smtp);
+  const groupExtras = (sendGroupWithStandard || sendGroupWithAdditional)
+    ? groupRecipientExtras(serverId, [
+      ...(standardEmailWillSend ? splitEmailAddresses(smtp?.mailto) : []),
+      ...(shouldSendToAdditional ? additionalAddresses : []),
+    ])
+    : [];
 
   // Send standard notifications if needed
   const standardNotificationTypes: string[] = [];
@@ -1034,6 +1123,25 @@ export async function sendBackupNotification(
       );
     }
 
+    if (sendGroupWithStandard && processedTemplate && groupExtras.length > 0) {
+      enqueueAddressedEmails(
+        notifications,
+        standardNotificationTypes,
+        groupExtras,
+        'Group Email',
+        {
+          type: 'backup',
+          serverId,
+          serverName,
+          backupName: backup.name,
+          backupStatus: status,
+        },
+        processedTemplate.title,
+        processedTemplate.emailHtml,
+        processedTemplate.message
+      );
+    }
+
     // A delivered channel counts even when another primary channel fails, so a later
     // frequency window can be recorded and additional destinations still run.
     if (notifications.length > 0) {
@@ -1065,11 +1173,9 @@ export async function sendBackupNotification(
   const additionalNotificationTypes: string[] = [];
 
   // Send to additional email addresses if configured (not suppressed by Daily Summary)
-  if (backupConfig.additionalEmails && backupConfig.additionalEmails.trim() && getSMTPConfig()) {
-    const emailAddresses = backupConfig.additionalEmails
-      .split(',')
-      .map(email => email.trim())
-      .filter(email => email.length > 0 && email.includes('@'));
+  const groupExtrasForAdditional = sendGroupWithAdditional ? groupExtras : [];
+  if ((additionalAddresses.length > 0 || groupExtrasForAdditional.length > 0) && getSMTPConfig()) {
+    const emailAddresses = [...additionalAddresses, ...groupExtrasForAdditional];
     
     if (emailAddresses.length > 0) {
       const htmlContent = processedTemplate.emailHtml;
@@ -1430,6 +1536,31 @@ export async function sendOverdueBackupNotification(
       );
     }
 
+    const overdueAdditionalEvent = backupConfig.additionalNotificationEvent ?? backupConfig.notificationEvent;
+    const overdueAdditionalEligible = overdueAdditionalEvent === 'all' || overdueAdditionalEvent === 'warnings';
+    const overdueAdditionalAddresses = splitEmailAddresses(backupConfig.additionalEmails);
+    if (backupConfig.emailEnabled === true && getSMTPConfig()) {
+      const skip = [
+        ...(!suppressDefaultEmail ? splitEmailAddresses(getSMTPConfig()?.mailto) : []),
+        ...(overdueAdditionalEligible ? overdueAdditionalAddresses : []),
+      ];
+      enqueueAddressedEmails(
+        notifications,
+        notificationTypes,
+        groupRecipientExtras(context.server_id, skip),
+        'Group Email',
+        {
+          type: 'overdue',
+          serverId: context.server_id,
+          serverName: context.server_name,
+          backupName: context.backup_name,
+        },
+        processedTemplate.title,
+        processedTemplate.emailHtml,
+        processedTemplate.message
+      );
+    }
+
     // A delivered channel counts even when another primary channel fails, so the
     // overdue frequency window is recorded instead of repeating every check.
     if (notifications.length > 0) {
@@ -1467,6 +1598,24 @@ export async function sendOverdueBackupNotification(
 
     if (shouldSendToAdditional) {
       const additionalNotifications: Promise<void>[] = [];
+
+      if (backupConfig.emailEnabled !== true && splitEmailAddresses(backupConfig.additionalEmails).length > 0 && getSMTPConfig()) {
+        enqueueAddressedEmails(
+          additionalNotifications,
+          additionalNotificationTypes,
+          groupRecipientExtras(context.server_id, splitEmailAddresses(backupConfig.additionalEmails)),
+          'Group Email',
+          {
+            type: 'overdue',
+            serverId: context.server_id,
+            serverName: context.server_name,
+            backupName: context.backup_name,
+          },
+          processedTemplate.title,
+          processedTemplate.emailHtml,
+          processedTemplate.message
+        );
+      }
 
       // Send to additional email addresses if configured (not suppressed by Daily Summary)
       if (backupConfig.additionalEmails && backupConfig.additionalEmails.trim() && getSMTPConfig()) {

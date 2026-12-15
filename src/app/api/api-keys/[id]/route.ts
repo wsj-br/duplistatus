@@ -27,6 +27,10 @@ export const PATCH = withCSRF(requireAdmin(async (request: NextRequest, authCont
       enabled?: boolean;
     };
 
+    if (body.enabled === true && existing.group_id && !existing.group_name) {
+      return NextResponse.json({ error: "This key's server group no longer exists", errorCode: 'API_KEY_GROUP_MISSING' }, { status: 400 });
+    }
+
     dbOps.updateApiKey.run({
       id,
       name: body.name?.trim() ?? null,

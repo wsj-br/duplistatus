@@ -1,4 +1,4 @@
-# Am häufigsten verwendete Befehle {/* #most-used-commands */}
+# Meistverwendete Befehle {/* #most-used-commands */}
 
 ## Im Entwicklungsmodus ausführen {/* #run-in-dev-mode */}
 
@@ -6,19 +6,19 @@
 pnpm dev
 ```
 
-Dies startet sowohl die Next.js-App (Port 8666) als auch den Cron-Service (Port 8667). STRG+C beendet beide. Verwenden Sie `pnpm dev:next` oder `pnpm cron:dev`, um jeden Prozess einzeln auszuführen.
+Dies startet sowohl die Next.js-App (Port 8666) als auch den Cron-Dienst (Port 8667). Mit STRG+C werden beide gestoppt. Verwenden Sie `pnpm dev:next` oder `pnpm cron:dev`, um einen der beiden Prozesse einzeln auszuführen.
 
-- **JSON-Dateispeicher**: Alle empfangenen Sicherungsdaten werden als JSON-Dateien im Verzeichnis `data` gespeichert. Diese Dateien werden mit dem Zeitstempel benannt, zu dem sie empfangen wurden, im Format `YYYY-MM-DDTHH-mm-ss-sssZ.json` (UTC-Zeit). Diese Funktion ist nur im Entwicklungsmodus aktiv und hilft beim Debuggen, indem die empfangenen Rohdaten von Duplicati beibehalten werden.
+- **JSON-Dateispeicher**: Alle empfangenen Sicherungsdaten werden als JSON-Dateien im Verzeichnis `data` gespeichert. Diese Dateien werden unter Verwendung des Zeitstempels benannt, wann sie empfangen wurden, im Format `YYYY-MM-DDTHH-mm-ss-sssZ.json` (UTC-Zeit). Diese Funktion ist nur im Entwicklungsmodus aktiv und hilft beim Debugging, indem die von duplicati empfangenen Rohdaten beibehalten werden.
 
-- **Ausführliches Logging**: Die Anwendung protokolliert detailliertere Informationen über Datenbankoperationen und API-Anfragen, wenn sie im Entwicklungsmodus ausgeführt wird.
+- **Ausführliche Protokollierung**: Die Anwendung protokolliert detailliertere Informationen über Datenbankvorgänge und API-Anfragen, wenn sie im Entwicklungsmodus ausgeführt wird.
 
-- **Versionsaktualisierung**: Der Entwicklungsserver aktualisiert automatisch die Versionsinformationen vor dem Start und stellt sicher, dass die aktuelle Version in der Anwendung angezeigt wird.
+- **Versionsaktualisierung**: Der Entwicklungsserver aktualisiert die Versionsinformationen automatisch vor dem Start, um sicherzustellen, dass die Neueste Version in der Anwendung angezeigt wird.
 
-- **Sicherungslöschung**: Auf der Serverdetailseite wird eine Schaltfläche zum Löschen in der Sicherungstabelle angezeigt, mit der Sie einzelne Sicherungen löschen können. Diese Funktion ist besonders nützlich zum Testen und Debuggen der Funktionalität für überfällige Sicherungen.
+- **Backup-Löschung**: Auf der Server-Detailseite erscheint in der Tabelle der Sicherungen eine Löschen-Schaltfläche, mit der Sie einzelne Sicherungen löschen können. Diese Funktion ist besonders nützlich zum Testen und Debuggen der Überfällige Backups-Funktionalität.
 
-## Produktionsserver starten (in Entwicklungsumgebung) {/* #start-the-production-server-in-development-environment */}
+## Den Produktionsserver starten (in der Entwicklungsumgebung) {/* #start-the-production-server-in-development-environment */}
 
-Erstellen Sie zunächst die Anwendung für die lokale Produktion:
+Erstellen Sie zuerst die Anwendung für die lokale Produktion:
 
 ```bash
 pnpm build-local
@@ -30,7 +30,7 @@ Starten Sie dann den Produktionsserver:
 pnpm start-local
 ```
 
-## Docker-Stack starten (Docker Compose) {/* #start-a-docker-stack-docker-compose */}
+## Einen Docker-Stack starten (Docker Compose) {/* #start-a-docker-stack-docker-compose */}
 
 ```bash
 pnpm docker:up
@@ -42,7 +42,7 @@ Oder manuell:
 docker compose up --build -d
 ```
 
-## Docker-Stack stoppen (Docker Compose) {/* #stop-a-docker-stack-docker-compose */}
+## Einen Docker-Stack stoppen (Docker Compose) {/* #stop-a-docker-stack-docker-compose */}
 
 ```bash
 pnpm docker:down
@@ -66,13 +66,13 @@ Oder manuell:
 ./scripts/clean-docker.sh
 ```
 
-Dieses Skript führt eine vollständige Docker-Bereinigung durch, die nützlich ist für:
-- Freigabe von Speicherplatz
+Dieses Skript führt eine vollständige Docker-Bereinigung durch, was nützlich ist für:
+- Freigeben von Speicherplatz
 - Entfernen alter/ungenutzter Docker-Artefakte
-- Bereinigung nach Entwicklungs- oder Testsitzungen
+- Aufräumen nach Entwicklungs- oder Test-Sitzungen
 - Aufrechterhaltung einer sauberen Docker-Umgebung
 
-## Entwicklungsimage erstellen (zum lokalen Testen oder mit Podman) {/* #create-a-development-image-to-test-locally-or-with-podman */}
+## Ein Entwicklungs-Image erstellen (zum Testen lokal oder mit Podman) {/* #create-a-development-image-to-test-locally-or-with-podman */}
 
 ```bash
 export $(grep -v '^#' .env | xargs) && docker build . -t wsj-br/duplistatus:devel-$VERSION

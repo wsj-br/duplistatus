@@ -34,9 +34,10 @@ overrides:
   browserslist: '>=4.28.7'
   fast-uri: '>=3.1.6'
   nanoid: '>=3.3.18'
-  webpack-dev-server: '>=5.2.6'
+  # Docusaurus 3.10 declares ^5.2.2. An open >=5.2.6 floor resolves to v6,
+  # whose dev server crashes on the Rspack compiler (`cli.createColors`).
+  webpack-dev-server: '>=5.2.6 <6'
   tinypool: '>=2.1.2'
-  follow-redirects: '>=1.16.2'
   joi: '>=17.13.9'
   css-what: '>=8.1.0'
   websocket-driver: '>=0.8.3'
@@ -60,7 +61,6 @@ allowBuilds:
   bcrypt: true
   better-sqlite3: true
   core-js: true
-  core-js-pure: true
   esbuild: true
   playwright: true
   sharp: true

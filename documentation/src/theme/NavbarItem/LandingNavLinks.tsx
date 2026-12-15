@@ -1,6 +1,7 @@
 import type {JSX} from 'react';
 import Translate from '@docusaurus/Translate';
 import DefaultNavbarItem from '@theme/NavbarItem/DefaultNavbarItem';
+import DocsNavbarItem from './DocsNavbarItem';
 import GetStartedNavbarItem from './GetStartedNavbarItem';
 
 type LandingNavLinksProps = {
@@ -66,6 +67,7 @@ function LandingSectionLinks({mobile}: {mobile: boolean}): JSX.Element {
           </Translate>
         }
       />
+      <DocsNavbarItem mobile={mobile} />
       <GetStartedNavbarItem mobile={mobile} />
     </>
   );

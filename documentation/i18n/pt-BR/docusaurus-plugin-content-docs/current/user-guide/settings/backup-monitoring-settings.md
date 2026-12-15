@@ -1,58 +1,60 @@
-# Monitoramento de Backup {/* #backup-monitoring */}
+# Monitoramento de backup {/* #backup-monitoring */}
 
 ![Alertas de backup](../../assets/screen-settings-monitoring.png)
 
-## Filtragem de Servidores {/* #server-filtering */}
+## Filtragem de servidores {/* #server-filtering */}
 
-A lista de servidores nesta página pode ser filtrada usando o campo de filtro.
+**Mostrar grupo** aparece quando pelo menos um grupo contém um servidor. Ele oferece **Todos os grupos**, cada grupo que possui um servidor visível e **Sem grupo** quando alguns servidores visíveis não possuem grupo. Grupos vazios são omitidos. Até lá, a página permanece uma lista simples. **Todos os grupos** mostra um cabeçalho recolhível para cada grupo. Recolher um grupo ou alterar o filtro mantém as edições de monitoramento não salvas.
 
-Quando o **Resumo Diário** está ativado, a detecção de atrasos continua, mas o e-mail de atraso para o destinatário de e-mail padrão é suprimido. Destinos de e-mail adicionais continuam para eventos correspondentes (atrasos contam como um Aviso). Veja [Resumo Diário](daily-summary-settings.md).
+A lista de servidores nesta página também pode ser filtrada usando o campo de filtro.
 
-**Correspondências de Filtro:**
-- ID do Servidor
-- URL do Servidor
-- Nomes dos trabalhos de backup
+Quando **Resumo diário** está habilitado, a detecção de atraso continua, mas o e-mail de atraso para o destinatário de E-mail padrão é suprimido. Destinos de e-mail adicionais continuam para eventos correspondentes (atraso conta como um Aviso). Consulte [Resumo diário](daily-summary-settings.md).
 
-Isso facilita localizar rapidamente servidores ou backups específicos nas configurações de monitoramento ao gerenciar muitos sistemas.
+**Correspondências do filtro:**
+- ID do servidor
+- URL do servidor
+- Nomes das tarefas de backup
 
-## Configurar Configurações de Monitoramento de Backup {/* #configure-per-backup-monitoring-settings */}
+Isso facilita a localização rápida de servidores ou backups específicos nas configurações de monitoramento ao gerenciar muitos sistemas.
 
--  **Nome do Servidor**: O nome do servidor a ser monitorado quanto a backups atrasados. 
-   - Clique em <SvgIcon svgFilename="duplicati_logo.svg" height="18"/> para abrir a interface web do servidor Duplicati
-   - Clique em <IIcon2 icon="lucide:download" height="18"/> para coletar logs de backup deste servidor.
-- **Nome do Backup**: O nome do backup a ser monitorado quanto a backups atrasados.
-- **Próxima Execução**: O próximo horário agendado para o backup exibido em verde se estiver agendado no futuro, ou em vermelho se estiver atrasado. Passar o mouse sobre o valor "Próxima Execução" exibe uma dica mostrando o timestamp do último backup do banco de dados, formatado com data/hora completa e tempo relativo.
-- **Monitoramento de Backup**: Ativa ou desativa o monitoramento de backup para este backup.
-- **Intervalo de Backup Esperado**: O intervalo de backup esperado.
+## Configurar configurações de Monitoramento de backup por backup {/* #configure-per-backup-monitoring-settings */}
+
+-  **Nome do servidor**: O nome do servidor para monitorar backups atrasados. 
+   - Clique em <SvgIcon svgFilename="duplicati_logo.svg" height="18"/> para abrir a interface web do servidor duplicati
+   - Clique em <IIcon2 icon="lucide:download" height="18"/> para Coletar logs de backup deste servidor.
+- **Nome do backup**: O nome do backup para monitorar backups atrasados.
+- **Próx. execução**: O próximo horário de backup agendado, exibido em verde se agendado para o futuro, ou em vermelho se atrasado. Passar o mouse sobre o valor "Próx. execução" exibe uma dica de ferramenta mostrando a Data/Hora do último backup do banco de dados, formatada com data/hora completa e tempo Relativo.
+- **Monitoramento de backup**: Ativar ou desativar o monitoramento de backup para este backup.
+- **Intervalo de backup esperado**: O intervalo de backup esperado.
 - **Unidade**: A unidade do intervalo esperado.
-- **Dias Permitidos**: Os dias da semana permitidos para o backup.
+- **Dias permitidos**: Os dias da semana permitidos para o backup.
 
-Se os ícones ao lado do nome do servidor estiverem esmaecidos, o servidor não está configurado em [Configurações → Configurações do Servidor](/user-guide/settings/server-settings).
+Se os ícones ao lado do Nome do servidor estiverem cinzas, o servidor não está configurado em [Configurações → Configurações do servidor](/user-guide/settings/server-settings).
 
 :::note
-Quando você coleta logs de backup de um servidor Duplicati, o **duplistatus** atualiza automaticamente os intervalos e configurações de monitoramento de backup.
+Ao Coletar logs de backup de um servidor duplicati, o **duplistatus** atualiza automaticamente os intervalos e configurações de monitoramento de backup.
 :::
 
 :::tip
-Para melhores resultados, colete logs de backup após alterar a configuração de intervalos de tarefas de backup no seu servidor Duplicati. Isso garante que o **duplistatus** permaneça sincronizado com sua configuração atual.
+Para obter melhores resultados, Coletar logs de backup após alterar a configuração de intervalos de tarefas de backup no seu servidor duplicati. Isso garante que o **duplistatus** permaneça sincronizado com sua configuração Atual.
 :::
 
-## Configurações Globais {/* #global-configurations */}
+## Configurações globais {/* #global-configurations */}
 
-Essas configurações se aplicam a todos os backups:
+Estas configurações se aplicam a Todos os backups:
 
-| Configuração                   | Descrição                                                                                                                                                                                                                                                                                                                               |
-|:-------------------------------|:------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **Tolerância de Backup**       | O período de carência (tempo extra permitido) adicionado ao tempo de backup esperado antes de marcar como atrasado. O padrão é **1 hora**.                                                                                                                                                                                               |
-| **Intervalo de Monitoramento de Backup** | Com que frequência o sistema verifica por backups atrasados. O padrão é **5 minutos**.                                                                                                                                                                                                                                                     |
-| **Frequência de Notificações**      | Com que frequência enviar notificações de atraso: <br/> **Uma vez`: Send **just one** notification when the backup becomes overdue. <br/> `Todos os dias`: Send **daily** notifications while overdue (default). <br/> `Toda semana`: Send **weekly** notifications while overdue. <br/> `Todo mês**: Envie notificações **mensais** enquanto estiver atrasado. <br/> Um canal com falha é registrado, e a janela de frequência ainda se aplica quando outro canal foi entregue. Os alertas se repetem em cada verificação de monitoramento apenas quando cada canal habilitado falha. |
+| Configuração                         | Descrição                                                                                                                                                                                                                                                                                                                             |
+|:--------------------------------|:----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **Tolerância de backup**            | O período de carência (tempo extra permitido) adicionado ao tempo de backup esperado antes de marcar como atrasado. O Padrão é **1 hora**.                                                                                                                                                                                                             |
+| **Intervalo de monitoramento de backup** | Com que frequência o Sistema verifica se há backups atrasados. O Padrão é **5 minutos**.                                                                                                                                                                                              |
+| **Frequência de notificação**      | Com que frequência enviar notificações de backup atrasado: <br/> **Uma vez`: Send **just one** notification when the backup becomes overdue. <br/> `Todos os dias`: Send **daily** notifications while overdue (default). <br/> `Toda semana`: Send **weekly** notifications while overdue. <br/> `Todo mês**: Enviar notificações **mensais** enquanto estiver atrasado. <br/> Um canal com falha é registrado, e a janela de frequência ainda se aplica quando outro canal foi entregue. Os alertas se repetem a cada verificação de monitoramento apenas quando todos os canais habilitados falham. |
 
-## Ações Disponíveis {/* #available-actions */}
+## Ações disponíveis {/* #available-actions */}
 
-| Botão                                                             | Descrição                                                                                                                            |
+| Botão                                                              | Descrição                                                                                                                           |
 |:--------------------------------------------------------------------|:--------------------------------------------------------------------------------------------------------------------------------------|
-| <IconButton label="Salvar Configurações de Monitoramento de Backup" />              | Salva as configurações, limpa os temporizadores para quaisquer backups desativados e executa uma verificação de atraso.                 |
-| <IconButton icon="lucide:import" label="Coletar Tudo (#)"/>          | Coleta logs de backup de todos os servidores configurados, entre colchetes o número de servidores dos quais coletar.                    |
-| <IconButton icon="lucide:download" label="Baixar CSV"/>           | Baixa um arquivo CSV contendo todas as configurações de monitoramento de backup e o "Timestamp do Último Backup (BD)" do banco de dados. |
-| <IconButton icon="lucide:refresh-cw" label="Verificar agora"/>            | Executa imediatamente a verificação de backup atrasado. Isso é útil após alterações nas configurações. Também aciona uma nova recalculação da "Próxima Execução". |
-| <IconButton icon="lucide:timer-reset" label="Redefinir notificações"/> | Redefine a última notificação de atraso enviada para todos os backups.                                                                      |
+| <IconButton label="Salvar configurações de Monitoramento de backup" />              | Salva as configurações, limpa os temporizadores de quaisquer backups desabilitados e executa uma verificação de atraso.                                                |
+| <IconButton icon="lucide:import" label="Coletar Tudo (#)"/>          | Coleta logs de backup de todos os servidores configurados; entre colchetes, o número de servidores dos quais coletar.                                   |
+| <IconButton icon="lucide:download" label="Download CSV"/>           | Faz o download de um arquivo CSV contendo todas as configurações de Monitoramento de backup e a "Data/Hora do Últ. backup (DB)" do banco de dados.               |
+| <IconButton icon="lucide:refresh-cw" label="Verificar agora"/>            | Executa a verificação de backup atrasado imediatamente. Isso é útil após alterar configurações. Também aciona um recálculo da "Próx. execução". |
+| <IconButton icon="lucide:timer-reset" label="Redefinir notificações"/> | Redefine a última notificação de atraso enviada para todos os backups.                                                                            |

@@ -199,20 +199,23 @@ pnpm take-screenshots
 Or run directly: `pnpm take-screenshots` (use `--env-file=.env` if needed for environment variables).
 
 This script automatically takes screenshots of the application for documentation purposes. It:
-- After env and health checks, runs `pnpm exec playwright install` so Playwright browsers are present
+- Checks that the app is healthy and installs Playwright before it resets the database
 - Launches a headless browser (Playwright Chromium)
 - Logs in as admin and regular user
-- Navigates through various pages (dashboard, server details, settings, etc.)
+- Navigates through various pages (dashboard, server details, and every settings page, including Server Groups)
+- Captures Settings → Backup Notifications, Backup Monitoring, Servers, and Server Groups while all generated servers are still present, so those lists show the groups. The other settings pages are captured after the dataset is reduced to three servers. That reduction runs only when one of those later screenshots is selected
+- Uses the Production, Infrastructure, and Office groups created by `pnpm generate-test-data`. After the dataset is reduced to three servers, it keeps at least two groups in that set, with one server left ungrouped when the remaining servers would otherwise all share one group
 - Takes screenshots at different viewport sizes
 - Saves screenshots to `documentation/static/assets/` (English) or `documentation/i18n/{locale}/docusaurus-plugin-content-docs/current/assets` (other locales)
+- Prints one result line per screenshot, with the completion percentage and a time estimate, such as `[00:16:08] 272/287 (94.8%) | ETA ~55s | B 7/7 zh-Hans | Saved screen-settings-notifications-server.png`. During the full-data phase the estimate is labelled `Phase ETA` because the reduced-data shots take longer. It shows `Estimating…` until a few shots in the current phase have finished. Paths and diagnostic detail stay in the log file under `dev/`
 
 **Requirements:**
-- The development server must be running on `http://localhost:8666`
+- The development server must be running on `http://localhost:8666`. Set `SCREENSHOT_BASE_URL` when it is listening on another URL
 - Environment variables must be set, add these to your `.env` file or export them:
   - `ADMIN_PASSWORD`: Password for admin account
   - `USER_PASSWORD`: Password for regular user account
 
-**Options:** `--locale` limits screenshots to one or more locales (comma-separated). If omitted, all locales are captured. Valid locales: `en-GB`, `de`, `fr`, `es`, `pt-BR`, `hi`, `zh-Hans`. Use `-h` or `--help` to print usage.
+**Options:** `--locale` limits screenshots to one or more locales (comma-separated). If omitted, all locales are captured. Valid locales: `en-GB`, `de`, `fr`, `es`, `pt-BR`, `hi`, `zh-Hans`. `-s` or `--screenshots` captures only the named files, in registry order, and skips pages those files do not need. `--dry-run` prints that plan and exits without changing the database or the images. Use `-h` or `--help` to print usage.
 
 **Example:**
 ```bash

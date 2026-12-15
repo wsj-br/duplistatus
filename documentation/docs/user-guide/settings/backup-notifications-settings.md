@@ -22,7 +22,11 @@ When **Daily Summary** is enabled, emails to the default Email recipient are sup
 
 ## Filter {/* #filter */}
 
-Use the **Filter by Server Name** field at the top of the page to quickly find specific backups by server name or alias. The table will automatically filter to show only matching entries.
+**Show group** appears when at least one group contains a server. It limits the table to **All groups**, one group that has a visible server, or **Ungrouped** when some visible servers have no group. Empty groups are omitted. Changing it only changes which rows are visible. Edits you have not saved yet stay in place, and saving does not remove settings for hidden rows.
+
+Use the **Filter by Server Name** field to find backups by server name or alias.
+
+Administrators can open **Manage group recipients** to edit the addresses stored on [Server Groups](server-groups-settings.md#group-actions). Those addresses are added to eligible backup and overdue emails. Recipients on this page stay in place, and the same address receives one copy.
 
 <br/>
 

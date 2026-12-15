@@ -1,56 +1,62 @@
 # Tägliche Zusammenfassung {/* #daily-summary */}
 
-Die tägliche Zusammenfassung ist ein optionaler Benachrichtigungsmodus, der **einen** lokalisierten Schnappschuss aller bekannten Sicherungsaufträge zu einer exakten lokalen Uhrzeit sendet. Während dieser aktiviert ist, werden Sicherungs- und überfällige E-Mails an den Standard-Empfänger (Einstellungen → E-Mail → Empfänger-E-Mail) pausiert. Zusätzliche E-Mail-Ziele, die in [Backup-Benachrichtigungen](backup-notifications-settings.md) konfiguriert sind, erhalten weiterhin passende Ereignisse. Pro-Job NTFY-Benachrichtigungen werden fortgesetzt. Diese Einstellungen bleiben gespeichert und werden wieder aktiv, sobald die tägliche Zusammenfassung deaktiviert wird.
+Tägliche Zusammenfassung ist ein optionaler Benachrichtigungsmodus, der **eine** lokalisierte Momentaufnahme jedes bekannten Sicherungsauftrags zu einer exakten lokalen Zeit sendet. Während dieser Modus aktiviert ist, werden Sicherungs- und überfällig-E-Mails an den Standard-E-Mail-Empfänger (Einstellungen → E-Mail → Empfänger-E-Mail) pausiert. Zusätzliche E-Mail-Ziele, die unter [Backup-Benachrichtigungen](backup-notifications-settings.md) konfiguriert sind, erhalten weiterhin entsprechende Ereignisse. NTFY-Benachrichtigungen pro Auftrag werden weiterhin gesendet. Diese Einstellungen bleiben gespeichert und werden wieder aktiv, sobald Tägliche Zusammenfassung ausgeschaltet wird.
 
-Der Schnappschuss ist der **aktuelle** Status zum Sendezeitpunkt (das neueste Ergebnis für jeden Job). Es handelt sich nicht um eine Historie der Läufe des vorhergehenden Tages.
+Die Momentaufnahme ist der **Aktuell**-Status zum Sendezeitpunkt (das letzte Ergebnis für jeden Auftrag). Es handelt sich nicht um eine Historie der Ausführungen des vorherigen Tages.
 
-![Einstellungen zur täglichen Zusammenfassung](../../assets/screen-settings-daily-summary.png)
+![Einstellungen für Tägliche Zusammenfassung](../../assets/screen-settings-daily-summary.png)
 
-## Voraussetzungen {/* #requirements */}
+## Anforderungen {/* #requirements */}
 
-- SMTP muss konfiguriert sein. Die E-Mail wird einmalig gesendet, an den **SMTP-Empfänger überschreiben**, falls einer gespeichert ist, andernfalls an den SMTP-Empfänger aus [E-Mail-Einstellungen](/user-guide/settings/email-settings).
-- Überprüfen Sie Ihre SMTP-Konfiguration und stellen Sie sicher, dass sie funktioniert, bevor Sie sich auf die tägliche Zusammenfassung verlassen.
-- Der geplante Versand erfordert den Cron-Dienst. Der Dispatcher wird einmal täglich zur gespeicherten UTC-Sendezeit ausgeführt.
+- SMTP muss konfiguriert sein. Die E-Mail wird einmalig an den **SMTP-Empfänger überschreiben** gesendet, falls einer gespeichert ist, ansonsten an den SMTP-Empfänger aus [E-Mail-Einstellungen](/user-guide/settings/email-settings). Die Überschreibung kann eine durch Kommas getrennte Liste sein. Jede Adresse erhält dieselbe vollständige Zusammenfassung, und die Liste ersetzt den Standardempfänger.
+- Prüfen Sie Ihre SMTP-Konfiguration und stellen Sie sicher, dass sie funktioniert, bevor Sie sich auf Tägliche Zusammenfassung verlassen.
+- Die geplante Zustellung erfordert den Cron-Dienst. Der Dispatcher wird einmal täglich zur gespeicherten UTC-Sendezeit ausgelöst.
 
 ## Was ist enthalten {/* #what-is-included */}
 
-Bekannte Jobs sind die **zuletzt beobachtete Sicherung** für jeden Server und jeden Sicherungsnamen — dieselbe Menge wie im Dashboard und unter Einstellungen → Backup-Überwachung.
+Bekannte Aufträge sind die **letzte beobachtete Sicherung** für jeden Server und Backup-Name — dieselbe Menge wie im Dashboard und unter Einstellungen → Backup-Überwachung.
 
-Statuskategorien (Erfolgreich, Warnung, Fehler, Fatal, Unbekannt) schließen sich gegenseitig aus und summieren sich zur Auftragsanzahl. **Überfällig** wird separat gezählt: Ein erfolgreicher, aber überfälliger Auftrag zählt immer noch als Erfolgreich und zusätzlich als überfällig.
+Status-Kategorien (Erfolgreich, Warnung, Fehler, Fatal, Unbekannt) schließen sich gegenseitig aus und summieren sich zur Anzahl der Aufträge. **überfällig** wird separat gezählt: Ein überfälliger erfolgreicher Auftrag ist weiterhin Erfolgreich und zusätzlich überfällig.
 
 ## Zeitplan {/* #schedule */}
 
-Wählen Sie eine genaue `HH:mm` Uhrzeit in Ihrer **Browser-Zeitzone**. duplistatus speichert den Zeitplan als UTC und zeigt beide Werte auf der Seite an (gleiches Muster wie bei **Duplicati-Versionen**). Änderungen auf dieser Seite werden automatisch gespeichert. Die Standard-Sendezeit für neue Installationen ist **01:00 UTC**.
+Wählen Sie eine exakte `HH:mm` Zeit in Ihrer **Browser-Zeitzone**. duplistatus speichert den Zeitplan als UTC und zeigt beide Werte auf der Seite an (dasselbe Muster wie bei **duplicati-Versionen**). Änderungen auf dieser Seite werden automatisch gespeichert. Die Standard-Sendezeit für neue Installationen ist **01:00 UTC**.
 
-- Das Aktivieren oder Ändern des Zeitplans beginnt mit dem **nächsten zukünftigen** Vorkommen, niemals mit einem unmittelbaren unerwarteten Senden.
-- Die geplante Uhrzeit wird immer dann gesendet, wenn der Cron-Job ausgelöst wird. **Zusammenfassung jetzt senden**, ein Wiederholungsversuch oder ein früherer Versand am gleichen Tag lässt es nicht aus.
+- Das Aktivieren oder Ändern des Zeitplans beginnt beim **nächsten zukünftigen** Auftreten, niemals durch ein sofortiges, unerwartetes Senden.
+- Die geplante Uhrzeit sendet immer, wenn der Cron-Auftrag ausgelöst wird. **Zusammenfassung jetzt senden**, ein erneuter Versuch oder ein früheres Senden am selben Tag überspringt dies nicht.
 
 ## Öffentliche Dashboard-URL {/* #public-dashboard-url */}
 
-Optionale **öffentliche Dashboard-URL** auf dieser Seite füttert den `{duplistatus_link}` Platzhalter in täglichen Zusammenfassungs-E-Mails. Verwenden Sie eine `http://` oder `https://` URL ohne abschließenden Schrägstrich. Lassen Sie das Feld leer, um den Link wegzulassen.
+Eine optionale **Öffentliche Dashboard-URL** auf dieser Seite speist den `{duplistatus_link}` Platzhalter in E-Mails zur Täglichen Zusammenfassung. Verwenden Sie eine `http://` oder `https://` URL ohne abschließenden Schrägstrich. Lassen Sie das Feld leer, um den Link wegzulassen.
 
-Wenn `DUPLISTATUS_PUBLIC_URL` in der Umgebung gesetzt ist, überschreibt dies die gespeicherte Einstellung (siehe [Umgebungsvariablen](/installation/environment-variables)).
+Wenn `DUPLISTATUS_PUBLIC_URL` in der Umgebung festgelegt ist, überschreibt dies die gespeicherte Einstellung (siehe [Umgebungsvariablen](/installation/environment-variables)).
 
 ## SMTP-Empfänger überschreiben {/* #override-smtp-recipient */}
 
-Optionaler **SMTP-Empfänger überschreiben** sendet die tägliche Zusammenfassung an eine andere Adresse als den Empfänger in den E-Mail-Einstellungen. Lassen Sie das Feld leer, um den Standard weiterzuverwenden. Der Wert wird im `daily_summary` Konfigurationsschlüssel (`smtpRecipient`) gespeichert und wird für geplante Sendungen, **Zusammenfassung jetzt senden** und Wiederholungen verwendet. Die Send-APIs akzeptieren weiterhin keinen Empfänger in der Anfrage.
+Ein optionaler **SMTP-Empfänger überschreiben** sendet die Tägliche Zusammenfassung an eine andere Adresse als den Empfänger in den E-Mail-Einstellungen. Lassen Sie das Feld leer, um weiterhin diesen Standard zu verwenden. Sie können auch durch Kommas getrennte Adressen eingeben. Jede Adresse erhält dieselbe vollständige Zusammenfassung. Die Liste ersetzt den Standardempfänger; fügen Sie also Ihre eigene Adresse hinzu, wenn Sie diese weiterhin erhalten möchten. Der Wert wird im `daily_summary` Konfigurationsschlüssel (`smtpRecipient`) gespeichert und für geplante Sendungen, **Zusammenfassung jetzt senden** und erneute Versuche verwendet. Die Sende-APIs akzeptieren weiterhin keinen Empfänger in der Anfrage.
 
 ## Ersetzungsverhalten {/* #replacement-behaviour */}
 
-Wenn die tägliche Zusammenfassung aktiv ist:
+Wenn Tägliche Zusammenfassung eingeschaltet ist:
 
-- Hochlade- und überfällige E-Mails an den Standard-Empfänger werden nicht gesendet
-- Zusätzliche E-Mail-Ziele in Backup-Benachrichtigungen erhalten weiterhin passende Ereignisse (überfällig zählt für diesen Filter als Warnung)
-- Pro-Job NTFY-Benachrichtigungen werden fortgesetzt
-- Überfällige Zeitstempel werden nicht aktualisiert, wenn nichts gesendet wurde, sodass überfällige Warnungen sofort nach Abschalten des Modus wieder eintreten können
-- Vorlagen-Vorschau, Transporttests und **Zusammenfassung jetzt senden** funktionieren weiterhin
+- Hochladen- und überfällig-E-Mails an den Standard-E-Mail-Empfänger werden nicht gesendet
+- zusätzliche E-Mail-Ziele in Backup-Benachrichtigungen erhalten weiterhin entsprechende Ereignisse (überfällig zählt für diesen Filter als Warnung)
+- NTFY-Benachrichtigungen pro Auftrag werden weiterhin gesendet
+- überfällig-Zeitstempel werden nicht fortgeschrieben, wenn nichts gesendet wurde, sodass überfällig-Warnungen sofort wieder aufgenommen werden können, wenn der Modus ausgeschaltet wird
+- Vorlagenvorschau, Transporttests und **Zusammenfassung jetzt senden** funktionieren weiterhin
 
-**Zusammenfassung jetzt senden** ist eine zusätzliche Zustellung. Sie verbraucht nicht den nächsten geplanten Vorgang.
+**Zusammenfassung jetzt senden** ist eine zusätzliche Zustellung. Sie verbraucht nicht den nächsten geplanten Termin.
 
-Geplante Zustellungen, **Zusammenfassung jetzt senden** und Wiederholungsversuche werden im [Audit-Protokoll](audit-logs-viewer.md) als `daily_summary_sent` (Systemvorgänge) aufgezeichnet. Das Speichern von Einstellungen ist `daily_summary_updated` (Konfiguration).
+## Gruppenzusammenfassungen {/* #group-summaries */}
+
+Neben der vollständigen Zusammenfassung können **Gruppenzusammenfassungen** eine separate E-Mail für eine Servergruppe senden. Jede Gruppe hat maximal einen Bericht. Sie verwendet dieselbe UTC-Sendezeit wie die vollständige Zusammenfassung und kann aktiviert werden, während die vollständige Zusammenfassung deaktiviert ist. Sie pausiert nicht die auftragsbezogene E-Mail und ersetzt nicht die vollständige Zusammenfassung des Administrators.
+
+Fügen Sie einen Bericht hinzu, indem Sie die Gruppe auswählen, eine oder mehrere E-Mail-Adressen eingeben und speichern. Adressen werden einzeln geprüft und jeder Empfänger erhält eine eigene Kopie. Der Betreff beginnt mit dem Gruppennamen. Der Textkörper verwendet dieselbe E-Mail-Vorlage für tägliche Zusammenfassung, wobei Anzahl und Tabellen auf die Aufträge dieser Gruppe beschränkt sind. Eine leere Gruppe oder eine Gruppe ohne Sicherungsaufträge wird übersprungen und der Grund wird im Bericht angezeigt. **Vorschau** zeigt den aktuellen Bereich. **Jetzt senden** bestätigt die Gruppe, die Empfänger und die Serveranzahl vor dem Senden. **Wiederholung fehlgeschlagen** sendet die gespeicherte Nachricht nur an Empfänger erneut, die sie nicht erhalten haben. Das Ändern der Mitgliedschaft oder der Empfänger oder das Deaktivieren oder Löschen des Berichts stoppt eine ausstehende Wiederholung, anstatt den alten Bereich zu senden.
+
+Geplante Vorgänge, **Zusammenfassung jetzt senden** und erneute Zustellungsversuche werden im [Überwachungsprotokoll](audit-logs-viewer.md) als `daily_summary_sent` (Systemvorgänge) aufgezeichnet. Das Speichern der Einstellungen ist `daily_summary_updated` (Konfiguration).
 
 ## Vorlagen {/* #templates */}
 
-Bearbeiten Sie die E-Mail-Vorlage für die tägliche Zusammenfassung (Markdown) unter [Einstellungen → Vorlagen](/user-guide/settings/notification-templates). Der Standard-Betreff enthält `{summary_date}` sowie Anzahlen für Erfolg, Warnung, Überfällig, Fehler und Fatal, sodass die Betreffzeile im Posteingang die Momentaufnahme zusammenfasst. „Überfällig“ kann sich mit den Statusanzahlen überschneiden. E-Mail-Inhalte für Erfolg, Warnung/Fehler, Überfällig und Tägliche Zusammenfassung verwenden alle Markdown. Die Standardvorlage enthält am Ende `{duplistatus_link}`, wenn eine öffentliche Dashboard-URL auf dieser Seite oder über `DUPLISTATUS_PUBLIC_URL` konfiguriert ist.
+Bearbeiten Sie die E-Mail-Vorlage für tägliche Zusammenfassung (Markdown) unter [Einstellungen → Vorlagen](/user-guide/settings/notification-templates). Der Standardbetreff enthält `{summary_date}` sowie die Anzahl für Erfolgreich, Warnung, überfällig, Fehler und Fatal, sodass die Posteingangszeile den Snapshot zusammenfasst. Überfällig kann sich mit den Statuszählungen überschneiden. E-Mail-Textkörper für Erfolgreich, Warnung/Fehler, überfällig und Tägliche Zusammenfassung verwenden alle Markdown. Die Standardvorlage enthält am Ende `{duplistatus_link}`, wenn eine öffentliche Dashboard-URL auf dieser Seite oder über `DUPLISTATUS_PUBLIC_URL` konfiguriert ist.
 
-**Vorschau generieren** auf dieser Seite öffnet denselben Vorschaudialog wie [Einstellungen → Vorlagen](/user-guide/settings/notification-templates): E-Mail-Betreff sowie E-Mail-HTML und Klartext. Das E-Mail-HTML folgt dem aktuellen hellen oder dunklen Design.
+**Vorschau generieren** auf dieser Seite öffnet denselben Vorschau-Dialog wie [Einstellungen → Vorlagen](/user-guide/settings/notification-templates): E-Mail-Betreff sowie E-Mail-HTML und Nur-Text. E-Mail-HTML folgt dem aktuellen hellen oder dunklen Design.

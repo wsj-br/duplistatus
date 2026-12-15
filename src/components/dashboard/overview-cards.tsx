@@ -11,8 +11,9 @@ import { formatInteger, formatBytes } from "@/lib/number-format";
 import { HardDrive, AlertTriangle, Download, Server, Database, Calendar } from "lucide-react";
 import { ColoredIcon } from "@/components/ui/colored-icon";
 import { useRouter } from "next/navigation";
-import { useConfig, useEffectiveFormatLocale, useRelativeTimeLocale } from "@/contexts/config-context";
+import { useConfig, useEffectiveFormatLocale, useRelativeTimeLocale, type DashboardCardsSortOrder } from "@/contexts/config-context";
 import { getStatusSortValue } from "@/lib/sort-utils";
+import { serversUseGroups } from "@/lib/group-visibility";
 import { ServerConfigurationButton } from "@/components/ui/server-configuration-button";
 import { BackupTooltipContent } from "@/components/ui/backup-tooltip-content";
 import { serverMatchesDashboardFilter } from "@/lib/dashboard-server-filter-match";
@@ -128,13 +129,56 @@ function BackupStatusBar({ statusHistory }: { statusHistory: BackupStatus[] }) {
   );
 }
 
+function serverDisplayName(server: ServerSummary): string {
+  return server.alias || server.name;
+}
+
+function compareServersInGroup(a: ServerSummary, b: ServerSummary, order: DashboardCardsSortOrder): number {
+  switch (order) {
+    case 'Server name (a-z)':
+      return serverDisplayName(a).localeCompare(serverDisplayName(b));
+    case 'Status (error>warnings>success)': {
+      const statusComparison = getStatusSortValue(getServerStatus(a)) - getStatusSortValue(getServerStatus(b));
+      if (statusComparison !== 0) {
+        return statusComparison;
+      }
+      return serverDisplayName(a).localeCompare(serverDisplayName(b));
+    }
+    case 'Last backup received (new>old)':
+      if (a.lastBackupDate === "N/A" && b.lastBackupDate === "N/A") return 0;
+      if (a.lastBackupDate === "N/A") return 1;
+      if (b.lastBackupDate === "N/A") return -1;
+      return new Date(b.lastBackupDate).getTime() - new Date(a.lastBackupDate).getTime();
+    default: {
+      const exhaustive: never = order;
+      return exhaustive;
+    }
+  }
+}
+
+function compareServerGroups(a: ServerSummary, b: ServerSummary): number {
+  const aUngrouped = !a.groupId;
+  const bUngrouped = !b.groupId;
+  if (aUngrouped && bUngrouped) {
+    return 0;
+  }
+  if (aUngrouped) {
+    return 1;
+  }
+  if (bUngrouped) {
+    return -1;
+  }
+  return (a.groupName || '').localeCompare(b.groupName || '');
+}
+
 interface OverviewCardProps {
   server: ServerSummary;
   isSelected: boolean;
   onSelect: (serverId: string) => void;
+  showGroupPill: boolean;
 }
 
-const OverviewCard = ({ server, isSelected, onSelect }: OverviewCardProps) => {
+const OverviewCard = ({ server, isSelected, onSelect, showGroupPill }: OverviewCardProps) => {
   const serverStatus = getServerStatus(server);
   const router = useRouter();
   const effectiveLocale = useEffectiveFormatLocale();
@@ -174,6 +218,14 @@ const OverviewCard = ({ server, isSelected, onSelect }: OverviewCardProps) => {
           </CardTitle>
           <div className="flex items-center flex-shrink-0">
             <div className="flex items-center gap-1">
+              {showGroupPill && server.groupName ? (
+                <span
+                  title={server.groupName}
+                  className="max-w-[4.5rem] truncate rounded-full bg-green-500/15 px-1.5 text-[10px] font-medium leading-4 text-green-700 dark:text-green-400"
+                >
+                  {server.groupName}
+                </span>
+              ) : null}
               {showDashboardVersion && (
                 <DuplicatiVersionBadge version={server.duplicatiVersion} size="sm" />
               )}
@@ -357,7 +409,7 @@ export const OverviewCards = memo(function OverviewCards({
   minGapHorizontal = DEFAULT_MIN_GAP_HORIZONTAL,
   minGapVertical = DEFAULT_MIN_GAP_VERTICAL
 }: OverviewCardsProps) {
-  const { dashboardCardsSortOrder } = useConfig();
+  const { dashboardCardsSortOrder, dashboardCardsSortByGroup, showDashboardGroup } = useConfig();
   const { t } = useTranslation();
 
   // Filter servers (name, alias, note, id, URL, or any backup job name)
@@ -374,42 +426,18 @@ export const OverviewCards = memo(function OverviewCards({
       index === self.findIndex(s => s.id === server.id)
     );
     
-    // Sort based on dashboardCardsSortOrder configuration
-    // Note: dashboardCardsSortOrder stores English strings, so we compare against English values
     return [...withoutDuplicates].sort((a, b) => {
-      switch (dashboardCardsSortOrder) {
-        case 'Server name (a-z)':
-          // Use alias with fallback to name for sorting
-          const aDisplayName = a.alias || a.name;
-          const bDisplayName = b.alias || b.name;
-          return aDisplayName.localeCompare(bDisplayName);
-        
-        case 'Status (error>warnings>success)':
-          const aStatus = getServerStatus(a);
-          const bStatus = getServerStatus(b);
-          // First sort by status, then by server alias/name within the same status
-          const statusComparison = getStatusSortValue(aStatus) - getStatusSortValue(bStatus);
-          if (statusComparison !== 0) {
-            return statusComparison;
-          }
-          // If status is the same, sort alphabetically by server alias/name
-          const aDisplayNameStatus = a.alias || a.name;
-          const bDisplayNameStatus = b.alias || b.name;
-          return aDisplayNameStatus.localeCompare(bDisplayNameStatus);
-        
-        case 'Last backup received (new>old)':
-          // Handle "N/A" dates by putting them at the end
-          if (a.lastBackupDate === "N/A" && b.lastBackupDate === "N/A") return 0;
-          if (a.lastBackupDate === "N/A") return 1;
-          if (b.lastBackupDate === "N/A") return -1;
-          // Sort by newest first (descending)
-          return new Date(b.lastBackupDate).getTime() - new Date(a.lastBackupDate).getTime();
-        
-        default:
-          return 0;
+      if (dashboardCardsSortByGroup) {
+        const groupComparison = compareServerGroups(a, b);
+        if (groupComparison !== 0) {
+          return groupComparison;
+        }
       }
+      return compareServersInGroup(a, b, dashboardCardsSortOrder);
     });
-  }, [filteredServers, dashboardCardsSortOrder]);
+  }, [filteredServers, dashboardCardsSortOrder, dashboardCardsSortByGroup]);
+
+  const showGroupPills = showDashboardGroup && serversUseGroups(uniqueServers);
 
   // Show message if no servers
   if (uniqueServers.length === 0) {
@@ -468,6 +496,7 @@ export const OverviewCards = memo(function OverviewCards({
               server={server}
               isSelected={selectedServerId === server.id}
               onSelect={onSelect}
+              showGroupPill={showGroupPills}
             />
           </div>
         ))}
@@ -485,6 +514,8 @@ export const OverviewCards = memo(function OverviewCards({
     const nextServer = nextProps.servers[index];
     return server.id === nextServer.id &&
            server.name === nextServer.name &&
+           server.groupId === nextServer.groupId &&
+           server.groupName === nextServer.groupName &&
            server.lastBackupStatus === nextServer.lastBackupStatus &&
            server.lastBackupDate === nextServer.lastBackupDate &&
            server.duplicatiVersion?.versionNumber === nextServer.duplicatiVersion?.versionNumber &&

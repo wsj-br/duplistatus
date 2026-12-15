@@ -1,10 +1,10 @@
-# Überwachung und Integrität {/* #monitoring--health */}
+# Monitoring & Health {/* #monitoring--health */}
 
-## Health-Check – `/api/health` {/* #health-check---apihealth */}
-- **Endpunkt**: `/api/health`
-- **Methode**: GET
-- **Beschreibung**: Ressourcenoptimierter Liveness-Check für die Anwendung und die SQLite-Verbindung. Docker `HEALTHCHECK` und die Entrypoint-Warteschleife verwenden diese URL auf localhost.
-- **Antwort** (fehlerfrei):
+## Health Check - `/api/health` {/* #health-check---apihealth */}
+- **Endpoint**: `/api/health`
+- **Method**: GET
+- **Beschreibung**: Kostengünstige Liveness-Prüfung für die Anwendung und die SQLite-Verbindung. Docker `HEALTHCHECK` und die Entrypoint-Warteschleife verwenden diese URL auf localhost.
+- **Antwort** (healthy):
 
   ```json
   {
@@ -18,7 +18,7 @@
   }
   ```
 
-- **Antwort** (beeinträchtigt):
+- **Antwort** (degraded):
 
   ```json
   {
@@ -47,15 +47,15 @@
 - **Hinweise**:
   - Gibt 200 zurück, wenn die Initialisierung abgeschlossen ist und `SELECT 1` erfolgreich ist
   - Gibt 503 zurück, wenn die Initialisierung oder die Verbindungsprüfung fehlschlägt
-  - Listet keine Tabellennamen auf oder führt Dashboard-Abfragen aus
-  - Benötigt niemals einen API-Schlüssel
-  - Wann immer eine der IP-Zulassungslisten aktiviert ist, muss die Client-IP eine Loopback-Adresse sein oder in der Admin- oder externen CIDR-Liste stehen (`403` `IP_NOT_ALLOWED` andernfalls)
-  - Nicht-Loopback-Clients sind ratenbegrenzt (`429` `PROBE_RATE_LIMITED`, 30 pro Minute und 120 pro Stunde). Loopback (`127.0.0.1`, `::1`) wird niemals gedrosselt
+  - Listet keine Tabellennamen auf und führt keine Dashboard-Abfragen aus
+  - Erfordert niemals einen API-Schlüssel
+  - Wann immer eine IP-Zulassungsliste aktiviert ist, muss die Client-IP ein Loopback sein oder auf der Admin- oder externen CIDR-Liste stehen (`403` `IP_NOT_ALLOWED` andernfalls)
+  - Nicht-Loopback-Clients sind ratenbegrenzt (`429` `PROBE_RATE_LIMITED`, 30/Minute und 120/Stunde). Loopback (`127.0.0.1`, `::1`) wird niemals gedrosselt
 
-## Konnektivitätsprüfung – `/api/ping` {/* #connectivity-probe---apiping */}
-- **Endpunkt**: `/api/ping`
-- **Methode**: GET
-- **Beschreibung**: Sehr kleine `{ "ok": true }`-Antwort, die für die Konnektivitätsprüfung des Dashboards verwendet wird (alle 30 Sekunden).
+## Connectivity Probe - `/api/ping` {/* #connectivity-probe---apiping */}
+- **Endpoint**: `/api/ping`
+- **Method**: GET
+- **Beschreibung**: Kleine `{ "ok": true }`-Antwort, die von der Dashboard-Konnektivitätsprüfung verwendet wird (alle 30 Sekunden).
 - **Antwort**:
 
   ```json
@@ -65,6 +65,6 @@
   ```
 
 - **Hinweise**:
-  - Erfordert niemals einen API-Schlüssel oder ein Sitzungscookie
-  - Gleiche Zulassungslisten-Vereinigung und Loopback-Regeln wie bei `/api/health`
-  - Für Nicht-Loopback-Clients gilt ein Rate-Limit (`429` `PROBE_RATE_LIMITED`, 60/Minute und 600/Stunde)
+  - Erfordert niemals einen API-Schlüssel oder ein Sitzungs-Cookie
+  - Gleiche IP-Zulassungsliste-Vereinigung und Loopback-Regeln wie `/api/health`
+  - Nicht-Loopback-Clients sind ratenbegrenzt (`429` `PROBE_RATE_LIMITED`, 60/Minute und 600/Stunde)

@@ -28,7 +28,17 @@ export interface ApiKeyRecord {
   expires_at: string | null;
   last_used_at: string | null;
   usage_count: number;
+  group_id: string | null;
+  group_name: string | null;
 }
+
+export interface ReadApiGrant {
+  groupId: string | null;
+}
+
+export type ReadApiAccessResult =
+  | { allowed: true; grant: ReadApiGrant }
+  | { allowed: false; response: NextResponse };
 
 export interface ApiKeyAuthSuccess {
   ok: true;
@@ -252,6 +262,25 @@ export async function authenticateExternalApiKey(
     };
   }
 
+  if (row.group_id && !row.group_name) {
+    await auditKeyAttempt(request, 'failure', {
+      reason: 'group_missing',
+      requiredScope,
+      keyId: row.id,
+      keyName: row.name,
+      keyFingerprint: fingerprint,
+      keyScope: row.scope,
+      ignoredBecauseOptional: !required,
+    }, 'API key group no longer exists');
+    if (!required) {
+      return optionalAuthSuccess;
+    }
+    return {
+      ok: false,
+      response: jsonError(401, 'Invalid API key', 'API_KEY_INVALID'),
+    };
+  }
+
   if (row.scope !== requiredScope) {
     await auditKeyAttempt(request, 'failure', {
       reason: 'wrong_scope',
@@ -283,10 +312,10 @@ export async function authenticateExternalApiKey(
   return { ok: true, key: row, fingerprint };
 }
 
-export async function requireReadApiAccess(request: NextRequest): Promise<NextResponse | null> {
+export async function requireReadApiAccess(request: NextRequest): Promise<ReadApiAccessResult> {
   const auth = await authenticateExternalApiKey(request, 'read');
   if (!auth.ok) {
-    return auth.response;
+    return { allowed: false, response: auth.response };
   }
 
   const limits = getUploadLimitsConfig();
@@ -295,17 +324,28 @@ export async function requireReadApiAccess(request: NextRequest): Promise<NextRe
     const bucket = auth.key ? `read:key:${auth.key.id}` : `read:ip:${ip}`;
     const decision = checkRateLimit(bucket, READ_API_PER_MINUTE, READ_API_PER_HOUR);
     if (!decision.allowed) {
-      return jsonError(
-        429,
-        'Too many requests',
-        'READ_API_RATE_LIMITED',
-        { retryAfter: decision.retryAfterSeconds },
-        { 'Retry-After': String(decision.retryAfterSeconds) }
-      );
+      return {
+        allowed: false,
+        response: jsonError(
+          429,
+          'Too many requests',
+          'READ_API_RATE_LIMITED',
+          { retryAfter: decision.retryAfterSeconds },
+          { 'Retry-After': String(decision.retryAfterSeconds) }
+        ),
+      };
     }
   }
 
-  return null;
+  return { allowed: true, grant: { groupId: auth.key?.group_id ?? null } };
+}
+
+export function serverMatchesReadGrant(serverId: string, grant: ReadApiGrant): boolean {
+  if (grant.groupId === null) {
+    return true;
+  }
+  const assignment = dbOps.getServerGroupAssignment.get(serverId) as { group_id: string | null } | undefined;
+  return assignment?.group_id === grant.groupId;
 }
 
 export function toPublicApiKey(row: ApiKeyRecord) {
@@ -321,5 +361,7 @@ export function toPublicApiKey(row: ApiKeyRecord) {
     expiresAt: row.expires_at,
     lastUsedAt: row.last_used_at,
     usageCount: row.usage_count,
+    groupId: row.group_id,
+    groupName: row.group_name,
   };
 }

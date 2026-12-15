@@ -1,10 +1,10 @@
-# Intégration à la page d'accueil (facultatif) {/* #homepage-integration-optional */}
+# Intégration Homepage (facultatif) {/* #homepage-integration-optional */}
 
-[Homepage](https://gethomepage.dev/) est une application de tableau de bord personnalisable. Pour intégrer **duplistatus** avec Homepage, ajoutez un widget à votre fichier `services.yaml` en utilisant le [type de widget API personnalisé](https://gethomepage.dev/widgets/services/customapi/).
+[Homepage](https://gethomepage.dev/) est une application de tableau de bord personnalisable. Pour intégrer **duplistatus** à Homepage, ajoutez un widget à votre fichier `services.yaml` en utilisant le [type de widget API personnalisé](https://gethomepage.dev/widgets/services/customapi/).
 
-## Widget récapitulatif {/* #summary-widget */}
+## Widget de résumé {/* #summary-widget */}
 
-Ce widget affiche les statistiques de sauvegarde générales sur votre tableau de bord Homepage.
+Ce widget affiche les statistiques de sauvegarde globales sur votre tableau de bord Homepage.
 
 ```yaml
 - Dashboard:
@@ -42,11 +42,11 @@ Ce widget affiche les statistiques de sauvegarde générales sur votre tableau d
 
 **Affichage du widget :**
 
-![Widget récapitulatif Homepage](/img/homepage-summary.png)
+![Widget de résumé Homepage](/img/homepage-summary.png)
 
-## Widget Informations de sauvegarde N° {/* #last-backup-information-widget */}
+## Widget Informations de sauvegarde {/* #last-backup-information-widget */}
 
-Ce widget affiche les dernières informations de sauvegarde pour une machine spécifique.
+Ce widget affiche les informations de la dernière sauvegarde pour une machine spécifique.
 
 ```yaml
 - Test Machine 1:
@@ -82,8 +82,8 @@ Ce widget affiche les dernières informations de sauvegarde pour une machine sp�
 ## Notes de configuration {/* #configuration-notes */}
 
 - Remplacez `your-server` par l'adresse IP ou le nom d'hôte de votre serveur.
-- Ajustez `refreshInterval` selon vos besoins (en millisecondes).
-- Remplacez les espaces dans les noms des machines par `%20` dans l'URL (par exemple, `Test Machine 1` devient `Test%20Machine%201`).
+- Ajustez le `refreshInterval` selon vos besoins (en millisecondes).
+- Remplacez les espaces dans les noms de machines par `%20` dans l'URL (par exemple, `Test Machine 1` devient `Test%20Machine%201`).
 - Les valeurs `scale` convertissent les octets en unités plus lisibles (Go, Mo).
-- Utilisez une clé API avec **lecture**-portée lorsque les [clés API](settings/api-keys-settings.md) sont requises. Supprimez `?api_key=` lorsque les clés sont facultatives.
-- Si la [liste d'adresses IP autorisées pour l'API externe](settings/ip-allowlist-settings.md) est activée, incluez l'hôte Homepage.
+- Utilisez une clé API avec une portée de **lecture** lorsque des [Clés API](settings/api-keys-settings.md) sont requises. Omettez `?api_key=` lorsque les clés sont facultatives. Une clé de lecture limitée à un seul groupe de serveurs ne comptabilise que les serveurs de ce groupe. Une URL de dernière sauvegarde pour un serveur hors du groupe apparaît de la même manière qu'un serveur manquant.
+- Si la [liste blanche IP de l'API externe](settings/ip-allowlist-settings.md) est activée, incluez l'hôte Homepage.

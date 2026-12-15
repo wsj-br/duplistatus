@@ -121,14 +121,14 @@
           开源 · 自托管 · 支持 Docker
         </div>
         <h1 class="landing-section-title landing-hero-title">
-          您的所有备份。<span class="landing-hero-accent">一个仪表板。</span>
+          管理您的全部备份。<span class="landing-hero-accent">一个仪表板。</span>
         </h1>
         <p class="landing-section-lead">
-          无需再逐一登录各个 Duplicati Web 界面。duplistatus
-          通过单一屏幕监控所有服务器和任务——让您在遭遇突发数据丢失前，就能确信备份一切正常。
+          无需再逐一登录每个 duplicati Web 界面。duplistatus
+          可在单一屏幕上监控所有服务器和任务 — 让您在数据丢失发生前，就能确认备份状态是否正常。
         </p>
         <p class="landing-hero-note">
-          duplistatus 使用 Duplicati 的内置 HTTP 报告功能，因此无需在备份机器上安装任何软件。
+          duplistatus 使用 duplicati 内置的 HTTP 报告功能，因此无需在您的备份机器上安装任何软件。
           <!-- TODO(author): add minimum supported Duplicati version -->
         </p>
         <div class="landing-cta-row">
@@ -148,7 +148,7 @@
           </span>
           <span class="landing-chip">
             <svg class="landing-icon landing-chip-warning" aria-hidden="true"><use href="#icon-bell"></use></svg>
-            ntfy 和电子邮件告警
+            NTFY 和电子邮件提醒
           </span>
           <span class="landing-chip">
             <svg class="landing-icon landing-chip-success" aria-hidden="true"><use href="#icon-shield-check"></use></svg>
@@ -162,9 +162,9 @@
   <section class="landing-section">
     <div class="landing-inner">
       <div class="landing-centered">
-        <h2 id="dashboard" class="landing-section-title">最核心的问题</h2>
+        <h2 id="dashboard" class="landing-section-title">唯一重要的问题</h2>
         <p class="landing-section-lead">
-          我的所有备份都正常吗？一屏解答，覆盖每台服务器、每个任务和每次运行。
+          我的全部备份都正常吗？只需一个屏幕，即可查看所有服务器、所有任务和所有运行记录，并获得答案。
         </p>
       </div>
       <div class="landing-window">
@@ -185,7 +185,7 @@
               src="/assets/screen-main-dashboard-card-mode.png"
               width="1905"
               height="1080"
-              alt="卡片视图下的 duplistatus 仪表板，显示带有状态条的服务器、总量和逾期告警"
+              alt="duplistatus 仪表板卡片视图，显示带有状态条、总计和逾期警告的服务器"
             />
           </button>
         </div>
@@ -197,10 +197,10 @@
     <div class="landing-inner">
       <div class="landing-centered">
         <h2 id="features" class="landing-section-title">
-          专为在多台机器上运行 Duplicati 的用户打造
+          专为在多台机器上运行 duplicati 的用户打造
         </h2>
         <p class="landing-section-lead">
-          无论您运行的是 NAS、笔记本电脑、VPS 还是两台家庭服务器，duplistatus 都能将它们汇总到同一个屏幕上。
+          无论您运行的是 NAS、笔记本电脑、VPS 还是两台家庭服务器，duplistatus 都能将它们整合在一个屏幕上。
         </p>
       </div>
       <div class="landing-benefit-stack">
@@ -210,22 +210,22 @@
               <svg class="landing-icon" aria-hidden="true"><use href="#icon-layout-dashboard"></use></svg>
               <span>01</span>
             </div>
-            <h3 class="landing-benefit-title">备份状态一览无余</h3>
+            <h3 class="landing-benefit-title">一眼查看所有备份</h3>
             <p class="landing-benefit-body">
-              每台服务器的卡片会显示每个任务最近 10 次的运行记录。服务器较多时可切换为可排序表格，并可打开任意一次运行以查看完整日志（包括警告和错误）。
+              每个服务器的卡片显示了每个任务最近的 10 次运行记录。当您拥有多台服务器时，可切换至可排序表格视图，并打开任意运行记录以阅读完整日志，包括警告和错误信息。
             </p>
             <ul class="landing-point-list">
               <li class="landing-point-item">
                 <span class="landing-point-dot landing-dot-info"></span>
-                服务器、任务、运行次数、大小和存储空间的统计总览
+                服务器、任务、运行记录、大小和存储的使用次数
               </li>
               <li class="landing-point-item">
                 <span class="landing-point-dot landing-dot-info"></span>
-                自动刷新的仪表板，带来大屏展示体验
+                自动刷新的仪表板，带来视频墙般的体验
               </li>
               <li class="landing-point-item">
                 <span class="landing-point-dot landing-dot-info"></span>
-                对照 GitHub 最新版本检查 Duplicati 服务器版本
+                对比 GitHub 最新发布版本的 duplicati 服务器版本检查
               </li>
             </ul>
             <a class="landing-doc-link" href="/user-guide/dashboard">阅读仪表板指南</a>
@@ -251,25 +251,25 @@
               <svg class="landing-icon" aria-hidden="true"><use href="#icon-triangle-alert"></use></svg>
               <span>02</span>
             </div>
-            <h3 class="landing-benefit-title">防患于未然，避免数据丢失</h3>
+            <h3 class="landing-benefit-title">在问题演变为数据丢失前将其捕获</h3>
             <p class="landing-benefit-body">
-              duplistatus 自动检测过期、警告和失败的备份，并通过 ntfy 推送或 SMTP 电子邮件向您发出告警。
+              duplistatus 会自动检测逾期、警告和失败的备份，并通过 NTFY 推送或 SMTP 电子邮件向您发送警报。
             </p>
             <ul class="landing-point-list">
               <li class="landing-point-item">
                 <span class="landing-point-dot landing-dot-warning"></span>
-                默认定期运行过期检查
+                逾期检查默认定期运行
               </li>
               <li class="landing-point-item">
                 <span class="landing-point-dot landing-dot-warning"></span>
-                获取各任务的通知，支持独立任务过滤：关闭、所有、警告或错误
+                通过针对每个作业的过滤器获取作业通知：关闭、全部、警告或错误
               </li>
               <li class="landing-point-item">
                 <span class="landing-point-dot landing-dot-warning"></span>
-                通过每日摘要电子邮件减少通知干扰。
+                使用每日摘要电子邮件减少通知干扰。
               </li>
             </ul>
-            <a class="landing-doc-link" href="/user-guide/backup-monitoring">阅读关于备份监控的说明</a>
+            <a class="landing-doc-link" href="/user-guide/backup-monitoring">阅读关于备份监控的内容</a>
           </div>
           <div class="landing-card landing-visual-shot">
             <button type="button" class="landing-shot-button" data-landing-zoom aria-haspopup="dialog">
@@ -280,7 +280,7 @@
                 width="688"
                 height="392"
                 loading="lazy"
-                alt="过期备份、警告和错误的面板"
+                alt="用于逾期备份、警告和错误的面板"
               />
             </button>
           </div>
@@ -292,25 +292,25 @@
               <svg class="landing-icon" aria-hidden="true"><use href="#icon-stethoscope"></use></svg>
               <span>03</span>
             </div>
-            <h3 class="landing-benefit-title">从容排查故障</h3>
+            <h3 class="landing-benefit-title">自信地进行故障排除</h3>
             <p class="landing-benefit-body">
-              打开任意一次运行以阅读其日志（包含警告和错误），并查看有哪些可用恢复点。需要更多详细信息时，还可查看耗时、大小和存储空间的图表。
+              打开任意运行记录以阅读其日志（包含警告和错误），并查看哪些恢复点可用。当您需要更多详细信息时，可以查看持续时间、大小和存储的图表。
             </p>
             <ul class="landing-point-list">
               <li class="landing-point-item">
                 <span class="landing-point-dot landing-dot-success"></span>
-                自动从 Duplicati 服务器收集日志
+                从您的 duplicati 服务器自动收集日志
               </li>
               <li class="landing-point-item">
                 <span class="landing-point-dot landing-dot-success"></span>
-                每次运行均显示可用版本
+                显示每次运行的可用版本
               </li>
               <li class="landing-point-item">
                 <span class="landing-point-dot landing-dot-success"></span>
-                耗时、大小和存储空间的图表
+                持续时间、大小和存储的图表
               </li>
             </ul>
-            <a class="landing-doc-link" href="/user-guide/server-details#backup-details">阅读备份详情</a>
+            <a class="landing-doc-link" href="/user-guide/server-details#backup-details">阅读关于备份详情的内容</a>
           </div>
           <div class="landing-card landing-visual-shot">
             <button type="button" class="landing-shot-button" data-landing-zoom aria-haspopup="dialog">
@@ -333,9 +333,9 @@
   <section class="landing-section">
     <div class="landing-inner">
       <div class="landing-centered">
-        <h2 id="workflow" class="landing-section-title">仅需四步，从零开始实现全面监控</h2>
+        <h2 id="workflow" class="landing-section-title">从零开始到完成监控仅需四步</h2>
         <p class="landing-section-lead">
-          容器化部署让您在数分钟内即可启动并运行 — 无需耗费数小时。
+          容器化部署意味着您可以在几分钟内完成设置并运行，而不是几小时。
         </p>
       </div>
       <div class="landing-step-grid">
@@ -344,13 +344,13 @@
             <div class="landing-step-icon">
               <svg class="landing-icon landing-icon-lg" aria-hidden="true"><use href="#icon-container"></use></svg>
             </div>
-            <span class="landing-step-index">步骤 1</span>
+            <span class="landing-step-index">第 1 步</span>
           </div>
           <h3 class="landing-step-title">部署容器</h3>
           <p class="landing-step-body">
-            从 Docker Hub 或 GitHub 拉取镜像，设置时区并挂载数据卷。Web UI 监听端口 9666。数据库结构迁移会在启动时自动应用。
+            从 Docker Hub 或 GitHub 拉取镜像，设置您的时区，并挂载一个数据卷。Web UI 监听 9666 端口。架构迁移会在启动时自动应用。
           </p>
-          <a class="button button--primary landing-get-started" href="#install">开始使用</a> <br />
+          <a class="button button--primary landing-get-started" href="#install">入门</a> <br />
           <a class="landing-doc-link" href="/installation">安装指南</a>
         </div>
         <div class="landing-card landing-card-hover landing-step-card">
@@ -358,28 +358,28 @@
             <div class="landing-step-icon">
               <svg class="landing-icon landing-icon-lg" aria-hidden="true"><use href="#icon-link-2"></use></svg>
             </div>
-            <span class="landing-step-index">步骤 2</span>
+            <span class="landing-step-index">第 2 步</span>
           </div>
-          <h3 class="landing-step-title">将 Duplicati 指向 duplistatus</h3>
+          <h3 class="landing-step-title">将 duplicati 指向 duplistatus</h3>
           <p class="landing-step-body">
-            配置每个 Duplicati 服务器将 JSON 报告 POST 到 /api/upload。然后收集历史日志，以便自动填充监控间隔。
+            配置每个 duplicati 服务器以将 JSON 报告 POST 到 /api/upload。然后收集历史日志，以便自动填充监控间隔。
           </p>
           <pre class="landing-step-code">--send-http-json-urls=http://host:9666/api/upload
 --send-http-log-level=Information
 --send-http-max-log-lines=500</pre>
-          <a class="landing-doc-link" href="/installation/duplicati-server-configuration">Duplicati 配置</a>
+          <a class="landing-doc-link" href="/installation/duplicati-server-configuration">duplicati 配置</a>
         </div>
         <div class="landing-card landing-card-hover landing-step-card">
           <div class="landing-step-header">
             <div class="landing-step-icon">
               <svg class="landing-icon landing-icon-lg" aria-hidden="true"><use href="#icon-bell"></use></svg>
             </div>
-            <span class="landing-step-index">步骤 3</span>
+            <span class="landing-step-index">第 3 步</span>
           </div>
-          <h3 class="landing-step-title">配置告警</h3>
+          <h3 class="landing-step-title">配置警报</h3>
           <p class="landing-step-body">
-            ntfy 已配置完成。将主题更改为你自己的主题，然后扫描 duplistatus 生成的二维码，即可在手机上完成设置。<br />
-            配置电子邮件服务器设置，开始接收来自 duplistatus 的邮件。
+            NTFY 已配置完毕。将主题更改为您自己的主题，然后扫描由 duplistatus 生成的二维码以在您的手机上进行设置。  <br />
+            配置电子邮件服务器设置以开始接收来自 duplistatus 的电子邮件。
           </p>
           <figure class="landing-shot-figure">
             <button type="button" class="landing-shot-button" data-landing-zoom aria-haspopup="dialog">
@@ -390,10 +390,10 @@
                 width="1462"
                 height="926"
                 loading="lazy"
-                alt="备份监控设置，每个备份任务对应一行，显示监控是否开启、预期间隔以及允许的天数。"
+                alt="备份监控设置，每行对应一个备份作业，显示监控是否开启、预期间隔以及允许的天数。"
               />
             </button>
-            <figcaption class="landing-shot-caption">设置每个备份预计运行的频率以及在哪些日期运行。</figcaption>
+            <figcaption class="landing-shot-caption">设置每个备份的预期运行频率以及允许的天数。</figcaption>
           </figure>
           <a class="landing-doc-link" href="/user-guide/settings/backup-notifications-settings">通知设置</a>
         </div>
@@ -402,12 +402,12 @@
             <div class="landing-step-icon">
               <svg class="landing-icon landing-icon-lg" aria-hidden="true"><use href="#icon-chart-column"></use></svg>
             </div>
-            <span class="landing-step-index">步骤 4</span>
+            <span class="landing-step-index">第 4 步</span>
           </div>
-          <h3 class="landing-step-title">让 duplistatus 监控您的备份</h3>
+          <h3 class="landing-step-title">让 duplistatus 监视您的备份</h3>
           <p class="landing-step-body">
-            duplistatus 负责监控。如果备份过期，或在完成时出现警告或错误，你将收到通知或电子邮件。<br />
-            若想更加省心，可以开启可选的每日摘要：即使一切正常，你每天也能收到它。
+            duplistatus 负责监视。如果备份逾期，或以警告或错误结束，您将收到通知或电子邮件。 <br />
+            为了更加省心，请开启可选的每日摘要：即使一切正常，您也会每天收到它。
           </p>
           <figure class="landing-shot-figure">
             <button type="button" class="landing-shot-button" data-landing-zoom aria-haspopup="dialog">
@@ -418,10 +418,10 @@
                 width="1905"
                 height="1080"
                 loading="lazy"
-                alt="仪表盘包含每个备份任务的状态条，以及列出过期备份、警告和错误的面板。"
+                alt="仪表板，包含每个备份作业的状态条，以及列出逾期备份、警告和错误的面板。"
               />
             </button>
-            <figcaption class="landing-shot-caption">过期和失败的备份一目了然。</figcaption>
+            <figcaption class="landing-shot-caption">逾期和失败的备份一目了然。</figcaption>
           </figure>
           <a class="landing-doc-link" href="/user-guide/overview">用户指南</a>
         </div>
@@ -432,9 +432,9 @@
   <section class="landing-section">
     <div class="landing-inner">
       <div class="landing-centered">
-        <h2 id="security" class="landing-section-title">默认安全。需要时可添加更多保护。</h2>
+        <h2 id="security" class="landing-section-title">默认安全。在需要时添加更多保护。</h2>
         <p class="landing-section-lead">
-          从首次启动起就已开启登录，因此私有家庭实验室开箱即可获得保护。将其暴露给互联网时，可添加 API 密钥和 IP 允许列表。
+          登录功能从首次启动时即开启，因此私有家庭实验室开箱即用。当您将其暴露在互联网上时，请添加 API 密钥和 IP 允许列表。
         </p>
       </div>
       <div class="landing-feature-grid">
@@ -443,10 +443,10 @@
             <svg class="landing-icon landing-icon-lg" aria-hidden="true"><use href="#icon-shield-check"></use></svg>
           </div>
           <h3 class="landing-feature-title">
-            <a href="/user-guide/settings/user-management-settings">按角色登录</a>
+            <a href="/user-guide/settings/user-management-settings">使用角色登录</a>
           </h3>
           <p class="landing-feature-body">
-            以管理员或普通用户身份登录。限制每个用户可以查看的服务器。
+            以管理员或用户身份登录。限制每个用户可见的服务器。
           </p>
         </article>
         <article class="landing-card landing-card-hover landing-feature-card">
@@ -457,7 +457,7 @@
             <a href="/user-guide/settings/api-keys-settings">API 密钥</a>
           </h3>
           <p class="landing-feature-body">
-            分别为 Duplicati 上传和只读仪表盘或小部件提供独立的密钥，并配有上传大小和速率限制。
+            为 duplicati 上传以及只读仪表板或小组件提供单独的密钥，并可设置上传大小和速率限制。
           </p>
         </article>
         <article class="landing-card landing-card-hover landing-feature-card">
@@ -468,7 +468,7 @@
             <a href="/user-guide/settings/ip-allowlist-settings">IP 允许列表</a>
           </h3>
           <p class="landing-feature-body">
-            两个独立的允许列表：一个用于管理界面，一个用于外部API。当 duplistatus 运行在反向代理之后时，它们可防止伪造的客户端 IP。
+            两个独立的允许列表：一个用于管理界面，另一个用于外部 API。当 duplistatus 在反向代理后运行时，它们可防止伪造的客户端 IP。
           </p>
         </article>
         <article class="landing-card landing-card-hover landing-feature-card">
@@ -476,10 +476,10 @@
             <svg class="landing-icon landing-icon-lg" aria-hidden="true"><use href="#icon-file-lock"></use></svg>
           </div>
           <h3 class="landing-feature-title">
-            <a href="/installation/security-configuration">CSRF 防护</a>
+            <a href="/installation/security-configuration">CSRF 保护</a>
           </h3>
           <p class="landing-feature-body">
-            基于会话的路由受跨站请求伪造保护。
+            基于会话的路由受到跨站请求伪造保护。
           </p>
         </article>
         <article class="landing-card landing-card-hover landing-feature-card">
@@ -501,12 +501,12 @@
             <a href="/user-guide/settings/application-logs-settings">应用程序日志</a>
           </h3>
           <p class="landing-feature-body">
-            仅管理员可见的查看器支持搜索、筛选和导出应用程序日志，并带有实时更新。
+            仅限管理员使用的查看器允许您搜索、筛选和导出应用程序日志，并支持实时更新。
           </p>
         </article>
       </div>
       <p class="landing-security-note">
-        要暴露给互联网？请在支持 HTTPS 的反向代理后运行。
+        要将其暴露在互联网上吗？请在反向代理后运行并使用 HTTPS。 
         <a href="/installation/security-configuration#https-with-a-reverse-proxy">阅读指南</a>
       </p>
     </div>
@@ -516,9 +516,9 @@
     <div class="landing-inner">
       <div class="landing-trust-grid">
         <div>
-          <h2 class="landing-section-title">专为自建托管社区打造</h2>
+          <h2 class="landing-section-title">为自托管社区打造</h2>
           <p class="landing-section-lead">
-            duplistatus 是开源且自托管的，旨在贴合
+            duplistatus 是开源且可自托管的，旨在契合
             家庭实验室所有者和小型团队系统管理员的实际工作方式。
           </p>
           <div class="landing-trust-list">
@@ -527,17 +527,17 @@
                 <svg class="landing-icon landing-icon-lg landing-icon-fill" aria-hidden="true"><use href="#icon-github"></use></svg>
               </div>
               <div>
-                <h3 class="landing-trust-title">在 GitHub 上开源</h3>
+                <h3 class="landing-trust-title">GitHub 上的开源项目</h3>
                 <p class="landing-trust-body">
-                  完整的源代码、问题 (Issues) 和发布版本。无供应商锁定，
-                  支持自由贡献、复刻 (Fork) 或自建托管。
+                  完整的源代码、问题追踪和版本发布。您可以贡献代码、派生项目或进行自托管，
+                  无需担心供应商锁定。
                 </p>
                 <a
                   class="landing-doc-link"
                   href="https://github.com/wsj-br/duplistatus"
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="在 GitHub 上查看 duplistatus 仓库（在新标签页中打开）"
+                  aria-label="查看 GitHub 上的 duplistatus 仓库（在新标签页中打开）"
                 >
                   在 GitHub 上查看
                 </a>
@@ -548,9 +548,9 @@
                 <svg class="landing-icon landing-icon-lg" aria-hidden="true"><use href="#icon-book-open"></use></svg>
               </div>
               <div>
-                <h3 class="landing-trust-title">完善的文档</h3>
+                <h3 class="landing-trust-title">全面的文档</h3>
                 <p class="landing-trust-body">
-                  安装指南、配置参考和安全设置，提供七种语言版本。
+                  提供七种语言版本的设置指南、配置参考和安全设置。
                 </p>
                 <a class="landing-doc-link" href="/intro">阅读文档</a>
               </div>
@@ -562,7 +562,7 @@
               <div>
                 <h3 class="landing-trust-title">Docker、Portainer 和 Podman</h3>
                 <p class="landing-trust-body">
-                  镜像发布在 Docker Hub 和 GitHub 上。使用您偏好的容器运行时进行部署 — 除单个数据卷外无其他依赖项。
+                  镜像发布在 Docker Hub 和 GitHub 上。使用您首选的容器运行时进行部署 — 除了单个数据卷外，无需其他依赖。
                 </p>
                 <a class="landing-doc-link" href="/installation">查看安装选项</a>
               </div>
@@ -574,8 +574,7 @@
               <div>
                 <h3 class="landing-trust-title">SQLite + 自动迁移</h3>
                 <p class="landing-trust-body">
-                  状态保存在单个 SQLite 文件中，在启动时应用架构迁移。
-                  备份该文件即可完成。
+                  状态保存在单个 SQLite 文件中，并在启动时应用架构迁移。备份该文件即可完成操作。
                 </p>
               </div>
             </div>
@@ -613,38 +612,38 @@
               </div>
               <div class="landing-arch-row">
                 <span class="landing-arch-label">后台</span>
-                <span class="landing-arch-value">独立 cron 服务（仅内部）</span>
+                <span class="landing-arch-value">独立 cron 服务（仅限内部）</span>
               </div>
               <div class="landing-arch-row">
                 <span class="landing-arch-label">数据库</span>
-                <span class="landing-arch-value">基于 better-sqlite3 的 SQLite</span>
+                <span class="landing-arch-value">通过 better-sqlite3 使用 SQLite</span>
               </div>
               <div class="landing-arch-row">
                 <span class="landing-arch-label">加密</span>
-                <span class="landing-arch-value">bcrypt (登录) <br />AES-256-GCM/PBKDF2-SHA256 (机密)</span>
+                <span class="landing-arch-value">bcrypt（登录）<br />AES-256-GCM/PBKDF2-SHA256（密钥）</span>
               </div>
               <div class="landing-arch-row">
                 <span class="landing-arch-label">部署</span>
                 <span class="landing-arch-value">Docker · Portainer Stacks · Podman</span>
               </div>
               <div class="landing-arch-row">
-                <span class="landing-arch-label">告警</span>
-                <span class="landing-arch-value">ntfy 推送 · SMTP 邮件 · 每日摘要</span>
+                <span class="landing-arch-label">警报</span>
+                <span class="landing-arch-value">NTFY 推送 · SMTP 电子邮件 · 每日摘要</span>
               </div>
             </div>
           </div>
           <div class="landing-card landing-arch-card">
-            <h3 class="landing-arch-title">Cron 服务处理</h3>
+            <h3 class="landing-arch-title">cron 服务处理以下内容</h3>
             <div class="landing-pill-row">
               <span class="landing-pill">逾期检查</span>
               <span class="landing-pill">版本刷新</span>
-              <span class="landing-pill">每日摘要分发</span>
+              <span class="landing-pill">每日摘要发送</span>
               <span class="landing-pill">审计日志清理</span>
               <span class="landing-pill">每周数据库压缩</span>
             </div>
           </div>
           <p class="landing-note">
-            duplistatus 是一个独立项目，和 Duplicati 团队无任何关联。
+            duplistatus 是一个独立项目，与 duplicati 团队无关。
           </p>
         </div>
       </div>
@@ -654,9 +653,9 @@
   <section class="landing-section">
     <div class="landing-inner landing-inner-narrow">
       <div class="landing-centered">
-        <h2 id="install" class="landing-section-title">几分钟内快速上手</h2>
+        <h2 id="install" class="landing-section-title">几分钟内即可上手</h2>
         <p class="landing-section-lead">
-          拉取镜像，挂载数据卷，并开放 9666 端口。
+          拉取镜像，挂载数据卷，并打开 9666 端口。
         </p>
       </div>
       <div class="landing-card landing-install-card">
@@ -739,15 +738,15 @@ podman run -d \
               </li>
               <li class="landing-post-item">
                 <span class="landing-post-index">2</span>
-                <span>使用默认管理员账户登录。首次登录时会要求您更改默认管理员密码。</span>
+                <span>使用默认管理员账户登录。首次登录时，系统会要求您更改默认管理员密码。</span>
               </li>
               <li class="landing-post-item">
                 <span class="landing-post-index">3</span>
-                <span><a href="/installation/duplicati-server-configuration">按照这些说明</a>连接您的 Duplicati 服务器，然后使用<a href="/user-guide/collect-backup-logs">收集备份日志</a>导入历史记录</span>
+                <span>连接您的 duplicati 服务器 <a href="/installation/duplicati-server-configuration">按照这些说明操作</a>，然后使用 <a href="/user-guide/collect-backup-logs">收集备份日志</a> 来导入历史记录</span>
               </li>
               <li class="landing-post-item">
                 <span class="landing-post-index">4</span>
-                <span>需要暴露到互联网？通过启用 API 密钥和 IP 白名单<a href="/installation/security-configuration">添加更多保护</a>，并将其置于支持 HTTPS 的反向代理之后。</span>
+                <span>需要将其暴露在互联网上吗？<a href="/installation/security-configuration">添加更多保护</a>，方法是启用 API 密钥和 IP 白名单，并将其置于带有 HTTPS 的反向代理之后。</span>
               </li>
             </ol>
           </div>
@@ -759,16 +758,16 @@ podman run -d \
           href="https://github.com/wsj-br/duplistatus"
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="在 GitHub 上查看 duplistatus 仓库（在新标签页中打开）"
+          aria-label="查看 GitHub 上的 duplistatus 仓库（在新标签页中打开）"
         >
           <svg class="landing-icon landing-icon-fill" aria-hidden="true"><use href="#icon-github"></use></svg>
-          在 GitHub 上 Star
+          在 GitHub 上加星标
         </a>
         <a class="button button--primary button--lg landing-cta" href="/intro">阅读文档</a>
       </div>
     </div>
   </section>
-  <dialog class="landing-lightbox" id="landing-lightbox" aria-label="放大的屏幕截图">
+  <dialog class="landing-lightbox" id="landing-lightbox" aria-label="放大截图">
     <form method="dialog" class="landing-lightbox-bar">
       <button type="submit" class="landing-lightbox-close">关闭</button>
     </form>

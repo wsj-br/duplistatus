@@ -1,92 +1,92 @@
-# Cambios de API incompatibles con versiones anteriores {/* #backward-incompatible-api-changes */}
+# Cambios en la API incompatibles con versiones anteriores {/* #backward-incompatible-api-changes */}
 
-Este documento describe los cambios que rompen la compatibilidad en los puntos finales de la API externa a través de diferentes versiones de duplistatus. Los puntos finales de la API externa son aquellos diseñados para ser utilizados por otras aplicaciones e integraciones (por ejemplo, integración con Homepage).
+Este documento describe los cambios importantes en los endpoints de la API externa a través de diferentes versiones de duplistatus. Los endpoints de la API externa son aquellos diseñados para su uso por otras aplicaciones e Integraciones (por ejemplo, la integración con Homepage).
 
-## Vista general {/* #overview */}
+## Resumen {/* #overview */}
 
-Este documento cubre los cambios que rompen la compatibilidad en los puntos finales de la API externa que afectan a las integraciones, scripts y aplicaciones que consumen estos puntos finales. Para los puntos finales de la API interna utilizados por la interfaz web, los cambios se gestionan automáticamente y no requieren actualizaciones manuales.
+Este documento cubre los cambios importantes en los endpoints de la API externa que afectan a las integraciones, scripts y aplicaciones que consumen estos endpoints. Para los endpoints de la API interna utilizados por la interfaz web, los cambios se gestionan automáticamente y no requieren actualizaciones manuales.
 
 :::note
-Los puntos finales de la API externa se mantienen con compatibilidad hacia atrás cuando es posible. Los cambios que rompen la compatibilidad solo se introducen cuando son necesarios para garantizar la coherencia, seguridad o mejoras funcionales.
+Los endpoints de la API externa se mantienen para garantizar la compatibilidad con versiones anteriores siempre que sea posible. Los cambios importantes solo se introducen cuando es necesario para mejorar la consistencia, la seguridad o la funcionalidad.
 :::
 
-## Cambios específicos por versión {/* #version-specific-changes */}
+## Cambios específicos de la Versión {/* #version-specific-changes */}
 
 ### Versión 1.3.0 {/* #version-130 */}
 
-**No hay cambios que rompan la compatibilidad con los puntos finales de la API externa**
+**Sin cambios importantes en los endpoints de la API externa**
 
 ### Versión 1.2.1 {/* #version-121 */}
 
-**No hay cambios que rompan la compatibilidad con los puntos finales de la API externa**
+**Sin cambios importantes en los endpoints de la API externa**
 
 ### Versión 1.1.x {/* #version-11x */}
 
-**No hay cambios que rompan la compatibilidad con los puntos finales de la API externa**
+**Sin cambios importantes en los endpoints de la API externa**
 
 ### Versión 1.0.x {/* #version-10x */}
 
-**No hay cambios que rompan la compatibilidad con los puntos finales de la API externa**
+**Sin cambios importantes en los endpoints de la API externa**
 
 ### Versión 0.9.x {/* #version-09x */}
 
-**No hay cambios que rompan la compatibilidad con los puntos finales de la API externa**
+**Sin cambios importantes en los endpoints de la API externa**
 
-La versión 0.9.x introduce autenticación y requiere que todos los usuarios inicien sesión. Al actualizar desde la versión 0.8.x:
+La Versión 0.9.x introduce la autenticación y requiere que Todos los Usuarios inicien sesión. Cuándo se actualice desde la versión 0.8.x:
 
-1. **Autenticación requerida**: Todas las páginas y puntos finales de la API interna ahora requieren autenticación
-2. **Cuenta de administrador predeterminada**: Se crea automáticamente una cuenta de administrador predeterminada:
+1. **Autenticación requerida**: Todas las páginas y los endpoints de la API interna ahora requieren autenticación
+2. **Cuenta de Administración Predeterminada**: Se crea automáticamente una cuenta de administración predeterminada:
    - Nombre de usuario: `admin`
-   - Contraseña: `Duplistatus09` (debe cambiarse en el primer inicio de sesión)
-3. **Invalidación de sesiones**: Todas las sesiones existentes se invalidan
-4. **Acceso a la API externa**: Los puntos finales de la API externa (`/api/summary`, `/api/lastbackup`, `/api/lastbackups`, `/api/upload`) permanecen sin autenticar para mantener la compatibilidad con las integraciones y Duplicati
+   - Contraseña: `Duplistatus09` (debe cambiarse al Iniciar sesión por primera vez)
+3. **Invalidación de sesión**: Todas las sesiones existentes se invalidan
+4. **Acceso a la API externa**: Los endpoints de la API externa (`/api/summary`, `/api/lastbackup`, `/api/lastbackups`, `/api/upload`) permanecen sin autenticación para mantener la compatibilidad con las integraciones y duplicati
 
 ### Versión 0.8.x {/* #version-08x */}
 
-**No hay cambios que rompan la compatibilidad con los puntos finales de la API externa**
+**Sin cambios importantes en los endpoints de la API externa**
 
-La versión 0.8.x no introduce ningún cambio que rompa la compatibilidad con los puntos finales de la API externa. Los siguientes puntos finales permanecen sin cambios:
+La Versión 0.8.x no introduce ningún cambio importante en los endpoints de la API externa. Los siguientes endpoints permanecen sin cambios:
 
-- `/api/summary` - Estructura de respuesta sin cambios
-- `/api/lastbackup/{serverId}` - Estructura de respuesta sin cambios
-- `/api/lastbackups/{serverId}` - Estructura de respuesta sin cambios
-- `/api/upload` - Formato de solicitud/respuesta sin cambios
+- `/api/summary` - La estructura de respuesta no ha cambiado
+- `/api/lastbackup/{serverId}` - La estructura de respuesta no ha cambiado
+- `/api/lastbackups/{serverId}` - La estructura de respuesta no ha cambiado
+- `/api/upload` - El formato de solicitud/respuesta no ha cambiado
 
-#### Mejoras de Seguridad {/* #security-enhancements */}
+#### Mejoras de seguridad {/* #security-enhancements */}
 
-Aunque no se realizaron cambios que rompen la compatibilidad en los puntos finales de las APIs externas, la versión 0.8.x incluye mejoras de seguridad:
+Aunque no se realizaron cambios importantes en los puntos de conexión de las API externas, la Versión 0.8.x incluye mejoras de seguridad:
 
-- **Protección CSRF**: La validación del token CSRF se aplica a las solicitudes de API que cambian el estado, pero las APIs externas siguen siendo compatibles
-- **Seguridad de Contraseña**: Los puntos finales de contraseña están restringidos a la interfaz de usuario por razones de seguridad
+- **Protección CSRF**: La validación de tokens CSRF se aplica a las solicitudes de API que modifican el estado, pero las API externas siguen siendo compatibles
+- **Seguridad de la Contraseña**: Los puntos de conexión de Contraseña están restringidos a la interfaz de Usuario por motivos de seguridad
 
 :::note
-Estas mejoras de seguridad no afectan los puntos finales de API externos utilizados para leer datos de copia de seguridad. Si tiene scripts personalizados que usan puntos finales internos, pueden requerir manejo de token CSRF.
+Estas mejoras de seguridad no afectan a los puntos de conexión de las API externas utilizados para leer datos de Copia de seguridad. Si tiene scripts Personalizado que utilizan puntos de conexión internos, es posible que requieran el manejo de tokens CSRF.
 :::
 
 ### Versión 0.7.x {/* #version-07x */}
 
-La versión 0.7.x introduce varios cambios que rompen la compatibilidad en los puntos finales de API externos que requieren actualizaciones en las integraciones externas.
+La Versión 0.7.x introduce varios cambios importantes en los puntos de conexión de las API externas que requieren actualizaciones en las Integraciones externas.
 
-#### Cambios que rompen la compatibilidad {/* #breaking-changes */}
+#### Cambios importantes {/* #breaking-changes */}
 
 ##### Cambio de nombre de campos {/* #field-renaming */}
 
-- `totalMachines` → `totalServers` en punto final `/api/summary`
-- `machine` → `server` en objetos de respuesta de API
-- `backup_types_count` → `backup_jobs_count` en punto final `/api/lastbackups/{serverId}`
+- `totalMachines` → `totalServers` en el punto de conexión `/api/summary`
+- `machine` → `server` en los objetos de respuesta de la API
+- `backup_types_count` → `backup_jobs_count` en el punto de conexión `/api/lastbackups/{serverId}`
 
-##### Cambios en rutas de puntos finales {/* #endpoint-path-changes */}
+##### Cambios en la ruta del punto de conexión {/* #endpoint-path-changes */}
 
-- Todos los puntos finales de API que anteriormente usaban `/api/machines/...` ahora usan `/api/servers/...`
-- Los nombres de parámetros cambiaron de `machine_id` a `server_id` (la codificación URL aún funciona con ambos)
+- Todos los puntos de conexión de la API que utilizaban `/api/machines/...` ahora utilizan `/api/servers/...`
+- Los nombres de los parámetros cambiaron de `machine_id` a `server_id` (la codificación de URL sigue funcionando con ambos)
 
-#### Cambios en estructura de respuesta {/* #response-structure-changes */}
+#### Cambios en la estructura de respuesta {/* #response-structure-changes */}
 
-La estructura de respuesta para varios puntos finales ha sido actualizada para lograr consistencia:
+La estructura de respuesta de varios puntos de conexión se ha actualizado para mayor coherencia:
 
 ##### `/api/summary` {/* #apisummary */}
 
-**Antes (0.6.x y anteriores):**
+**Antes (0.6.x y versiones anteriores):**
 
 ```json
 {
@@ -118,7 +118,7 @@ La estructura de respuesta para varios puntos finales ha sido actualizada para l
 
 ##### `/api/lastbackup/{serverId}` {/* #apilastbackupserverid */}
 
-**Antes (0.6.x y anteriores):**
+**Antes (0.6.x y versiones anteriores):**
 
 ```json
 {
@@ -156,7 +156,7 @@ La estructura de respuesta para varios puntos finales ha sido actualizada para l
 
 ##### `/api/lastbackups/{serverId}` {/* #apilastbackupsserverid */}
 
-**Antes (0.6.x y anteriores):**
+**Antes (0.6.x y versiones anteriores):**
 
 ```json
 {
@@ -198,61 +198,61 @@ La estructura de respuesta para varios puntos finales ha sido actualizada para l
 
 ## Pasos de migración {/* #migration-steps */}
 
-Si está actualizando desde una versión anterior a 0.7.x, siga estos pasos:
+Si está actualizando desde una versión anterior a la 0.7.x, siga estos pasos:
 
-1. **Actualizar referencias de campo**: Reemplace todas las referencias a los nombres de campo antiguos con los nuevos
+1. **Actualizar referencias de campo**: Reemplace todas las referencias a nombres de campo antiguos por los nuevos
    - `totalMachines` → `totalServers`
    - `backup_types_count` → `backup_jobs_count`
 
-2. **Actualizar claves de objeto**: Cambie `machine` a `server` en el análisis de respuestas
+2. **Actualizar claves de objeto**: Cambie `machine` por `server` en el análisis de respuestas
    - Actualice cualquier código que acceda a `response.machine` a `response.server`
 
-3. **Actualizar rutas de punto final**: Cambie cualquier punto final que use `/api/machines/...` a `/api/servers/...`
+3. **Actualizar rutas de endpoint**: Cambie cualquier endpoint que utilice `/api/machines/...` por `/api/servers/...`
    - Nota: Los parámetros aún pueden aceptar identificadores antiguos; las rutas deben actualizarse
 
 4. **Probar integración**: Verifique que su integración funcione con la nueva estructura de API
-   - Pruebe todos los puntos finales que usa su aplicación
+   - Probar todo los endpoints que utiliza su aplicación
    - Verifique que el análisis de respuestas maneje correctamente los nuevos nombres de campo
 
-5. **Actualizar documentación**: Actualice cualquier documentación interna que haga referencia a la antigua API
-   - Actualice ejemplos de API y referencias de nombres de campo
+5. **Actualizar documentación**: Actualice cualquier documentación interna que haga referencia a la API antigua
+   - Actualice los ejemplos de API y las referencias a nombres de campo
 
 ## Compatibilidad {/* #compatibility */}
 
-### Compatibilidad hacia atrás {/* #backward-compatibility */}
+### Compatibilidad con versiones anteriores {/* #backward-compatibility */}
 
-- **Versión 1.2.1**: Totalmente compatible hacia atrás con la estructura de API 1.1.x
-- **Versión 1.1.x**: Totalmente compatible hacia atrás con la estructura de API 1.0.x
-- **Versión 1.0.x**: Totalmente compatible hacia atrás con la estructura de API 0.9.x
-- **Versión 0.9.x**: Totalmente compatible hacia atrás con la estructura de API 0.8.x
-- **Versión 0.8.x**: Totalmente compatible hacia atrás con la estructura de API 0.7.x
-- **Versión 0.7.x**: No compatible hacia atrás con versiones anteriores a 0.7.x
+- **Versión 1.2.1**: Totalmente compatible con la estructura de API 1.1.x
+- **Versión 1.1.x**: Totalmente compatible con la estructura de API 1.0.x
+- **Versión 1.0.x**: Totalmente compatible con la estructura de API 0.9.x
+- **Versión 0.9.x**: Totalmente compatible con la estructura de API 0.8.x
+- **Versión 0.8.x**: Totalmente compatible con la estructura de API 0.7.x
+- **Versión 0.7.x**: No es compatible con versiones anteriores a la 0.7.x
   - Los nombres de campo antiguos no funcionarán
-  - Las rutas de punto final antiguas no funcionarán
+  - Las rutas de endpoint antiguas no funcionarán
 
 ### Soporte futuro {/* #future-support */}
 
-- No se admiten nombres de campo antiguos de versiones anteriores a 0.7.x
-- No se admiten rutas de punto final antiguas de versiones anteriores a 0.7.x
-- Las versiones futuras mantendrán la estructura de API actual a menos que sean necesarios cambios importantes
+- Los nombres de campo antiguos de versiones anteriores a la 0.7.x no son compatibles
+- Las rutas de endpoint antiguas de versiones anteriores a la 0.7.x no son compatibles
+- Las versiones futuras mantendrán la estructura de API Actual a menos que sean necesarios cambios importantes
 
-## Resumen de puntos finales de API externos {/* #summary-of-external-api-endpoints */}
+## Resumen de endpoints de API externa {/* #summary-of-external-api-endpoints */}
 
-Los siguientes puntos finales de API externos se mantienen para compatibilidad hacia atrás y permanecen sin autenticar:
+Los siguientes endpoints de API externa se mantienen por compatibilidad con versiones anteriores y permanecen sin autenticar:
 
-| Punto final | Método | Descripción | Cambios importantes |
+| Endpoint | Método | Descripción | Cambios importantes |
 |----------|--------|-------------|------------------|
-| `/api/summary` | GET | Resumen general de operaciones de copia de seguridad | 0.7.x: `totalMachines` → `totalServers` |
-| `/api/lastbackup/{serverId}` | GET | Última copia de seguridad para un servidor | 0.7.x: `machine` → `server` |
-| `/api/lastbackups/{serverId}` | GET | Copias de seguridad más recientes para todos los trabajos de copia de seguridad | 0.7.x: `machine` → `server`, `backup_types_count` → `backup_jobs_count` |
-| `/api/upload` | POST | Subir datos de copia de seguridad desde duplicati | Sin cambios que rompan la compatibilidad |
+| `/api/summary` | GET | Resumen general de operaciones de Copia de seguridad | 0.7.x: `totalMachines` → `totalServers` |
+| `/api/lastbackup/{serverId}` | GET | Copia de seguridad más reciente de un Servidor | 0.7.x: `machine` → `server` |
+| `/api/lastbackups/{serverId}` | GET | Últimas copias de seguridad para todos los Tareas de copia de seguridad | 0.7.x: `machine` → `server`, `backup_types_count` → `backup_jobs_count` |
+| `/api/upload` | POST | Subir datos de copia de seguridad desde duplicati | Sin cambios importantes |
 
-## ¿Necesita Ayuda? {/* #need-help */}
+## ¿Necesitas Ayuda? {/* #need-help */}
 
-Si necesita ayuda para actualizar su integración:
+Si necesitas asistencia para actualizar tu integración:
 
-- **Referencia de API**: Compruebe la [Referencia de API](../api-reference/overview.md) para obtener documentación actualizada sobre puntos finales
-- **APIs externas**: Vea [APIs externas](../api-reference/external-apis.md) para obtener documentación detallada sobre puntos finales
-- **Guía de migración**: Revise la [Guía de migración](version_upgrade.md) para obtener información general sobre la migración
-- **Notas de versión**: Revise las [Notas de versión](../release-notes/0.8.x.md) específicas de cada versión para obtener contexto adicional
-- **Soporte**: Abra un problema en [GitHub](https://github.com/wsj-br/duplistatus/issues) para obtener soporte
+- **API Reference**: Comprobar la [API Reference](../api-reference/overview.md) para ver la documentación Actual de los puntos de conexión
+- **API externas**: Ver [API externas](../api-reference/external-apis.md) para obtener documentación detallada de los puntos de conexión
+- **Migration Guide**: Revisar la [Migration Guide](version_upgrade.md) para obtener información general sobre la migración
+- **Release Notes**: Revisar las [Release Notes](../release-notes/0.8.x.md) específicas de la Versión para obtener contexto adicional
+- **Support**: Abrir una incidencia en [GitHub](https://github.com/wsj-br/duplistatus/issues) para obtener soporte

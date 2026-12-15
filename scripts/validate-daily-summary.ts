@@ -390,8 +390,53 @@ function testMigration(): void {
   const reportKind = database.prepare('PRAGMA table_info(daily_summary_deliveries)').all() as Array<{ name: string }>;
   assert.equal(reportKind.some((column) => column.name === 'report_kind'), true);
   assert.equal(reportKind.some((column) => column.name === 'audience_fingerprint'), true);
+  const groupColumns = database.prepare('PRAGMA table_info(server_groups)').all() as Array<{ name: string }>;
+  const keyColumns = database.prepare('PRAGMA table_info(api_keys)').all() as Array<{ name: string }>;
+  assert.equal(groupColumns.some((column) => column.name === 'notification_recipients_json'), true);
+  assert.equal(keyColumns.some((column) => column.name === 'group_id'), true);
+  database.prepare('INSERT INTO server_groups (id, name) VALUES (?, ?)').run('group-revoke', 'Revoke');
+  database.prepare(`
+    INSERT INTO api_keys (id, name, key_hash, key_prefix, key_suffix, scope, group_id)
+    VALUES ('key-revoke', 'scoped', 'hash-revoke', 'pre', 'suf', 'read', 'group-revoke')
+  `).run();
+  database.prepare('UPDATE api_keys SET enabled = 0 WHERE group_id = ?').run('group-revoke');
+  const revoked = database.prepare('SELECT enabled, group_id FROM api_keys WHERE id = ?').get('key-revoke') as { enabled: number; group_id: string };
+  assert.equal(revoked.enabled, 0);
+  assert.equal(revoked.group_id, 'group-revoke');
   database.close();
   fs.rmSync(dir, { recursive: true, force: true });
+
+  const upgradeDir = fs.mkdtempSync(path.join(os.tmpdir(), 'duplistatus-ds-45-'));
+  const upgradePath = path.join(upgradeDir, 'test.db');
+  const upgrade = new Database(upgradePath);
+  upgrade.exec(`
+    CREATE TABLE db_version (version TEXT PRIMARY KEY, applied_at DATETIME DEFAULT CURRENT_TIMESTAMP);
+    CREATE TABLE server_groups (
+      id TEXT PRIMARY KEY,
+      name TEXT NOT NULL,
+      created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+    );
+    CREATE TABLE api_keys (
+      id TEXT PRIMARY KEY,
+      name TEXT NOT NULL,
+      key_hash TEXT UNIQUE NOT NULL,
+      key_prefix TEXT NOT NULL,
+      key_suffix TEXT NOT NULL,
+      scope TEXT NOT NULL DEFAULT 'read',
+      enabled INTEGER NOT NULL DEFAULT 1
+    );
+  `);
+  upgrade.prepare('INSERT INTO db_version (version) VALUES (?)').run('4.4');
+  new DatabaseMigrator(upgrade, upgradePath).runMigrationsSync();
+  const upgradedGroups = upgrade.prepare('PRAGMA table_info(server_groups)').all() as Array<{ name: string }>;
+  const upgradedKeys = upgrade.prepare('PRAGMA table_info(api_keys)').all() as Array<{ name: string }>;
+  assert.equal(upgradedGroups.some((column) => column.name === 'notification_recipients_json'), true);
+  assert.equal(upgradedKeys.some((column) => column.name === 'group_id'), true);
+  const upgradedVersion = upgrade.prepare('SELECT version FROM db_version ORDER BY applied_at DESC LIMIT 1').get() as { version: string };
+  assert.equal(upgradedVersion.version, LATEST_SCHEMA_VERSION);
+  upgrade.close();
+  fs.rmSync(upgradeDir, { recursive: true, force: true });
   pass('upgrade from 4.1 preserves customized templates');
 }
 

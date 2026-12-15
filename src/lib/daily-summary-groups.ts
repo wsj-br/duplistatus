@@ -58,10 +58,15 @@ export interface GroupReportDispatchResult {
 }
 
 export function parseRecipientList(value: string): string[] {
-  const parts = value.split(/[,;\n]/).map((part) => part.trim()).filter((part) => part.length > 0);
-  if (parts.length === 0) {
+  const recipients = parseOptionalEmailList(value);
+  if (recipients.length === 0) {
     throw new Error('Enter at least one email address');
   }
+  return recipients;
+}
+
+export function parseOptionalEmailList(value: string): string[] {
+  const parts = value.split(/[,;\n]/).map((part) => part.trim()).filter((part) => part.length > 0);
   const seen = new Set<string>();
   const recipients: string[] = [];
   for (const part of parts) {

@@ -1,72 +1,72 @@
-# Detalles del Servidor {/* #server-details */}
+# Detalles del servidor {/* #server-details */}
 
-Al hacer clic en un servidor desde el panel de control se abre una página con una lista de copias de seguridad para ese servidor. Puede ver todas las copias de seguridad o seleccionar una específica si el servidor tiene varias copias de seguridad configuradas.
+Al hacer clic en un servidor desde el panel de control se abre una página con una lista de copias de seguridad para ese servidor. Puede ver Todas las copias de seguridad o seleccionar una específica si el servidor tiene varias configuradas.
 
-![Detalles del Servidor](../assets/screen-server-backup-list.png)
+![Detalles del servidor](../assets/screen-server-backup-list.png)
 
-## Servidor/Estadísticas de Copia de Seguridad {/* #serverbackup-statistics */}
+## Servidor/Estadísticas de la copia de seguridad {/* #serverbackup-statistics */}
 
-Esta sección muestra estadísticas ya sea para todas las copias de seguridad en el servidor o para una copia de seguridad seleccionada individual.
+Esta sección muestra las estadísticas de todas las copias de seguridad en el servidor o de una sola copia de seguridad seleccionada.
 
-- **TOTAL DE TRABAJOS DE COPIA DE SEGURIDAD**: Número total de trabajos de copia de seguridad configurados en este servidor.
-- **TOTAL DE EJECUCIONES DE COPIA DE SEGURIDAD**: Número total de ejecuciones de copia de seguridad realizadas (según lo informado por el servidor Duplicati).
-- **VERSIONES DISPONIBLES**: Número de versiones disponibles (según lo informado por el servidor Duplicati).
-- **DURACIÓN PROMEDIO**: Duración promedio (media) de las copias de seguridad registradas en la base de datos **duplistatus**.
-- **TAMAÑO ÚLTIMA COPIA DE SEGURIDAD**: Tamaño de los archivos fuente del último registro de copia de seguridad recibido.
-- **ALMACENAMIENTO TOTAL USADO**: Almacenamiento utilizado en el destino de la copia de seguridad, según lo informado en el último registro de copia de seguridad.
+- **TOTAL DE TAREAS DE COPIA DE SEGURIDAD**: Número total de tareas de copia de seguridad configuradas en este servidor.
+- **TOTAL DE EJECUCIONES DE COPIA DE SEGURIDAD**: Número total de ejecuciones de copia de seguridad realizadas (según lo informado por el servidor duplicati).
+- **VERSIONES DISPONIBLES**: Número de versiones disponibles (según lo informado por el servidor duplicati).
+- **DURACIÓN MEDIA**: Duración media de las copias de seguridad registradas en la base de datos **duplistatus**.
+- **TAM. DE LA ÚLT. COPIA DE SEGURIDAD**: Tamaño de los archivos de origen del último registro de copia de seguridad recibido.
+- **ALM. TOTAL UTILIZADO**: Almacenamiento utilizado en el destino de la copia de seguridad, según lo informado en el último registro de copia de seguridad.
 - **TOTAL SUBIDO**: Suma de todos los datos subidos registrados en la base de datos **duplistatus**.
 
-Si esta copia de seguridad o cualquiera de las copias de seguridad en el servidor (cuando **Todas las copias de seguridad** está seleccionado) está vencida, aparece un mensaje debajo del resumen.
+Si esta copia de seguridad o cualquiera de las copias de seguridad en el Servidor (cuando **Todas las copias de seguridad** está seleccionado) está atrasada, aparecerá un mensaje debajo del resumen.
 
-![Detalles del Servidor - Copias de Seguridad Programadas Vencidas](../assets/screen-server-overdue-message.png)
+![Detalles del servidor - Copias de seguridad programadas atrasadas](../assets/screen-server-overdue-message.png)
 
-Haga clic en <IconButton icon="lucide:settings" href="settings/backup-monitoring-settings" label="Configurar"/> para ir a [Configuración → Monitoreo de copias de seguridad](settings/backup-monitoring-settings.md). O haga clic en <SvgButton SvgButton svgFilename="duplicati_logo.svg" href="duplicati-configuration" /> en la barra de herramientas para abrir la interfaz web del servidor Duplicati y comprobar los registros.
+Haga clic en <IconButton icon="lucide:settings" href="settings/backup-monitoring-settings" label="Configurar"/> para ir a [Configuración → Supervisión de copia de seguridad](settings/backup-monitoring-settings.md). O haga clic en <SvgButton SvgButton svgFilename="duplicati_logo.svg" href="duplicati-configuration" /> en la barra de herramientas para abrir la interfaz web del servidor duplicati y comprobar los registros.
 
 <br/>
 
-## Historial de Copias de Seguridad {/* #backup-history */}
+## Historial de copias de seguridad {/* #backup-history */}
 
-Esta tabla enumera los registros de copias de seguridad para el servidor seleccionado.
+Esta tabla enumera los registros de copia de seguridad para el servidor seleccionado.
 
-![Historial de Copias de Seguridad](../assets/screen-backup-history.png)
+![Historial de copias de seguridad](../assets/screen-backup-history.png)
 
-- **Nombre de copia de seguridad**: El nombre de la copia de seguridad en el servidor Duplicati.
+- **Nombre de la copia de seguridad**: El nombre de la copia de seguridad en el servidor duplicati.
 - **Fecha**: La marca de tiempo de la copia de seguridad y el tiempo transcurrido desde la última actualización de pantalla.
-- **Estado**: El estado de la copia de seguridad (Éxito, Advertencia, Error, Fatal).
-- **Advertencias/Errores**: El número de advertencias/errores reportados en el registro de copia de seguridad.
-- **Versiones disponibles**: El número de versiones de copia de seguridad disponibles en el destino de la copia de seguridad. Si el icono está deshabilitado, no se recibió información detallada.
-- **Número de Archivos, Tamaño de Archivo, Tamaño Subido, Duración, Tamaño de Almacenamiento**: Valores según lo informado por el servidor Duplicati.
+- **Estado**: El estado de la copia de seguridad (Correcto, Advertencia, Error, Fatal).
+- **Advertencias/Errores**: El número de advertencias/errores informados en el registro de la copia de seguridad.
+- **Versiones disponibles**: El número de versiones de copia de seguridad disponibles en el destino de la copia de seguridad. Si el icono aparece atenuado, no se recibió información detallada.
+- **Recuento de archivos, Tam. de archivo, Tam. subido, Duración, Tam. de Alm.**: Valores según lo informado por el servidor duplicati.
 
 :::tip Consejos
-• Utilice el menú desplegable en la sección **Historial de Copias de Seguridad** para seleccionar **Todas las copias de seguridad** o una copia de seguridad específica para este servidor.
+• Use el menú desplegable en la sección **Historial de copias de seguridad** para seleccionar **Todas las copias de seguridad** o una copia de seguridad específica para este servidor.
 
-• Puede ordenar cualquier columna haciendo clic en su encabezado, haga clic nuevamente para invertir el orden.
+• Puede ordenar cualquier columna haciendo clic en su encabezado; haga clic de nuevo para invertir el orden de clasificación.
  
-• Haga clic en cualquier lugar de una fila para ver los [Detalles de Copia de Seguridad](#backup-details).
+• Haga clic en cualquier lugar de una fila para ver los [Detalles de la copia de seguridad](#backup-details).
 
-:::
+::: 
 
 :::note
-Cuando **Todas las copias de seguridad** está seleccionado, la lista muestra todas las copias de seguridad ordenadas de más reciente a más antigua por defecto.
+Cuándo se selecciona **Todas las copias de seguridad**, la lista muestra todas las copias de seguridad ordenadas de la más reciente a la más antigua de forma Predeterminada.
 :::
 
 <br/>
 
-## Detalles de Copia de Seguridad {/* #backup-details */}
+## Detalles de la copia de seguridad {/* #backup-details */}
 
-Al hacer clic en una insignia de estado en el panel de control (vista de tabla) o en cualquier fila de la tabla de historial de copias de seguridad se muestran la información detallada de la copia de seguridad.
+Al hacer clic en un distintivo de estado en el panel de control (vista de tabla) o en cualquier fila de la tabla del historial de copias de seguridad, se muestra la información detallada de la copia de seguridad.
 
-![Detalles de Copia de Seguridad](../assets/screen-backup-detail.png)
+![Detalles de la copia de seguridad](../assets/screen-backup-detail.png)
 
 - **Detalles del servidor**: nombre del servidor, alias y nota.
-- **Información de Copia de Seguridad**: La marca de tiempo de la copia de seguridad y su ID.
-- **Estadísticas de Copia de Seguridad**: Un resumen de los contadores reportados, tamaños y duración.
-- **Resumen de Registro**: El número de mensajes reportados.
-- **Versiones disponibles**: Una lista de versiones disponibles (solo se muestra si la información fue recibida en los registros).
-- **Mensajes/Advertencias/Errores**: Los registros de ejecución completos. El subtítulo indica si el registro fue truncado por el servidor Duplicati.
+- **Información de la copia de seguridad**: La marca de tiempo de la copia de seguridad y su ID.
+- **Estadísticas de la copia de seguridad**: Un resumen de los contadores, tamaños y duración informados.
+- **Resumen del registro**: El número de mensajes informados.
+- **Versiones disponibles**: Una lista de versiones disponibles (solo se muestra si la información se recibió en los registros).
+- **Mensajes/Advertencias/Errores**: Los registros de ejecución completos. El subtítulo indica si el registro fue truncado por el servidor duplicati.
 
 <br/>
 
 :::note
-Consulte las [instrucciones de Configuración de Duplicati](../installation/duplicati-server-configuration.md) para aprender cómo configurar el servidor Duplicati para enviar registros de ejecución completos y evitar el truncamiento.
+Consulte las [instrucciones de Configuración de duplicati](../installation/duplicati-server-configuration.md) para aprender cómo configurar el servidor duplicati para enviar registros de ejecución completos y evitar el truncamiento.
 :::

@@ -4,7 +4,7 @@
     "description": "The title in the navbar"
   },
   "logo.alt": {
-    "message": "Logo do duplistatus",
+    "message": "Logotipo do duplistatus",
     "description": "The alt text of navbar logo"
   }
 }

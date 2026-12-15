@@ -1,4 +1,4 @@
-# Scripts e Comandos do Administrador do Workspace {/* #workspace-admin-scripts--commands */}
+# Scripts e Comandos de Admin do Workspace {/* #workspace-admin-scripts--commands */}
 
 ## Limpar Banco de Dados {/* #clean-database */}
 
@@ -6,31 +6,31 @@
 ./scripts/clean-db.sh
 ```
 
-Limpa o banco de dados removendo todos os dados enquanto preserva o esquema e a estrutura do banco de dados.
+Limpa o banco de dados removendo todos os dados, preservando o esquema e a estrutura do banco de dados.
 
 >[!CAUTION]
-> Use com cuidado, pois isso excluirá todos os dados existentes.
+> Use com cautela, pois isso excluirá todos os dados existentes.
 
-## Limpar artefatos de compilação e dependências {/* #clean-build-artefacts-and-dependencies */}
+## Limpar artefatos de build e dependências {/* #clean-build-artefacts-and-dependencies */}
 
 ```bash
 scripts/clean-workspace.sh
 ```
 
-Remove todos os artefatos de compilação, diretório node_modules e outros arquivos gerados para garantir um estado limpo. Isso é útil quando você precisa realizar uma instalação limpa ou resolver problemas de dependência. O comando excluirá:
+Remove todos os artefatos de build, o diretório node_modules e outros arquivos gerados para garantir um estado limpo. Isso é útil quando você precisa realizar uma instalação nova ou resolver problemas de dependência. O comando excluirá:
 - diretório `node_modules/`
-- diretório de compilação `.next/`
+- diretório de build `.next/`
 - diretório `dist/`
 - diretório `out/`
 - diretório `.turbo/`
 - `pnpm-lock.yaml`
-- `data/*.json` (arquivos de backup JSON de desenvolvimento)
+- `data/*.json` (arquivos de Backup JSON de desenvolvimento)
 - `public/documentation`
 - `documentation/.docusaurus`, `.cache`, `.cache-*`, `build`, `node_modules`, `pnpm-lock.yaml`
 - diretório `.genkit/`
 - arquivos `*.tsbuildinfo`
 - cache do pnpm store (via `pnpm store prune`)
-- cache de compilação do Docker e limpeza do sistema (imagens, redes, volumes)
+- Cache de build do Docker e limpeza do Sistema (imagens, redes, volumes)
 
 ## Limpar Docker Compose e ambiente Docker {/* #clean-docker-compose-and-docker-environment */}
 
@@ -38,36 +38,36 @@ Remove todos os artefatos de compilação, diretório node_modules e outros arqu
 scripts/clean-docker.sh
 ```
 
-Realize uma limpeza completa do Docker, que é útil para:
+Realiza uma limpeza completa do Docker, o que é útil para:
 - Liberar espaço em disco
-- Remover artefatos antigos/não utilizados do Docker
-- Limpar após sessões de desenvolvimento ou testes
-- Manter um ambiente do Docker limpo
+- Remover artefatos do Docker antigos/não utilizados
+- Limpar após sessões de desenvolvimento ou teste
+- Manter um ambiente Docker limpo
 
-## Atualizar os pacotes para a versão mais recente {/* #update-the-packages-to-the-latest-version */}
+## Atualizar os pacotes para a Versão mais recente {/* #update-the-packages-to-the-latest-version */}
 
-Você pode atualizar pacotes manualmente usando:
+Você pode atualizar os pacotes manualmente usando:
 
 ```bash
 ncu --upgrade
 pnpm update
 ```
 
-Ou use o script automatizado (prefira `source` para que **nvm** se aplique ao seu shell atual; para execuções de **CI** ou não interativas, use `CI=1` ou `UPGRADE_ALLOW_EXEC=1`):
+Ou use o script automatizado (prefira `source` para que o **nvm** seja aplicado ao seu shell Atual; para **CI** ou execuções não interativas, use `CI=1` ou `UPGRADE_ALLOW_EXEC=1`):
 
 ```bash
 source ./scripts/upgrade-dependencies.sh
 ```
 
-O script `upgrade-dependencies.sh` automatiza todo o processo de atualização de dependências. É agnóstico ao projeto: o gerenciador de pacotes, os pacotes do workspace e o comando de verificação de cada pacote são detectados automaticamente (portanto, os pacotes raiz e `documentation/` são atualizados, sem caminhos codificados). Ele:
-- Fornece configuração de ferramentas via `upgrade-tools.sh` (nvm / Node LTS, `pnpm` global, `npm-check-updates`, `doctoc`)
-- Realiza atualizações **seguras para compilação** para cada pacote: `npm-check-updates` resolve as versões mais recentes, depois instala e `typecheck`/`lint` executam a partir da raiz do workspace. As atualizações que falham na verificação são divididas editando `package.json` (não `pnpm add`, que o pnpm rejeita na raiz do workspace). Portais de pares incorporados fixam `eslint` e `typescript` quando `eslint-plugin-react` / `typescript-eslint` ainda não permitem a versão principal mais recente.
-- Atualiza o arquivo de bloqueio pnpm do workspace e instala dependências
+O script `upgrade-dependencies.sh` automatiza todo o processo de atualização de dependências. Ele é agnóstico ao projeto: o gerenciador de pacotes, os pacotes do workspace e o comando de Verificar de cada pacote são detectados automaticamente (portanto, os pacotes raiz e `documentation/` são ambos atualizados, sem caminhos codificados). Ele:
+- Obtém a configuração da ferramenta via `upgrade-tools.sh` (nvm / Node LTS, `pnpm` global, `npm-check-updates`, `doctoc`)
+- Realiza atualizações **build-safe** para cada pacote: `npm-check-updates` resolve as versões mais recentes, então a instalação e `typecheck`/`lint` são executados a partir da raiz do workspace. Atualizações que falham na verificação são divididas editando `package.json` (não `pnpm add`, que o pnpm rejeita na raiz do workspace). Gates de peer integrados fixam `eslint` e `typescript` Quando `eslint-plugin-react` / `typescript-eslint` ainda não permitem a versão major mais recente.
+- Atualiza o arquivo de bloqueio do pnpm do workspace e instala as dependências
 - Atualiza o banco de dados browserslist
-- Verifica vulnerabilidades (`pnpm audit`) e aplica correções não-quebrantes (`pnpm audit --fix`)
-- **Prioriza segurança**: se uma dependência direta vulnerável só puder ser corrigida por uma atualização que quebra a compilação, a versão segura é aplicada à força e os erros de compilação são relatados para que o código possa ser atualizado para compatibilidade
-- Imprime um resumo (pacotes atualizados vs. pacotes que quebram a compilação ignorados, vulnerabilidades corrigidas/restantes e um caminho de snapshot de manifesto para reversão manual)
-- Copia `package.json` e arquivos de bloqueio com `/usr/bin/cp` para que um alias `cp` interativo fornecido (por exemplo `cp -i`) não solicite sobrescrever esses arquivos
+- Verifica Erros de vulnerabilidades (`pnpm audit`) e aplica correções que não quebram o build (`pnpm audit --fix`)
+- **Prioriza a segurança**: se uma dependência direta vulnerável só puder ser corrigida por uma atualização que quebra o build, a versão segura é aplicada à força e os Erros de build são relatados para que o código possa ser atualizado para compatibilidade
+- Imprime um resumo (pacotes atualizados vs. pacotes Ignorado que quebram o build, vulnerabilidades corrigidas/restantes e um caminho de snapshot de manifesto para reversão manual)
+- Copia `package.json` e arquivos de bloqueio com `/usr/bin/cp` para que um Alias `cp` interativo (por exemplo, `cp -i`) não solicite a substituição desses arquivos
 
 Este script fornece um fluxo de trabalho completo para manter as dependências atualizadas e seguras.
 
@@ -77,28 +77,28 @@ Este script fornece um fluxo de trabalho completo para manter as dependências a
 pnpm depcheck
 ```
 
-## Atualizar informações de versão {/* #update-version-information */}
+## Atualizar informações de Versão {/* #update-version-information */}
 
 ```bash
 ./scripts/update-version.sh
 ```
 
-Este script atualiza automaticamente informações de versão em vários arquivos para mantê-los sincronizados. Ele:
+Este script atualiza automaticamente as informações de Versão em vários Arquivos para mantê-los sincronizados. Ele:
 - Extrai a versão de `package.json`
-- Atualiza o arquivo `.env` com a variável `VERSION` (cria se não existir)
-- Atualiza `Dockerfile` com a variável `VERSION` (se existir)
-- Atualiza o campo de versão `documentation/package.json` (se existir)
-- Atualiza apenas se a versão foi alterada
-- Fornece feedback em cada operação
+- Atualiza o arquivo `.env` com a variável `VERSION` (cria o arquivo caso ele não exista)
+- Atualiza o `Dockerfile` com a variável `VERSION` (se ele existir)
+- Atualiza o campo de {{Versão}} `documentation/package.json` (se existir)
+- Atualiza apenas se a {{Versão}} tiver mudado
+- Fornece feedback sobre cada operação
 
-## Publicar uma release do GitHub {/* #publish-a-github-release */}
+## Publicar um release no GitHub {/* #publish-a-github-release */}
 
 ```bash
 pnpm release:github:dry
 pnpm release:github
 ```
 
-`pnpm release:github:dry` reescreve `README.md` e `RELEASE_NOTES_github_<version>.md` ignorados pelo git, e para se arquivos rastreados forem alterados para que você possa confirmá-los primeiro. `pnpm release:github` atualiza apenas esse arquivo de notas, marca `v<package.json version>` no HEAD, publica a versão do GitHub e implanta o site Docusaurus. Consulte [Gerenciamento de Versões](./release-management.md).
+`pnpm release:github:dry` reescreve `README.md` e `RELEASE_NOTES_github_<version>.md` ignorados pelo git, e para se arquivos rastreados mudarem para que você possa confirmá-los primeiro. `pnpm release:github` atualiza apenas esse arquivo de notas, marca a {{Versão}} `v<package.json version>` no HEAD, publica o release no GitHub e implanta o site Docusaurus. Veja [Gerenciamento de Release](./release-management.md).
 
 ## Script de pré-verificações {/* #pre-checks-script */}
 
@@ -108,37 +108,37 @@ pnpm release:github
 
 Este script executa pré-verificações antes de iniciar o servidor de desenvolvimento, compilar ou iniciar o servidor de produção. Ele:
 - Garante que o arquivo `.duplistatus.key` exista (via `ensure-key-file.sh`)
-- Atualiza as informações de versão (via `update-version.sh`)
+- Atualiza as informações de Versão (via `update-version.sh`)
 
 Este script é chamado automaticamente por `pnpm dev`, `pnpm build` e `pnpm start-local`.
 
-## Garantir que o arquivo-chave exista {/* #ensure-key-file-exists */}
+## Garantir que o arquivo de chave exista {/* #ensure-key-file-exists */}
 
 ```bash
 ./scripts/ensure-key-file.sh
 ```
 
 Este script garante que o arquivo `.duplistatus.key` exista no diretório `data`. Ele:
-- Cria o diretório `data` se não existir
-- Gera um novo arquivo de chave aleatória de 32 bytes se estiver faltando
-- Define permissões de arquivo para 0400 (somente leitura para o proprietário)
-- Corrige permissões se estiverem incorretas
+- Cria o diretório `data` caso ele não exista
+- Gera um novo arquivo de chave aleatória de 32 bytes se estiver ausente
+- Define as permissões do arquivo como 0400 (Leitura apenas para o proprietário)
+- Corrige as permissões se estiverem incorretas
 
 O arquivo de chave é usado para operações criptográficas na aplicação.
 
-## Recuperação de conta de Administrador {/* #admin-account-recovery */}
+## Recuperação de conta Admin {/* #admin-account-recovery */}
 
 ```bash
 ./admin-recovery <username> <new-password>
 ```
 
-Este script permite a recuperação de contas de administrador se bloqueadas ou com senha esquecida. Ele:
-- Redefine a senha para o usuário especificado
-- Desbloqueia a conta se estiver bloqueada
-- Redefine o contador de tentativas de login falhadas
-- Limpa a flag "Deve Alterar Senha"
-- Valida se a senha atende aos requisitos de segurança
-- Registra a ação no Log de Auditoria
+Este script permite a recuperação de contas de Admin caso estejam bloqueadas ou a senha tenha sido esquecida. Ele:
+- Redefine a senha do usuário especificado
+- Desbloqueia a conta caso ela esteja bloqueada
+- Redefine o contador de tentativas de login com falha
+- Limpa a flag "Deve alterar a senha"
+- Valida se a Senha atende aos requisitos de segurança
+- Registra a ação no Log de auditoria
 
 **Exemplo:**
 
@@ -147,7 +147,7 @@ Este script permite a recuperação de contas de administrador se bloqueadas ou 
 ```
 
 >[!CAUTION]
-> Este script modifica diretamente o banco de dados. Use apenas quando necessário para recuperação de conta.
+> Este script modifica o banco de dados diretamente. Use apenas quando necessário para a recuperação de conta.
 
 ## Copiar imagens {/* #copy-images */}
 
@@ -162,7 +162,7 @@ Copia arquivos de imagem de `documentation/static/img` para seus locais apropria
 
 Útil para manter as imagens da aplicação sincronizadas com as imagens da documentação.
 
-## Alternar entre local ou npm ai-i18n-tools {/* #switch-local-or-npm-ai-i18n-tools */}
+## Alternar ferramentas ai-i18n-tools locais ou npm {/* #switch-local-or-npm-ai-i18n-tools */}
 
 ```bash
 ./scripts/link-ai-i18n-tools.sh --local
@@ -171,24 +171,24 @@ pnpm i18n:tools --local
 pnpm i18n:tools --remote
 ```
 
-Aponta este repositório para um checkout [ai-i18n-tools](https://github.com/wsj-br/ai-i18n-tools) irmão ou de volta para o pacote npm publicado, e então imprime a versão resolvida. `--local` escreve `link:../ai-i18n-tools` (substitua o caminho com `--path` ou `AI_I18N_TOOLS_PATH`) para que `pnpm i18n:*` e `ai-i18n-tools/runtime` usem essa árvore. `--remote` instala a versão mais recente do npm como `^x.y.z`. Não comite o especificador `link:`.
+Aponta este repositório para um checkout irmão [ai-i18n-tools](https://github.com/wsj-br/ai-i18n-tools) ou Voltar para o pacote npm Publicado, e então imprime a Versão resolvida. `--local` escreve `link:../ai-i18n-tools` (substitua o caminho com `--path` ou `AI_I18N_TOOLS_PATH`) para que `pnpm i18n:*` e `ai-i18n-tools/runtime` usem essa árvore. `--remote` instala a versão mais recente do npm como `^x.y.z`. Não faça commit do especificador `link:`.
 
-## Comparar versões entre desenvolvimento e Docker {/* #compare-versions-between-development-and-docker */}
+## Comparar versões entre o ambiente de desenvolvimento e o Docker {/* #compare-versions-between-development-and-docker */}
 
 ```bash
 ./scripts/compare-versions.sh
 ```
 
-Este script compara versões entre seu ambiente de desenvolvimento e um contêiner Docker em execução. Ele:
-- Compara versões do SQLite apenas pela versão principal (por exemplo, 3.45.1 vs 3.51.1 são consideradas compatíveis, mostradas como "✅ (principal)")
-- Compara versões do Node, npm e Duplistatus exatamente (devem corresponder exatamente)
-- Exibe uma tabela formatada mostrando todas as comparações de versão
-- Fornece um resumo com resultados codificados por cores (✅ para correspondências, ❌ para incompatibilidades)
-- Sai com código 0 se todas as versões corresponderem, 1 se houver incompatibilidades
+Este script compara as versões entre seu ambiente de desenvolvimento e um contêiner Docker em execução. Ele:
+- Compara as versões do SQLite apenas pela versão principal (por exemplo, 3.45.1 e 3.51.1 são consideradas compatíveis, exibidas como "✅ (major)")
+- Compara as versões do Node, npm e duplistatus exatamente (devem corresponder exatamente)
+- Exibe uma tabela formatada mostrando Todos as comparações de Versão
+- Fornece um resumo com resultados codificados por cores (✅ para correspondências, ❌ para divergências)
+- Encerra com o código 0 se todas as versões corresponderem, 1 se houver divergências
 
 **Requisitos:**
-- O contêiner Docker nomeado `duplistatus` deve estar em execução
-- O script lê informações de versão dos logs do contêiner Docker
+- O contêiner Docker chamado `duplistatus` deve estar em execução
+- O script lê as informações de versão dos logs do contêiner Docker
 
 **Exemplo de saída:**
 
@@ -203,9 +203,9 @@ Este script compara versões entre seu ambiente de desenvolvimento e um contêin
 └─────────────────────────┴──────────────────────────────┴──────────────────────────────┴──────────────┘
 ```
 
-**Nota:** As versões do SQLite são comparadas apenas pela versão principal, pois diferentes versões de patch dentro da mesma versão principal geralmente são compatíveis. O script indicará se as versões do SQLite correspondem no nível principal, mas diferem nas versões de patch.
+**Nota:** As versões do SQLite são comparadas apenas pela versão principal, pois diferentes versões de patch dentro da mesma versão principal são geralmente compatíveis. O script indicará se as versões do SQLite correspondem no nível principal, mas diferem nas versões de patch.
 
-## Visualizando as configurações no banco de dados {/* #viewing-the-configurations-in-the-database */}
+## Visualizar as configurações no banco de dados {/* #viewing-the-configurations-in-the-database */}
 
 ```bash
 sqlite3 data/backups.db "SELECT key, value FROM configurations;" | awk -F'|' '
@@ -221,10 +221,10 @@ sqlite3 /var/lib/docker/volumes/duplistatus_data/_data/backups.db "SELECT key, v
    else {print $2;}}' | less -R
 ```
 
-## Mostrar configurações de backup {/* #show-backup-settings */}
+## Exibir Backup Configurações {/* #show-backup-settings */}
 
 ```bash
 ./scripts/show-backup-settings.sh [database_path]
 ```
 
-Exibe o conteúdo do valor `backup_settings` na tabela de configurações em uma tabela formatada. Útil para depuração de configurações de notificação. Caminho padrão do banco de dados: `data/backups.db`.
+Exibe o conteúdo do valor `backup_settings` na tabela de configurações em uma tabela formatada. Útil para depurar configurações de notificação. Caminho Padrão do banco de dados: `data/backups.db`.

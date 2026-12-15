@@ -1,4 +1,4 @@
-# 工作区管理员脚本和命令 {/* #workspace-admin-scripts--commands */}
+# 工作区管理脚本和命令 {/* #workspace-admin-scripts--commands */}
 
 ## 清理数据库 {/* #clean-database */}
 
@@ -6,10 +6,10 @@
 ./scripts/clean-db.sh
 ```
 
-通过删除所有数据来清理数据库，同时保留数据库模式和结构。
+通过删除全部数据来清理数据库，同时保留数据库架构和结构。
 
 >[!CAUTION]
-> 谨慎使用，因为这将删除所有现有数据。
+> 请谨慎使用，因为这将删除所有现有数据。
 
 ## 清理构建产物和依赖项 {/* #clean-build-artefacts-and-dependencies */}
 
@@ -17,20 +17,20 @@
 scripts/clean-workspace.sh
 ```
 
-删除所有构建产物、node_modules 目录和其他生成的文件以确保干净状态。当您需要执行全新安装或解决依赖问题时，这很有用。该命令将删除：
+删除所有构建产物、node_modules 目录以及其他生成的文件，以确保处于干净的状态。当您需要执行全新安装或解决依赖项问题时，这非常有用。该命令将删除：
 - `node_modules/` 目录
 - `.next/` 构建目录
 - `dist/` 目录
 - `out/` 目录
 - `.turbo/` 目录
 - `pnpm-lock.yaml`
-- `data/*.json`（开发 JSON 备份文件）
+- `data/*.json` (开发 JSON 备份文件)
 - `public/documentation`
-- `documentation/.docusaurus`、`.cache`、`.cache-*`、`build`、`node_modules`、`pnpm-lock.yaml`
+- `documentation/.docusaurus`, `.cache`, `.cache-*`, `build`, `node_modules`, `pnpm-lock.yaml`
 - `.genkit/` 目录
 - `*.tsbuildinfo` 文件
-- pnpm 存储缓存（通过 `pnpm store prune`）
-- Docker 构建缓存和系统清理（镜像、网络、卷）
+- pnpm 存储缓存 (通过 `pnpm store prune`)
+- Docker 构建缓存和系统清理 (镜像、网络、卷)
 
 ## 清理 Docker Compose 和 Docker 环境 {/* #clean-docker-compose-and-docker-environment */}
 
@@ -38,38 +38,38 @@ scripts/clean-workspace.sh
 scripts/clean-docker.sh
 ```
 
-执行完整的 Docker 清理，这对于以下情况很有用：
+执行完整的 Docker 清理，这对于以下情况非常有用：
 - 释放磁盘空间
 - 删除旧的/未使用的 Docker 产物
-- 开发或测试会话后清理
-- 维护干净的 Docker 环境
+- 在开发或测试会话后进行清理
+- 维护一个干净的 Docker 环境
 
 ## 将软件包更新到最新版本 {/* #update-the-packages-to-the-latest-version */}
 
-您可以使用以下方式手动更新包：
+您可以手动使用以下命令更新软件包：
 
 ```bash
 ncu --upgrade
 pnpm update
 ```
 
-或者使用自动化脚本（首选 `source` 以便 **nvm** 应用于当前 shell；对于 **CI** 或非交互式运行，请使用 `CI=1` 或 `UPGRADE_ALLOW_EXEC=1`）：
+或者使用自动化脚本（推荐 `source`，以便 **nvm** 应用于您当前的 shell；对于 **CI** 或非交互式运行，请使用 `CI=1` 或 `UPGRADE_ALLOW_EXEC=1`）：
 
 ```bash
 source ./scripts/upgrade-dependencies.sh
 ```
 
-`upgrade-dependencies.sh` 脚本使整个依赖升级过程自动化。它是项目无关的：包管理器、工作区包和每个包的验证命令都是自动检测的（因此根目录和 `documentation/` 包都会升级，没有硬编码路径）。它：
-- 通过 `upgrade-tools.sh` 源工具设置（nvm / Node LTS、全局 `pnpm`、`npm-check-updates`、`doctoc`）
-- 对每个包执行 **build-safe** 升级：`npm-check-updates` 解析最新版本，然后从工作区根目录进行安装和 `typecheck`/`lint` 运行。验证失败的升级通过编辑 `package.json` 进行二分（而不是 `pnpm add`，pnpm 在工作区根目录拒绝该文件）。嵌入的同级网关在 `eslint-plugin-react` / `typescript-eslint` 尚不允许最新主要版本时固定 `eslint` 和 `typescript`。
+`upgrade-dependencies.sh` 脚本可自动完成整个依赖项升级过程。它与项目无关：软件包管理器、工作区软件包以及每个软件包的验证命令都会被自动检测（因此根目录和 `documentation/` 软件包都会被升级，且没有硬编码路径）。它：
+- 通过 `upgrade-tools.sh` 引入工具设置 (nvm / Node LTS, 全局 `pnpm`, `npm-check-updates`, `doctoc`)
+- 为每个软件包执行 **build-safe** 升级：`npm-check-updates` 解析最新版本，然后从工作区根目录运行安装和 `typecheck`/`lint`。验证失败的升级会通过编辑 `package.json` 进行二分查找（而不是 `pnpm add`，pnpm 会拒绝在工作区根目录使用该文件）。当 `eslint-plugin-react` / `typescript-eslint` 尚不允许使用最新主版本时，嵌入式对等网关会锁定 `eslint` 和 `typescript`。
 - 更新工作区 pnpm 锁定文件并安装依赖项
 - 更新 browserslist 数据库
-- 检查漏洞（`pnpm audit`）并应用非破坏性修复（`pnpm audit --fix`）
-- **优先考虑安全**：如果易受攻击的直接依赖项只能通过破坏构建的升级来修复，则强制应用安全版本并报告构建错误，以便代码可以更新以实现兼容性
-- 打印摘要（已升级与跳过的破坏构建的包、已修复/剩余的漏洞，以及用于手动回滚的清单快照路径）
-- 使用 `/usr/bin/cp` 复制 `package.json` 和锁定文件，这样源交互式 `cp` 别名（例如 `cp -i`）不会提示覆盖这些文件
+- 检查漏洞 (`pnpm audit`) 并应用非破坏性修复 (`pnpm audit --fix`)
+- **优先考虑安全性**：如果存在漏洞的直接依赖项只能通过破坏构建的升级来修复，则会强制应用安全版本并报告构建错误，以便更新代码以实现兼容性
+- 打印摘要（已升级与跳过的破坏构建的软件包、已修复/剩余的漏洞，以及用于手动回滚的清单快照路径）
+- 使用 `/usr/bin/cp` 复制 `package.json` 和锁定文件，以便引入的交互式 `cp` 别名（例如 `cp -i`）不会提示覆盖这些文件
 
-此脚本提供了保持依赖项最新和安全的完整工作流程。
+此脚本提供了一个完整的工作流程，用于保持依赖项的最新和安全。
 
 ## 检查未使用的软件包 {/* #check-for-unused-packages */}
 
@@ -83,22 +83,22 @@ pnpm depcheck
 ./scripts/update-version.sh
 ```
 
-此脚本自动更新多个文件中的版本信息以保持同步。它：
-- 从 `package.json` 提取版本
+此脚本会自动更新多个文件中的版本信息以保持同步。它：
+- 从 `package.json` 中提取版本
 - 使用 `VERSION` 变量更新 `.env` 文件（如果不存在则创建）
-- 使用 `VERSION` 变量更新 `Dockerfile` （如果存在）
+- 使用 `VERSION` 变量更新 `Dockerfile`（如果存在）
 - 更新 `documentation/package.json` 版本字段（如果存在）
-- 仅在版本已更改时更新
-- 提供每个操作的反馈
+- 仅在版本发生更改时更新
+- 提供每次操作的反馈
 
-## 发布 GitHub Release {/* #publish-a-github-release */}
+## 发布 GitHub 发行版 {/* #publish-a-github-release */}
 
 ```bash
 pnpm release:github:dry
 pnpm release:github
 ```
 
-`pnpm release:github:dry` 重写 `README.md` 和 gitignored `RELEASE_NOTES_github_<version>.md`，如果已跟踪的文件发生更改，它会停止运行，以便您可以先提交它们。`pnpm release:github` 仅刷新该笔记文件，在 HEAD 处标记 `v<package.json version>`，发布 GitHub 发行版，并部署 Docusaurus 站点。请参阅 [Release Management](./release-management.md)。
+`pnpm release:github:dry` 会重写 `README.md` 和被 git 忽略的 `RELEASE_NOTES_github_<version>.md`，如果跟踪的文件发生更改则会停止，以便您可以先提交它们。`pnpm release:github` 仅刷新该说明文件，在 HEAD 处标记 `v<package.json version>`，发布 GitHub 发行版，并部署 Docusaurus 站点。请参阅 [发布管理](./release-management.md)。
 
 ## 预检查脚本 {/* #pre-checks-script */}
 
@@ -112,19 +112,19 @@ pnpm release:github
 
 此脚本由 `pnpm dev`、`pnpm build` 和 `pnpm start-local` 自动调用。
 
-## 确保关键文件存在 {/* #ensure-key-file-exists */}
+## 确保密钥文件存在 {/* #ensure-key-file-exists */}
 
 ```bash
 ./scripts/ensure-key-file.sh
 ```
 
 此脚本确保 `.duplistatus.key` 文件存在于 `data` 目录中。它：
-- 如果不存在则创建 `data` 目录
-- 如果缺失则生成新的 32 字节随机密钥文件
-- 将文件权限设置为 0400（仅所有者可读）
-- 如果权限不正确则修复权限
+- 如果 `data` 目录不存在则创建它
+- 如果缺失，则生成一个新的 32 字节随机密钥文件
+- 将文件权限设置为 0400（所有者只读）
+- 如果权限不正确则进行修复
 
-密钥文件用于应用程序中的加密操作。
+该密钥文件用于应用程序中的加密操作。
 
 ## 管理员账户恢复 {/* #admin-account-recovery */}
 
@@ -136,9 +136,9 @@ pnpm release:github
 - 重置指定用户的密码
 - 如果账户被锁定则解锁
 - 重置失败登录尝试计数器
-- 清除"必须更改密码"标志
-- 验证密码是否满足安全要求
-- 将操作记录到审计日志中
+- 清除“必须更改密码”标志
+- 验证密码是否符合安全要求
+- 将操作记录到审计日志
 
 **示例：**
 
@@ -147,7 +147,7 @@ pnpm release:github
 ```
 
 >[!CAUTION]
-> 此脚本直接修改数据库。仅在账户恢复必要时使用。
+> 此脚本直接修改数据库。仅在账户恢复需要时使用。
 
 ## 复制图像 {/* #copy-images */}
 
@@ -155,12 +155,12 @@ pnpm release:github
 ./scripts/copy-images.sh
 ```
 
-将图像文件从 `documentation/static/img` 复制到应用程序中的适当位置：
+将图像文件从 `documentation/static/img` 复制到应用程序中的相应位置：
 - 将 `favicon.ico` 复制到 `src/app/`
 - 将 `duplistatus_logo.png` 复制到 `public/images/`
 - 将 `duplistatus_banner.png` 复制到 `public/images/`
 
-用于保持应用程序图像与文档图像同步。
+有助于保持应用程序图像与文档图像同步。
 
 ## 切换本地或 npm ai-i18n-tools {/* #switch-local-or-npm-ai-i18n-tools */}
 
@@ -171,26 +171,26 @@ pnpm i18n:tools --local
 pnpm i18n:tools --remote
 ```
 
-将此仓库指向同级的 [ai-i18n-tools](https://github.com/wsj-br/ai-i18n-tools) 检出或返回到发布的 npm 包，然后打印解析后的版本。`--local` 写入 `link:../ai-i18n-tools` （使用 `--path` 或 `AI_I18N_TOOLS_PATH` 覆盖路径），因此 `pnpm i18n:*` 和 `ai-i18n-tools/runtime` 都使用该树。`--remote` 安装最新 npm 版本作为 `^x.y.z`。请勿提交 `link:` 说明符。
+将此仓库指向同级的 [ai-i18n-tools](https://github.com/wsj-br/ai-i18n-tools) 检出版本或返回已发布的 npm 包，然后打印解析后的版本。`--local` 会写入 `link:../ai-i18n-tools`（使用 `--path` 或 `AI_I18N_TOOLS_PATH` 覆盖路径），以便 `pnpm i18n:*` 和 `ai-i18n-tools/runtime` 都使用该树。`--remote` 将最新的 npm 版本安装为 `^x.y.z`。请勿提交 `link:` 说明符。
 
-## 比较开发环境和 Docker 之间的版本 {/* #compare-versions-between-development-and-docker */}
+## 比较开发环境与 Docker 之间的版本 {/* #compare-versions-between-development-and-docker */}
 
 ```bash
 ./scripts/compare-versions.sh
 ```
 
-此脚本比较您的开发环境和正在运行的 Docker 容器之间的版本。它：
-- 仅按主版本比较 SQLite 版本（例如，3.45.1 与 3.51.1 被视为兼容，显示为"✅ (major)"）
-- 精确比较 Node、npm 和 duplistatus 版本（必须完全匹配）
-- 显示显示所有版本比较的格式化表格
+此脚本用于比较您的开发环境与正在运行的 Docker 容器之间的版本。它：
+- 仅按主版本号比较 SQLite 版本（例如，3.45.1 和 3.51.1 被视为兼容，显示为“✅ (major)”）
+- 精确比较 Node、npm 和 duplistatus 版本（必须完全一致）
+- 显示一个格式化的表格，展示全部版本比较结果
 - 提供带有颜色编码结果的摘要（✅ 表示匹配，❌ 表示不匹配）
-- 如果所有版本都匹配则以代码 0 退出，如果有不匹配则以代码 1 退出
+- 如果所有版本均匹配，则以代码 0 退出；如果存在不匹配，则以代码 1 退出
 
 **要求：**
-- 名为 `duplistatus` 的 Docker 容器必须正在运行
+- 必须运行名为 `duplistatus` 的 Docker 容器
 - 脚本从 Docker 容器日志中读取版本信息
 
-**示例输出：**
+**输出示例：**
 
 ```
 ┌─────────────────────────┬──────────────────────────────┬──────────────────────────────┬──────────────┐
@@ -203,7 +203,7 @@ pnpm i18n:tools --remote
 └─────────────────────────┴──────────────────────────────┴──────────────────────────────┴──────────────┘
 ```
 
-**注意：** SQLite 版本仅按主版本进行比较，因为同一主版本内的不同补丁版本通常兼容。脚本将指示 SQLite 版本在主版本级别是否匹配但补丁版本存在差异。
+**注意：** SQLite 版本仅按主版本号进行比较，因为同一主版本内的不同补丁版本通常是兼容的。如果 SQLite 版本在主版本级别匹配但在补丁版本上存在差异，脚本将会予以指示。
 
 ## 查看数据库 中的配置 {/* #viewing-the-configurations-in-the-database */}
 
@@ -227,4 +227,4 @@ sqlite3 /var/lib/docker/volumes/duplistatus_data/_data/backups.db "SELECT key, v
 ./scripts/show-backup-settings.sh [database_path]
 ```
 
-以格式化表格显示配置表中 `backup_settings` 值的内容。用于调试通知配置很有用。默认数据库路径：`data/backups.db`。
+以格式化表格显示配置表中 `backup_settings` 的内容。这对于调试通知配置非常有用。默认数据库路径：`data/backups.db`。

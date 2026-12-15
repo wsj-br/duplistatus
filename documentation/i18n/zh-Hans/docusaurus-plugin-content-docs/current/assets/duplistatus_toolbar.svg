@@ -342,7 +342,7 @@
        y="118.66154"
        id="text6-1-9-3"
        inkscape:label="delivery failures"
-       transform="matrix(0.80000001,0,0,0.80000001,77.651625,-36.251928)"><tspan>发送失败</tspan></text><path
+       transform="matrix(0.80000001,0,0,0.80000001,77.651625,-36.251928)"><tspan>发送失败记录</tspan></text><path
        style="display:inline;fill:#3a5af9;fill-opacity:1;fill-rule:evenodd;stroke:#3a5af9;stroke-width:0.56;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;marker-start:url(#Triangle-3-3)"
        d="m 48.868343,67.85955 0.0404,-16.418428"
        id="path16-75-7"

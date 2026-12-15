@@ -12,13 +12,14 @@ import { Table, TableBody, TableCell, TableHeader, TableRow } from '@/components
 import { SortableTableHead } from '@/components/ui/sortable-table-head';
 import { useToast } from '@/components/ui/use-toast';
 import { useConfiguration, type ServerWithBackup } from '@/contexts/configuration-context';
+import { serversUseGroups } from '@/lib/group-visibility';
 import { useConfig, useEffectiveFormatLocale, useRelativeTimeLocale } from '@/contexts/config-context';
 import { BackupNotificationConfig, BackupKey, CronInterval, NotificationFrequencyConfig, OverdueTolerance } from '@/lib/types';
 import { SortConfig, createSortedArray, sortFunctions } from '@/lib/sort-utils';
 import { cronClient } from '@/lib/cron-client';
 import { cronIntervalMap } from '@/lib/cron-interval-map';
 import { defaultBackupNotificationConfig, defaultNotificationFrequencyConfig, defaultOverdueTolerance, defaultCronInterval } from '@/lib/default-config';
-import { RefreshCw, TimerReset, Download } from "lucide-react";
+import { RefreshCw, TimerReset, Download, ChevronDown, ChevronRight } from "lucide-react";
 import { ServerConfigurationButton } from '../ui/server-configuration-button';
 import { ServerFilterInput } from '@/components/ui/server-filter-input';
 import { authenticatedRequestWithRecovery } from '@/lib/client-session-csrf';
@@ -83,6 +84,8 @@ export function BackupMonitoringForm({ backupSettings }: BackupMonitoringFormPro
   const [isSavingInProgress, setIsSavingInProgress] = useState(false);
   const [lastBackupTimestamps, setLastBackupTimestamps] = useState<Record<string, string>>({});
   const [serverFilter, setServerFilter] = useState<string>("");
+  const [groupFilter, setGroupFilter] = useState<string>('all');
+  const [collapsedGroups, setCollapsedGroups] = useState<Set<string>>(new Set());
   const tableScrollContainerRef = useRef<HTMLDivElement>(null);
 
   // Get locale-aware weekdays ordered by locale's first day of week (with user's preference)
@@ -464,7 +467,15 @@ export function BackupMonitoringForm({ backupSettings }: BackupMonitoringFormPro
 
   // Filter servers by name, alias, and backup name
   const filteredServers = useMemo(() => {
-    const servers = getServersWithBackupAndSettings();
+    const servers = getServersWithBackupAndSettings().filter((server) => {
+      if (groupFilter === 'all') {
+        return true;
+      }
+      if (groupFilter === 'ungrouped') {
+        return !server.groupId;
+      }
+      return server.groupId === groupFilter;
+    });
     if (!serverFilter.trim()) return servers;
 
     const filterLower = serverFilter.toLowerCase();
@@ -474,10 +485,75 @@ export function BackupMonitoringForm({ backupSettings }: BackupMonitoringFormPro
       (server.note && server.note.toLowerCase().includes(filterLower)) ||
       server.backupName.toLowerCase().includes(filterLower)
     );
-  }, [getServersWithBackupAndSettings, serverFilter]);
+  }, [getServersWithBackupAndSettings, serverFilter, groupFilter]);
 
   // Get sorted servers
   const sortedServers = createSortedArray(filteredServers, sortConfig, columnConfig);
+
+  const groupsInUse = useMemo(
+    () => serversUseGroups(getServersWithBackupAndSettings()),
+    [getServersWithBackupAndSettings]
+  );
+  const hasUngroupedServers = useMemo(
+    () => getServersWithBackupAndSettings().some((server) => !server.groupId),
+    [getServersWithBackupAndSettings]
+  );
+
+  const monitoringRows = useMemo(() => {
+    if (!groupsInUse) {
+      return sortedServers.map((server) => ({ kind: 'server' as const, server }));
+    }
+    const byGroup = new Map<string, typeof sortedServers>();
+    for (const server of sortedServers) {
+      const key = server.groupId || 'ungrouped';
+      const rows = byGroup.get(key) ?? [];
+      rows.push(server);
+      byGroup.set(key, rows);
+    }
+    const keys = [...byGroup.keys()].sort((left, right) => {
+      if (left === 'ungrouped') {
+        return 1;
+      }
+      if (right === 'ungrouped') {
+        return -1;
+      }
+      const leftName = byGroup.get(left)?.[0]?.groupName || left;
+      const rightName = byGroup.get(right)?.[0]?.groupName || right;
+      return leftName.localeCompare(rightName);
+    });
+    const entries: Array<
+      | { kind: 'group'; key: string; name: string; serverCount: number }
+      | { kind: 'server'; server: (typeof sortedServers)[number] }
+    > = [];
+    for (const key of keys) {
+      const rows = byGroup.get(key) ?? [];
+      const serverIds = new Set(rows.map((server) => server.id));
+      entries.push({
+        kind: 'group',
+        key,
+        name: key === 'ungrouped' ? t('Ungrouped') : (rows[0]?.groupName || t('Ungrouped')),
+        serverCount: serverIds.size,
+      });
+      if (!collapsedGroups.has(key)) {
+        for (const server of rows) {
+          entries.push({ kind: 'server', server });
+        }
+      }
+    }
+    return entries;
+  }, [sortedServers, collapsedGroups, t, groupsInUse]);
+
+  const toggleMonitoringGroup = (key: string) => {
+    setCollapsedGroups((current) => {
+      const next = new Set(current);
+      if (next.has(key)) {
+        next.delete(key);
+      } else {
+        next.add(key);
+      }
+      return next;
+    });
+  };
 
   // Helper function to run overdue backup check
   const runOverdueBackupCheck = async () => {
@@ -949,7 +1025,29 @@ export function BackupMonitoringForm({ backupSettings }: BackupMonitoringFormPro
         )}
         <CardContent>
           {/* Filter Input */}
-          <div className="mb-4">
+          <div className="mb-4 flex flex-wrap items-end gap-4">
+            {groupsInUse && (
+            <div className="space-y-1">
+              <Label htmlFor="monitoring-group-filter">{t('Show group')}</Label>
+              <Select value={groupFilter} onValueChange={setGroupFilter}>
+                <SelectTrigger id="monitoring-group-filter" className="w-[220px]">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">{t('All groups')}</SelectItem>
+                  {hasUngroupedServers && <SelectItem value="ungrouped">{t('Ungrouped')}</SelectItem>}
+                  {Array.from(new Map((config?.serversWithBackups ?? [])
+                    .filter((server) => server.groupId && server.groupName)
+                    .map((server) => [server.groupId as string, server.groupName as string]))
+                    .entries())
+                    .sort((left, right) => left[1].localeCompare(right[1]))
+                    .map(([id, groupName]) => (
+                      <SelectItem key={id} value={id}>{groupName}</SelectItem>
+                    ))}
+                </SelectContent>
+              </Select>
+            </div>
+            )}
             <ServerFilterInput
               value={serverFilter}
               onChange={setServerFilter}
@@ -1027,14 +1125,29 @@ export function BackupMonitoringForm({ backupSettings }: BackupMonitoringFormPro
               </TableRow>
             </TableHeader>
             <TableBody data-screenshot-target="settings-overdue-monitoring-table">
-              {sortedServers.map((server) => {
+              {monitoringRows.map((entry) => {
+                if (entry.kind === 'group') {
+                  const open = !collapsedGroups.has(entry.key);
+                  return (
+                    <TableRow key={`group-${entry.key}`}>
+                      <TableCell colSpan={7}>
+                        <button type="button" className="flex items-center gap-2 text-sm font-bold text-green-600 dark:text-green-400" onClick={() => toggleMonitoringGroup(entry.key)} aria-expanded={open}>
+                          {open ? <ChevronDown className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
+                          {entry.name}
+                          <span className="font-normal text-muted-foreground">{t('{{count}} visible servers', { plurals: true, count: entry.serverCount })}</span>
+                        </button>
+                      </TableCell>
+                    </TableRow>
+                  );
+                }
+                const server = entry.server;
                 const backupSetting = getBackupSettingById(server.id, server.backupName);
                 const inputKey = `${server.id}:${server.backupName}`;
                 
                 return (
                   <TableRow key={`${server.id}-${server.backupName}`}>
                     {/* Server name - Table */}
-                    <TableCell>
+                    <TableCell className={groupsInUse ? 'pl-8' : undefined}>
                       <div>
                         <div className="font-medium text-sm">
                           <div className="flex items-center gap-0.5">
@@ -1213,7 +1326,18 @@ export function BackupMonitoringForm({ backupSettings }: BackupMonitoringFormPro
 
           {/* Mobile Card View */}
           <div className="md:hidden space-y-3">
-            {sortedServers.map((server) => {
+            {monitoringRows.map((entry) => {
+              if (entry.kind === 'group') {
+                const open = !collapsedGroups.has(entry.key);
+                return (
+                  <button key={`group-${entry.key}`} type="button" className="flex w-full items-center gap-2 text-sm font-bold text-green-600 dark:text-green-400" onClick={() => toggleMonitoringGroup(entry.key)} aria-expanded={open}>
+                    {open ? <ChevronDown className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
+                    {entry.name}
+                    <span className="font-normal text-muted-foreground">{t('{{count}} visible servers', { plurals: true, count: entry.serverCount })}</span>
+                  </button>
+                );
+              }
+              const server = entry.server;
               const backupSetting = getBackupSettingById(server.id, server.backupName);
               const inputKey = `${server.id}:${server.backupName}`;
               

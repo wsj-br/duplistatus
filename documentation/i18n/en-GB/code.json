@@ -370,7 +370,7 @@
     "description": "HTML meta description for the landing page"
   },
   "homepage.nav.docs": {
-    "message": "Docs",
+    "message": "Documentation",
     "description": "Landing navbar link to the documentation"
   },
   "homepage.nav.getStarted": {

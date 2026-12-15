@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback, useMemo } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { DashboardLayout } from './dashboard-layout';
 import { useGlobalRefresh } from '@/contexts/global-refresh-context';
 import { useConnectivityError, isNetworkError } from '@/components/ui/connectivity-error-modal';
@@ -22,10 +23,13 @@ interface DashboardAutoRefreshProps {
 export function DashboardAutoRefresh({ initialData, groupScope }: DashboardAutoRefreshProps) {
   const { t } = useTranslation();
   const { state } = useGlobalRefresh();
+  const searchParams = useSearchParams();
+  const urlGroup = searchParams.get('group') || '';
   
   // State for data
   const [serversSummary, setServersSummary] = useState<ServerSummary[]>(initialData.serversSummary);
   const [overallSummary, setOverallSummary] = useState<OverallSummary>(initialData.overallSummary);
+  const [liveScope, setLiveScope] = useState<DashboardGroupScope>(groupScope);
   
   // State for selection
   const [selectedServerId, setSelectedServerId] = useState<string | null>(null);
@@ -40,11 +44,44 @@ export function DashboardAutoRefresh({ initialData, groupScope }: DashboardAutoR
 
   const { showConnectivityError } = useConnectivityError();
   const groupScopeKey = `${groupScope.status}:${groupScope.groupId ?? ''}`;
+  const renderedGroup = groupScope.status === 'group'
+    ? (groupScope.groupId ?? '')
+    : groupScope.status === 'ungrouped'
+      ? 'ungrouped'
+      : '';
 
   useEffect(() => {
-    setServersSummary(initialData.serversSummary);
-    setOverallSummary(initialData.overallSummary);
-  }, [groupScopeKey, initialData]);
+    if (urlGroup === renderedGroup) {
+      setLiveScope(groupScope);
+      setServersSummary(initialData.serversSummary);
+      setOverallSummary(initialData.overallSummary);
+      return;
+    }
+    let cancelled = false;
+    void authenticatedRequestWithRecovery(withDashboardGroup('/api/dashboard', urlGroup || null))
+      .then(async (response) => {
+        if (!response.ok || cancelled) {
+          return;
+        }
+        const dashboardData = await response.json() as {
+          serversSummary?: ServerSummary[];
+          overallSummary?: OverallSummary;
+          groupScope?: DashboardGroupScope;
+        };
+        if (cancelled || !dashboardData.serversSummary || !dashboardData.overallSummary) {
+          return;
+        }
+        setServersSummary(dashboardData.serversSummary);
+        setOverallSummary(dashboardData.overallSummary);
+        if (dashboardData.groupScope) {
+          setLiveScope(dashboardData.groupScope);
+        }
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, [urlGroup, renderedGroup, groupScopeKey, groupScope, initialData]);
 
   useEffect(() => {
     if (selectedServerId && !serversSummary.some((server) => server.id === selectedServerId)) {
@@ -97,7 +134,9 @@ export function DashboardAutoRefresh({ initialData, groupScope }: DashboardAutoR
   useEffect(() => {
     // When the global refresh completes for dashboard pages, use the data from the context
     // instead of making duplicate API calls
-    if (state.lastRefresh && !state.isRefreshing && !state.pageSpecificLoading.dashboard && state.dashboardData) {
+    const refreshedGroup = state.dashboardData?.group ?? null;
+    const currentGroup = urlGroup.length > 0 ? urlGroup : null;
+    if (state.lastRefresh && !state.isRefreshing && !state.pageSpecificLoading.dashboard && state.dashboardData && refreshedGroup === currentGroup) {
       // Use the data from global refresh context to avoid duplicate API calls
       const { serversSummary: newServersSummary, overallSummary: newOverallSummary } = state.dashboardData;
       
@@ -114,7 +153,7 @@ export function DashboardAutoRefresh({ initialData, groupScope }: DashboardAutoR
       // Always update refresh time for the UI
       setLastRefreshTime(new Date());
     }
-  }, [state.lastRefresh, state.isRefreshing, state.pageSpecificLoading.dashboard, state.dashboardData, serversSummary, overallSummary]);
+  }, [state.lastRefresh, state.isRefreshing, state.pageSpecificLoading.dashboard, state.dashboardData, serversSummary, overallSummary, urlGroup]);
 
   // Handle server selection
   const handleServerSelect = useCallback((serverId: string | null) => {
@@ -143,24 +182,32 @@ export function DashboardAutoRefresh({ initialData, groupScope }: DashboardAutoR
     return [];
   }, [selectedServer]);
 
-  const assignedLabel = groupScope.status === 'group'
-    ? t('Totals and charts include {{groupName}}', { groupName: groupScope.groupName ?? t('this group') })
-    : groupScope.status === 'ungrouped'
+  const chartGroupName = liveScope.status === 'group'
+    ? liveScope.groupName
+    : liveScope.status === 'ungrouped'
+      ? t('Ungrouped')
+      : liveScope.status === 'all' && liveScope.groupName
+        ? liveScope.groupName
+        : null;
+
+  const assignedLabel = liveScope.status === 'group'
+    ? t('Totals and charts include {{groupName}}', { groupName: liveScope.groupName ?? t('this group') })
+    : liveScope.status === 'ungrouped'
       ? t('Totals and charts include ungrouped servers')
-      : groupScope.status === 'all' && groupScope.groupName
-        ? t('Showing {{groupName}}', { groupName: groupScope.groupName })
+      : liveScope.status === 'all' && liveScope.groupName
+        ? t('Showing {{groupName}}', { groupName: liveScope.groupName })
         : null;
 
   return (
     <div className="flex flex-col">
-      {groupScope.status === 'unavailable' && (
+      {liveScope.status === 'unavailable' && (
         <div className="mx-2 mb-2 rounded-md border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm">
           <span>{t('That server group is unavailable.')}</span>
           {' '}
           <Link href="/" className="font-medium underline">{t('Clear filter')}</Link>
         </div>
       )}
-      {assignedLabel && groupScope.status !== 'unavailable' && (
+      {assignedLabel && liveScope.status !== 'unavailable' && (
         <p className="px-2 pb-1 text-sm text-muted-foreground">{assignedLabel}</p>
       )}
     <DashboardLayout
@@ -175,6 +222,7 @@ export function DashboardAutoRefresh({ initialData, groupScope }: DashboardAutoR
       lastRefreshTime={lastRefreshTime}
       onServerSelect={handleServerSelect}
       onRefresh={refreshData}
+      chartGroupName={chartGroupName}
     />
     </div>
   );

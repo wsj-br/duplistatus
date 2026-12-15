@@ -1,4 +1,4 @@
-# Configuration de développement {/* #development-setup */}
+# Configuration de l'environnement de développement {/* #development-setup */}
 
 ## Prérequis {/* #prerequisites */}
 
@@ -6,14 +6,14 @@
 - Node.js (voir `engines.node` dans `package.json`)
 - pnpm (voir `engines.pnpm` / `packageManager` dans `package.json`)
 - SQLite3
-- Inkscape (pour la traduction SVG et l'export PNG de la documentation ; requis uniquement si vous exécutez `translate` ou `translate:svg`)
-- bat/batcat (pour afficher une version élégante du `translate:help`)
-- direnv (pour charger automatiquement les fichiers `.env*`)
-- Playwright Chromium (exécutez `pnpm take-screenshots:install` après `pnpm install` ; cela exécute `playwright install chromium`)
+- Inkscape (pour la traduction SVG de la documentation et l'exportation PNG ; requis uniquement si vous exécutez `translate` ou `translate:svg`)
+- bat/batcat (pour Afficher une jolie Version du `translate:help`)
+- direnv (pour charger automatiquement les `.env*` Fichiers)
+- Playwright Chromium (exécutez `pnpm take-screenshots:install` après `pnpm install` ; ceci exécute `playwright install chromium`)
 
 ## Étapes {/* #steps */}
 
-### 1. Cloner le référentiel : {/* #1-clone-the-repository */}
+### 1. Cloner le dépôt : {/* #1-clone-the-repository */}
 
     ```bash
     git clone https://github.com/wsj-br/duplistatus.git
@@ -28,7 +28,7 @@
     sudo apt install -y build-essential python3 python3-dev python3-setuptools make g++ gcc pkg-config 
     ```
 
-### 3. Supprimer les anciennes installations de Node.js (si vous l'avez déjà installé) {/* #3-remove-old-nodejs-installations-if-you-already-have-it-installed */}
+### 3. Supprimer les anciennes installations de Node.js (si déjà installé) {/* #3-remove-old-nodejs-installations-if-you-already-have-it-installed */}
 
     ```bash
     sudo apt-get purge nodejs npm -y
@@ -57,9 +57,9 @@
     npm install -g pnpm npm-check-updates doctoc
     ```
 
-### 5. Configurer le support direnv {/* #5-set-up-direnv-support */}
+### 5. Configurer la prise en charge de direnv {/* #5-set-up-direnv-support */}
 
-Ajoutez ces lignes à votre fichier `~/.bashrc`
+Ajouter ces lignes à votre `~/.bashrc` fichier
 
     ```bash 
     # direnv support (apt install direnv)
@@ -72,13 +72,13 @@ avec cette commande :
     (echo "# direnv support (apt install direnv)"; echo 'eval "$(direnv hook bash)') >> ~/.bashrc
     ```
 
-dans le répertoire de base du référentiel, exécutez :
+dans le répertoire de base du dépôt, exécutez :
 
     ```bash
     direnv allow
     ```
 
-Ajoutez ces lignes à votre fichier `~/.profile`
+Ajouter ces lignes à votre `~/.profile` fichier
 
     ```bash 
     # export the Bash environment (needed for code editor or AI Agents to load it).
@@ -92,16 +92,16 @@ avec cette commande :
      echo 'export BASH_ENV="$HOME/.bashrc"') >> ~/.profile
     ```
 
-:::info
-  Vous devez rouvrir le terminal ou vous devrez peut-être fermer/rouvrir l'IDE de l'éditeur de code (Visual Studio Code,
+  :::info
+  Vous devez rouvrir le terminal ou peut-être Fermer/rouvrir l'éditeur de code (Visual Studio Code, 
   Cursor, Lingma, Antigravity, Zed, ...) pour que ces modifications prennent effet.
-:::
+  :::
 
-### 6. Créez le fichier `.env` au répertoire de base du référentiel avec ces variables. {/* #6-create-the-env-file-at-the-repository-basedir-with-these-variables */}
+### 6. Créer le `.env` fichier dans le répertoire de base du dépôt avec ces variables. {/* #6-create-the-env-file-at-the-repository-basedir-with-these-variables */}
 
 - Vous pouvez utiliser n'importe quelle valeur pour `VERSION` ; elle sera automatiquement mise à jour lors de l'utilisation des scripts de développement.
-- Utilisez des mots de passe aléatoires pour `ADMIN_PASSWORD` et `USER_PASSWORD` ; ces mots de passe seront utilisés dans le script `pnpm take-screenshots`.
-- Vous pouvez obtenir `OPENROUTER_API_KEY` sur [openrouter.ai](https://openrouter.ai).
+- Utilisez des mots de passe aléatoires pour `ADMIN_PASSWORD` et `USER_PASSWORD` ; ces mots de passe seront utilisés dans le `pnpm take-screenshots` script.
+- Vous pouvez obtenir la `OPENROUTER_API_KEY` sur [openrouter.ai](https://openrouter.ai).
 
     ```bash
     VERSION=x.x.x
@@ -120,54 +120,54 @@ avec cette commande :
 Le projet inclut plusieurs scripts npm pour différentes tâches de développement :
 
 ### Scripts de développement {/* #development-scripts */}
-- `pnpm dev` - Démarrer le serveur de développement Next.js (port 8666) et le service cron (port 8667) ensemble via `concurrently` (inclut les pré-vérifications). CTRL-C arrête les deux. `NODE_OPTIONS` pour Next.js charge `scripts/dev-preload.cjs`, qui applique `scripts/peer-ip.cjs` (adresse de pair TCP pour les listes blanches IP) et les horodatages des journaux de requêtes.
-- `pnpm dev:next` - Démarrer uniquement le serveur de développement Next.js sur le port 8666 (pas de cron).
-- `pnpm build` - Construire l'application pour la production (inclut les pré-vérifications)
-- `pnpm lint` - Exécuter ESLint pour vérifier la qualité du code
-- `pnpm typecheck` - Exécuter la vérification de type TypeScript
-- `scripts/upgrade-dependencies.sh` — Mise à niveau sûre pour la construction de chaque paquet de l'espace de travail (détection automatique). Résout les dernières versions avec `npm-check-updates`, installe à partir de la racine de l'espace de travail, et conserve uniquement les mises à niveau qui passent `typecheck`/`lint` de chaque paquet (les portes de pair épinglent `eslint` / `typescript` quand la pile de linting ne permet pas la dernière version majeure). Puis exécute `pnpm audit` / `audit --fix` et applique de force (et signale) tout correctif de sécurité qui nécessite des modifications de code. Actualise le fichier de verrouillage de l'espace de travail et browserslist. Préférez `source ./scripts/upgrade-dependencies.sh` pour que **nvm** s'applique à votre shell ; en CI ou en automatisation, utilisez `CI=1` ou `UPGRADE_ALLOW_EXEC=1` lors de l'exécution directe du fichier. Voir aussi `scripts/upgrade-tools.sh` pour l'outillage Node/pnpm uniquement.
-- `scripts/clean-workspace.sh` - Nettoyer l'espace de travail
-- `pnpm i18n:tools --local` / `--remote` — Liez un `ai-i18n-tools` frère ou restaurez le dernier paquet npm (`scripts/link-ai-i18n-tools.sh`). Ne validez pas le spécificateur `link:`.
+- `pnpm dev` - Démarre le serveur de développement Next.js (port 8666) et le service cron (port 8667) simultanément via `concurrently` (inclut des vérifications préalables). CTRL-C arrête les deux. `NODE_OPTIONS` pour Next.js charge `scripts/dev-preload.cjs`, qui applique `scripts/peer-ip.cjs` (adresse IP homologue TCP pour les listes d'autorisation IP) et les horodatages des journaux de requêtes.
+- `pnpm dev:next` - Démarre uniquement le serveur de développement Next.js sur le port 8666 (sans cron).
+- `pnpm build` - Compile l'application pour la production (inclut des vérifications préalables)
+- `pnpm lint` - Exécute ESLint pour Vérifier la qualité du code
+- `pnpm typecheck` - Exécute la vérification de type TypeScript
+- `scripts/upgrade-dependencies.sh` — Mise à niveau sécurisée de chaque paquet de l'espace de travail (détection automatique). Résout les dernières versions avec `npm-check-updates`, installe depuis la racine de l'espace de travail et ne conserve que les mises à niveau qui réussissent le `typecheck`/`lint` de chaque paquet (les verrous d'homologues épinglent `eslint` / `typescript` lorsque la pile lint n'autorise pas la dernière version majeure). Exécute ensuite `pnpm audit` / `audit --fix` et applique de force (et signale) tout correctif de sécurité nécessitant des modifications de code. Actualise le fichier de verrouillage de l'espace de travail et browserslist. Préférez `source ./scripts/upgrade-dependencies.sh` afin que **nvm** s'applique à votre shell ; en CI ou en automatisation, utilisez `CI=1` ou `UPGRADE_ALLOW_EXEC=1` lors de l'exécution directe du fichier. Voir aussi `scripts/upgrade-tools.sh` pour les outils Node/pnpm uniquement.
+- `scripts/clean-workspace.sh` - Nettoie l'espace de travail
+- `pnpm i18n:tools --local` / `--remote` — Lie un checkout `ai-i18n-tools` frère ou restaure le dernier paquet npm (`scripts/link-ai-i18n-tools.sh`). Ne validez pas le spécificateur `link:`.
 
-**Remarque :** Le script `preinstall` applique automatiquement pnpm comme gestionnaire de paquets.
+**Remarque :** Le script `preinstall` impose automatiquement pnpm comme gestionnaire de paquets.
 
 ### Scripts de documentation {/* #documentation-scripts */}
 
-Ces scripts doivent être exécutés à partir du répertoire `documentation/` :
+Ces scripts doivent être exécutés depuis le répertoire `documentation/` :
 
-- `pnpm start` - Construire et servir le site de documentation en mode production (port 3000 par défaut)
-- `pnpm start:en` - Démarrer le serveur de développement de documentation en anglais (rechargement à chaud activé)
-- `pnpm start:fr` - Démarrer le serveur de développement de documentation en locale français (rechargement à chaud activé)
-- `pnpm start:de` - Démarrer le serveur de développement de documentation en locale allemand (rechargement à chaud activé)
-- `pnpm start:es` - Démarrer le serveur de développement de documentation en locale espagnol (rechargement à chaud activé)
-- `pnpm start:pt-br` - Démarrer le serveur de développement de documentation en locale portugais (Brésil) (rechargement à chaud activé)
-- `pnpm build` - Construire le site de documentation pour la production
-- `pnpm write-translations` - Extraire les chaînes traduisibles de la documentation
-- `pnpm translate` - Traduire les fichiers de documentation à l'aide de l'IA (voir [Flux de travail de traduction](translation-workflow))
-- `pnpm lint` - Exécuter ESLint sur les fichiers source de documentation
+- `pnpm start` - Compile et sert le site de documentation en mode production (port 3000 Par défaut)
+- `pnpm start:en` - Démarre le serveur de développement de la documentation en anglais (rechargement à chaud Activé)
+- `pnpm start:fr` - Démarre le serveur de développement de la documentation en français (rechargement à chaud Activé)
+- `pnpm start:de` - Démarre le serveur de développement de la documentation en allemand (rechargement à chaud Activé)
+- `pnpm start:es` - Démarre le serveur de développement de la documentation en espagnol (rechargement à chaud Activé)
+- `pnpm start:pt-br` - Démarre le serveur de développement de la documentation en portugais (Brésil) (rechargement à chaud Activé)
+- `pnpm build` - Compile le site de documentation pour la production
+- `pnpm write-translations` - Extrait les chaînes traduisibles de la documentation
+- `pnpm translate` - Traduit les Fichiers de documentation à l'aide de l'IA (voir [Translation Workflow](translation-workflow))
+- `pnpm lint` - Exécute ESLint sur les Fichiers source de la documentation
 
-Les serveurs de développement (`start:*`) fournissent le remplacement de module à chaud pour un développement rapide. Le port par défaut est 3000.
+Les serveurs de développement (`start:*`) fournissent le remplacement de module à chaud pour un développement rapide. Le port Par défaut est 3000.
 
 ### Scripts de production {/* #production-scripts */}
-- `pnpm build-local` - Construire et préparer pour la production locale (inclut les pré-vérifications, copie les fichiers statiques vers le répertoire autonome)
-- `pnpm start-local` - Démarrer le serveur de production localement (port 8666, inclut les pré-vérifications). **Remarque :** Exécutez `pnpm build-local` d'abord. Démarre le serveur autonome avec `--require ./scripts/peer-ip.cjs`.
-- `pnpm start` - Démarrer le serveur de production (port 9666) avec le même préchargement peer-ip. Docker utilise `docker-entrypoint.sh` pour charger le même script.
+- `pnpm build-local` - Compile et prépare pour la production locale (inclut des vérifications préalables, copie les Fichiers statiques vers le répertoire autonome)
+- `pnpm start-local` - Démarre le Serveur de production localement (port 8666, inclut des vérifications préalables). **Remarque :** Exécutez `pnpm build-local` d'abord. Démarre le serveur autonome avec `--require ./scripts/peer-ip.cjs`.
+- `pnpm start` - Démarre le Serveur de production (port 9666) avec le même préchargement peer-ip. Docker utilise `docker-entrypoint.sh` pour charger le même script.
 
 ### Scripts Docker {/* #docker-scripts */}
-- `pnpm docker:up` - Démarrer la pile Docker Compose
-- `pnpm docker:down` - Arrêter la pile Docker Compose
-- `pnpm docker:clean` - Nettoyer l'environnement Docker et le cache
-- `pnpm docker:devel` - Construire une image Docker de développement étiquetée comme `wsj-br/duplistatus:devel`
+- `pnpm docker:up` - Démarre la pile Docker Compose
+- `pnpm docker:down` - Arrête la pile Docker Compose
+- `pnpm docker:clean` - Nettoie l'environnement Docker et le cache
+- `pnpm docker:devel` - Compile une image Docker de développement étiquetée comme `wsj-br/duplistatus:devel`
 
 ### Scripts du service Cron {/* #cron-service-scripts */}
-- `pnpm cron:start` - Démarrer le service cron en mode production
-- `pnpm cron:dev` - Démarrer uniquement le service cron en mode développement avec surveillance des fichiers (port 8667). Généralement inutile lors de l'utilisation de `pnpm dev`, qui démarre déjà cron.
-- `pnpm cron:start-local` - Démarrer le service cron localement pour les tests (port 8667)
+- `pnpm cron:start` - Démarre le service cron en mode production
+- `pnpm cron:dev` - Démarre uniquement le service cron en mode développement avec surveillance des Fichiers (port 8667). Généralement inutile lors de l'utilisation de `pnpm dev`, qui démarre déjà cron.
+- `pnpm cron:start-local` - Démarre le service cron localement pour Tester (port 8667)
 
 ### Scripts de test {/* #test-scripts */}
-- `pnpm generate-test-data` - Générer des données de sauvegarde de test (nécessite le paramètre --servers=N)
-- `pnpm validate-csv-export` - Valider la fonctionnalité d'export CSV
-- `pnpm test-entrypoint` - Tester le script de point d'entrée Docker en développement local (voir [Scripts de test](test-scripts))
-- `pnpm take-screenshots` - Prendre des captures d'écran pour la documentation (voir [Outils de documentation](documentation-tools))
+- `pnpm generate-test-data` - Génère des données de Sauvegarde de test (nécessite le paramètre --servers=N)
+- `pnpm validate-csv-export` - Valide la fonctionnalité d'export CSV
+- `pnpm test-entrypoint` - Tester le script de point d'entrée Docker en développement local (voir [Test Scripts](test-scripts))
+- `pnpm take-screenshots` - Capture des captures d'écran pour la documentation (voir [Documentation Tools](documentation-tools))
 
-Les vérifications en retard, les vérifications de santé cron et les tests SMTP sont effectués via l'application en cours d'exécution et `curl` (voir [Scripts de test](test-scripts)) ; les anciens assistants autonomes `pnpm` pour ceux-ci ont été supprimés.
+Les vérifications en retard, les contrôles de santé cron et les tests SMTP sont effectués via l'application en cours d'exécution et `curl` (voir [Test Scripts](test-scripts)) ; les anciens assistants autonomes `pnpm` pour ceux-ci ont été supprimés.

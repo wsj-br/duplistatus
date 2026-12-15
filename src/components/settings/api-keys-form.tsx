@@ -48,6 +48,7 @@ import {
 import { ColoredIcon } from '@/components/ui/colored-icon';
 import { useToast } from '@/components/ui/use-toast';
 import { authenticatedRequestWithRecovery } from '@/lib/client-session-csrf';
+import { populatedServerGroups } from '@/lib/group-visibility';
 import { formatDate, formatDateTime } from '@/lib/date-format';
 import { useEffectiveFormatLocale } from '@/contexts/config-context';
 import type { ApiKeyPublic, ApiKeyScope, UploadLimitsConfig } from '@/lib/types';
@@ -99,6 +100,8 @@ export function ApiKeysForm() {
   const [name, setName] = useState('');
   const [description, setDescription] = useState('');
   const [scope, setScope] = useState<ApiKeyScope>('upload');
+  const [serverAccess, setServerAccess] = useState('all');
+  const [serverGroups, setServerGroups] = useState<Array<{ id: string; name: string }>>([]);
   const [expiresAt, setExpiresAt] = useState('');
   const [creating, setCreating] = useState(false);
   const [created, setCreated] = useState<CreatedKey | null>(null);
@@ -144,6 +147,7 @@ export function ApiKeysForm() {
     setName('');
     setDescription('');
     setScope('upload');
+    setServerAccess('all');
     setExpiresAt('');
     setCreated(null);
     setCopied(false);
@@ -152,6 +156,13 @@ export function ApiKeysForm() {
   const openCreateDialog = () => {
     resetCreateForm();
     setCreateOpen(true);
+    void authenticatedRequestWithRecovery('/api/server-groups').then(async (response) => {
+      if (!response.ok) {
+        return;
+      }
+      const body = await response.json() as { groups?: Array<{ id: string; name: string; serverCount: number }> };
+      setServerGroups(populatedServerGroups(body.groups ?? []));
+    });
   };
 
   const closeCreateDialog = () => {
@@ -221,6 +232,7 @@ export function ApiKeysForm() {
           name: name.trim(),
           description: description.trim(),
           scope,
+          groupId: serverAccess !== 'all' ? serverAccess : null,
           expiresAt: expiresAt ? new Date(`${expiresAt}T23:59:59`).toISOString() : null,
         }),
       });
@@ -501,7 +513,8 @@ export function ApiKeysForm() {
                 <TableRow>
                   <TableHead>{t('Name')}</TableHead>
                   <TableHead>{t('Fingerprint')}</TableHead>
-                  <TableHead>{t('Scope')}</TableHead>
+                    <TableHead>{t('Scope')}</TableHead>
+                    <TableHead>{t('Server access')}</TableHead>
                   <TableHead>{t('Created')}</TableHead>
                   <TableHead>{t('Expires')}</TableHead>
                   <TableHead>{t('Last used')}</TableHead>
@@ -519,6 +532,11 @@ export function ApiKeysForm() {
                     </TableCell>
                     <TableCell className="font-mono text-xs">{key.fingerprint}</TableCell>
                     <TableCell>{key.scope === 'upload' ? t('Upload') : t('Read')}</TableCell>
+                    <TableCell>
+                      {!key.groupId
+                        ? t('All servers')
+                        : key.groupName || t('Revoked')}
+                    </TableCell>
                     <TableCell>{formatDateTime(key.createdAt, locale)}</TableCell>
                     <TableCell>{key.expiresAt ? formatDate(key.expiresAt, locale) : t('Never')}</TableCell>
                     <TableCell>{key.lastUsedAt ? formatDateTime(key.lastUsedAt, locale) : t('Never')}</TableCell>
@@ -715,6 +733,23 @@ export function ApiKeysForm() {
                     </SelectContent>
                   </Select>
                 </div>
+                {serverGroups.length > 0 && (
+                  <div className="space-y-2 min-w-0">
+                    <Label htmlFor="api-key-server-access">{t('Server access')}</Label>
+                    <Select value={serverAccess} onValueChange={setServerAccess}>
+                      <SelectTrigger id="api-key-server-access">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent className="z-[70]">
+                        <SelectItem value="all">{t('All servers')}</SelectItem>
+                        {serverGroups.map((group) => (
+                          <SelectItem key={group.id} value={group.id}>{group.name}</SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                    <p className="text-xs text-muted-foreground">{t('Server access cannot be changed after creation.')}</p>
+                  </div>
+                )}
                 <div className="space-y-2 min-w-0">
                   <Label htmlFor="api-key-name">{t('Name')}</Label>
                   <Input id="api-key-name" value={name} onChange={(event) => setName(event.target.value)} disabled={creating} />

@@ -12,7 +12,7 @@ import { BackupStatus } from '@/lib/types';
 import { AuditLogger } from '@/lib/audit-logger';
 import { getClientIpAddress, getPeerIp } from '@/lib/ip-utils';
 import { getDataDir } from '@/lib/paths';
-import { authenticateExternalApiKey, getUploadLimitsConfig } from '@/lib/api-key-auth';
+import { authenticateExternalApiKey, getUploadLimitsConfig, serverMatchesReadGrant } from '@/lib/api-key-auth';
 import { checkRateLimit } from '@/lib/rate-limit';
 import { readBoundedJson, RequestBodyTooLargeError } from '@/lib/request-body';
 import { getUniqueServerName, stripCollisionSuffix } from '@/lib/server-name';
@@ -119,6 +119,7 @@ export async function POST(request: NextRequest) {
     if (!keyAuth.ok) {
       return keyAuth.response;
     }
+    const uploadGroupId = keyAuth.key?.group_id ?? null;
 
     // Log received data in development mode
     if (process.env.NODE_ENV != 'production') {
@@ -257,12 +258,18 @@ export async function POST(request: NextRequest) {
       const machineId = extraFields['machine-id'];
       const machineName = extraFields['machine-name'];
       const existingServer = dbOps.getServerById.get(machineId) as { id: string; name: string } | undefined;
+      if (uploadGroupId && existingServer && !serverMatchesReadGrant(machineId, { groupId: uploadGroupId })) {
+        return { rejected: true as const };
+      }
       if (!existingServer) {
         const otherNames = (dbOps.getAllServers.all() as Array<{ name: string }>).map((server) => server.name);
         dbOps.insertServerIfNotExistsWithDefaults.run({
           id: machineId, // Note: Duplicati API uses 'machine-id' field name
           name: getUniqueServerName(machineName, otherNames)
         });
+        if (uploadGroupId) {
+          dbOps.setServerGroupId.run(uploadGroupId, machineId);
+        }
       } else if (stripCollisionSuffix(existingServer.name) !== stripCollisionSuffix(machineName)) {
         // The reported name changed (or the stored name carries a collision
         // suffix from another server with the same base name). Compare the
@@ -368,8 +375,13 @@ export async function POST(request: NextRequest) {
       });
     });
 
-    // Execute the transaction
-    transaction();
+    const outcome = transaction() as { rejected?: boolean } | undefined;
+    if (outcome?.rejected) {
+      return NextResponse.json(
+        { error: 'Server not found', errorCode: 'SERVER_NOT_FOUND' },
+        { status: 404 }
+      );
+    }
 
     // Invalidate data cache after backup insertion to ensure fresh data on next request
     // This ensures that when users refresh or auto-refresh triggers, they see the new backup

@@ -28,6 +28,8 @@ export interface ServerWithBackup {
   server_url: string;
   alias: string;
   note: string;
+  groupId?: string | null;
+  groupName?: string | null;
   hasPassword: boolean;
   expectedBackupDate?: string; // Calculated next expected backup date
   lastBackupDate?: string; // Last actual backup received

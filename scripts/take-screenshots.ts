@@ -92,6 +92,7 @@ async function navigateApp(
   options?: { readyTarget?: string; timeoutMs?: number }
 ): Promise<void> {
   const timeoutMs = options?.timeoutMs ?? PAGE_GOTO_TIMEOUT_MS;
+  logDetail(`Navigating to ${path}`);
   await gotoWithRetry(page, makeUrl(path), { waitUntil: PAGE_GOTO_WAIT, timeout: timeoutMs });
   if (options?.readyTarget) {
     const found = await waitForScreenshotTarget(page, options.readyTarget, timeoutMs);
@@ -130,38 +131,43 @@ function formatLogLine(msg: string, ...args: unknown[]): string {
   if (scriptStartTime == null) {
     return `${getTimestamp()} - ${formatted}`;
   }
-  return captureLog(formatted);
+  return `[${formatElapsedMs(Date.now() - scriptStartTime)}] ${formatted}`;
 }
 
-function log(msg: string, ...args: unknown[]): void {
-  const line = formatLogLine(msg, ...args);
-  
-  // Write via original console so Phase A/B console overrides do not double-prefix.
-  origConsoleLog(line);
-  
-  // File output (strip ANSI codes)
+/** While true, routine capture logs stay in the log file and the console shows one progress line per shot. */
+let detailLogging = false;
+
+function writeLogFile(line: string): void {
   if (logStream && logStream.writable) {
     logStream.write(line.replace(/\x1b\[[0-9;]*m/g, '') + '\n');
   }
 }
 
+function log(msg: string, ...args: unknown[]): void {
+  const line = formatLogLine(msg, ...args);
+  if (!detailLogging) {
+    origConsoleLog(line);
+  }
+  writeLogFile(line);
+}
+
+function logDetail(msg: string, ...args: unknown[]): void {
+  writeLogFile(formatLogLine(msg, ...args));
+}
+
+function logProgress(message: string): void {
+  const line = formatLogLine(message);
+  origConsoleLog(line);
+  writeLogFile(line);
+}
+
 function logError(message: string): void {
   const line = formatLogLine(`${colors.red}${message}${colors.reset}`);
   origConsoleError(line);
-  if (logStream && logStream.writable) {
-    logStream.write(formatLogLine(message) + '\n');
-  }
+  writeLogFile(formatLogLine(message));
 }
 
-function logSuccess(message: string): void {
-  const line = formatLogLine(`${colors.blue}${message}${colors.reset}`);
-  origConsoleLog(line);
-  if (logStream && logStream.writable) {
-    logStream.write(formatLogLine(message) + '\n');
-  }
-}
-
-const BASE_URL = 'http://localhost:8666';
+const BASE_URL = process.env.SCREENSHOT_BASE_URL ?? 'http://localhost:8666';
 const ADMIN_USERNAME = 'admin';
 const USER_USERNAME = 'user';
 const VIEWPORT_WIDTH = 1920;
@@ -186,51 +192,7 @@ const LOCALES: readonly string[] = UI_LANGUAGES.map((lang) => lang.code);
 
 type Locale = string;
 
-/** Screenshot filenames in capture order (Phase A then Phase B) for summary table. */
-const ORDERED_SCREENSHOT_FILENAMES: string[] = [
-  'screen-main-dashboard-card-mode.png',
-  'screen-overdue-backup-hover-card.png',
-  'screen-backup-tooltip.png',
-  'screen-dashboard-summary.png',
-  'screen-overview-side-status.png',
-  'screen-overview-side-charts.png',
-  'screen-collect-button-popup.png',
-  'screen-collect-button-right-click-popup.png',
-  'screen-delivery-failures.png',
-  'screen-duplicati-configuration.png',
-  'screen-user-menu-admin.png',
-  'screen-main-dashboard-table-mode.png',
-  'screen-metrics.png',
-  'screen-dashboard-summary-table.png',
-  'screen-server-backup-list.png',
-  'screen-backup-history.png',
-  'screen-available-backups-modal.png',
-  'screen-backup-detail.png',
-  'screen-server-overdue-message.png',
-  'screen-settings-left-panel-admin.png',
-  'screen-settings-notifications.png',
-  'screen-settings-notifications-bulk.png',
-  'screen-settings-notifications-server.png',
-  'screen-settings-monitoring.png',
-  'screen-settings-daily-summary.png',
-  'screen-settings-server.png',
-  'screen-settings-ntfy.png',
-  'screen-settings-email.png',
-  'screen-settings-templates.png',
-  'screen-settings-users.png',
-  'screen-settings-audit.png',
-  'screen-settings-audit-retention.png',
-  'screen-settings-display.png',
-  'screen-settings-duplicati-versions.png',
-  'screen-settings-database-maintenance.png',
-  'screen-settings-api-keys.png',
-  'screen-settings-ip-allowlist.png',
-  'screen-settings-application-logs.png',
-  'screen-user-menu-user.png',
-  'screen-settings-left-panel-non-admin.png'
-];
-
-// Timing: two globals (no timedCapture); recordDuration called inside capture functions
+// Timing: recordDuration is called by the capture runner for each planned shot.
 let scriptStartTime: number | null = null;
 let lastOperationTimestamp: number = 0;
 let currentCaptureLocale: Locale | null = null;
@@ -268,53 +230,47 @@ function formatDurationHms(ms: number): string {
   return `${pad(hours)}:${pad(minutes)}:${pad(seconds)}.${tenths}`;
 }
 
-function captureLog(msg: string): string {
-  if (scriptStartTime == null) return msg;
-  return `[${formatElapsedMs(Date.now() - scriptStartTime)}] ${msg}`;
+/** Parse --locale from argv. Returns list of locales to capture; if not passed, returns all. */
+function normalizeLocaleSelection(requested: string[]): Locale[] {
+  if (requested.length === 0) {
+    logError('--locale requires one or more locales (comma-separated). Example: --locale en-GB,de');
+    process.exit(1);
+  }
+  const validSet = new Set<string>(LOCALES);
+  const invalid = requested.filter((locale) => !validSet.has(locale));
+  if (invalid.length > 0) {
+    logError(`Invalid locale(s): ${invalid.join(', ')}. Valid: ${LOCALES.join(', ')}`);
+    process.exit(1);
+  }
+  return [...new Set(requested)] as Locale[];
 }
 
-/** Parse --locale from argv. Returns list of locales to capture; if not passed, returns all. */
 function parseLocaleArg(): Locale[] {
-  const validSet = new Set<string>(LOCALES);
   for (let i = 0; i < process.argv.length; i++) {
     const arg = process.argv[i];
     if (arg === '--locale') {
       const value = process.argv[i + 1];
       if (!value || value.startsWith('--')) {
-        logError('--locale requires one or more locales (comma-separated). Example: --locale en,de');
+        logError('--locale requires one or more locales (comma-separated). Example: --locale en-GB,de');
         process.exit(1);
       }
-      const requested = value.split(',').map(s => s.trim()).filter(Boolean);
-      const invalid = requested.filter(l => !validSet.has(l));
-      if (invalid.length > 0) {
-        logError(`Invalid locale(s): ${invalid.join(', ')}. Valid: ${LOCALES.join(', ')}`);
-        process.exit(1);
-      }
-      return requested as Locale[];
+      return normalizeLocaleSelection(value.split(',').map((locale) => locale.trim()).filter(Boolean));
     }
     if (arg.startsWith('--locale=')) {
       const value = arg.slice('--locale='.length).trim();
       if (!value) {
-        logError('--locale= requires one or more locales (comma-separated). Example: --locale=en,de');
+        logError('--locale= requires one or more locales (comma-separated). Example: --locale=en-GB,de');
         process.exit(1);
       }
-      const requested = value.split(',').map(s => s.trim()).filter(Boolean);
-      const invalid = requested.filter(l => !validSet.has(l));
-      if (invalid.length > 0) {
-        logError(`Invalid locale(s): ${invalid.join(', ')}. Valid: ${LOCALES.join(', ')}`);
-        process.exit(1);
-      }
-      return requested as Locale[];
+      return normalizeLocaleSelection(value.split(',').map((locale) => locale.trim()).filter(Boolean));
     }
   }
   return [...LOCALES];
 }
 
-/** Valid screenshot names that can be captured. */
-const VALID_SCREENSHOT_NAMES = new Set(ORDERED_SCREENSHOT_FILENAMES.map(f => f.replace('.png', '')));
-
-/** Parse --screenshots from argv. Returns list of screenshot names to capture; if not passed, returns all. */
+/** Parse --screenshots from argv. Returns filenames to capture; if not passed, returns null (all). */
 function parseScreenshotsArg(): string[] | null {
+  let raw: string | null = null;
   for (let i = 0; i < process.argv.length; i++) {
     const arg = process.argv[i];
     if (arg === '--screenshots' || arg === '-s') {
@@ -323,47 +279,37 @@ function parseScreenshotsArg(): string[] | null {
         logError('--screenshots requires one or more screenshot names (comma-separated). Example: --screenshots screen-main-dashboard-card-mode,screen-metrics');
         process.exit(1);
       }
-      const requested = value.split(',').map(s => s.trim()).filter(Boolean);
-      // Validate each screenshot name
-      const invalid: string[] = [];
-      for (const name of requested) {
-        // Allow matching with or without .png extension
-        const baseName = name.endsWith('.png') ? name.slice(0, -4) : name;
-        if (!VALID_SCREENSHOT_NAMES.has(baseName)) {
-          invalid.push(name);
-        }
-      }
-      if (invalid.length > 0) {
-        logError(`Invalid screenshot name(s): ${invalid.join(', ')}`);
-        log(`Valid screenshot names: ${Array.from(VALID_SCREENSHOT_NAMES).join(', ')}`);
-        process.exit(1);
-      }
-      return requested.map(s => s.endsWith('.png') ? s : `${s}.png`);
+      raw = value;
+      break;
     }
     if (arg.startsWith('--screenshots=')) {
-      const value = arg.slice('--screenshots='.length).trim();
-      if (!value) {
+      raw = arg.slice('--screenshots='.length).trim();
+      if (!raw) {
         logError('--screenshots= requires one or more screenshot names (comma-separated). Example: --screenshots=screen-main-dashboard-card-mode,screen-metrics');
         process.exit(1);
       }
-      const requested = value.split(',').map(s => s.trim()).filter(Boolean);
-      // Validate each screenshot name
-      const invalid: string[] = [];
-      for (const name of requested) {
-        const baseName = name.endsWith('.png') ? name.slice(0, -4) : name;
-        if (!VALID_SCREENSHOT_NAMES.has(baseName)) {
-          invalid.push(name);
-        }
-      }
-      if (invalid.length > 0) {
-        logError(`Invalid screenshot name(s): ${invalid.join(', ')}`);
-        log(`Valid screenshot names: ${Array.from(VALID_SCREENSHOT_NAMES).join(', ')}`);
-        process.exit(1);
-      }
-      return requested.map(s => s.endsWith('.png') ? s : `${s}.png`);
+      break;
     }
   }
-  return null;
+  if (raw === null) return null;
+
+  const requested = raw.split(',').map((name) => name.trim()).filter(Boolean);
+  if (requested.length === 0) {
+    logError('--screenshots requires one or more screenshot names.');
+    process.exit(1);
+  }
+
+  const valid = registeredScreenshotNames();
+  const invalid = requested.filter((name) => {
+    const filename = name.endsWith('.png') ? name : `${name}.png`;
+    return !valid.has(filename);
+  });
+  if (invalid.length > 0) {
+    logError(`Invalid screenshot name(s): ${invalid.join(', ')}`);
+    log(`Valid screenshot names: ${Array.from(valid).join(', ')}`);
+    process.exit(1);
+  }
+  return [...new Set(requested.map((name) => (name.endsWith('.png') ? name : `${name}.png`)))];
 }
 
 function getScreenshotDir(locale: Locale): string {
@@ -410,9 +356,10 @@ async function getPageUserId(page: Page): Promise<string | null> {
 
 /**
  * Set the capture locale the same way the app stores it: NEXT_LOCALE cookie (SSR)
- * plus per-user `ui-locale:user-<id>` localStorage (UserLocaleSync).
+ * plus this user's `ui-locale:user-<id>` localStorage key (UserLocaleSync).
+ * Call this before the next navigation so SSR and the client agree.
  */
-async function setLocale(page: Page, locale: Locale): Promise<void> {
+async function setLocale(page: Page, locale: Locale, userId: string): Promise<void> {
   await page.context().addCookies([
     {
       name: 'NEXT_LOCALE',
@@ -421,49 +368,29 @@ async function setLocale(page: Page, locale: Locale): Promise<void> {
     },
   ]);
 
-  const userId = await getPageUserId(page);
   await page.evaluate(
-    ({ loc, uid, maxAge }: { loc: string; uid: string | null; maxAge: number }) => {
+    ({ loc, uid, maxAge }: { loc: string; uid: string; maxAge: number }) => {
       document.cookie = `NEXT_LOCALE=${encodeURIComponent(loc)}; path=/; max-age=${maxAge}; SameSite=Lax`;
-      localStorage.setItem('ui-locale', loc);
-      if (uid) {
-        localStorage.setItem(`ui-locale:user-${uid}`, loc);
-      }
-      for (const key of Object.keys(localStorage)) {
-        if (key.startsWith('ui-locale:user-')) {
-          localStorage.setItem(key, loc);
-        }
-      }
+      localStorage.setItem(`ui-locale:user-${uid}`, loc);
     },
     { loc: locale, uid: userId, maxAge: LOCALE_COOKIE_MAX_AGE_SECONDS }
   );
-  log(`Set UI locale to ${locale}${userId ? ` (user ${userId})` : ''}`);
+  logDetail(`Set UI locale to ${locale} (user ${userId})`);
 }
 
 /**
  * Wait until client i18n has applied the target locale.
  * Do not use SSR `html lang` — the cookie can set that before translations load.
- * Builds that predate `data-i18n-ready` skip the marker wait after a short probe.
+ * A missing marker is a failure: the page has not proved the locale bundle is active.
  */
 async function waitForUiLocale(page: Page, locale: Locale, timeoutMs: number = 15000): Promise<void> {
-  const markerAppeared = await page.waitForFunction(
-    () => document.documentElement.getAttribute('data-i18n-ready') != null,
-    undefined,
-    { timeout: Math.min(1500, timeoutMs) }
-  ).then(() => true).catch(() => false);
-
-  if (!markerAppeared) {
-    log(`  data-i18n-ready not present; skipping client-locale wait for ${locale}`);
-    return;
-  }
-
   try {
     await page.waitForFunction(
       (expected: string) => document.documentElement.getAttribute('data-i18n-ready') === expected,
       locale,
       { timeout: timeoutMs }
     );
-    log(`  UI locale ready: ${locale}`);
+    logDetail(`UI locale ready: ${locale}`);
   } catch {
     const actual = await page.evaluate(() => document.documentElement.getAttribute('data-i18n-ready'));
     logError(`Timed out waiting for UI locale ${locale} (data-i18n-ready=${actual ?? 'missing'})`);
@@ -503,6 +430,10 @@ Options:
   -s, --screenshots <names>
                        Comma-separated list of specific screenshot names to capture
                        (default: all). Example: -s screen-main-dashboard-card-mode,screen-metrics
+                       Only the selected shots run. Dataset reduction runs when a
+                       reduced-data shot is selected.
+
+  --dry-run            Print the capture plan and exit without changing data.
 
   -h, --help           Show this help and exit.
 
@@ -560,6 +491,17 @@ async function ensureDirectoryExists(dir: string) {
 
 function delay(ms: number): Promise<void> {
   return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+async function dismissOverlays(page: Page): Promise<void> {
+  await page.keyboard.press('Escape').catch(() => undefined);
+  await page.mouse.move(0, 0);
+}
+
+async function setUserPreference(page: Page, userId: string, key: string, value: string): Promise<void> {
+  await page.evaluate(({ uid, preferenceKey, preferenceValue }: { uid: string; preferenceKey: string; preferenceValue: string }) => {
+    localStorage.setItem(`${preferenceKey}:user-${uid}`, preferenceValue);
+  }, { uid: userId, preferenceKey: key, preferenceValue: value });
 }
 
 /**
@@ -779,6 +721,19 @@ async function generateTestData() {
       if (serverCount.count === 0 || backupCount.count === 0) {
         logError(`Warning: Test data generation completed but database appears empty (servers: ${serverCount.count}, backups: ${backupCount.count})`);
       } else {
+        const groups = db.prepare(`
+          SELECT g.name AS name, COUNT(s.id) AS servers
+          FROM server_groups g
+          LEFT JOIN servers s ON s.group_id = g.id
+          GROUP BY g.id
+          ORDER BY g.name COLLATE NOCASE
+        `).all() as Array<{ name: string; servers: number }>;
+        const ungrouped = db.prepare('SELECT COUNT(*) AS count FROM servers WHERE group_id IS NULL').get() as { count: number };
+        if (groups.length === 0) {
+          logError('Test data did not create any server groups');
+        } else {
+          log(`Server groups: ${groups.map((group) => `${group.name} ${group.servers}`).join(', ')}; ungrouped ${ungrouped.count}`);
+        }
         log('Test data generated successfully');
       }
     } catch (verifyError) {
@@ -813,13 +768,19 @@ async function setDarkTheme(page: Page, userId: string) {
     localStorage.setItem('theme', 'dark');
     document.documentElement.classList.add('dark');
   }, userId);
-  await delay(500);
 }
 
-async function login(page: Page, username: string, password: string) {
-  log(`Logging in as ${username}...`);
+interface SessionUser {
+  id: string;
+  username: string;
+  isAdmin: boolean;
+}
+
+async function login(page: Page, username: string, password: string): Promise<SessionUser> {
+  logDetail(`Logging in as ${username}...`);
   // API login on the app origin — avoids UI form + waitForNavigation, which is unreliable with
   // Next.js (async fetch then window.location.href). See Next.js #52265.
+  // The next capture group navigates to its own page; don't also open the dashboard here.
   await gotoWithRetry(page, makeUrl('/login'), { waitUntil: PAGE_GOTO_WAIT, timeout: PAGE_GOTO_TIMEOUT_MS });
 
   const loginResult = await page.evaluate(async ({ user, pass }: { user: string; pass: string }) => {
@@ -839,48 +800,46 @@ async function login(page: Page, username: string, password: string) {
       credentials: 'include',
       body: JSON.stringify({ username: user, password: pass }),
     });
-    const loginBody = (await loginRes.json()) as { errorCode?: string; error?: string };
-    if (!loginRes.ok) {
+    const loginBody = (await loginRes.json()) as {
+      errorCode?: string;
+      error?: string;
+      user?: { id?: string; username?: string; isAdmin?: boolean };
+    };
+    const signedIn = loginBody.user;
+    if (!loginRes.ok || !signedIn?.id || signedIn.username !== user || typeof signedIn.isAdmin !== 'boolean') {
       return { ok: false as const, errorCode: loginBody.errorCode ?? loginBody.error ?? 'LOGIN_FAILED' };
     }
-    return { ok: true as const };
+    return {
+      ok: true as const,
+      user: { id: signedIn.id, username: signedIn.username, isAdmin: signedIn.isAdmin },
+    };
   }, { user: username, pass: password });
 
   if (!loginResult.ok) {
     throw new Error(`Failed to login as ${username}: ${loginResult.errorCode}`);
   }
 
-  const authed = await waitForAuthenticated(page);
-  if (!authed) {
-    throw new Error(`Failed to login as ${username}: session not established`);
+  const sessionUser = loginResult.user;
+  const confirmed = await page.evaluate(async () => {
+    const res = await fetch('/api/auth/me', { credentials: 'include' });
+    const data = (await res.json()) as {
+      authenticated?: boolean;
+      user?: { id?: string; username?: string; isAdmin?: boolean };
+    };
+    return data;
+  });
+  if (
+    confirmed.authenticated !== true
+    || confirmed.user?.id !== sessionUser.id
+    || confirmed.user.username !== username
+    || confirmed.user.isAdmin !== sessionUser.isAdmin
+  ) {
+    throw new Error(`Failed to login as ${username}: session identity did not match`);
   }
 
-  // Resolve user id before dashboard navigation so per-user localStorage (theme, locale)
-  // is in place when UserLocaleSync runs.
-  const userId = await getPageUserId(page);
-
-  if (userId) {
-    await setDarkTheme(page, userId);
-  } else {
-    await page.evaluate(() => {
-      document.documentElement.classList.add('dark');
-      localStorage.setItem('theme', 'dark');
-    });
-  }
-
-  if (currentCaptureLocale) {
-    await setLocale(page, currentCaptureLocale);
-  }
-
-  // Land on dashboard and wait for the app shell — not navigation lifecycle events.
-  await navigateApp(page, '/', { readyTarget: 'dashboard-main' });
-  await waitForDashboardLoad(page);
-
-  if (page.url().includes('/login')) {
-    throw new Error(`Failed to login as ${username}. Redirected back to login page.`);
-  }
-
-  log(`Successfully logged in as ${username}`);
+  await setDarkTheme(page, sessionUser.id);
+  logDetail(`Successfully logged in as ${username}`);
+  return sessionUser;
 }
 
 async function getCSRFToken(page: Page): Promise<string> {
@@ -891,32 +850,32 @@ async function getCSRFToken(page: Page): Promise<string> {
   return response.token || response.csrfToken || '';
 }
 
-async function logout(page: Page) {
-  log('Logging out...');
-  try {
-    // Get CSRF token
-    const csrfToken = await getCSRFToken(page);
-    
-    // Make logout request
-    await page.evaluate(async (token: string) => {
-      await fetch('/api/auth/logout', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'X-CSRF-Token': token
-        },
-        credentials: 'include'
-      });
-    }, csrfToken);
-    
-    // Navigate to login page to ensure we're logged out
-    await gotoWithRetry(page, makeUrl('/login'), { waitUntil: PAGE_GOTO_WAIT, timeout: PAGE_GOTO_TIMEOUT_MS });
-    log('Logged out');
-  } catch (error) {
-    logError('Error during logout: ' + (error instanceof Error ? error.message : String(error)));
-    // Try navigating to login page anyway
-    await gotoWithRetry(page, makeUrl('/login'), { waitUntil: PAGE_GOTO_WAIT, timeout: PAGE_GOTO_TIMEOUT_MS });
+async function logout(page: Page): Promise<void> {
+  logDetail('Logging out...');
+  const csrfToken = await getCSRFToken(page);
+  const loggedOut = await page.evaluate(async (token: string) => {
+    const res = await fetch('/api/auth/logout', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-CSRF-Token': token
+      },
+      credentials: 'include'
+    });
+    return res.ok;
+  }, csrfToken);
+  if (!loggedOut) {
+    throw new Error('Logout failed');
   }
+  const stillAuthenticated = await page.evaluate(async () => {
+    const res = await fetch('/api/auth/me', { credentials: 'include' });
+    const data = (await res.json()) as { authenticated?: boolean };
+    return data.authenticated === true;
+  });
+  if (stillAuthenticated) {
+    throw new Error('Logout failed: session is still authenticated');
+  }
+  logDetail('Logged out');
 }
 
 async function getServers(page: Page): Promise<Server[]> {
@@ -1035,22 +994,30 @@ async function takeScreenshot(
   screenshotTarget?: string;
   }
 ): Promise<boolean> {
-  const waitTime = options?.waitTime ?? 2000;
+  const waitTime = options?.waitTime ?? 0;
   const isSettingsPage = options?.isSettingsPage ?? false;
   const isSettingsSidebar = options?.isSettingsSidebar ?? false;
   const cropBottom = options?.cropBottom ?? 0;
   const clip = options?.clip;
   const screenshotTarget = options?.screenshotTarget;
-  
-  log(`${colors.cyan} 📸 Taking screenshot: ${filename}...${colors.reset}`);
+
+  logDetail(`Taking screenshot: ${filename}`);
   if (currentCaptureLocale) {
     await waitForUiLocale(page, currentCaptureLocale);
   }
   if (screenshotTarget) {
-    await waitForScreenshotTarget(page, screenshotTarget);
-    await delay(500); // Brief pause after target appears
+    const found = await waitForScreenshotTarget(page, screenshotTarget);
+    if (!found) {
+      logError(`Refusing to save ${filename}: data-screenshot-target="${screenshotTarget}" was not ready`);
+      return false;
+    }
   }
-  await delay(waitTime);
+  await page.evaluate(() => new Promise<void>((resolve) => {
+    requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
+  }));
+  if (waitTime > 0) {
+    await delay(waitTime);
+  }
 
   // Resolve to absolute path so the file is always written under project root (avoids cwd issues)
   const filepath = resolve(process.cwd(), screenshotDir, filename);
@@ -1061,6 +1028,7 @@ async function takeScreenshot(
     await page.screenshot({ 
       path: filepath, 
       type: 'png',
+      animations: 'disabled',
       clip
     });
   } else if (isSettingsSidebar) {
@@ -1126,6 +1094,7 @@ async function takeScreenshot(
       await page.screenshot({ 
         path: filepath, 
         type: 'png',
+      animations: 'disabled',
         clip: {
           x: Math.round(bounds.x),
           y: Math.round(bounds.y),
@@ -1138,7 +1107,8 @@ async function takeScreenshot(
       await page.screenshot({ 
         path: filepath, 
         fullPage: true,
-        type: 'png'
+        type: 'png',
+        animations: 'disabled'
       });
     }
   } else if (isSettingsPage) {
@@ -1201,6 +1171,7 @@ async function takeScreenshot(
       await page.screenshot({ 
         path: filepath, 
         type: 'png',
+      animations: 'disabled',
         clip: {
           x: clipX,
           y: clipY,
@@ -1213,7 +1184,8 @@ async function takeScreenshot(
       await page.screenshot({ 
         path: filepath, 
         fullPage: true,
-        type: 'png'
+        type: 'png',
+        animations: 'disabled'
       });
     }
   } else {
@@ -1229,6 +1201,7 @@ async function takeScreenshot(
       await page.screenshot({ 
         path: filepath, 
         type: 'png',
+      animations: 'disabled',
         clip: {
           x: 0,
           y: 0,
@@ -1240,13 +1213,13 @@ async function takeScreenshot(
       await page.screenshot({ 
         path: filepath, 
         fullPage: true,
-        type: 'png'
+        type: 'png',
+        animations: 'disabled'
       });
     }
   }
 
-  recordDuration(filename, Date.now() - lastOperationTimestamp);
-  logSuccess(`  💾 Screenshot saved: ${filepath}`);
+  logDetail(`Screenshot saved: ${filepath}`);
   return true;
   } catch (err) {
     recordDuration(filename, Date.now() - lastOperationTimestamp);
@@ -1540,6 +1513,63 @@ async function findOutdatedDuplicatiServerIds(serverIds: string[]): Promise<Set<
   return outdatedServerIds;
 }
 
+/**
+ * After the dataset is reduced to a few servers, keep at least two groups
+ * and one ungrouped server so the dashboard and settings screenshots show groups.
+ */
+async function ensureKeptServersSpanGroups(): Promise<void> {
+  const dbModule = await import('../src/lib/db');
+  await dbModule.ensureDatabaseInitialized();
+  const db = dbModule.db;
+  const rows = db.prepare(`
+    SELECT id, name, group_id
+    FROM servers
+    ORDER BY name COLLATE NOCASE
+  `).all() as Array<{ id: string; name: string; group_id: string | null }>;
+  if (rows.length === 0) {
+    return;
+  }
+
+  const groupIds = new Set(rows.map((row) => row.group_id).filter((id): id is string => id !== null));
+  const hasUngrouped = rows.some((row) => row.group_id === null);
+  if (groupIds.size >= 2 || (groupIds.size === 1 && hasUngrouped)) {
+    log(`Kept servers span ${groupIds.size} group(s)${hasUngrouped ? ' plus ungrouped' : ''}`);
+    return;
+  }
+
+  const ensureGroup = (id: string, name: string): string => {
+    const existing = db.prepare('SELECT id FROM server_groups WHERE name = ? COLLATE NOCASE').get(name) as { id: string } | undefined;
+    if (existing) {
+      return existing.id;
+    }
+    dbModule.dbOps.insertServerGroup.run(id, name);
+    return id;
+  };
+
+  const productionId = ensureGroup('test-group-production', 'Production');
+  const infrastructureId = ensureGroup('test-group-infrastructure', 'Infrastructure');
+  const [first, second, third] = rows;
+
+  db.transaction(() => {
+    if (first) {
+      dbModule.dbOps.setServerGroupId.run(productionId, first.id);
+    }
+    if (second) {
+      dbModule.dbOps.setServerGroupId.run(infrastructureId, second.id);
+    }
+    if (third) {
+      dbModule.dbOps.setServerGroupId.run(null, third.id);
+    }
+  })();
+
+  const reassigned = [
+    first ? `${first.name} → Production` : null,
+    second ? `${second.name} → Infrastructure` : null,
+    third ? `${third.name} → ungrouped` : null,
+  ].filter((part): part is string => part !== null);
+  log(`Reassigned kept servers so screenshots show groups: ${reassigned.join(', ')}`);
+}
+
 function selectServersToKeepForScreenshots<T extends { id: string }>(
   availableServers: T[],
   protectedServerId: string | null,
@@ -1753,152 +1783,59 @@ async function keepOnlyOneBackup(serverId: string): Promise<boolean> {
 
 async function captureCollectButtonPopup(
   page: Page,
-  locale: Locale,
+  _locale: Locale,
   screenshotDir: string,
-  skipNavigation?: boolean
-): Promise<{ popup: boolean; rightClick: boolean }> {
+  part: 'popup' | 'context'
+): Promise<boolean> {
+  const filename = part === 'popup'
+    ? 'screen-collect-button-popup.png'
+    : 'screen-collect-button-right-click-popup.png';
+  const target = part === 'popup'
+    ? 'collect-button-popup'
+    : 'collect-button-right-click-popup';
   try {
-    if (!skipNavigation) {
-      // Navigate to blank page; wait for collect button (client-rendered header).
-      log('🌐 Navigating to blank page (/blank)...');
-      await gotoWithRetry(page, makeUrl('/blank'), { waitUntil: PAGE_GOTO_WAIT, timeout: PAGE_GOTO_TIMEOUT_MS });
-      await page.waitForSelector('[data-screenshot-target="collect-button"]', { timeout: 15000, state: 'visible' });
-    }
-    
-    // Find the collect button using locale-stable data attribute
     const collectButton = await page.$('[data-screenshot-target="collect-button"]');
-    const collectButtonFound = !!collectButton;
-    if (collectButton) {
-      await collectButton.click();
-    }
-
-    if (collectButtonFound) {
-      await delay(800); // Wait for popover to appear
-      
-      // Wait for popover to appear
-      try {
-        await page.waitForSelector('[data-screenshot-target="collect-button-popup"]', { timeout: 3000 });
-      } catch (e) {
-        // Fallback: wait for any popover
-        await page.waitForSelector('[role="dialog"], [data-radix-popper-content-wrapper], [data-radix-popover-content]', { timeout: 2000 });
-      }
-      
-      // Capture the popup
-      const popupBounds = await page.evaluate(() => {
-        // First try to find element with data attribute
-        const popover = document.querySelector('[data-screenshot-target="collect-button-popup"]');
-        if (popover) {
-          const rect = popover.getBoundingClientRect();
-          return {
-            x: Math.max(0, rect.x - 10),
-            y: Math.max(0, rect.y - 10),
-            width: rect.width + 20,
-            height: rect.height + 20
-          };
-        }
-        // Fallback to generic selectors
-        const fallbackPopover = document.querySelector('[data-radix-popover-content], [role="dialog"], [data-radix-popper-content-wrapper]');
-        if (fallbackPopover) {
-          const rect = fallbackPopover.getBoundingClientRect();
-          return {
-            x: Math.max(0, rect.x - 10),
-            y: Math.max(0, rect.y - 10),
-            width: rect.width + 20,
-            height: rect.height + 20
-          };
-        }
-        return null;
-      });
-      
-      let popupSuccess = false;
-      if (popupBounds) {
-        popupSuccess = await takeScreenshot(page, 'screen-collect-button-popup.png', screenshotDir, {
-          clip: popupBounds
-        });
-        log('Captured collect button popup');
-      } else {
-        logError('Could not find collect button popup bounds');
-      }
-      
-      // Close popup by clicking outside or pressing Escape
-      await page.keyboard.press('Escape');
-      await delay(300);
-      
-      // Right click to show context menu - use Puppeteer native right-click so React's onContextMenu runs
-      const collectBtnForRightClick = await page.$('[data-screenshot-target="collect-button"]');
-      let rightClickPopupSuccess = false;
-      if (collectBtnForRightClick) {
-        await collectBtnForRightClick.click({ button: 'right' });
-        await delay(800); // Wait for right-click menu to appear
-        
-        // Wait for context menu or modal
-        try {
-          await page.waitForSelector('[data-screenshot-target="collect-button-right-click-popup"]', { timeout: 3000 });
-        } catch (e) {
-          // Fallback: wait for modal/dialog
-          await page.waitForSelector('[role="dialog"], .fixed.inset-0', { timeout: 2000 });
-        }
-        
-        // Capture right-click menu
-        const menuBounds = await page.evaluate(() => {
-          // First try to find element with data attribute
-          const rightClickPopup = document.querySelector('[data-screenshot-target="collect-button-right-click-popup"]');
-          if (rightClickPopup) {
-            const rect = rightClickPopup.getBoundingClientRect();
-            return {
-              x: Math.max(0, rect.x - 10),
-              y: Math.max(0, rect.y - 10),
-              width: rect.width + 20,
-              height: rect.height + 20
-            };
-          }
-          // Fallback: look for the modal div
-          const modal = document.querySelector('.fixed.inset-0 .bg-background.border.rounded-lg');
-          if (modal) {
-            const rect = modal.getBoundingClientRect();
-            return {
-              x: Math.max(0, rect.x - 10),
-              y: Math.max(0, rect.y - 10),
-              width: rect.width + 20,
-              height: rect.height + 20
-            };
-          }
-          // Fallback to generic selectors
-          const fallbackMenu = document.querySelector('[role="dialog"]');
-          if (fallbackMenu) {
-            const rect = fallbackMenu.getBoundingClientRect();
-            return {
-              x: Math.max(0, rect.x - 10),
-              y: Math.max(0, rect.y - 10),
-              width: rect.width + 20,
-              height: rect.height + 20
-            };
-          }
-          return null;
-        });
-        
-        if (menuBounds) {
-          rightClickPopupSuccess = await takeScreenshot(page, 'screen-collect-button-right-click-popup.png', screenshotDir, {
-            clip: menuBounds
-          });
-          log('Captured collect button right-click popup');
-        } else {
-          logError('Could not find collect button right-click popup bounds');
-        }
-        
-        // Close menu
-        await page.keyboard.press('Escape');
-        await delay(500);
-      }
-      
-      return { popup: popupSuccess, rightClick: rightClickPopupSuccess };
-    } else {
+    if (!collectButton) {
       logError('Could not find collect button');
-      return { popup: false, rightClick: false };
+      return false;
     }
+    if (part === 'popup') {
+      await collectButton.click();
+    } else {
+      await collectButton.click({ button: 'right' });
+    }
+    const appeared = await waitForScreenshotTarget(page, target, 5000);
+    if (!appeared) {
+      logError(`${filename} did not appear`);
+      await page.keyboard.press('Escape');
+      return false;
+    }
+    const bounds = await page.evaluate((targetId: string) => {
+      const popup = document.querySelector(`[data-screenshot-target="${targetId}"]`);
+      if (!popup) return null;
+      const rect = popup.getBoundingClientRect();
+      return {
+        x: Math.max(0, rect.x - 10),
+        y: Math.max(0, rect.y - 10),
+        width: rect.width + 20,
+        height: rect.height + 20,
+      };
+    }, target);
+    if (!bounds) {
+      logError(`Could not find bounds for ${filename}`);
+      await page.keyboard.press('Escape');
+      return false;
+    }
+    const success = await takeScreenshot(page, filename, screenshotDir, {
+      clip: bounds,
+      screenshotTarget: target,
+    });
+    await page.keyboard.press('Escape');
+    return success;
   } catch (error) {
     logError('Error capturing collect button popup: ' + (error instanceof Error ? error.message : String(error)));
-    return { popup: false, rightClick: false };
+    await page.keyboard.press('Escape').catch(() => undefined);
+    return false;
   }
 }
 
@@ -2123,7 +2060,7 @@ async function captureOverdueBackupHoverCard(page: Page, screenshotDir: string):
   for (let attempt = 1; attempt <= OVERDUE_HOVER_MAX_ATTEMPTS; attempt++) {
     try {
       if (attempt > 1) {
-        log(captureLog(`Overdue hover card attempt ${attempt}/${OVERDUE_HOVER_MAX_ATTEMPTS}...`));
+        logDetail(`Overdue hover card attempt ${attempt}/${OVERDUE_HOVER_MAX_ATTEMPTS}...`);
         await delay(OVERDUE_HOVER_RETRY_DELAY_MS);
       }
 
@@ -2192,7 +2129,8 @@ async function captureOverdueBackupHoverCard(page: Page, screenshotDir: string):
         clip: tooltipBounds
       });
       if (success) {
-        log('Captured overdue backup hover card');
+        logDetail('Captured overdue backup hover card');
+        await dismissOverlays(page);
         return true;
       }
       lastError = 'Screenshot failed';
@@ -2208,13 +2146,14 @@ async function captureOverdueBackupHoverCard(page: Page, screenshotDir: string):
   return false;
 }
 
-async function captureBackupTooltip(page: Page, locale: Locale, screenshotDir: string): Promise<boolean> {
+async function captureBackupTooltip(page: Page, _locale: Locale, screenshotDir: string, reusePage = false): Promise<boolean> {
   try {
-    // Navigate to dashboard in card mode
-    await navigateApp(page, '/', { readyTarget: 'dashboard-main' });
-    await waitForDashboardLoad(page);
-    await delay(500);
-    
+    if (!reusePage) {
+      await navigateApp(page, '/', { readyTarget: 'dashboard-overview' });
+      await waitForDashboardLoad(page);
+    }
+    await dismissOverlays(page);
+
     // Find all backup items
     const backupItems = await page.$$('[data-screenshot-trigger="backup-item"]');
     log(`Found ${backupItems.length} backup item(s)`);
@@ -2224,7 +2163,7 @@ async function captureBackupTooltip(page: Page, locale: Locale, screenshotDir: s
       return false;
     }
     
-    let backupItemHandle: any = null;
+    let backupItemHandle: Awaited<ReturnType<Page['$']>> = null;
     
     // Find the first backup item that is NOT overdue
     // Simplified check: just look for the AlertTriangle icon (overdue indicator)
@@ -2360,23 +2299,29 @@ async function captureBackupTooltip(page: Page, locale: Locale, screenshotDir: s
 async function captureDuplicatiConfiguration(page: Page, locale: Locale, screenshotDir: string, skipNavigation?: boolean): Promise<boolean> {
   try {
     if (!skipNavigation) {
-      // Navigate to blank page; wait for trigger (client-rendered header).
-      log('🌐 Navigating to blank page (/blank)...');
+      logDetail('Navigating to blank page (/blank)...');
       await gotoWithRetry(page, makeUrl('/blank'), { waitUntil: PAGE_GOTO_WAIT, timeout: PAGE_GOTO_TIMEOUT_MS });
-      await page.waitForSelector('[data-screenshot-target="duplicati-configuration-trigger"]', { timeout: 15000, state: 'visible' });
-      await delay(500);
     }
-    
+    await page.waitForSelector('[data-screenshot-target="duplicati-configuration-trigger"]', { timeout: 15000, state: 'visible' });
+
     // Find and click the Duplicati button using locale-stable data attribute
     const button = await page.$('[data-screenshot-target="duplicati-configuration-trigger"]');
     
     if (button) {
       await button.click();
-      await delay(800); // Wait for popover to appear
-      
+
       // Wait for dropdown to appear
       try {
         await page.waitForSelector('[data-screenshot-target="duplicati-configuration"]', { timeout: 5000, state: 'visible' });
+        await page.waitForFunction(() => {
+          const dropdown = document.querySelector('[data-screenshot-target="duplicati-configuration"]');
+          if (!dropdown) return false;
+          if (dropdown.querySelector('.animate-spin')) return false;
+          const count = dropdown.querySelectorAll('button').length;
+          const previous = dropdown.getAttribute('data-screenshot-count');
+          dropdown.setAttribute('data-screenshot-count', String(count));
+          return previous === String(count);
+        }, undefined, { timeout: 15000 });
       } catch (e) {
         logError('Duplicati dropdown did not appear');
         await page.keyboard.press('Escape');
@@ -2428,25 +2373,13 @@ async function captureDuplicatiConfiguration(page: Page, locale: Locale, screens
 async function captureUserMenu(page: Page, locale: Locale, screenshotDir: string, userType: 'admin' | 'user', skipNavigation?: boolean): Promise<boolean> {
   try {
     if (!skipNavigation) {
-      // Header is client-rendered; user menu trigger appears only after /api/auth/me completes.
-      // Start listening before navigation so we don't miss the response.
-      log('🌐 Navigating to blank page (/blank)...');
-      const authMePromise = page.waitForResponse(
-        (res) => res.url().includes('/api/auth/me'),
-        { timeout: 18000 }
-      ).catch(() => null);
+      logDetail('Navigating to blank page (/blank)...');
       await gotoWithRetry(page, makeUrl('/blank'), { waitUntil: PAGE_GOTO_WAIT, timeout: PAGE_GOTO_TIMEOUT_MS });
-      await authMePromise;
-      // Allow React to setState and re-render the header with the user trigger
-      await delay(1200);
     } else {
-      // When reusing same page, ensure any open overlay is closed and trigger is ready
-      await page.keyboard.press('Escape');
-      await page.keyboard.press('Escape');
-      await delay(600);
+      await dismissOverlays(page);
     }
 
-    // Wait for user menu trigger (data attribute only present after user is loaded)
+    // The trigger is rendered only after the header resolves the signed-in user.
     const buttonSelector = '[data-screenshot-target="user-menu-trigger"]';
     try {
       await page.waitForSelector(buttonSelector, { timeout: 15000, state: 'visible' });
@@ -2462,8 +2395,7 @@ async function captureUserMenu(page: Page, locale: Locale, screenshotDir: string
     }
     
     await button.click();
-    await delay(800); // Wait for dropdown animation to complete
-    
+
     // Wait for the dropdown menu to appear using data-screenshot-target
     try {
       await page.waitForSelector('[data-screenshot-target="user-menu"]', { timeout: 5000, state: 'visible' });
@@ -2528,13 +2460,14 @@ async function captureUserMenu(page: Page, locale: Locale, screenshotDir: string
   }
 }
 
-async function captureDashboardSummary(page: Page, locale: Locale, screenshotDir: string, filename: string): Promise<boolean> {
+async function captureDashboardSummary(page: Page, _locale: Locale, screenshotDir: string, filename: string, reusePage = false): Promise<boolean> {
   try {
-    // Navigate to dashboard
-    await navigateApp(page, '/', { readyTarget: 'dashboard-main' });
-    await waitForDashboardLoad(page);
-    await delay(500);
-    
+    if (!reusePage) {
+      await navigateApp(page, '/', { readyTarget: 'dashboard-main' });
+      await waitForDashboardLoad(page);
+    }
+    await dismissOverlays(page);
+
     // Wait for the summary card to appear
     try {
       await page.waitForSelector('[data-screenshot-target="dashboard-summary"]', { timeout: 5000 });
@@ -2542,8 +2475,6 @@ async function captureDashboardSummary(page: Page, locale: Locale, screenshotDir
       logError('Dashboard summary card did not appear on the page');
       return false;
     }
-    await delay(500);
-    
     // Capture the summary card
     const summaryBounds = await page.evaluate(() => {
       const summaryDiv = document.querySelector('[data-screenshot-target="dashboard-summary"]');
@@ -2575,228 +2506,70 @@ async function captureDashboardSummary(page: Page, locale: Locale, screenshotDir
   }
 }
 
-async function captureOverviewSidePanel(page: Page, locale: Locale, screenshotDir: string): Promise<{ status: boolean; charts: boolean }> {
+interface OverviewClip {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
+async function overviewPanelClip(page: Page): Promise<OverviewClip | null> {
+  return page.evaluate(() => {
+    const panelDiv = document.querySelector('[data-screenshot-target="overview-side-panel"]');
+    if (!panelDiv) return null;
+    const rect = panelDiv.getBoundingClientRect();
+    return {
+      x: Math.max(0, rect.x - 10),
+      y: Math.max(0, rect.y - 10),
+      width: rect.width + 20,
+      height: 220,
+    };
+  });
+}
+
+async function ensureOverviewPanel(page: Page, state: 'status' | 'chart'): Promise<boolean> {
+  const panel = await waitForScreenshotTarget(page, 'overview-side-panel', 10000);
+  if (!panel) {
+    logError('Overview side panel did not appear');
+    return false;
+  }
+  const current = await page.getAttribute(
+    '[data-screenshot-target="overview-side-panel-toggle"]',
+    'data-overview-panel-state'
+  );
+  if (current !== state) {
+    await page.click('[data-screenshot-target="overview-side-panel-toggle"]');
+    const switched = await waitForOverviewPanelState(page, state);
+    if (!switched) return false;
+  }
+  if (state === 'chart') {
+    return waitForOverviewSideChartsReady(page);
+  }
+  return true;
+}
+
+async function captureOverviewSidePanel(
+  page: Page,
+  _locale: Locale,
+  screenshotDir: string,
+  mode: 'status' | 'charts'
+): Promise<boolean> {
   try {
-    // Navigate to dashboard
-    await navigateApp(page, '/', { readyTarget: 'dashboard-main' });
-    await waitForDashboardLoad(page);
-    await delay(500);
-    
-    // Ensure we're in overview mode (the side panel only appears in overview mode)
-    // Check current view mode and switch if needed
-    const currentViewMode = await page.evaluate(() => {
-      const userId = localStorage.getItem('user-id') || '';
-      const keys = Object.keys(localStorage);
-      for (const key of keys) {
-        if (key.includes('dashboard-view-mode') && key.includes(userId)) {
-          return localStorage.getItem(key);
-        }
-      }
-      // Fallback: search all keys
-      for (const key of keys) {
-        if (key.includes('dashboard-view-mode')) {
-          return localStorage.getItem(key);
-        }
-      }
-      return null;
-    });
-    
-    if (currentViewMode !== 'overview') {
-      log('Switching to overview mode...');
-      // Switch to overview mode by clicking the view mode toggle
-      await page.evaluate(() => {
-        const buttons = Array.from(document.querySelectorAll('button'));
-        for (const btn of buttons) {
-          const svg = btn.querySelector('svg');
-          if (svg) {
-            const svgClasses = svg.className.baseVal || svg.className;
-            // Look for LayoutDashboard icon (overview mode) or Sheet icon (table mode)
-            if (svgClasses.includes('LayoutDashboard') || svgClasses.includes('Sheet')) {
-              // Click until we're in overview mode
-              let currentMode = null;
-              const keys = Object.keys(localStorage);
-              for (const key of keys) {
-                if (key.includes('dashboard-view-mode')) {
-                  currentMode = localStorage.getItem(key);
-                  break;
-                }
-              }
-              // If we're in table mode, click once to get to overview
-              if (currentMode === 'table') {
-                (btn as HTMLButtonElement).click();
-              }
-              // If we're not in overview, click again
-              setTimeout(() => {
-                const keys2 = Object.keys(localStorage);
-                for (const key of keys2) {
-                  if (key.includes('dashboard-view-mode')) {
-                    const mode = localStorage.getItem(key);
-                    if (mode !== 'overview') {
-                      (btn as HTMLButtonElement).click();
-                    }
-                  }
-                }
-              }, 100);
-              return;
-            }
-          }
-        }
-      });
-      await delay(500);
+    const state = mode === 'status' ? 'status' : 'chart';
+    const ready = await ensureOverviewPanel(page, state);
+    if (!ready) return false;
+    const bounds = await overviewPanelClip(page);
+    if (!bounds) {
+      logError(`Could not find overview side panel bounds (${mode})`);
+      return false;
     }
-    
-    // Wait for the side panel to appear
-    try {
-      await page.waitForSelector('[data-screenshot-target="overview-side-panel"]', { timeout: 5000 });
-    } catch (e) {
-      logError('Overview side panel did not appear on the page');
-      return { status: false, charts: false };
-    }
-    
-    // Check current state using locale-stable data attribute on the toggle
-    const currentState = await page.evaluate(() => {
-      const panel = document.querySelector('[data-screenshot-target="overview-side-panel"]');
-      if (!panel) return null;
-      const toggleButton = panel.querySelector('[data-screenshot-target="overview-side-panel-toggle"]');
-      if (toggleButton) {
-        const state = toggleButton.getAttribute('data-overview-panel-state');
-        if (state === 'status' || state === 'chart') return state;
-      }
-      return null;
-    });
-    
-    if (!currentState) {
-      logError('Could not determine current overview side panel state');
-      return { status: false, charts: false };
-    }
-    
-    log(`Current overview side panel state: ${currentState}`);
-    
-    let statusSuccess = false;
-    let chartsSuccess = false;
-    
-    // Capture the first state (status)
-    if (currentState === 'status') {
-      const statusBounds = await page.evaluate(() => {
-        const panelDiv = document.querySelector('[data-screenshot-target="overview-side-panel"]');
-        if (panelDiv) {
-          const rect = panelDiv.getBoundingClientRect();
-          return {
-            x: Math.max(0, rect.x - 10),
-            y: Math.max(0, rect.y - 10),
-            width: rect.width + 20,
-            height: 200 + 20 // Crop to top 200 pixels
-          };
-        }
-        return null;
-      });
-      
-      if (statusBounds) {
-        statusSuccess = await takeScreenshot(page, 'screen-overview-side-status.png', screenshotDir, {
-          clip: statusBounds
-        });
-        console.log('Captured overview side panel (status state)');
-      } else {
-        logError('Could not find overview side panel bounds (status)');
-      }
-      
-      // Click the toggle button to switch to chart mode
-      await page.evaluate(() => {
-        const toggleButton = document.querySelector('[data-screenshot-target="overview-side-panel-toggle"]');
-        if (toggleButton) {
-          (toggleButton as HTMLButtonElement).click();
-        }
-      });
-      await waitForOverviewPanelState(page, 'chart');
-      await waitForOverviewSideChartsReady(page);
-      
-      // Capture the second state (charts)
-      const chartsBounds = await page.evaluate(() => {
-        const panelDiv = document.querySelector('[data-screenshot-target="overview-side-panel"]');
-        if (panelDiv) {
-          const rect = panelDiv.getBoundingClientRect();
-          return {
-            x: Math.max(0, rect.x - 10),
-            y: Math.max(0, rect.y - 10),
-            width: rect.width + 20,
-            height: 200 + 20 // Crop to top 200 pixels
-          };
-        }
-        return null;
-      });
-      
-      if (chartsBounds) {
-        chartsSuccess = await takeScreenshot(page, 'screen-overview-side-charts.png', screenshotDir, {
-          clip: chartsBounds
-        });
-        log('Captured overview side panel (charts state)');
-      } else {
-        logError('Could not find overview side panel bounds (charts)');
-      }
-    } else {
-      // We're in chart mode, capture charts first, then switch to status
-      await waitForOverviewSideChartsReady(page);
-      const chartsBounds = await page.evaluate(() => {
-        const panelDiv = document.querySelector('[data-screenshot-target="overview-side-panel"]');
-        if (panelDiv) {
-          const rect = panelDiv.getBoundingClientRect();
-          return {
-            x: Math.max(0, rect.x - 10),
-            y: Math.max(0, rect.y - 10),
-            width: rect.width + 20,
-            height: 200 + 20 // Crop to top 200 pixels
-          };
-        }
-        return null;
-      });
-      
-      if (chartsBounds) {
-        chartsSuccess = await takeScreenshot(page, 'screen-overview-side-charts.png', screenshotDir, {
-          clip: chartsBounds
-        });
-        log('Captured overview side panel (charts state)');
-      } else {
-        logError('Could not find overview side panel bounds (charts)');
-      }
-      
-      // Click the toggle button to switch to status mode
-      await page.evaluate(() => {
-        const toggleButton = document.querySelector('[data-screenshot-target="overview-side-panel-toggle"]');
-        if (toggleButton) {
-          (toggleButton as HTMLButtonElement).click();
-        }
-      });
-      await waitForOverviewPanelState(page, 'status');
-      
-      // Capture the second state (status)
-      const statusBounds = await page.evaluate(() => {
-        const panelDiv = document.querySelector('[data-screenshot-target="overview-side-panel"]');
-        if (panelDiv) {
-          const rect = panelDiv.getBoundingClientRect();
-          return {
-            x: Math.max(0, rect.x - 10),
-            y: Math.max(0, rect.y - 10),
-            width: rect.width + 20,
-            height: 200 + 20 // Crop to top 200 pixels
-          };
-        }
-        return null;
-      });
-      
-      if (statusBounds) {
-        statusSuccess = await takeScreenshot(page, 'screen-overview-side-status.png', screenshotDir, {
-          clip: statusBounds
-        });
-        console.log('Captured overview side panel (status state)');
-      } else {
-        logError('Could not find overview side panel bounds (status)');
-      }
-    }
-    
-    return { status: statusSuccess, charts: chartsSuccess };
+    const filename = mode === 'status'
+      ? 'screen-overview-side-status.png'
+      : 'screen-overview-side-charts.png';
+    return takeScreenshot(page, filename, screenshotDir, { clip: bounds });
   } catch (error) {
     logError('Error capturing overview side panel: ' + (error instanceof Error ? error.message : String(error)));
-    return { status: false, charts: false };
+    return false;
   }
 }
 
@@ -2844,7 +2617,7 @@ async function captureBackupHistoryTable(page: Page, locale: Locale, screenshotD
             url
           };
         });
-        console.log(`Debug info: ${JSON.stringify(debugInfo, null, 2)}`);
+        logDetail(`Debug info: ${JSON.stringify(debugInfo, null, 2)}`);
         
         // Try to get server data from API to see if server has backups
         try {
@@ -2965,7 +2738,7 @@ async function captureMetricsChartOnCurrentPage(page: Page, screenshotDir: strin
         clip: chartBounds,
         waitTime: 0,
       });
-      console.log('Captured metrics chart');
+      logDetail('Captured metrics chart');
       return success;
     }
     logError('Could not find metrics chart bounds');
@@ -2992,7 +2765,7 @@ async function captureMetricsChart(page: Page, locale: Locale, screenshotDir: st
         clip: chartBounds,
         waitTime: 0,
       });
-      console.log('Captured metrics chart');
+      logDetail('Captured metrics chart');
       return success;
     }
     logError('Could not find metrics chart bounds');
@@ -3053,7 +2826,7 @@ async function captureAvailableBackupsModal(page: Page, locale: Locale, screensh
       const success = await takeScreenshot(page, 'screen-available-backups-modal.png', screenshotDir, {
         clip: dialogBounds
       });
-      console.log('Captured AvailableBackupsIcon modal');
+      logDetail('Captured AvailableBackupsIcon modal');
       
       // Close dialog
       await page.keyboard.press('Escape');
@@ -3114,7 +2887,7 @@ async function captureServerOverdueMessage(page: Page, locale: Locale, screensho
     
     // Navigate to the server detail page of the server that has overdue backups (so the overdue message is shown)
     const overdueDetailUrl = makeUrl(`/detail/${serverWithOverdue.id}`);
-    console.log(`🌐 Navigating to server-with-overdue detail page: ${overdueDetailUrl}`);
+    logDetail(`Navigating to server-with-overdue detail page: ${overdueDetailUrl}`);
     await gotoWithRetry(page, overdueDetailUrl, { waitUntil: PAGE_GOTO_WAIT, timeout: PAGE_GOTO_TIMEOUT_MS });
     
     // Verify we are on the correct server's detail page (URL should contain this server id)
@@ -3130,18 +2903,15 @@ async function captureServerOverdueMessage(page: Page, locale: Locale, screensho
       logError('Server detail content did not load in time');
     }
     
-    // Allow time for client hydration and DetailAutoRefresh to refetch from API (fresh overdue data)
-    await delay(4000);
-    
-    // Wait for the overdue message to appear (longer timeout for client refetch + render)
+    // Wait for the overdue message. The client refetches after hydration, so the selector
+    // timeout covers that instead of a fixed sleep.
     try {
       await page.waitForSelector('[data-screenshot-target="server-overdue-message"]', { timeout: 15000 });
     } catch (e) {
       logError('Overdue message did not appear on the page');
       return false;
     }
-    await delay(500);
-    
+
     // Capture the overdue message div
     const messageBounds = await page.evaluate(() => {
       const messageDiv = document.querySelector('[data-screenshot-target="server-overdue-message"]');
@@ -3173,1063 +2943,1035 @@ async function captureServerOverdueMessage(page: Page, locale: Locale, screensho
   }
 }
 
-async function main() {
-  // Initialize log file
-  const logPath = initLogFile();
-  log('Log file: %s', logPath);
-  
-  const localesToRun = parseLocaleArg();
-  const screenshotsToRun = parseScreenshotsArg();
-  
-  // Helper to check if a screenshot should be captured
-  const shouldCapture = (filename: string): boolean => {
-    if (screenshotsToRun === null) return true;
-    return screenshotsToRun.includes(filename);
-  };
-  
-  // Helper to check if any screenshot in a list should be captured
-  const shouldCaptureAny = (filenames: string[]): boolean => {
-    if (screenshotsToRun === null) return true;
-    return filenames.some(f => screenshotsToRun.includes(f));
-  };
-  
-  log(`${colors.green}
--------------------------------------------------------
-Starting screenshot automation
-Locales: ${localesToRun.join(', ')}
-${screenshotsToRun ? `Screenshots: ${screenshotsToRun.join(', ')}` : 'Screenshots: all'}
--------------------------------------------------------
-${colors.reset}`);
-  
-  // Arrays to track screenshot results
-  const successful: string[] = [];
-  const failed: string[] = [];
-  screenshotDurations.clear();
-  scriptStartTime = Date.now();
-  lastOperationTimestamp = Date.now();
+/** Settings pages whose screenshot is the server list. Captured before the dataset is reduced to three servers. */
+type CapturePhaseId = 'A' | 'B';
+type CaptureRole = 'admin' | 'user';
 
-  function formatDuration(ms: number): string {
-    if (ms >= 1000) return `${(ms / 1000).toFixed(1)}s`;
-    return `${Math.round(ms)}ms`;
-  }
-  
-  // Reset users and clear audit log at the beginning
-  await resetUsers();
-  await clearAuditLog();
-  
-  // Check health first
-  const isHealthy = await checkHealth();
-  if (!isHealthy) {
-    logError('Application is not running or health check failed. Please start the application on port 8666.');
-    process.exit(1);
-  }
+interface CaptureContext {
+  page: Page;
+  locale: Locale;
+  screenshotDir: string;
+  userId: string;
+  detailServerId: string | null;
+  detailBackupId: string | null;
+}
 
-  installPlaywrightBrowsers();
-  
-  // Generate test data
-  await generateTestData();
-  
-  // Configure NTFY topic and SMTP config after test data generation
-  await configureNtfyTopic('duplicati-screenshots');
-  await configureSMTPConfig();
-  
-  // Ensure screenshot directories exist (per locale)
-  for (const locale of localesToRun) {
-    await ensureDirectoryExists(getScreenshotDir(locale));
-  }
-  
-  const browser = await chromium.launch({
-    headless: true, // Run in headless mode for server environments
-    args: [
-      '--no-sandbox',
-      '--disable-setuid-sandbox',
-      '--disable-dev-shm-usage',
-      '--disable-gpu',
-      // Additional performance flags:
-      '--disable-extensions',
-      '--disable-background-networking',
-      '--disable-background-timer-throttling',
-      '--disable-backgrounding-occluded-windows',
-      '--disable-breakpad',
-      '--disable-component-update',
-      '--disable-default-apps',
-      '--disable-hang-monitor',
-      '--disable-ipc-flooding-protection',
-      '--disable-popup-blocking',
-      '--disable-renderer-backgrounding',
-      '--disable-sync',
-      '--disable-translate',
-      '--metrics-recording-only',
-      '--no-first-run',
-      '--safebrowsing-disable-auto-update',
-    ]
-  });
+interface CaptureShot {
+  filename: string;
+  run: (ctx: CaptureContext) => Promise<boolean>;
+}
 
-  // Force dark prefers-color-scheme so the "system" theme matches docs screenshots; viewport is
-  // fixed on the context so every page uses the documentation capture size.
-  const context: BrowserContext = await browser.newContext({
-    viewport: { width: VIEWPORT_WIDTH, height: VIEWPORT_HEIGHT },
-    colorScheme: 'dark',
-  });
-  const page = await context.newPage();
-  
+interface CaptureGroup {
+  id: string;
+  role: CaptureRole;
+  prepare?: (ctx: CaptureContext, selected: ReadonlySet<string>) => Promise<void>;
+  shots: readonly CaptureShot[];
+}
+
+interface CapturePhaseSpec {
+  id: CapturePhaseId;
+  groups: readonly CaptureGroup[];
+}
+
+interface PlannedShot {
+  phase: CapturePhaseId;
+  locale: Locale;
+  localeIndex: number;
+  localeCount: number;
+  filename: string;
+  groupId: string;
+  role: CaptureRole;
+  prepare?: CaptureGroup['prepare'];
+  run: CaptureShot['run'];
+}
+
+const ETA_MIN_SAMPLES = 3;
+
+async function ensureBlank(page: Page): Promise<void> {
+  let onBlank = false;
   try {
-    // Login once (admin) to establish auth cookies; we will switch locales via cookie.
-    await login(page, ADMIN_USERNAME, ADMIN_PASSWORD!);
-    
-    // Set initial locale to first locale in the list
-    if (localesToRun.length > 0) {
-      await setLocale(page, localesToRun[0]);
+    onBlank = new URL(page.url()).pathname === '/blank';
+  } catch {
+    onBlank = false;
+  }
+  if (!onBlank) {
+    await gotoWithRetry(page, makeUrl('/blank'), { waitUntil: PAGE_GOTO_WAIT, timeout: PAGE_GOTO_TIMEOUT_MS });
+  }
+  await dismissOverlays(page);
+  await page.waitForSelector('[data-screenshot-target="collect-button"]', { timeout: 15000, state: 'visible' });
+  await page.waitForSelector('[data-screenshot-target="user-menu-trigger"]', { timeout: 15000, state: 'visible' });
+  if (currentCaptureLocale) {
+    await waitForUiLocale(page, currentCaptureLocale);
+  }
+}
+
+async function openSettingsSection(page: Page, tab: string, options?: { waitForTable?: boolean }): Promise<void> {
+  const sectionReady = async (): Promise<void> => {
+    await page.waitForSelector(`[data-settings-section="${tab}"]`, { timeout: 15000, state: 'visible' });
+    const card = await waitForScreenshotTarget(page, 'settings-content-card', 15000);
+    if (!card) {
+      throw new Error(`Settings section ${tab} did not render its content`);
     }
+    if (options?.waitForTable) {
+      const minimumRows = tab === 'users' ? 2 : 1;
+      await page.waitForFunction((expected: { section: string; rows: number }) => {
+        return document.querySelectorAll(`[data-settings-section="${expected.section}"] table tbody tr`).length >= expected.rows;
+      }, { section: tab, rows: minimumRows }, { timeout: 15000 });
+    }
+    if (tab === 'server-groups') {
+      await page.waitForFunction(() => {
+        const card = document.querySelector('[data-settings-section="server-groups"] [data-screenshot-target="settings-content-card"]');
+        if (!(card instanceof HTMLElement)) return false;
+        const groups = card.querySelectorAll('button[aria-expanded]').length;
+        const servers = card.querySelectorAll('button[draggable="true"]').length;
+        return groups >= 2 && servers >= 3 && card.getBoundingClientRect().height >= 500;
+      }, undefined, { timeout: 15000 });
+    }
+    await page.evaluate(() => {
+      window.scrollTo(0, 0);
+      document.querySelector('main')?.scrollTo(0, 0);
+    });
+    if (currentCaptureLocale) {
+      await waitForUiLocale(page, currentCaptureLocale);
+    }
+  };
 
-    // Get a server with backups for Phase A metrics screenshot (more data before cleanup)
-    const dbModuleForMetrics = await import('../src/lib/db');
-    await dbModuleForMetrics.ensureDatabaseInitialized();
-    const serversWithBackupsForMetrics = await findServersWithBackups();
-    const metricsServerId = serversWithBackupsForMetrics.length > 0 ? serversWithBackupsForMetrics[0] : null;
-    if (!metricsServerId) log('Warning: No server with backups found for Phase A metrics screenshot');
-
-    // -------------------------
-    // Phase A (pre-cleanup): capture for requested locales
-    // -------------------------
-    const preparation1Ms = Date.now() - lastOperationTimestamp;
-    lastOperationTimestamp = Date.now();
-    const origLog = console.log;
-    const origErr = console.error;
-    console.log = (...args: unknown[]) => {
-      const first = args[0];
-      const prefixed = typeof first === 'string' ? [captureLog(first), ...args.slice(1)] : [captureLog(''), ...args];
-      origLog.apply(console, prefixed);
-    };
-    console.error = (...args: unknown[]) => {
-      const first = args[0];
-      const prefixed = typeof first === 'string' ? [captureLog(first), ...args.slice(1)] : [captureLog(''), ...args];
-      origErr.apply(console, prefixed);
-    };
-
-    for (const locale of localesToRun) {
-      const screenshotDir = getScreenshotDir(locale);
-      currentCaptureLocale = locale;
-
-      log('-------------------------------------------------------');
-      log(`🌐 [Phase A] Capturing locale: ${locale}`);
-
-      await hideOpenDeliveryFailures();
-      await setLocale(page, locale);
-
-      // Navigate to dashboard
-      console.log('🌐 Navigating to dashboard page (/)...');
-      await navigateApp(page, '/', { readyTarget: 'dashboard-main' });
-      await waitForDashboardLoad(page);
-
-      // Dashboard (card/overview) screenshot
-      if (shouldCapture('screen-main-dashboard-card-mode.png')) {
-        console.log('-------------------------------------------------------');
-        console.log('Taking screenshot of dashboard in card mode (overview mode)...');
-        const dashboardCardMode = await takeScreenshot(page, 'screen-main-dashboard-card-mode.png', screenshotDir, { cropBottom: 80, screenshotTarget: 'dashboard-overview' });
-        if (dashboardCardMode) successful.push('screen-main-dashboard-card-mode.png');
-        else failed.push('screen-main-dashboard-card-mode.png');
-      }
-
-      // Overdue backup hover card (uses current dashboard state)
-      if (shouldCapture('screen-overdue-backup-hover-card.png')) {
-        console.log('-------------------------------------------------------');
-        console.log('Capturing overdue backup hover card...');
-        const overdueHoverCard = await captureOverdueBackupHoverCard(page, screenshotDir);
-        if (overdueHoverCard) successful.push('screen-overdue-backup-hover-card.png');
-        else failed.push('screen-overdue-backup-hover-card.png');
-      }
-
-      // Regular backup tooltip (navigates internally)
-      if (shouldCapture('screen-backup-tooltip.png')) {
-        console.log('-------------------------------------------------------');
-        console.log('Capturing backup tooltip...');
-        const backupTooltip = await captureBackupTooltip(page, locale, screenshotDir);
-        if (backupTooltip) successful.push('screen-backup-tooltip.png');
-        else failed.push('screen-backup-tooltip.png');
-      }
-
-      // Dashboard summary card (navigates internally)
-      if (shouldCapture('screen-dashboard-summary.png')) {
-        console.log('-------------------------------------------------------');
-        console.log('Capturing dashboard summary card (screen-dashboard-summary.png)...');
-        const dashboardSummary = await captureDashboardSummary(page, locale, screenshotDir, 'screen-dashboard-summary.png');
-        if (dashboardSummary) successful.push('screen-dashboard-summary.png');
-        else failed.push('screen-dashboard-summary.png');
-      }
-
-      // Overview side panel (navigates internally)
-      if (shouldCaptureAny(['screen-overview-side-status.png', 'screen-overview-side-charts.png'])) {
-        console.log('-------------------------------------------------------');
-        console.log('Capturing overview side panel...');
-        const overviewSidePanel = await captureOverviewSidePanel(page, locale, screenshotDir);
-        if (overviewSidePanel.status) successful.push('screen-overview-side-status.png');
-        else failed.push('screen-overview-side-status.png');
-        if (overviewSidePanel.charts) successful.push('screen-overview-side-charts.png');
-        else failed.push('screen-overview-side-charts.png');
-      }
-
-      // Toolbar elements (blank page): each capture navigates to /blank for a clean state
-      if (shouldCaptureAny(['screen-collect-button-popup.png', 'screen-collect-button-right-click-popup.png'])) {
-        console.log('-------------------------------------------------------');
-        console.log('Capturing collect button popup...');
-        const collectPopups = await captureCollectButtonPopup(page, locale, screenshotDir);
-        if (collectPopups.popup) successful.push('screen-collect-button-popup.png');
-        else failed.push('screen-collect-button-popup.png');
-        if (collectPopups.rightClick) successful.push('screen-collect-button-right-click-popup.png');
-        else failed.push('screen-collect-button-right-click-popup.png');
-      }
-
-      if (shouldCapture('screen-delivery-failures.png')) {
-        console.log('-------------------------------------------------------');
-        console.log('Capturing delivery failures popup...');
-        const deliveryFailures = await captureDeliveryFailuresPopup(page, screenshotDir);
-        if (deliveryFailures) successful.push('screen-delivery-failures.png');
-        else failed.push('screen-delivery-failures.png');
-      }
-
-      if (shouldCapture('screen-duplicati-configuration.png')) {
-        console.log('-------------------------------------------------------');
-        console.log('Capturing Duplicati configuration dropdown...');
-        const duplicatiConfig = await captureDuplicatiConfiguration(page, locale, screenshotDir);
-        if (duplicatiConfig) successful.push('screen-duplicati-configuration.png');
-        else failed.push('screen-duplicati-configuration.png');
-      }
-
-      if (shouldCapture('screen-user-menu-admin.png')) {
-        console.log('-------------------------------------------------------');
-        console.log('Capturing user menu dropdown (admin)...');
-        const userMenuAdmin = await captureUserMenu(page, locale, screenshotDir, 'admin');
-        if (userMenuAdmin) successful.push('screen-user-menu-admin.png');
-        else failed.push('screen-user-menu-admin.png');
+  await dismissOverlays(page);
+  let pathname = '';
+  try {
+    pathname = new URL(page.url()).pathname;
+  } catch {
+    pathname = '';
+  }
+  if (pathname !== '/settings') {
+    await navigateApp(page, `/settings?tab=${tab}`);
+  } else {
+    const active = await page.getAttribute('[data-settings-section]', 'data-settings-section');
+    if (active !== tab) {
+      const tabButton = page.locator(`[data-settings-tab="${tab}"]`);
+      if (await tabButton.count() === 0) {
+        await navigateApp(page, `/settings?tab=${tab}`);
+      } else {
+        // The settings sidebar is position:fixed. A pointer click misses it after the
+        // main column scrolls, so activate the tab through the DOM event instead.
+        await tabButton.evaluate((el: HTMLElement) => el.click());
       }
     }
-    
-    // Get list of servers from database (more reliable than API)
-    // This will be our source of truth for available servers
+  }
+  try {
+    await sectionReady();
+  } catch (error) {
+    logDetail(`Settings section ${tab} was not ready (${error instanceof Error ? error.message : String(error)}); opening it by URL`);
+    await dismissOverlays(page);
+    await navigateApp(page, `/settings?tab=${tab}`);
+    await sectionReady();
+  }
+}
+
+async function captureSettingsCard(ctx: CaptureContext, tab: string, filename: string, waitForTable = false): Promise<boolean> {
+  await openSettingsSection(ctx.page, tab, { waitForTable });
+  return takeScreenshot(ctx.page, filename, ctx.screenshotDir, {
+    isSettingsPage: true,
+    screenshotTarget: 'settings-content-card',
+  });
+}
+
+function settingsShot(tab: string, filename: string, waitForTable = false, before?: (page: Page) => Promise<void>): CaptureShot {
+  return {
+    filename,
+    run: async (ctx) => {
+      if (before) await before(ctx.page);
+      return captureSettingsCard(ctx, tab, filename, waitForTable);
+    },
+  };
+}
+
+async function captureSettingsSidebar(ctx: CaptureContext, filename: string): Promise<boolean> {
+  await openSettingsSection(ctx.page, 'notifications');
+  return takeScreenshot(ctx.page, filename, ctx.screenshotDir, {
+    isSettingsSidebar: true,
+    screenshotTarget: 'settings-left-panel',
+  });
+}
+
+async function captureNotificationsBulk(ctx: CaptureContext): Promise<boolean> {
+  await openSettingsSection(ctx.page, 'notifications', { waitForTable: true });
+  const rows = await ctx.page.$$('table tbody tr');
+  let selectedServers = 0;
+  for (const row of rows) {
+    if (selectedServers >= 2) break;
+    const firstCell = await row.$('td:first-child');
+    if (!firstCell) continue;
+    const className = await firstCell.evaluate((el: HTMLElement) => el.className);
+    const isServerRow = className.split(/\s+/).some((cls) => cls === 'pl-4' || cls.includes('pl-4'));
+    if (!isServerRow) continue;
+    const checkbox = await firstCell.$('[role="checkbox"]');
+    if (!checkbox) continue;
+    await checkbox.click();
+    selectedServers += 1;
+  }
+  if (selectedServers < 2) {
+    logError(`Could not select 2 servers (selected ${selectedServers})`);
+    return false;
+  }
+  const bar = await waitForScreenshotTarget(ctx.page, 'settings-notifications-bulk-bar', 5000);
+  if (!bar) {
+    logError('Could not find the notifications bulk bar');
+    return false;
+  }
+  const bounds = await ctx.page.evaluate(() => {
+    const bulkBar = document.querySelector('[data-screenshot-target="settings-notifications-bulk-bar"]');
+    if (!bulkBar) return null;
+    const rect = bulkBar.getBoundingClientRect();
+    return {
+      x: Math.max(0, rect.x - 4),
+      y: Math.max(0, rect.y - 4),
+      width: rect.width + 8,
+      height: rect.height + 8,
+    };
+  });
+  if (!bounds) {
+    logError('Could not find bulk action bar bounds');
+    return false;
+  }
+  return takeScreenshot(ctx.page, 'screen-settings-notifications-bulk.png', ctx.screenshotDir, {
+    clip: bounds,
+    screenshotTarget: 'settings-notifications-bulk-bar',
+  });
+}
+
+async function captureNotificationsExpanded(ctx: CaptureContext): Promise<boolean> {
+  await openSettingsSection(ctx.page, 'notifications', { waitForTable: true });
+  const expandedServer = await ctx.page.evaluate(() => {
+    const rows = Array.from(document.querySelectorAll('table tbody tr'));
+    for (const row of rows) {
+      const firstCell = row.querySelector('td:first-child');
+      if (!firstCell) continue;
+      const isServerRow = firstCell.classList.contains('pl-4') || firstCell.className.includes('pl-4');
+      if (!isServerRow) continue;
+      const expandBtn = row.querySelector('button svg.lucide-chevron-right, button svg.lucide-chevron-down')?.closest('button');
+      if (expandBtn instanceof HTMLButtonElement) {
+        expandBtn.click();
+        return true;
+      }
+    }
+    return false;
+  });
+  if (!expandedServer) {
+    logError('Could not expand a server row');
+    return false;
+  }
+  await ctx.page.waitForSelector('td.pl-12, td[class*="pl-12"]', { timeout: 5000 });
+  await ctx.page.evaluate(() => {
+    const rows = Array.from(document.querySelectorAll('table tbody tr'));
+    for (const row of rows) {
+      const firstCell = row.querySelector('td:first-child');
+      if (!firstCell) continue;
+      const isBackupRow = firstCell.classList.contains('pl-12') || firstCell.className.includes('pl-12');
+      if (!isBackupRow) continue;
+      const expandBtn = row.querySelector('button svg.lucide-chevron-right, button svg.lucide-chevron-down')?.closest('button');
+      if (expandBtn instanceof HTMLButtonElement) {
+        expandBtn.click();
+        break;
+      }
+    }
+  });
+  await ctx.page.waitForSelector('table', { timeout: 5000, state: 'visible' });
+  const tableBounds = await ctx.page.locator('table').first().boundingBox();
+  if (!tableBounds) {
+    logError('Could not find the notifications table bounds');
+    return false;
+  }
+  return takeScreenshot(ctx.page, 'screen-settings-notifications-server.png', ctx.screenshotDir, {
+    clip: {
+      x: tableBounds.x,
+      y: tableBounds.y,
+      width: tableBounds.width,
+      height: Math.min(tableBounds.height, VIEWPORT_HEIGHT - tableBounds.y - 20),
+    },
+  });
+}
+
+async function prepareOverviewDashboard(ctx: CaptureContext, selected: ReadonlySet<string>): Promise<void> {
+  await setUserPreference(ctx.page, ctx.userId, 'dashboard-view-mode', 'overview');
+  const needsStatusPanel = [
+    'screen-overdue-backup-hover-card.png',
+    'screen-overview-side-status.png',
+    'screen-overview-side-charts.png',
+  ].some((filename) => selected.has(filename));
+  if (needsStatusPanel) {
+    await setUserPreference(ctx.page, ctx.userId, 'overview-side-panel', 'status');
+  }
+  await navigateApp(ctx.page, '/', { readyTarget: 'dashboard-overview' });
+  await waitForDashboardLoad(ctx.page);
+  if (needsStatusPanel) {
+    const ready = await ensureOverviewPanel(ctx.page, 'status');
+    if (!ready) {
+      throw new Error('Overview dashboard did not render the status panel');
+    }
+  }
+  await dismissOverlays(ctx.page);
+}
+
+async function prepareTableDashboard(ctx: CaptureContext): Promise<void> {
+  await setUserPreference(ctx.page, ctx.userId, 'dashboard-view-mode', 'table');
+  await navigateApp(ctx.page, '/', { readyTarget: 'dashboard-main' });
+  await waitForDashboardLoad(ctx.page);
+  let found = await waitForScreenshotTarget(ctx.page, 'dashboard-table-view', 15000);
+  if (!found) {
+    const toggle = await waitForScreenshotTarget(ctx.page, 'dashboard-view-mode-toggle', 5000);
+    if (toggle) {
+      await ctx.page.click('[data-screenshot-target="dashboard-view-mode-toggle"]');
+      found = await waitForScreenshotTarget(ctx.page, 'dashboard-table-view', 15000);
+    }
+  }
+  if (!found) {
+    throw new Error('Dashboard table view did not render');
+  }
+}
+
+async function readFirstBackupId(page: Page, serverId: string): Promise<string | null> {
+  return page.evaluate(async (id: string) => {
+    const res = await fetch(`/api/detail/${id}`, { credentials: 'include' });
+    if (!res.ok) return null;
+    const body = (await res.json()) as { server?: { backups?: Array<{ id?: string }> } };
+    const backupId = body.server?.backups?.[0]?.id;
+    return typeof backupId === 'string' ? backupId : null;
+  }, serverId);
+}
+
+async function prepareServerDetail(ctx: CaptureContext, selected: ReadonlySet<string>): Promise<void> {
+  const needsList = [
+    'screen-server-backup-list.png',
+    'screen-backup-history.png',
+    'screen-available-backups-modal.png',
+  ].some((filename) => selected.has(filename));
+  const needsBackup = selected.has('screen-backup-detail.png');
+  if (!needsList && !needsBackup) return;
+
+  const servers = await findServersWithBackups();
+  if (servers.length === 0) {
+    throw new Error('No server with backups available for detail screenshots');
+  }
+  ctx.detailServerId = servers[0];
+  if (needsBackup) {
+    ctx.detailBackupId = await readFirstBackupId(ctx.page, ctx.detailServerId);
+    if (!ctx.detailBackupId) {
+      throw new Error('No backup id available for the backup detail screenshot');
+    }
+  }
+  if (!needsList || !ctx.detailServerId) return;
+
+  await gotoWithRetry(ctx.page, makeUrl(`/detail/${ctx.detailServerId}`), { waitUntil: PAGE_GOTO_WAIT, timeout: PAGE_GOTO_TIMEOUT_MS });
+  const loaded = await waitForServerDetailContent(ctx.page, 15000);
+  if (!loaded) {
+    throw new Error('Server detail content did not load');
+  }
+  if (currentCaptureLocale) {
+    await waitForUiLocale(ctx.page, currentCaptureLocale);
+  }
+}
+
+async function captureBackupDetailShot(ctx: CaptureContext): Promise<boolean> {
+  if (!ctx.detailServerId || !ctx.detailBackupId) {
+    logError('No backup id available for backup detail');
+    return false;
+  }
+  await gotoWithRetry(
+    ctx.page,
+    makeUrl(`/detail/${ctx.detailServerId}/backup/${ctx.detailBackupId}`),
+    { waitUntil: PAGE_GOTO_WAIT, timeout: PAGE_GOTO_TIMEOUT_MS }
+  );
+  return takeScreenshot(ctx.page, 'screen-backup-detail.png', ctx.screenshotDir, {
+    cropBottom: 80,
+    screenshotTarget: 'backup-detail',
+  });
+}
+
+async function reduceDatasetForPhaseB(): Promise<void> {
+  detailLogging = true;
+  try {
     const mainDbModule = await import('../src/lib/db');
     await mainDbModule.ensureDatabaseInitialized();
-    const dbUtilsModule = await import('../src/lib/db-utils');
-    
-    // Get all servers from database
-    const mainAllDbServers = mainDbModule.dbOps.getAllServers.all() as Array<{ id: string; name: string; server_url: string; alias: string; note: string }>;
-    
-    // Convert to Server format for consistency
-    let availableServers: Server[] = mainAllDbServers.map(s => ({
-      id: s.id,
-      name: s.name,
-      alias: s.alias || '',
-      note: s.note || '',
-      server_url: s.server_url || '',
-      backups: []
+    let availableServers = (mainDbModule.dbOps.getAllServers.all() as Array<{ id: string; name: string }>).map((server) => ({
+      id: server.id,
+      name: server.name,
     }));
-    
-    console.log(`Found ${availableServers.length} servers in database`);
-    
-    // Find servers that have backups - we need to keep at least one of these
+    logDetail(`Found ${availableServers.length} servers in database`);
+
     const serversWithBackups = await findServersWithBackups();
-    console.log(`Found ${serversWithBackups.length} server(s) with backups`);
-    
-    // Find servers with overdue backups - prefer these for protection
     const serversWithOverdue = await findServersWithOverdueBackups();
-    console.log(`Found ${serversWithOverdue.length} server(s) with overdue backups`);
-    
-    // Identify which server to protect (keep) - prefer servers with overdue backups
     let protectedServerId: string | null = null;
-    
-    // First, try to find a server with overdue backups
-    if (serversWithOverdue.length > 0) {
-      // Find the first server in our list that has overdue backups
-      for (const server of availableServers) {
-        if (serversWithOverdue.includes(server.id)) {
-          protectedServerId = server.id;
-          console.log(`Protecting server ${server.name} (${server.id}) - it has overdue backups and will be used for overdue screenshot`);
-          break;
-        }
+    for (const server of availableServers) {
+      if (serversWithOverdue.includes(server.id)) {
+        protectedServerId = server.id;
+        logDetail(`Protecting server ${server.name} (${server.id}) because it has overdue backups`);
+        break;
       }
     }
-    
-    // Fallback: if no server with overdue backups found, use first server with backups
-    if (!protectedServerId && serversWithBackups.length > 0) {
+    if (!protectedServerId) {
       for (const server of availableServers) {
         if (serversWithBackups.includes(server.id)) {
           protectedServerId = server.id;
-          console.log(`Protecting server ${server.name} (${server.id}) - it has backups (no overdue backups found, will create one later)`);
+          logDetail(`Protecting server ${server.name} (${server.id}) because it has backups`);
           break;
         }
       }
     }
-    
-    // Keep only 3 servers, delete the rest (but never delete the protected server)
-    console.log('-------------------------------------------------------');
-    console.log('Keeping only 3 servers, deleting the rest...');
+
     if (availableServers.length > 3) {
       const outdatedServerIds = await findOutdatedDuplicatiServerIds(availableServers.map((server) => server.id));
-      console.log(`Found ${outdatedServerIds.size} server(s) with an older Duplicati version`);
-
-      const { serversToKeep, serversToDelete } = selectServersToKeepForScreenshots(
+      const { serversToDelete } = selectServersToKeepForScreenshots(
         availableServers,
         protectedServerId,
         outdatedServerIds,
         3
       );
-      
-      console.log(`Deleting ${serversToDelete.length} server(s), keeping 3...`);
-      if (protectedServerId) {
-        console.log(`  Protected server (has backups): ${availableServers.find(s => s.id === protectedServerId)?.name || protectedServerId}`);
-      }
-      const keptOutdated = serversToKeep.filter((server) => outdatedServerIds.has(server.id));
-      if (keptOutdated.length > 0) {
-        console.log(`  Keeping older Duplicati version on: ${keptOutdated.map((server) => server.name).join(', ')}`);
-      } else if (outdatedServerIds.size > 0) {
-        logError('Could not retain an older Duplicati version among the kept servers');
-      }
-      
       for (const server of serversToDelete) {
-        // Never delete the protected server
-        if (server.id === protectedServerId) {
-          console.log(`  Skipping protected server ${server.name} (${server.id})`);
-          continue;
-        }
-        
-        // Delete server directly using database operations
+        if (server.id === protectedServerId) continue;
         const deleteResult = await deleteServerDirect(server.id);
-        
         if (deleteResult.success) {
-          // Remove from available servers list immediately after successful deletion
-          availableServers = availableServers.filter(s => s.id !== server.id);
-        } else {
-          // Verify if server still exists - if not, deletion actually succeeded
-          const dbUtilsModule = await import('../src/lib/db-utils');
-          const stillExists = dbUtilsModule.getServerInfoById(server.id);
-          if (!stillExists) {
-            console.log(`  Server ${server.id} was deleted successfully (verified in database)`);
-            availableServers = availableServers.filter(s => s.id !== server.id);
-          } else {
-            logError(`Failed to delete server ${server.id}: ${deleteResult.error || 'Unknown error'}`);
-          }
-        }
-        
-        await delay(500); // Small delay between deletions
-      }
-      
-      // Log how many servers remain in the database after deletion
-      const dbModule = await import('../src/lib/db');
-      await dbModule.ensureDatabaseInitialized();
-      const remainingServerCount = dbModule.db.prepare('SELECT COUNT(*) as count FROM servers').get() as { count: number };
-      console.log(`  Deletion complete. ${remainingServerCount.count} server(s) remaining in database.`);
-      
-      // Refresh the page to see updated server list
-      await navigateApp(page, '/', { readyTarget: 'dashboard-main' });
-      await waitForDashboardLoad(page);
-    }
-    
-    // Now availableServers contains only the remaining servers
-    // No need to fetch from API or verify - we already have the source of truth
-    
-    // For one of the servers (not the protected one), keep only one backup
-    if (availableServers.length > 0) {
-      console.log('-------------------------------------------------------');
-      console.log('Keeping only one backup for a non-protected server...');
-      
-      // Find a server that is NOT the protected server and has backups
-      const serversWithBackups = await findServersWithBackups();
-      let serverToReduce: Server | null = null;
-      
-      for (const server of availableServers) {
-        // Skip the protected server (never reduce its backups; we need it for the overdue message screenshot)
-        if (server.id === protectedServerId) {
+          availableServers = availableServers.filter((candidate) => candidate.id !== server.id);
           continue;
         }
-        // Check if this server has backups
-        if (serversWithBackups.includes(server.id)) {
-          serverToReduce = server;
-          break;
+        const dbUtilsModule = await import('../src/lib/db-utils');
+        const stillExists = dbUtilsModule.getServerInfoById(server.id);
+        if (!stillExists) {
+          availableServers = availableServers.filter((candidate) => candidate.id !== server.id);
+        } else {
+          logError(`Failed to delete server ${server.id}: ${deleteResult.error || 'Unknown error'}`);
         }
       }
-      
-      if (serverToReduce) {
-        console.log(`Reducing backups for server ${serverToReduce.name} (${serverToReduce.id}) to only one backup...`);
-        await keepOnlyOneBackup(serverToReduce.id);
-        await delay(500);
-      } else {
-        console.log('No non-protected server with backups found to reduce (this is okay)');
-      }
+      const remaining = mainDbModule.db.prepare('SELECT COUNT(*) as count FROM servers').get() as { count: number };
+      logDetail(`Deletion complete. ${remaining.count} server(s) remaining in database.`);
     }
-    
-    if (availableServers.length < 2) {
-      console.log(`Warning: Only ${availableServers.length} server(s) remaining, need at least 2 to configure`);
-    } else {
-      // Configure 2 servers with URLs and passwords
-      // Make sure we don't configure the protected server if we only have 2 servers
-      const serversToConfigure = availableServers
-        .filter(s => protectedServerId ? s.id !== protectedServerId : true)
-        .slice(0, 2);
-      
-      // If we filtered out protected server and don't have 2 servers, use remaining servers
-      const actualServersToConfigure = serversToConfigure.length >= 2 
-        ? serversToConfigure 
-        : availableServers.slice(0, 2);
-      
-      // Configure first server: http://{servername}.local:8200
+
+    await ensureKeptServersSpanGroups();
+
+    const serversWithBackupsAfterDelete = await findServersWithBackups();
+    const serverToReduce = availableServers.find((server) => server.id !== protectedServerId && serversWithBackupsAfterDelete.includes(server.id));
+    if (serverToReduce) {
+      logDetail(`Reducing backups for server ${serverToReduce.name} (${serverToReduce.id}) to one backup`);
+      await keepOnlyOneBackup(serverToReduce.id);
+    }
+
+    if (availableServers.length >= 2) {
+      const serversToConfigure = availableServers.filter((server) => server.id !== protectedServerId).slice(0, 2);
+      const actualServersToConfigure = serversToConfigure.length >= 2 ? serversToConfigure : availableServers.slice(0, 2);
       const firstServer = actualServersToConfigure[0];
-      const firstServerUrl = `http://${firstServer.name}.local:8200`;
-      console.log(`Configuring server 1: ${firstServer.name} with URL: ${firstServerUrl}`);
-      try {
-        await updateServerUrl(firstServer.id, firstServerUrl);
-        await delay(500);
-        await updateServerPassword(firstServer.id, 'no-password');
-        await delay(500);
-      } catch (error) {
-        logError(`Error configuring server ${firstServer.name}: ${error instanceof Error ? error.message : String(error)}`);
+      if (firstServer) {
+        try {
+          await updateServerUrl(firstServer.id, `http://${firstServer.name}.local:8200`);
+          await updateServerPassword(firstServer.id, 'no-password');
+        } catch (error) {
+          logError(`Error configuring server ${firstServer.name}: ${error instanceof Error ? error.message : String(error)}`);
+        }
       }
-      
-      // Configure second server: http://192.168.x.y:8200 where x and y are random 40-250
-      if (actualServersToConfigure.length >= 2) {
-        const secondServer = actualServersToConfigure[1];
+      const secondServer = actualServersToConfigure[1];
+      if (secondServer) {
         const x = Math.floor(Math.random() * (250 - 40 + 1)) + 40;
         const y = Math.floor(Math.random() * (250 - 40 + 1)) + 40;
-        const secondServerUrl = `http://192.168.${x}.${y}:8200`;
-        console.log(`Configuring server 2: ${secondServer.name} with URL: ${secondServerUrl}`);
         try {
-          await updateServerUrl(secondServer.id, secondServerUrl);
-          await delay(500);
+          await updateServerUrl(secondServer.id, `http://192.168.${x}.${y}:8200`);
           await updateServerPassword(secondServer.id, 'no-password');
-          await delay(500);
         } catch (error) {
           logError(`Error configuring server ${secondServer.name}: ${error instanceof Error ? error.message : String(error)}`);
         }
       }
-      
-      // Refresh the page to see updated server configurations
-      await navigateApp(page, '/', { readyTarget: 'dashboard-main' });
-      await waitForDashboardLoad(page);
     }
-    
-    // Check if we already have a server with overdue backups (from test data generation)
-    // If so, we don't need to create more overdue backups
-    const finalServers = availableServers;
+
     const currentServersWithOverdue = await findServersWithOverdueBackups();
-    
-    if (currentServersWithOverdue.length > 0) {
-      console.log('-------------------------------------------------------');
-      console.log(`Found ${currentServersWithOverdue.length} server(s) with overdue backups (from test data generation)`);
-      console.log('Skipping redundant backup deletion - overdue backups already exist');
-      
-      // Verify that at least one of the remaining servers has overdue backups
-      const remainingServersWithOverdue = finalServers.filter(s => currentServersWithOverdue.includes(s.id));
-      if (remainingServersWithOverdue.length === 0) {
-        logError('Warning: No remaining servers have overdue backups after deletion');
-        // Find a server with backups to create overdue backup
-        const currentServersWithBackups = await findServersWithBackups();
-        let serverToMakeOverdue: Server | null = null;
-        for (const server of finalServers) {
-          if (currentServersWithBackups.includes(server.id)) {
-            serverToMakeOverdue = server;
-            console.log(`Creating overdue backup for server ${server.name} (no overdue backups in remaining servers)`);
-            break;
-          }
-        }
-        
-        if (serverToMakeOverdue) {
-          const backupsToDelete = Math.min(2, Math.floor(Math.random() * 2) + 1);
-          await deleteRecentBackupsToCreateOverdue(serverToMakeOverdue.id, backupsToDelete);
-          await delay(300);
-        }
-      } else {
-        console.log(`✅ At least one remaining server (${remainingServersWithOverdue[0].name}) has overdue backups`);
-      }
-    } else {
-      // No overdue backups found - create one (shouldn't happen if test data generation worked correctly)
-      console.log('-------------------------------------------------------');
-      console.log('Warning: No servers with overdue backups found. Creating one now...');
+    const remainingOverdue = availableServers.filter((server) => currentServersWithOverdue.includes(server.id));
+    if (remainingOverdue.length === 0) {
       const currentServersWithBackups = await findServersWithBackups();
-      let serverToMakeOverdue: Server | null = null;
-      
-      // Prefer protected server if it has backups
-      if (protectedServerId) {
-        serverToMakeOverdue = finalServers.find(s => s.id === protectedServerId) || null;
-        if (serverToMakeOverdue && currentServersWithBackups.includes(serverToMakeOverdue.id)) {
-          console.log(`Using protected server for overdue backup: ${serverToMakeOverdue.name}`);
-        } else {
-          serverToMakeOverdue = null;
-        }
-      }
-      
-      // If protected server not found or doesn't have backups, find first server with backups
-      if (!serverToMakeOverdue) {
-        for (const server of finalServers) {
-          if (currentServersWithBackups.includes(server.id)) {
-            serverToMakeOverdue = server;
-            console.log(`Using server with backups for overdue backup: ${server.name}`);
-            break;
-          }
-        }
-      }
-      
+      const serverToMakeOverdue = availableServers.find((server) => server.id === protectedServerId && currentServersWithBackups.includes(server.id))
+        ?? availableServers.find((server) => currentServersWithBackups.includes(server.id))
+        ?? null;
       if (serverToMakeOverdue) {
         const backupsToDelete = Math.min(2, Math.floor(Math.random() * 2) + 1);
         await deleteRecentBackupsToCreateOverdue(serverToMakeOverdue.id, backupsToDelete);
-        await delay(1000);
       } else {
         logError('Could not find any server with backups to make overdue');
       }
+    } else {
+      logDetail(`Kept overdue backups on ${remainingOverdue[0].name}`);
     }
-    
-    // -------------------------
-    // Phase B (post-cleanup): capture for requested locales
-    // -------------------------
-    const preparation2Ms = Date.now() - lastOperationTimestamp;
+  } finally {
+    detailLogging = false;
+  }
+}
+
+const CAPTURE_PHASES: readonly CapturePhaseSpec[] = [
+  {
+    id: 'A',
+    groups: [
+      {
+        id: 'overview-dashboard',
+        role: 'admin',
+        prepare: prepareOverviewDashboard,
+        shots: [
+          {
+            filename: 'screen-main-dashboard-card-mode.png',
+            run: (ctx) => takeScreenshot(ctx.page, 'screen-main-dashboard-card-mode.png', ctx.screenshotDir, {
+              cropBottom: 80,
+              screenshotTarget: 'dashboard-overview',
+            }),
+          },
+          {
+            filename: 'screen-overdue-backup-hover-card.png',
+            run: (ctx) => captureOverdueBackupHoverCard(ctx.page, ctx.screenshotDir),
+          },
+          {
+            filename: 'screen-backup-tooltip.png',
+            run: (ctx) => captureBackupTooltip(ctx.page, ctx.locale, ctx.screenshotDir, true),
+          },
+          {
+            filename: 'screen-dashboard-summary.png',
+            run: (ctx) => captureDashboardSummary(ctx.page, ctx.locale, ctx.screenshotDir, 'screen-dashboard-summary.png', true),
+          },
+          {
+            filename: 'screen-overview-side-status.png',
+            run: (ctx) => captureOverviewSidePanel(ctx.page, ctx.locale, ctx.screenshotDir, 'status'),
+          },
+          {
+            filename: 'screen-overview-side-charts.png',
+            run: (ctx) => captureOverviewSidePanel(ctx.page, ctx.locale, ctx.screenshotDir, 'charts'),
+          },
+        ],
+      },
+      {
+        id: 'toolbar',
+        role: 'admin',
+        shots: [
+          {
+            filename: 'screen-collect-button-popup.png',
+            run: async (ctx) => {
+              await ensureBlank(ctx.page);
+              return captureCollectButtonPopup(ctx.page, ctx.locale, ctx.screenshotDir, 'popup');
+            },
+          },
+          {
+            filename: 'screen-collect-button-right-click-popup.png',
+            run: async (ctx) => {
+              await ensureBlank(ctx.page);
+              return captureCollectButtonPopup(ctx.page, ctx.locale, ctx.screenshotDir, 'context');
+            },
+          },
+          {
+            filename: 'screen-delivery-failures.png',
+            run: (ctx) => captureDeliveryFailuresPopup(ctx.page, ctx.screenshotDir),
+          },
+          {
+            filename: 'screen-duplicati-configuration.png',
+            run: async (ctx) => {
+              await ensureBlank(ctx.page);
+              return captureDuplicatiConfiguration(ctx.page, ctx.locale, ctx.screenshotDir, true);
+            },
+          },
+          {
+            filename: 'screen-user-menu-admin.png',
+            run: async (ctx) => {
+              await ensureBlank(ctx.page);
+              return captureUserMenu(ctx.page, ctx.locale, ctx.screenshotDir, 'admin', true);
+            },
+          },
+        ],
+      },
+      {
+        id: 'full-settings',
+        role: 'admin',
+        shots: [
+          settingsShot('notifications', 'screen-settings-notifications.png', true),
+          settingsShot('monitoring', 'screen-settings-monitoring.png', true),
+          settingsShot('server', 'screen-settings-server.png', true),
+          settingsShot('server-groups', 'screen-settings-server-groups.png'),
+        ],
+      },
+    ],
+  },
+  {
+    id: 'B',
+    groups: [
+      {
+        id: 'table-dashboard',
+        role: 'admin',
+        prepare: async (ctx) => {
+          await prepareTableDashboard(ctx);
+        },
+        shots: [
+          {
+            filename: 'screen-main-dashboard-table-mode.png',
+            run: (ctx) => takeScreenshot(ctx.page, 'screen-main-dashboard-table-mode.png', ctx.screenshotDir, {
+              cropBottom: 80,
+              screenshotTarget: 'dashboard-table-view',
+            }),
+          },
+          {
+            filename: 'screen-metrics.png',
+            run: (ctx) => captureMetricsChartOnCurrentPage(ctx.page, ctx.screenshotDir),
+          },
+          {
+            filename: 'screen-dashboard-summary-table.png',
+            run: (ctx) => captureDashboardSummary(ctx.page, ctx.locale, ctx.screenshotDir, 'screen-dashboard-summary-table.png', true),
+          },
+        ],
+      },
+      {
+        id: 'server-detail',
+        role: 'admin',
+        prepare: prepareServerDetail,
+        shots: [
+          {
+            filename: 'screen-server-backup-list.png',
+            run: (ctx) => takeScreenshot(ctx.page, 'screen-server-backup-list.png', ctx.screenshotDir, {
+              cropBottom: 80,
+              screenshotTarget: 'server-detail-content',
+            }),
+          },
+          {
+            filename: 'screen-backup-history.png',
+            run: (ctx) => {
+              if (!ctx.detailServerId) {
+                logError('No server available for backup history');
+                return Promise.resolve(false);
+              }
+              return captureBackupHistoryTable(ctx.page, ctx.locale, ctx.screenshotDir, ctx.detailServerId, true);
+            },
+          },
+          {
+            filename: 'screen-available-backups-modal.png',
+            run: (ctx) => {
+              if (!ctx.detailServerId) {
+                logError('No server available for the available-backups modal');
+                return Promise.resolve(false);
+              }
+              return captureAvailableBackupsModal(ctx.page, ctx.locale, ctx.screenshotDir, ctx.detailServerId, true);
+            },
+          },
+          {
+            filename: 'screen-backup-detail.png',
+            run: captureBackupDetailShot,
+          },
+          {
+            filename: 'screen-server-overdue-message.png',
+            run: (ctx) => captureServerOverdueMessage(ctx.page, ctx.locale, ctx.screenshotDir),
+          },
+        ],
+      },
+      {
+        id: 'admin-settings',
+        role: 'admin',
+        shots: [
+          {
+            filename: 'screen-settings-left-panel-admin.png',
+            run: (ctx) => captureSettingsSidebar(ctx, 'screen-settings-left-panel-admin.png'),
+          },
+          {
+            filename: 'screen-settings-notifications-bulk.png',
+            run: captureNotificationsBulk,
+          },
+          {
+            filename: 'screen-settings-notifications-server.png',
+            run: captureNotificationsExpanded,
+          },
+          settingsShot('daily-summary', 'screen-settings-daily-summary.png'),
+          settingsShot('ntfy', 'screen-settings-ntfy.png'),
+          settingsShot('email', 'screen-settings-email.png'),
+          settingsShot('templates', 'screen-settings-templates.png'),
+          settingsShot('users', 'screen-settings-users.png', true),
+          settingsShot('audit', 'screen-settings-audit.png', true, async () => {
+            await deleteServerDeletionAuditLogs();
+          }),
+          settingsShot('audit-retention', 'screen-settings-audit-retention.png'),
+          settingsShot('display', 'screen-settings-display.png'),
+          settingsShot('duplicati-versions', 'screen-settings-duplicati-versions.png'),
+          settingsShot('database-maintenance', 'screen-settings-database-maintenance.png'),
+          settingsShot('api-keys', 'screen-settings-api-keys.png'),
+          settingsShot('ip-allowlist', 'screen-settings-ip-allowlist.png'),
+          settingsShot('application-logs', 'screen-settings-application-logs.png'),
+        ],
+      },
+      {
+        id: 'non-admin',
+        role: 'user',
+        shots: [
+          {
+            filename: 'screen-user-menu-user.png',
+            run: async (ctx) => {
+              await ensureBlank(ctx.page);
+              return captureUserMenu(ctx.page, ctx.locale, ctx.screenshotDir, 'user', true);
+            },
+          },
+          {
+            filename: 'screen-settings-left-panel-non-admin.png',
+            run: (ctx) => captureSettingsSidebar(ctx, 'screen-settings-left-panel-non-admin.png'),
+          },
+        ],
+      },
+    ],
+  },
+];
+
+function orderedScreenshotFilenames(): string[] {
+  return CAPTURE_PHASES.flatMap((phase) => phase.groups.flatMap((group) => group.shots.map((shot) => shot.filename)));
+}
+
+function registeredScreenshotNames(): Set<string> {
+  const filenames = orderedScreenshotFilenames();
+  const unique = new Set(filenames);
+  if (unique.size !== filenames.length) {
+    const duplicates = filenames.filter((filename, index) => filenames.indexOf(filename) !== index);
+    throw new Error(`Duplicate screenshot filenames: ${[...new Set(duplicates)].join(', ')}`);
+  }
+  return unique;
+}
+
+function expandCapturePlan(locales: readonly Locale[], selected: ReadonlySet<string> | null): PlannedShot[] {
+  const plan: PlannedShot[] = [];
+  for (const phase of CAPTURE_PHASES) {
+    for (let index = 0; index < locales.length; index++) {
+      const locale = locales[index];
+      for (const group of phase.groups) {
+        for (const shot of group.shots) {
+          if (selected !== null && !selected.has(shot.filename)) continue;
+          plan.push({
+            phase: phase.id,
+            locale,
+            localeIndex: index + 1,
+            localeCount: locales.length,
+            filename: shot.filename,
+            groupId: group.id,
+            role: group.role,
+            prepare: group.prepare,
+            run: shot.run,
+          });
+        }
+      }
+    }
+  }
+  return plan;
+}
+
+function formatRemaining(ms: number): string {
+  const seconds = Math.max(0, Math.round(ms / 1000));
+  if (seconds < 60) return `~${seconds}s`;
+  const minutes = Math.floor(seconds / 60);
+  const rest = seconds % 60;
+  if (minutes < 60) return rest > 0 ? `~${minutes}m ${rest}s` : `~${minutes}m`;
+  const hours = Math.floor(minutes / 60);
+  return `~${hours}h ${minutes % 60}m`;
+}
+
+function etaText(plan: readonly PlannedShot[], phase: CapturePhaseId, phaseStartedAt: number, phaseCompleted: number): string {
+  if (phaseCompleted < ETA_MIN_SAMPLES) return 'Estimating…';
+  const phaseTotal = plan.filter((shot) => shot.phase === phase).length;
+  const remaining = Math.max(0, phaseTotal - phaseCompleted);
+  const perShot = (Date.now() - phaseStartedAt) / phaseCompleted;
+  const hasLaterPhase = phase === 'A' && plan.some((shot) => shot.phase === 'B');
+  const label = hasLaterPhase ? 'Phase ETA' : 'ETA';
+  return `${label} ${formatRemaining(remaining * perShot)}`;
+}
+
+let activeRole: CaptureRole | null = null;
+let activeUser: SessionUser | null = null;
+let appliedLocale: Locale | null = null;
+
+async function ensureCaptureSession(page: Page, role: CaptureRole, locale: Locale): Promise<SessionUser> {
+  if (activeRole !== role || activeUser === null) {
+    if (activeRole !== null) {
+      await logout(page);
+      activeUser = null;
+      appliedLocale = null;
+    }
+    const username = role === 'admin' ? ADMIN_USERNAME : USER_USERNAME;
+    const password = role === 'admin' ? ADMIN_PASSWORD : USER_PASSWORD;
+    if (!password) {
+      throw new Error(`Missing password for ${username}`);
+    }
+    const user = await login(page, username, password);
+    if (user.username !== username) {
+      throw new Error(`Logged in as ${user.username}, expected ${username}`);
+    }
+    if (role === 'admin' && !user.isAdmin) {
+      throw new Error('Admin login did not receive an admin session');
+    }
+    if (role === 'user' && user.isAdmin) {
+      throw new Error('Regular user login received an admin session');
+    }
+    activeRole = role;
+    activeUser = user;
+  }
+  if (appliedLocale !== locale) {
+    await setLocale(page, locale, activeUser.id);
+    appliedLocale = locale;
+    currentCaptureLocale = locale;
+  }
+  return activeUser;
+}
+
+async function runCapturePlan(
+  page: Page,
+  plan: PlannedShot[],
+  successful: string[],
+  failed: string[]
+): Promise<number> {
+  detailLogging = true;
+  let phaseClock: { phase: CapturePhaseId; startedAt: number; completed: number } | null = null;
+  let preparation2Ms = 0;
+  let reduced = !plan.some((shot) => shot.phase === 'B');
+  let cursor = 0;
+  try {
+    while (cursor < plan.length) {
+      const first = plan[cursor];
+      let end = cursor + 1;
+      while (
+        end < plan.length
+        && plan[end].phase === first.phase
+        && plan[end].locale === first.locale
+        && plan[end].groupId === first.groupId
+      ) {
+        end += 1;
+      }
+      if (first.phase === 'B' && !reduced) {
+        detailLogging = false;
+        log('Preparing the reduced dataset for the remaining screenshots...');
+        const reduceStarted = Date.now();
+        await reduceDatasetForPhaseB();
+        preparation2Ms = Date.now() - reduceStarted;
+        log(`Reduced dataset ready in ${formatDurationHms(preparation2Ms)}`);
+        reduced = true;
+        phaseClock = null;
+        detailLogging = true;
+      }
+      if (phaseClock === null || phaseClock.phase !== first.phase) {
+        phaseClock = { phase: first.phase, startedAt: Date.now(), completed: 0 };
+        logProgress(`Phase ${first.phase}`);
+      }
+
+      const group = plan.slice(cursor, end);
+      const finishShot = (shot: PlannedShot, saved: boolean, started: number): void => {
+        recordDuration(shot.filename, Date.now() - started);
+        if (phaseClock) phaseClock.completed += 1;
+        const key = `${shot.locale}:${shot.filename}`;
+        if (saved) successful.push(key);
+        else failed.push(key);
+        const resolved = successful.length + failed.length;
+        const pct = ((resolved / plan.length) * 100).toFixed(1);
+        const eta = phaseClock
+          ? etaText(plan, shot.phase, phaseClock.startedAt, phaseClock.completed)
+          : 'Estimating…';
+        logProgress(`${resolved}/${plan.length} (${pct}%) | ${eta} | ${shot.phase} ${shot.localeIndex}/${shot.localeCount} ${shot.locale} | ${saved ? 'Saved' : 'Failed'} ${shot.filename}`);
+      };
+      let user: SessionUser | null = null;
+      try {
+        user = await ensureCaptureSession(page, first.role, first.locale);
+      } catch (error) {
+        const message = error instanceof Error ? error.message : String(error);
+        logError(`Could not open the ${first.role} session for ${first.locale}: ${message}`);
+        activeRole = null;
+        activeUser = null;
+        appliedLocale = null;
+        for (const shot of group) finishShot(shot, false, Date.now());
+        cursor = end;
+        continue;
+      }
+      const ctx: CaptureContext = {
+        page,
+        locale: first.locale,
+        screenshotDir: getScreenshotDir(first.locale),
+        userId: user.id,
+        detailServerId: null,
+        detailBackupId: null,
+      };
+      let prepareError: string | null = null;
+      if (first.prepare) {
+        try {
+          await first.prepare(ctx, new Set(group.map((shot) => shot.filename)));
+        } catch (error) {
+          prepareError = error instanceof Error ? error.message : String(error);
+          logError(`Could not prepare ${first.groupId} for ${first.locale}: ${prepareError}`);
+        }
+      }
+
+      for (const shot of group) {
+        const started = Date.now();
+        let saved = false;
+        if (!prepareError) {
+          try {
+            saved = await shot.run(ctx);
+          } catch (error) {
+            saved = false;
+            logError(`${shot.filename} failed: ${error instanceof Error ? error.message : String(error)}`);
+          }
+        }
+        finishShot(shot, saved, started);
+      }
+      cursor = end;
+    }
+  } finally {
+    detailLogging = false;
+  }
+  return preparation2Ms;
+}
+
+async function main() {
+  const logPath = initLogFile();
+  log('Log file: %s', logPath);
+  scriptStartTime = Date.now();
+  try {
+    registeredScreenshotNames();
+    const localesToRun = parseLocaleArg();
+    const screenshotsToRun = parseScreenshotsArg();
+    const selected = screenshotsToRun === null ? null : new Set(screenshotsToRun);
+    const plan = expandCapturePlan(localesToRun, selected);
+    const shotsPerLocale = orderedScreenshotFilenames().length;
+    log(`${colors.green}
+-------------------------------------------------------
+Starting screenshot automation
+Locales: ${localesToRun.join(', ')}
+${screenshotsToRun ? `Screenshots: ${screenshotsToRun.join(', ')}` : 'Screenshots: all'}
+Shots per locale: ${shotsPerLocale}
+Captures: ${plan.length}
+-------------------------------------------------------
+${colors.reset}`);
+
+    if (process.argv.includes('--dry-run')) {
+      for (const shot of plan) {
+        log(`${shot.phase} ${shot.localeIndex}/${shot.localeCount} ${shot.locale} ${shot.filename}`);
+      }
+      log(`Plan: ${plan.length} captures (${shotsPerLocale} shots x ${localesToRun.length} locales)`);
+      return;
+    }
+
+    const preparationStarted = Date.now();
+    const isHealthy = await checkHealth();
+    if (!isHealthy) {
+      logError('Application is not running or health check failed. Please start the application on port 8666.');
+      process.exitCode = 1;
+      return;
+    }
+    installPlaywrightBrowsers();
+    await resetUsers();
+    await clearAuditLog();
+    await generateTestData();
+    await configureNtfyTopic('duplicati-screenshots');
+    await configureSMTPConfig();
+    for (const locale of localesToRun) {
+      await ensureDirectoryExists(getScreenshotDir(locale));
+    }
+    const preparation1Ms = Date.now() - preparationStarted;
+
+    const browser = await chromium.launch({
+      headless: true,
+      args: [
+        '--no-sandbox',
+        '--disable-setuid-sandbox',
+        '--disable-dev-shm-usage',
+        '--disable-gpu',
+        '--disable-extensions',
+        '--disable-background-networking',
+        '--disable-background-timer-throttling',
+        '--disable-backgrounding-occluded-windows',
+        '--disable-breakpad',
+        '--disable-component-update',
+        '--disable-default-apps',
+        '--disable-hang-monitor',
+        '--disable-ipc-flooding-protection',
+        '--disable-popup-blocking',
+        '--disable-renderer-backgrounding',
+        '--disable-sync',
+        '--disable-translate',
+        '--metrics-recording-only',
+        '--no-first-run',
+        '--safebrowsing-disable-auto-update',
+      ],
+    });
+    const context: BrowserContext = await browser.newContext({
+      viewport: { width: VIEWPORT_WIDTH, height: VIEWPORT_HEIGHT },
+      colorScheme: 'dark',
+    });
+    const page = await context.newPage();
+    const successful: string[] = [];
+    const failed: string[] = [];
+    screenshotDurations.clear();
     lastOperationTimestamp = Date.now();
 
-    for (const locale of localesToRun) {
-      const screenshotDir = getScreenshotDir(locale);
-      currentCaptureLocale = locale;
-
-      log('-------------------------------------------------------');
-      log(`🌐 [Phase B] Capturing locale: ${locale}`);
-
+    try {
       await hideOpenDeliveryFailures();
-      await setLocale(page, locale);
+      const preparation2Ms = await runCapturePlan(page, plan, successful, failed);
 
-      // Set table view in localStorage BEFORE navigating to dashboard
-      // This ensures the dashboard loads directly in table view mode
-      console.log('Setting table view mode in localStorage before navigation...');
-      await page.addInitScript(() => {
-        // This runs before any scripts on the new page
-        localStorage.setItem('dashboard-view-mode', 'table');
-      });
-      
-      // Also set it for the specific user we know will be logged in
-      const adminUserId = await page.evaluate(async () => {
-        try {
-          const response = await fetch('/api/auth/me');
-          const data = await response.json();
-          if (data.authenticated && data.user && data.user.id) {
-            return data.user.id;
-          }
-        } catch (e) {
-          // Ignore error
-        }
-        return null;
-      });
-      
-      if (adminUserId) {
-        await page.evaluate((uid) => {
-          localStorage.setItem(`dashboard-view-mode:user-${uid}`, 'table');
-        }, adminUserId);
-        console.log(`Set dashboard-view-mode:user-${adminUserId} = 'table'`);
-      }
-      
-      // Navigate to dashboard - it should now load in table view directly
-      await navigateApp(page, '/', { readyTarget: 'dashboard-main' });
-      await waitForDashboardLoad(page);
-      
-      // Wait for table view to render
-      console.log('Waiting for table view to fully render...');
-      await delay(3000);
-      
-      // Wait for the table view element to be present
-      const tableViewFound = await waitForScreenshotTarget(page, 'dashboard-table-view', 15000);
-      if (!tableViewFound) {
-        logError('Table view element not found. Trying to click toggle button...');
-        // Fallback: try to click the toggle button to switch to table view
-        try {
-          const found = await waitForScreenshotTarget(page, 'dashboard-view-mode-toggle', 5000);
-          if (found) {
-            await page.click('[data-screenshot-target="dashboard-view-mode-toggle"]');
-            await delay(3000);
-          }
-        } catch (e) {
-          // Ignore error
+      let totalMs = 0;
+      let count = 0;
+      for (const inner of screenshotDurations.values()) {
+        for (const ms of inner.values()) {
+          totalMs += ms;
+          count++;
         }
       }
+      const averageMs = count > 0 ? totalMs / count : 0;
+      const filenames = orderedScreenshotFilenames();
+      log('\n\n' + '='.repeat(60));
+      log('SCREENSHOT GENERATION SUMMARY');
+      log('='.repeat(60));
+      log(`Preparation (before captures): ${formatDurationHms(preparation1Ms)}`);
+      log(`Preparation (reduced dataset): ${formatDurationHms(preparation2Ms)}`);
 
-      if (shouldCapture('screen-main-dashboard-table-mode.png')) {
-        console.log('-------------------------------------------------------');
-        console.log('Taking screenshot of dashboard in table mode...');
-        const dashboardTableMode = await takeScreenshot(page, 'screen-main-dashboard-table-mode.png', screenshotDir, { cropBottom: 80, screenshotTarget: 'dashboard-table-view' });
-        if (dashboardTableMode) successful.push('screen-main-dashboard-table-mode.png');
-        else failed.push('screen-main-dashboard-table-mode.png');
+      const sumPerLocale = localesToRun.map((locale) =>
+        filenames.reduce((sum, filename) => sum + (screenshotDurations.get(filename)?.get(locale) ?? 0), 0)
+      );
+      const countPerLocale = localesToRun.map((locale) =>
+        filenames.filter((filename) => screenshotDurations.get(filename)?.has(locale)).length
+      );
+      const averagePerLocale = localesToRun.map((_, index) =>
+        countPerLocale[index] > 0 ? sumPerLocale[index] / countPerLocale[index] : 0
+      );
+      const headerCells = ['filename', ...localesToRun];
+      const separatorCells = ['---', ...localesToRun.map(() => '---')];
+      const dataRows = filenames.map((filename) => [
+        filename,
+        ...localesToRun.map((locale) => {
+          const ms = screenshotDurations.get(filename)?.get(locale);
+          return ms !== undefined ? formatDurationHms(ms) : '-';
+        }),
+      ]);
+      const averageRow = ['Average', ...averagePerLocale.map((ms) => formatDurationHms(ms))];
+      const totalRow = ['Total', ...sumPerLocale.map((ms) => formatDurationHms(ms))];
+      const allRows = [headerCells, separatorCells, ...dataRows, averageRow, totalRow];
+      const colWidths = headerCells.map((_, column) => Math.max(...allRows.map((row) => row[column].length), 10));
+      const padRow = (row: string[]) => '| ' + row.map((cell, column) => cell.padEnd(colWidths[column])).join(' | ') + ' |';
+      log('\n' + padRow(headerCells));
+      log(padRow(separatorCells));
+      for (const row of dataRows) log(padRow(row));
+      log(padRow(averageRow));
+      log(padRow(totalRow));
+
+      const wallMs = scriptStartTime === null ? 0 : Date.now() - scriptStartTime;
+      log('\n' + '='.repeat(60));
+      log(`Total: ${count} | saved ${successful.length} | failed ${failed.length}`);
+      log(`Time: capture total ${formatDurationHms(totalMs)} | wall ${formatDurationHms(wallMs)} | preparation ${formatDurationHms(preparation1Ms + preparation2Ms)}`);
+      log(`Average per screenshot: ${formatDurationHms(averageMs)}`);
+      log('='.repeat(60) + '\n');
+      if (failed.length > 0) {
+        logError(`${failed.length} screenshot(s) failed:`);
+        for (const name of failed) logError(`  ${name}`);
+        process.exitCode = 1;
+      } else {
+        log('All screenshots generated successfully.');
       }
-
-      // Metrics chart on dashboard table view (same page, no navigation)
-      if (shouldCapture('screen-metrics.png')) {
-        console.log('-------------------------------------------------------');
-        console.log('Capturing metrics chart...');
-        const metricsChart = await captureMetricsChartOnCurrentPage(page, screenshotDir);
-        if (metricsChart) successful.push('screen-metrics.png');
-        else failed.push('screen-metrics.png');
-      }
-
-      if (shouldCapture('screen-dashboard-summary-table.png')) {
-        console.log('-------------------------------------------------------');
-        console.log('Capturing dashboard summary card (screen-dashboard-summary-table.png)...');
-        const dashboardSummaryTable = await captureDashboardSummary(page, locale, screenshotDir, 'screen-dashboard-summary-table.png');
-        if (dashboardSummaryTable) successful.push('screen-dashboard-summary-table.png');
-        else failed.push('screen-dashboard-summary-table.png');
-      }
-
-      // Get the remaining servers from database (more reliable than API)
-      const remainingDbModule = await import('../src/lib/db');
-      await remainingDbModule.ensureDatabaseInitialized();
-      const remainingAllDbServers = remainingDbModule.dbOps.getAllServers.all() as Array<{ id: string; name: string; server_url: string; alias: string; note: string }>;
-      const remainingServers: Server[] = remainingAllDbServers.map(s => ({
-        id: s.id,
-        name: s.name,
-        alias: s.alias || '',
-        note: s.note || '',
-        server_url: s.server_url || '',
-        backups: []
-      }));
-
-      if (remainingServers.length === 0) {
-        throw new Error('No servers available for screenshots');
-      }
-
-      // Find a server with backups by checking the API
-      let firstServer: Server | null = null;
-      for (const server of remainingServers) {
-        try {
-          const serverDetails = await page.evaluate(async (serverId) => {
-            const res = await fetch(`/api/detail/${serverId}`);
-            if (!res.ok) return null;
-            return res.json();
-          }, server.id);
-
-          if (serverDetails && serverDetails.server && serverDetails.server.backups && serverDetails.server.backups.length > 0) {
-            firstServer = server;
-            break;
-          }
-        } catch (error) {
-          continue;
-        }
-      }
-
-      if (!firstServer) {
-        firstServer = remainingServers[0];
-        console.log(`Warning: No server with backups found, using first server: ${firstServer.name}`);
-      }
-
-      console.log('Navigating to first server\'s backup list page...');
-      console.log(`🌐 Navigating to server detail page (/detail/${firstServer.id})...`);
-      await gotoWithRetry(page, makeUrl(`/detail/${firstServer.id}`), { waitUntil: PAGE_GOTO_WAIT, timeout: PAGE_GOTO_TIMEOUT_MS });
-
-      const contentLoaded = await waitForServerDetailContent(page, 15000);
-      if (!contentLoaded) {
-        logError('Server detail content did not load in time');
-      }
-
-      if (shouldCapture('screen-server-backup-list.png')) {
-        console.log('-------------------------------------------------------');
-        console.log('Capturing server backup list...');
-        const serverBackupList = await takeScreenshot(page, 'screen-server-backup-list.png', screenshotDir, { cropBottom: 80, screenshotTarget: 'server-detail-content' });
-        if (serverBackupList) successful.push('screen-server-backup-list.png');
-        else failed.push('screen-server-backup-list.png');
-      }
-
-      // Reuse current detail page for backup history and available backups modal (no extra navigation)
-      if (shouldCapture('screen-backup-history.png')) {
-        console.log('-------------------------------------------------------');
-        console.log('Capturing backup history table...');
-        const backupHistory = await captureBackupHistoryTable(page, locale, screenshotDir, firstServer.id, true);
-        if (backupHistory) successful.push('screen-backup-history.png');
-        else failed.push('screen-backup-history.png');
-      }
-
-      if (shouldCapture('screen-available-backups-modal.png')) {
-        console.log('-------------------------------------------------------');
-        console.log('Capturing AvailableBackupsIcon modal...');
-        const availableBackupsModal = await captureAvailableBackupsModal(page, locale, screenshotDir, firstServer.id, true);
-        if (availableBackupsModal) successful.push('screen-available-backups-modal.png');
-        else failed.push('screen-available-backups-modal.png');
-      }
-
-      const backupDetails = await page.evaluate(async (serverId) => {
-        const res = await fetch(`/api/detail/${serverId}`);
-        return res.json();
-      }, firstServer.id);
-
-      if (shouldCapture('screen-backup-detail.png')) {
-        let backupDetail = false;
-        console.log('-------------------------------------------------------');
-        console.log('Capturing backup detail...');
-        backupDetail = await (async () => {
-          if (backupDetails.server && backupDetails.server.backups && backupDetails.server.backups.length > 0) {
-            const firstBackup = backupDetails.server.backups[0];
-            console.log(`🌐 Navigating to backup detail page (/detail/${firstServer.id}/backup/${firstBackup.id})...`);
-            await gotoWithRetry(page, makeUrl(`/detail/${firstServer.id}/backup/${firstBackup.id}`), { waitUntil: PAGE_GOTO_WAIT, timeout: PAGE_GOTO_TIMEOUT_MS });
-            return takeScreenshot(page, 'screen-backup-detail.png', screenshotDir, { cropBottom: 80, screenshotTarget: 'backup-detail' });
-          }
-          return takeScreenshot(page, 'screen-backup-detail.png', screenshotDir, { cropBottom: 80, screenshotTarget: 'backup-detail' });
-        })();
-        if (backupDetail) successful.push('screen-backup-detail.png');
-        else failed.push('screen-backup-detail.png');
-      }
-
-      if (shouldCapture('screen-server-overdue-message.png')) {
-        console.log('-------------------------------------------------------');
-        console.log('Capturing server overdue message...');
-        const serverOverdueMessage = await captureServerOverdueMessage(page, locale, screenshotDir);
-        if (serverOverdueMessage) successful.push('screen-server-overdue-message.png');
-        else failed.push('screen-server-overdue-message.png');
-      }
-
-      // Settings (admin)
-      console.log('🌐 Navigating to settings page (/settings)...');
-      await gotoWithRetry(page, makeUrl('/settings'), { waitUntil: PAGE_GOTO_WAIT, timeout: PAGE_GOTO_TIMEOUT_MS });
-      await delay(500);
-
-      if (shouldCapture('screen-settings-left-panel-admin.png')) {
-        console.log('-------------------------------------------------------');
-        console.log('Taking screenshot of settings page left panel (as admin)...');
-        const settingsLeftPanelAdmin = await takeScreenshot(page, 'screen-settings-left-panel-admin.png', screenshotDir, { isSettingsSidebar: true, screenshotTarget: 'settings-left-panel' });
-        if (settingsLeftPanelAdmin) successful.push('screen-settings-left-panel-admin.png');
-        else failed.push('screen-settings-left-panel-admin.png');
-      }
-
-      const adminSettingsTabs = [
-        'notifications',
-        'monitoring',
-        'daily-summary',
-        'server',
-        'ntfy',
-        'email',
-        'templates',
-        'users',
-        'audit',
-        'audit-retention',
-        'display',
-        'duplicati-versions',
-        'database-maintenance',
-        'api-keys',
-        'ip-allowlist',
-        'application-logs'
-      ];
-
-      for (const tab of adminSettingsTabs) {
-        if (tab === 'audit') {
-          await deleteServerDeletionAuditLogs();
-          await delay(1000);
-        }
-
-        await gotoWithRetry(page, makeUrl(`/settings?tab=${tab}`), { waitUntil: PAGE_GOTO_WAIT, timeout: PAGE_GOTO_TIMEOUT_MS });
-        await delay(500);
-
-        if (tab === 'notifications') {
-          // Check if any notifications screenshots should be captured
-          const shouldCaptureNotifications = shouldCaptureAny(['screen-settings-notifications.png', 'screen-settings-notifications-bulk.png', 'screen-settings-notifications-server.png']);
-          if (!shouldCaptureNotifications) {
-            continue;
-          }
-          
-          try {
-            await page.waitForSelector('table tbody tr', { timeout: 10000 });
-            await delay(500);
-
-            // Screenshot 1
-            if (shouldCapture('screen-settings-notifications.png')) {
-              const filename1 = 'screen-settings-notifications.png';
-              console.log('-------------------------------------------------------');
-              console.log(`Taking screenshot of settings tab: ${tab}...`);
-              const screenshot1 = await takeScreenshot(page, filename1, screenshotDir, { isSettingsPage: true, screenshotTarget: 'settings-content-card' });
-              if (screenshot1) successful.push(filename1);
-              else failed.push(filename1);
-              await delay(300);
-            }
-
-            // Screenshot 2: Select 2 servers (server-level checkboxes)
-            if (shouldCapture('screen-settings-notifications-bulk.png')) {
-              console.log('Taking screenshot 2: After selecting 2 servers...');
-              const allRows = await page.$$('table tbody tr');
-              console.log(`  📍 Found ${allRows.length} total rows in table`);
-              let serverRowsFound = 0;
-
-              for (let i = 0; i < allRows.length && serverRowsFound < 2; i++) {
-                const row = allRows[i];
-                const firstCell = await row.$('td:first-child');
-                if (firstCell) {
-                  const classList = await firstCell.evaluate(el => Array.from(el.classList));
-                  // Server rows have pl-4, backup rows have pl-12
-                  const isServerRow = classList.some(cls => cls === 'pl-4' || cls.includes('pl-4'));
-
-                  if (isServerRow) {
-                    console.log(`  📍 Row ${i + 1} is a server row`);
-                    const checkbox = await firstCell.$('[role="checkbox"]');
-                    if (checkbox) {
-                      await checkbox.click();
-                      serverRowsFound++;
-                      console.log(`  ✅ Selected server ${serverRowsFound}`);
-                      await delay(300);
-                    } else {
-                      console.log(`  ⚠️  Row ${i + 1} is a server row but no checkbox found`);
-                    }
-                  }
-                }
-              }
-
-              if (serverRowsFound < 2) {
-                logError(`Could not select 2 servers (selected ${serverRowsFound})`);
-                recordDuration('screen-settings-notifications-bulk.png', 0);
-                recordDuration('screen-settings-notifications-server.png', 0);
-                failed.push('screen-settings-notifications-bulk.png');
-                failed.push('screen-settings-notifications-server.png');
-                continue;
-              }
-
-              await delay(300);
-
-              const filename2 = 'screen-settings-notifications-bulk.png';
-              const bulkCardBounds = await page.evaluate(() => {
-                const bulkBar = document.querySelector('[data-screenshot-target="settings-notifications-bulk-bar"]');
-                if (bulkBar) {
-                  const rect = bulkBar.getBoundingClientRect();
-                  return {
-                    x: Math.max(0, rect.x - 4),
-                    y: Math.max(0, rect.y - 4),
-                    width: rect.width + 8,
-                    height: rect.height + 8
-                  };
-                }
-                return null;
-              });
-
-              if (bulkCardBounds) {
-                console.log('-------------------------------------------------------');
-                console.log('Taking screenshot 2: After selecting 2 servers...');
-                const screenshot2 = await takeScreenshot(page, filename2, screenshotDir, {
-                  clip: bulkCardBounds,
-                  screenshotTarget: 'settings-notifications-bulk-bar'
-                });
-                if (screenshot2) successful.push(filename2);
-                else failed.push(filename2);
-              } else {
-                logError('Could not find bulk action bar bounds');
-                recordDuration(filename2, 0);
-                failed.push(filename2);
-              }
-
-              await delay(300);
-            }
-
-            // Screenshot 3: Expand first server and its first backup row
-            if (shouldCapture('screen-settings-notifications-server.png')) {
-              console.log('Taking screenshot 3: Expanding server and backup rows...');
-              const filename3 = 'screen-settings-notifications-server.png';
-
-              const expandSuccess = await page.evaluate(() => {
-                const rows = Array.from(document.querySelectorAll('table tbody tr'));
-                for (const row of rows) {
-                  const firstCell = row.querySelector('td:first-child');
-                  if (firstCell) {
-                    const isServerRow = firstCell.classList.contains('pl-4') || firstCell.className.includes('pl-4');
-                    if (isServerRow) {
-                      const expandBtn =
-                        row.querySelector('button svg.lucide-chevron-right')?.closest('button') ||
-                        row.querySelector('button svg.lucide-chevron-down')?.closest('button');
-                      if (expandBtn) {
-                        (expandBtn as HTMLButtonElement).click();
-                        return true;
-                      }
-                    }
-                  }
-                }
-                return false;
-              });
-
-              if (!expandSuccess) {
-                recordDuration(filename3, 0);
-                failed.push(filename3);
-                continue;
-              }
-
-              await delay(800);
-
-              await page.evaluate(() => {
-                const rows = Array.from(document.querySelectorAll('table tbody tr'));
-                for (const row of rows) {
-                  const firstCell = row.querySelector('td:first-child');
-                  if (firstCell) {
-                    const isBackupRow = firstCell.classList.contains('pl-12') || firstCell.className.includes('pl-12');
-                    if (isBackupRow) {
-                      const expandBtn =
-                        row.querySelector('button svg.lucide-chevron-right')?.closest('button') ||
-                        row.querySelector('button svg.lucide-chevron-down')?.closest('button');
-                      if (expandBtn) {
-                        (expandBtn as HTMLButtonElement).click();
-                        break;
-                      }
-                    }
-                  }
-                }
-              });
-
-              await delay(800);
-
-              const tableElement = await page.$('table');
-              if (tableElement) {
-                const tableBounds = await tableElement.boundingBox();
-                if (tableBounds) {
-                  console.log('-------------------------------------------------------');
-                  console.log('Taking screenshot 3: Expanding server and backup rows...');
-                  const screenshot3 = await takeScreenshot(page, filename3, screenshotDir, {
-                    clip: {
-                      x: tableBounds.x,
-                      y: tableBounds.y,
-                      width: tableBounds.width,
-                      height: Math.min(tableBounds.height, VIEWPORT_HEIGHT - tableBounds.y - 20)
-                    }
-                  });
-                  if (screenshot3) successful.push(filename3);
-                  else failed.push(filename3);
-                } else {
-                  recordDuration(filename3, 0);
-                  failed.push(filename3);
-                }
-              } else {
-                recordDuration(filename3, 0);
-                failed.push(filename3);
-              }
-            }
-          } catch (error) {
-            console.log(`  ❌ Warning: Failed to interact with notifications page: ${error instanceof Error ? error.message : String(error)}`);
-            for (const f of ['screen-settings-notifications.png', 'screen-settings-notifications-bulk.png', 'screen-settings-notifications-server.png']) {
-              if (!successful.includes(f) && !failed.includes(f)) {
-                recordDuration(f, 0);
-                failed.push(f);
-              }
-            }
-          }
-        } else {
-          const filename = `screen-settings-${tab}.png`;
-          if (shouldCapture(filename)) {
-            console.log('-------------------------------------------------------');
-            console.log(`Taking screenshot of settings tab: ${tab}...`);
-            const settingsTabResult = await takeScreenshot(page, filename, screenshotDir, { isSettingsPage: true, screenshotTarget: 'settings-content-card' });
-            if (settingsTabResult) successful.push(filename);
-            else failed.push(filename);
-          }
-        }
-      }
-
-      // Non-admin captures (per locale)
-      if (shouldCaptureAny(['screen-user-menu-user.png', 'screen-settings-left-panel-non-admin.png'])) {
-        log('Logging out and logging in as non-admin user...');
-        await logout(page);
-        await login(page, USER_USERNAME, USER_PASSWORD!);
-        await setLocale(page, locale);
-        await waitForUiLocale(page, locale);
-
-        if (shouldCapture('screen-user-menu-user.png')) {
-          console.log('-------------------------------------------------------');
-          console.log('Capturing user menu dropdown (user)...');
-          const userMenuUser = await captureUserMenu(page, locale, screenshotDir, 'user');
-          if (userMenuUser) successful.push('screen-user-menu-user.png');
-          else failed.push('screen-user-menu-user.png');
-        }
-
-        if (shouldCapture('screen-settings-left-panel-non-admin.png')) {
-          console.log('🌐 Navigating to settings page as non-admin (/settings)...');
-          await gotoWithRetry(page, makeUrl('/settings'), { waitUntil: PAGE_GOTO_WAIT, timeout: PAGE_GOTO_TIMEOUT_MS });
-          await delay(500);
-
-          console.log('-------------------------------------------------------');
-          console.log('Taking screenshot of settings page left panel (as non-admin)...');
-          const settingsLeftPanelNonAdmin = await takeScreenshot(page, 'screen-settings-left-panel-non-admin.png', screenshotDir, { isSettingsSidebar: true, screenshotTarget: 'settings-left-panel' });
-          if (settingsLeftPanelNonAdmin) successful.push('screen-settings-left-panel-non-admin.png');
-          else failed.push('screen-settings-left-panel-non-admin.png');
-        }
-
-        // Restore admin session for next locale in Phase B (except after last)
-        await logout(page);
-        await login(page, ADMIN_USERNAME, ADMIN_PASSWORD!);
-        await setLocale(page, locale);
-        await waitForUiLocale(page, locale);
-      }
+    } catch (error) {
+      logError('Error during screenshot automation: ' + (error instanceof Error ? error.message : String(error)));
+      throw error;
+    } finally {
+      await restoreDeliveryFailureClears();
+      await browser.close();
     }
-
-    // Restore console for any remaining direct console.* calls in summary helpers.
-    console.log = origLog;
-    console.error = origErr;
-
-    // Display summary
-    let totalMs = 0;
-    let count = 0;
-    for (const inner of screenshotDurations.values()) {
-      for (const ms of inner.values()) {
-        totalMs += ms;
-        count++;
-      }
-    }
-    const averageMs = count > 0 ? totalMs / count : 0;
-
-    log('\n\n' + '='.repeat(60));
-    log('📸 SCREENSHOT GENERATION SUMMARY');
-    log('='.repeat(60));
-    log(`Preparation (before Phase A): ${formatDurationHms(preparation1Ms)}`);
-    log(`Preparation (between Phase A and Phase B): ${formatDurationHms(preparation2Ms)}`);
-
-    // Table: rows = filenames, columns = locales, cells = elapsed time (HH:MM:SS.S); fixed column width; Average row; Total row
-    const sumPerLocale = localesToRun.map(locale =>
-      ORDERED_SCREENSHOT_FILENAMES.reduce((s, f) => s + (screenshotDurations.get(f)?.get(locale) ?? 0), 0)
-    );
-    const countPerLocale = localesToRun.map(locale =>
-      ORDERED_SCREENSHOT_FILENAMES.filter(f => screenshotDurations.get(f)?.has(locale)).length
-    );
-    const averagePerLocale = localesToRun.map((_, i) =>
-      countPerLocale[i] > 0 ? sumPerLocale[i] / countPerLocale[i] : 0
-    );
-
-    const headerCells = ['filename', ...localesToRun];
-    const separatorCells = ['---', ...localesToRun.map(() => '---')];
-    const dataRows: string[][] = ORDERED_SCREENSHOT_FILENAMES.map(filename =>
-      [filename, ...localesToRun.map(locale => {
-        const ms = screenshotDurations.get(filename)?.get(locale);
-        return ms !== undefined ? formatDurationHms(ms) : '-';
-      })]
-    );
-    const averageRow = ['Average', ...averagePerLocale.map(ms => formatDurationHms(ms))];
-    const totalRow = ['Total', ...sumPerLocale.map(ms => formatDurationHms(ms))];
-
-    const allRows = [headerCells, separatorCells, ...dataRows, averageRow, totalRow];
-    const colCount = headerCells.length;
-    const colWidths = Array.from({ length: colCount }, (_, j) =>
-      Math.max(...allRows.map(row => row[j].length), 10)
-    );
-    const padRow = (row: string[]) =>
-      '| ' + row.map((cell, j) => cell.padEnd(colWidths[j])).join(' | ') + ' |';
-
-    log('\n' + padRow(headerCells));
-    log(padRow(separatorCells));
-    for (const row of dataRows) log(padRow(row));
-    log(padRow(averageRow));
-    log(padRow(totalRow));
-
-    log('\n' + '='.repeat(60));
-    log(`Total: ${count} | ✅ ${successful.length} | ❌ ${failed.length}`);
-    const totalWithPreparationMs = preparation1Ms + preparation2Ms + totalMs;
-    log(`Time: capture total ${formatDurationHms(totalMs)} | with preparation ${formatDurationHms(totalWithPreparationMs)}`);
-    log(`Average per screenshot: ${formatDurationHms(averageMs)}`);
-    log('='.repeat(60) + '\n');
-
-    if (failed.length > 0) {
-      logError(`⚠️  Warning: ${failed.length} screenshot(s) failed to generate.`);
-    } else {
-      log('🎉 All screenshots generated successfully!');
-    }
-    
-  } catch (error) {
-    logError('Error during screenshot automation: ' + (error instanceof Error ? error.message : String(error)));
-    throw error;
   } finally {
-    await restoreDeliveryFailureClears();
-    await browser.close();
-    // Close log stream
     if (logStream) {
       logStream.end();
     }
   }
 }
+
 
 // Run the script
 main().catch((error) => {

@@ -1,12 +1,12 @@
-# Administratorzugang wiederherstellen {/* #admin-account-recovery */}
+# Admin-Konto-Wiederherstellung {/* #admin-account-recovery */}
 
-Stellen Sie den Administratorzugriff auf **duplistatus** wieder her, wenn Sie Ihr Passwort verloren haben oder aus Ihrem Konto ausgesperrt wurden. Diese Anleitung behandelt die Verwendung des Admin-Wiederherstellungsskripts in Docker-Umgebungen.
+Stellen Sie den Admin-Zugriff auf **duplistatus** wieder her, wenn Sie Ihr Passwort verloren haben oder Ihr Konto gesperrt wurde. Dieser Leitfaden behandelt die Verwendung des Admin-Wiederherstellungsskripts in Docker-Umgebungen.
 
-Wenn der Browser **Zugriff verweigert** (HTTP 403) anzeigt, bevor das Anmeldeformular erscheint, blockiert die [Admin-IP-Zulassungsliste](settings/ip-allowlist-settings.md) die Anfrage. Verwenden Sie stattdessen [Von IP-Zulassungsliste ausgesperrt](troubleshooting.md#locked-out-by-ip-allowlist) anstelle dieses Skripts.
+Wenn der Browser vor dem Anmeldeformular **Access denied** (HTTP 403) anzeigt, blockiert die [IP-Zulassungsliste](settings/ip-allowlist-settings.md) die Anfrage. Verwenden Sie [Locked Out by IP Allowlist](troubleshooting.md#locked-out-by-ip-allowlist) anstelle dieses Skripts.
 
 ## Verwendung des Skripts in Docker {/* #using-the-script-in-docker */}
 
-Die Dockerfile enthält das `scripts`-Verzeichnis und einen praktischen Shell-Wrapper.
+Das Dockerfile enthält das Verzeichnis `scripts` und einen praktischen Shell-Wrapper.
 
 ```bash
 # Execute inside the running container using the wrapper
@@ -19,14 +19,14 @@ docker exec -it duplistatus /app/admin-recovery <username> <new-password>
 docker exec -it duplistatus /app/admin-recovery admin NewPassword123
 ```
 
-## Problembehandlung {/* #troubleshooting */}
+## Fehlerbehebung {/* #troubleshooting */}
 
-Wenn Sie Probleme mit dem Wiederherstellungsskript haben:
+Wenn bei der Verwendung des Wiederherstellungsskripts Probleme auftreten:
 
-1. **Überprüfen Sie, ob der Container läuft**: Prüfen Sie, ob der Container mit `docker ps` läuft
-2. **Überprüfen Sie die Skriptverfügbarkeit**: Stellen Sie sicher, dass das Skript im Container mit `docker exec -it duplistatus ls -la /app/admin-recovery` vorhanden ist
-3. **Überprüfen Sie die Container-Protokolle**: Suchen Sie nach Fehlern mit `docker logs duplistatus`
-4. **Überprüfen Sie den Benutzernamen**: Stellen Sie sicher, dass der Benutzername in der Datenbank existiert
-5. **Überprüfen Sie das Passwortformat**: Stellen Sie sicher, dass das neue Passwort alle Anforderungen erfüllt
+1. **Container-Status prüfen**: Prüfen Sie mit `docker ps`, ob der Container läuft
+2. **Skriptverfügbarkeit prüfen**: Prüfen Sie mit `docker exec -it duplistatus ls -la /app/admin-recovery`, ob das Skript im Container vorhanden ist
+3. **Container-Protokolle überprüfen**: Prüfen Sie mit `docker logs duplistatus` auf Fehler
+4. **Benutzername prüfen**: Stellen Sie sicher, dass der Benutzername in der Datenbank vorhanden ist
+5. **Passwort-Format prüfen**: Stellen Sie sicher, dass das neue Passwort alle Anforderungen erfüllt
 
-Wenn Probleme weiterbestehen, lesen Sie die [Fehlerbehebung](troubleshooting.md)-Anleitung für weitere Hilfe.
+Falls die Probleme weiterhin bestehen, finden Sie im [Troubleshooting](troubleshooting.md)-Leitfaden weitere Hilfe.

@@ -1,72 +1,72 @@
 # Detalhes do Servidor {/* #server-details */}
 
-Clicar em um servidor no painel abre uma página com uma lista de backups para esse servidor. Você pode visualizar todos os backups ou selecionar um específico se o servidor tiver múltiplos backups configurados.
+Clicar em um servidor no painel abre uma página com uma lista de backups para esse servidor. Você pode visualizar todos os backups ou selecionar um específico se o servidor tiver vários backups configurados.
 
 ![Detalhes do Servidor](../assets/screen-server-backup-list.png)
 
-## Servidor/Estatísticas do Backup {/* #serverbackup-statistics */}
+## Servidor/Estatísticas do backup {/* #serverbackup-statistics */}
 
-Esta seção mostra estatísticas para todos os backups no servidor ou para um único backup selecionado.
+Esta seção mostra estatísticas de todos os backups no servidor ou de um único backup selecionado.
 
-- **TOTAL DE TRABALHOS DE BACKUP**: Número total de trabalhos de backup configurados neste servidor.
-- **TOTAL DE EXECUÇÕES DE BACKUP**: Número total de execuções de backup realizadas (conforme relatado pelo servidor Duplicati).
-- **VERSÕES DISPONÍVEIS**: Número de versões disponíveis (conforme relatado pelo servidor Duplicati).
-- **DURAÇÃO MÉDIA**: Duração média (média aritmética) dos backups registrados no banco de dados **duplistatus**.
-- **TAMANHO DO ÚLTIMO BACKUP**: Tamanho dos arquivos de origem do último log de backup recebido.
-- **TOTAL DE ARMAZENAMENTO USADO**: Armazenamento utilizado no destino do backup, conforme informado no último log de backup.
+- **TOTAL DE TAREFAS DE BACKUP**: Número total de tarefas de backup configuradas neste servidor.
+- **TOTAL DE EXECUÇÕES DE BACKUP**: Número total de execuções de backup realizadas (conforme relatado pelo servidor duplicati).
+- **VERSÕES DISPONÍVEIS**: Número de versões disponíveis (conforme relatado pelo servidor duplicati).
+- **DURAÇÃO MÉDIA**: Duração média dos backups registrados no banco de dados **duplistatus**.
+- **TAM. DO ÚLT. BACKUP**: Tamanho dos arquivos de origem do último log de backup recebido.
+- **ARM. TOTAL UTILIZADO**: Armazenamento utilizado no destino do backup, conforme relatado no último log de backup.
 - **TOTAL ENVIADO**: Soma de todos os dados enviados registrados no banco de dados **duplistatus**.
 
-Se este backup ou qualquer um dos backups no servidor (quando **Todos os Backups** está selecionado) estiver atrasado, uma mensagem aparece abaixo do resumo.
+Se este backup ou qualquer um dos backups no servidor (quando **Todos os backups** está selecionado) estiver atrasado, uma mensagem aparecerá abaixo do resumo.
 
 ![Detalhes do Servidor - Backups Agendados Atrasados](../assets/screen-server-overdue-message.png)
 
-Clique em <IconButton icon="lucide:settings" href="settings/backup-monitoring-settings" label="Configurar"/> para ir para [Configurações → Monitoramento de Backup](settings/backup-monitoring-settings.md). Ou clique em <SvgButton SvgButton svgFilename="duplicati_logo.svg" href="duplicati-configuration" /> na barra de ferramentas para abrir a interface web do servidor Duplicati e verificar os logs.
+Clique em <IconButton icon="lucide:settings" href="settings/backup-monitoring-settings" label="Configurar"/> para ir para [Configurações → Monitoramento de backup](settings/backup-monitoring-settings.md). Ou clique em <SvgButton SvgButton svgFilename="duplicati_logo.svg" href="duplicati-configuration" /> na barra de ferramentas para abrir a interface web do servidor duplicati e verificar os logs.
 
 <br/>
 
-## Histórico de Backup {/* #backup-history */}
+## Histórico de backup {/* #backup-history */}
 
 Esta tabela lista os logs de backup para o servidor selecionado.
 
-![Histórico de Backup](../assets/screen-backup-history.png)
+![Histórico de backup](../assets/screen-backup-history.png)
 
-- **Nome do Backup**: O nome do backup no servidor Duplicati.
-- **Data**: O timestamp do backup e o tempo decorrido desde a última atualização da tela.
+- **Nome do backup**: O nome do backup no servidor duplicati.
+- **Data**: A data/hora do backup e o tempo decorrido desde a última atualização da tela.
 - **Status**: O status do backup (Sucesso, Aviso, Erro, Fatal).
 - **Avisos/Erros**: O número de avisos/erros relatados no log de backup.
-- **Versões Disponíveis**: O número de versões de backup disponíveis no destino do backup. Se o ícone estiver cinza, informações detalhadas não foram recebidas.
-- **Número de Arquivos, Tamanho do Arquivo, Tamanho Enviado, Duração, Tamanho do Armazenamento**: Valores conforme relatados pelo servidor Duplicati.
+- **Versões disponíveis**: O número de versões de backup disponíveis no destino do backup. Se o ícone estiver cinza, informações detalhadas não foram recebidas.
+- **Contagem de arquivos, Tam. do arquivo, Tam. enviado, Duração, Tam. do Arm.**: Valores conforme relatado pelo servidor duplicati.
 
 :::tip Dicas
-• Use o menu suspenso na seção **Histórico de Backup** para selecionar **Todos os Backups** ou um backup específico para este servidor.
+• Use o menu suspenso na seção **Histórico de backup** para selecionar **Todos os backups** ou um backup específico para este servidor.
 
-• Você pode ordenar qualquer coluna clicando em seu cabeçalho, clique novamente para inverter a ordem de classificação.
+• Você pode classificar qualquer coluna clicando em seu cabeçalho; clique novamente para inverter a ordem de classificação.
  
-• Clique em qualquer lugar de uma linha para visualizar os [Detalhes do Backup](#backup-details).
+• Clique em qualquer lugar em uma linha para visualizar os [Detalhes do backup](#backup-details).
 
-:::
+::: 
 
 :::note
-Quando **Todos os Backups** está selecionado, a lista mostra todos os backups ordenados do mais recente para o mais antigo por padrão.
+Quando **Todos os backups** está selecionado, a lista mostra todos os backups ordenados do mais recente para o mais antigo por padrão.
 :::
 
 <br/>
 
-## Detalhes do Backup {/* #backup-details */}
+## Detalhes do backup {/* #backup-details */}
 
-Clicar em um selo de status no painel (visualização em tabela) ou em qualquer linha da tabela de histórico de backup exibe as informações detalhadas do backup.
+Clicar em um selo de status no painel (exibição em tabela) ou em qualquer linha na tabela de Histórico de backup exibe as Informações do backup detalhadas.
 
-![Detalhes do Backup](../assets/screen-backup-detail.png)
+![Detalhes do backup](../assets/screen-backup-detail.png)
 
-- **Detalhes do Servidor**: nome do servidor, alias e nota.
-- **Informações do Backup**: O timestamp do backup e seu ID.
-- **Estatísticas do Backup**: Um resumo dos contadores, tamanhos e duração reportados.
-- **Resumo do Log**: O número de mensagens reportadas.
-- **Versões Disponíveis**: Uma lista das versões disponíveis (exibida apenas se a informação foi recebida nos logs).
-- **Mensagens/Avisos/Erros**: Os logs completos de execução. O subtítulo indica se o log foi truncado pelo servidor Duplicati.
+- **Detalhes do servidor**: Nome do servidor, Alias e Nota.
+- **Informações do backup**: A Data/Hora do backup e seu ID.
+- **Estatísticas do backup**: Um resumo dos contadores relatados, tamanhos e Duração.
+- **Resumo do log**: O Número de Mensagens relatadas.
+- **Versões disponíveis**: Uma lista de versões disponíveis (exibida apenas se as informações foram recebidas nos logs).
+- **Mensagens/Avisos/Erros**: Os logs de execução completos. O subtítulo indica se o log foi truncado pelo servidor duplicati.
 
 <br/>
 
 :::note
-Consulte as [instruções de configuração do Duplicati](../installation/duplicati-server-configuration.md) para aprender como configurar o servidor Duplicati para enviar logs completos de execução e evitar truncamento.
+Consulte as [Instruções de Configuração do duplicati](../installation/duplicati-server-configuration.md) para saber como configurar o servidor duplicati para enviar logs de execução completos e evitar o truncamento.
 :::

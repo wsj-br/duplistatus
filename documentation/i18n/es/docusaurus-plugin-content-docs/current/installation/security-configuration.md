@@ -1,53 +1,53 @@
 # Configuración de seguridad {/* #security-configuration */}
 
-La seguridad de **duplistatus** en producción se implementa en capas, y cada capa es opcional. Todas las funciones descritas aquí están desactivadas de forma predeterminada, por lo que una instalación nueva sigue funcionando hasta que decida activarlas. Hay tres capas independientes:
+La protección de **duplistatus** en producción se realiza por capas, y cada capa es opcional. Todas las funciones descritas aquí están Desactivado de forma predeterminada, por lo que una instalación nueva sigue funcionando hasta que decida Habilitar alguna. Existen tres capas independientes:
 
-- **Claves de API** — secretos con ámbito para las APIs externas de subida y lectura; normalmente el primer paso más sencillo en un homelab
-- **Listas de IPs permitidas** — restricciones CIDR en la interfaz de administración, las APIs externas o ambas
-- **Proxy inverso HTTPS** — tráfico cifrado, manteniendo el puerto `9666` fuera de internet público
+- **Claves API** — secretos con Ámbito para las API de Subir y Lectura externas; suele ser el primer paso más sencillo en un homelab
+- **Lista blanca de IP** — restricciones CIDR en la Interfaz de administración, las API externas o ambas
+- **Proxy inverso HTTPS** — tráfico cifrado, con el Puerto `9666` mantenido fuera de la red pública de Internet
 
 ## Orden recomendado {/* #recommended-order */}
 
-1. Mantenga el puerto `9666` fuera de la Internet pública: vincule la aplicación a localhost o a una red privada.
-2. Cree [Claves de API](#api-keys) y active **Exigir claves de API para APIs externas**. Esto funciona sin un proxy inverso y es el primer paso más sencillo.
+1. Mantenga el Puerto `9666` fuera de la red pública: vincule la aplicación a localhost o a una red privada.
+2. Cree [Claves API](#api-keys) y Habilitar **Requerir claves API para API externas**. Esto funciona sin un proxy inverso y es el primer paso más sencillo.
 3. Sirva **duplistatus** a través de un [proxy inverso con HTTPS](#https-with-a-reverse-proxy).
-4. Añada la dirección de conexión del proxy a **Proxies de confianza** (o `IP_TRUSTED_PROXIES`) si tiene la intención de usar listas de permitidos.
-5. Opcionalmente, active las [listas de IPs permitidas](#ip-allowlist) de administrador y externas, utilizando la **IP detectada** y las sugerencias de IP recientes para evitar bloquear su propio acceso.
+4. Añada la dirección de conexión del proxy a **Proxies de confianza** (o `IP_TRUSTED_PROXIES`) si pretende utilizar listas blancas.
+5. Opcionalmente, Habilitar las [Lista blanca de IP](#ip-allowlist) de administración y externas, utilizando **IP detectada** y las sugerencias de IP recientes para evitar bloquear su propio acceso.
 
-## Restringir acceso con claves de API y listas de IPs permitidas {/* #restrict-access-with-api-keys-and-ip-allowlists */}
+## Restringir el acceso con Claves API y Lista blanca de IP {/* #restrict-access-with-api-keys-and-ip-allowlists */}
 
-Estas dos características de Configuración limitan quién puede acceder al panel y a las APIs de datos externos. Son independientes: cuando ambas están activadas, una solicitud debe pasar **ambas** comprobaciones.
+Estas dos funciones de Configuración limitan quién puede acceder al panel y a las API de datos externas. Son independientes: cuando ambas están Activado, una solicitud debe superar **ambos** controles.
 
-### Claves de API {/* #api-keys */}
+### Claves API {/* #api-keys */}
 
-[Claves de API](../user-guide/settings/api-keys-settings.md) es la protección más sencilla de añadir, especialmente en un homelab. Crea secretos con ámbito para subidas de Duplicati y widgets de Homepage, luego requiérelos — no se necesita proxy inverso ni planificación CIDR.
+[Claves API](../user-guide/settings/api-keys-settings.md) son la protección más sencilla de añadir, especialmente en un homelab. Cree secretos con Ámbito para las subidas de duplicati y los widgets de Homepage, y luego requiéralos; no se necesita un proxy inverso ni planificación CIDR.
 
-| Ámbito | Puntos finales |
+| Ámbito | Endpoints |
 |-------|-----------|
-| Subida | `POST /api/upload` |
+| Subir | `POST /api/upload` |
 | Lectura | `GET /api/summary`, `GET /api/lastbackup/:id`, `GET /api/lastbackups/:id` |
 
-Crea al menos una clave de subida y una clave de lectura **antes** de activar **Exigir claves de API para APIs externas**. De lo contrario, las subidas de Duplicati y los widgets de Homepage dejarán de funcionar tan pronto como se active el interruptor.
+Cree al menos una clave de subida y una clave de lectura **antes** de activar **Requerir claves API para API externas**. De lo contrario, las subidas de duplicati y los widgets de Homepage dejarán de funcionar tan pronto como se habilite el interruptor.
 
-Duplicati no puede incluir cabeceras personalizadas en sus solicitudes, por lo que debes proporcionar su clave de API añadiendo `?api_key=…` a la URL del informe. Ten en cuenta que usar la cadena de consulta expone la clave de API en los registros de acceso del proxy inverso. Para otros clientes que admiten cabeceras personalizadas, se recomienda usar la cabecera `X-Api-Key` o la cabecera `Authorization: Bearer` en su lugar para mayor seguridad.
+duplicati no puede incluir encabezados Personalizado en sus solicitudes, por lo que debe proporcionar su clave API añadiendo `?api_key=…` a la URL del informe. Nota que el uso de la cadena de consulta expone la clave API en los registros de acceso del proxy inverso. Para otros clientes que admiten encabezados Personalizado, se recomienda utilizar el encabezado `X-Api-Key` o el encabezado `Authorization: Bearer` en su lugar para mayor seguridad.
 
-El límite de tamaño de subida y los límites de tasa por IP en la misma página de Configuración se aplican incluso mientras las claves son opcionales. Las claves de API protegen solo las APIs de datos externos; no restringen la interfaz de administración, que está protegida por inicio de sesión y, opcionalmente, por la lista de IPs permitidas de administrador.
+El límite de tamaño de subida y los límites de tasa por IP en la misma Página de Configuración se aplican incluso mientras las claves son opcionales. Las Claves API protegen solo las API de datos externas; no restringen la Interfaz de administración, que está protegida por el inicio de sesión y, opcionalmente, por la Lista blanca de IP de administración.
 
-### Lista de IPs permitidas {/* #ip-allowlist */}
+### Lista blanca de IP {/* #ip-allowlist */}
 
-[Lista de IPs permitidas](../user-guide/settings/ip-allowlist-settings.md) proporciona dos listas CIDR separadas, ambas desactivadas de forma predeterminada:
+[Lista blanca de IP](../user-guide/settings/ip-allowlist-settings.md) proporciona dos listas CIDR separadas, ambas Desactivado de forma predeterminada:
 
-- **Interfaz de administración** — páginas, inicio de sesión, CSRF y APIs de sesión
-- **APIs externas** — `/api/upload`, `/api/summary` y `/api/lastbackup*`
-- **Estado y ping** — `/api/health` y `/api/ping` permanecen públicos mientras ambas listas estén desactivadas. Cuando alguna lista está activa, aceptan bucle invertido más CIDRs de la lista de administrador **o** externa, y los clientes no locales tienen límite de tasa. Los límites a nivel de aplicación no detienen una inundación masiva de conexiones; añade `limit_req` / Caddy `rate_limit` en el proxy inverso si la instancia está orientada a internet.
+- **Interfaz de administración** — páginas, inicio de sesión, CSRF y API de sesión
+- **API externas** — `/api/upload`, `/api/summary` y `/api/lastbackup*`
+- **Salud y ping** — `/api/health` y `/api/ping` permanecen públicos mientras ambas listas están Desactivado. Cuando cualquiera de las listas está Activado, aceptan loopback más CIDR de la lista de administración **o** externa, y los clientes que no son loopback tienen una tasa limitada. Los límites a nivel de aplicación no detienen una inundación de conexiones volumétricas; añada `limit_req` / Caddy `rate_limit` en el proxy inverso si la instancia está expuesta a Internet.
 
-Antes de activar cualquiera de las listas, compruebe la **IP detectada** en **Configuración → Lista de IPs permitidas** y compare la **IP del par** con la **Permitir IP**. Utilice **Añadir IP actual** o las sugerencias de IP recientes para no bloquearse a sí mismo. Los pasos de recuperación se encuentran en [Locked Out by IP Allowlist](../user-guide/troubleshooting.md#locked-out-by-ip-allowlist).
+Antes de Habilitar cualquier lista, Comprobar **IP detectada** en **Configuración → Lista blanca de IP** y compare la **IP del par** con la **IP de la lista blanca**. Use **Añadir IP actual** o las sugerencias de IP recientes para no quedar Bloqueado. Los pasos de recuperación están en [Locked Out by IP Allowlist](../user-guide/troubleshooting.md#locked-out-by-ip-allowlist).
 
-Si **duplistatus** está detrás de un proxy inverso, configura primero **Proxies de confianza** (ver [Proxies de confianza para listas de IPs permitidas](#trusted-proxies-for-ip-allowlists) a continuación). Sin ello, las decisiones de lista permitida se hacen contra la dirección del proxy en lugar de la del cliente.
+Si **duplistatus** se encuentra detrás de un proxy inverso, Configurar **Proxies de confianza** primero (consulte [Trusted proxies for IP allowlists](#trusted-proxies-for-ip-allowlists) a continuación). Sin esto, las decisiones de la lista blanca se toman con respecto a la dirección del proxy en lugar de la del cliente.
 
 ## HTTPS con un proxy inverso {/* #https-with-a-reverse-proxy */}
 
-Para implementaciones de producción, sirva **duplistatus** a través de HTTPS detrás de un proxy inverso. Los ejemplos siguientes cubren dos opciones populares.
+Para implementaciones en producción, sirva **duplistatus** mediante HTTPS detrás de un proxy inverso. Los ejemplos a continuación cubren dos opciones populares.
 
 ### Opción 1: Nginx con Certbot (Let's Encrypt) {/* #option-1-nginx-with-certbot-lets-encrypt */}
 
@@ -56,7 +56,7 @@ Para implementaciones de producción, sirva **duplistatus** a través de HTTPS d
 **Requisitos previos:**
 
 - Un nombre de dominio cuyo registro DNS A (o AAAA) apunte a su servidor
-- Nginx instalado en su sistema
+- Nginx instalado en su Sistema
 - Certbot instalado para su sistema operativo
 
 **Paso 1: Instalar Nginx y Certbot**
@@ -68,9 +68,9 @@ sudo apt update
 sudo apt install nginx certbot python3-certbot-nginx
 ```
 
-**Paso 2: Crear la configuración de Nginx**
+**Paso 2: Crear la Configuración de Nginx**
 
-Crear `/etc/nginx/sites-available/duplistatus`:
+Cree `/etc/nginx/sites-available/duplistatus`:
 
 ```nginx
 server {
@@ -91,9 +91,9 @@ server {
 }
 ```
 
-Esta muestra **sobrescribe** `X-Forwarded-For` y `X-Real-IP` con `$remote_addr`. No utilice `$proxy_add_x_forwarded_for` en su lugar: se añade a lo que el cliente envió, dejando valores controlados por el cliente en una cabecera que las listas blancas utilizan.
+Este ejemplo **sobrescribe** `X-Forwarded-For` y `X-Real-IP` con `$remote_addr`. No utilice `$proxy_add_x_forwarded_for` en su lugar: añade contenido a lo que el cliente envió, dejando valores controlados por el cliente en una cabecera de la que dependen las listas de permitidos.
 
-**Paso 3: Activar el sitio y obtener el certificado**
+**Paso 3: Habilitar el sitio y obtener el certificado**
 
 ```bash
 # Enable the site
@@ -105,7 +105,7 @@ sudo systemctl reload nginx
 sudo certbot --nginx -d your-domain.com
 ```
 
-Certbot añade la configuración TLS a su configuración de Nginx y redirige HTTP a HTTPS. También instala un temporizador de renovación, que puede verificar con:
+Certbot añade la Configuración de TLS a su configuración de Nginx y redirige HTTP a HTTPS. También instala un temporizador de renovación, que puede verificar con:
 
 ```bash
 sudo certbot renew --dry-run
@@ -124,15 +124,15 @@ sudo certbot renew --dry-run
 **Requisitos previos:**
 
 - Un nombre de dominio cuyo registro DNS A (o AAAA) apunte a su servidor
-- Caddy instalado en su sistema
+- Caddy instalado en su Sistema
 
 **Paso 1: Instalar Caddy**
 
 Siga la [guía oficial de instalación](https://caddyserver.com/docs/install) para su sistema operativo.
 
-**Paso 2: Cree el archivo Caddyfile**
+**Paso 2: Crear el Caddyfile**
 
-Las instalaciones de paquetes leen `/etc/caddy/Caddyfile`. Establezca su contenido como:
+Las instalaciones de paquetes leen `/etc/caddy/Caddyfile`. Establezca su contenido en:
 
 ```caddy
 your-domain.com {
@@ -140,17 +140,17 @@ your-domain.com {
 }
 ```
 
-La directiva `reverse_proxy` de Caddy configura las cabeceras de IP del cliente por usted. Aún así, debe incluir la dirección de conexión del proxy en **Proxies de confianza** cuando utilice listas de IPs permitidas (consulte [a continuación](#trusted-proxies-for-ip-allowlists)).
+La directiva `reverse_proxy` de Caddy establece las cabeceras de IP del cliente por usted. Aun así, debe incluir la dirección de conexión del proxy en **Proxies de confianza** cuando utilice listas blancas de IP (consulte [abajo](#trusted-proxies-for-ip-allowlists)).
 
-**Paso 3: Inicie o recargue Caddy**
+**Paso 3: Iniciar o recargar Caddy**
 
-Si instaló Caddy desde un paquete, aplique la configuración a través del servicio administrado:
+Si instaló Caddy desde un paquete, aplique la configuración a través del servicio gestionado:
 
 ```bash
 sudo systemctl reload caddy
 ```
 
-Para ejecutar Caddy manualmente en su lugar, por ejemplo desde un archivo Caddyfile en el directorio actual, detenga primero el servicio administrado para liberar los puertos 80 y 443, luego ejecute:
+Para ejecutar Caddy manualmente —por ejemplo, desde un Caddyfile en el directorio actual—, detenga primero el servicio gestionado para liberar los puertos 80 y 443, y luego ejecute:
 
 ```bash
 sudo caddy run --config Caddyfile
@@ -163,32 +163,32 @@ Caddy obtiene el certificado la primera vez que sirve el sitio y lo renueva ante
 - [Documentación de Caddy](https://caddyserver.com/docs/)
 - [Guía de proxy inverso de Caddy](https://caddyserver.com/docs/caddyfile/directives/reverse_proxy)
 
-### Proxies de confianza para listas de IPs permitidas {/* #trusted-proxies-for-ip-allowlists */}
+### Proxies de confianza para listas blancas de IP {/* #trusted-proxies-for-ip-allowlists */}
 
-Enlace **duplistatus** a localhost o a una red privada para que el proxy inverso sea el único oyente público. El puerto `9666` nunca debería ser accesible desde Internet.
+Vincule **duplistatus** a localhost o a una red privada para que el proxy inverso sea el único oyente público. El puerto `9666` nunca debe ser accesible desde Internet.
 
-Cuando las [listas de IPs permitidas](../user-guide/settings/ip-allowlist-settings.md) están habilitadas, incluya el proxy en **Proxies de confianza** (o configure `IP_TRUSTED_PROXIES`). La aplicación respeta `X-Forwarded-For` y `X-Real-IP` solo cuando la dirección de conexión es un proxy de confianza; de lo contrario, las ignora.
+Cuando las [listas blancas de IP](../user-guide/settings/ip-allowlist-settings.md) están habilitadas, incluya el proxy en **Proxies de confianza** (o establezca `IP_TRUSTED_PROXIES`). La aplicación respeta `X-Forwarded-For` y `X-Real-IP` solo cuando la dirección de conexión es un proxy de confianza; de lo contrario, los ignora.
 
 - Configure el proxy para **sobrescribir** esas cabeceras con la dirección del cliente que se conecta, como en el ejemplo de Nginx anterior. No añada al final.
-- Cuándo el proxy se ejecuta en el host y **duplistatus** se ejecuta en un contenedor, la **IP del par** suele ser la pasarela del puente de Docker (por ejemplo `172.17.0.1`). Introduzca esa dirección o CIDR en **Proxies de confianza** y coloque los CIDR reales del cliente en la lista de permitidos del Administrador o externa.
-- Antes de activar una lista de permitidos, abra **Configuración → Lista de IPs permitidas** y compruebe la **IP detectada**: la **IP del par** debería ser el proxy (o la pasarela del puente) y la **Permitir IP** debería ser el cliente. Si la Permitir IP sigue mostrando el proxy, la configuración de los proxies de confianza aún no es correcta.
+- Cuando el proxy se ejecuta en el host y **duplistatus** se ejecuta en un contenedor, la **IP del par** suele ser la puerta de enlace del puente de Docker (por ejemplo, `172.17.0.1`). Ponga esa dirección o CIDR en **Proxies de confianza**, y ponga los CIDR reales del cliente en la lista blanca administrativa o externa.
+- Antes de habilitar una lista blanca, abra **Configuración → Lista blanca de IP** y compruebe la **IP detectada**: la **IP del par** debe ser el proxy (o la puerta de enlace del puente) y la **IP de la lista blanca** debe ser el cliente. Si la IP de la lista blanca sigue mostrando el proxy, la configuración del proxy de confianza aún no es correcta.
 
 ### Después de habilitar HTTPS {/* #after-enabling-https */}
 
 :::info[IMPORTANTE]
-Actualice la configuración de su servidor duplicati para utilizar la URL HTTPS:
+Actualice la configuración de su servidor duplicati para usar la URL HTTPS:
 
 ```bash
 --send-http-json-urls=https://your-domain.com/api/upload
 ```
 
-Añada `?api_key=YOUR_UPLOAD_KEY` si se requieren Claves de API. En versiones de duplicati anteriores a la 2.0.9.106, utilice `--send-http-url=https://your-domain.com/api/upload` junto con `--send-http-result-output-format=Json`. Consulte [Duplicati Server Configuration](duplicati-server-configuration.md).
+Añada `?api_key=YOUR_UPLOAD_KEY` si se requieren Claves API. En versiones de duplicati anteriores a la 2.0.9.106, utilice `--send-http-url=https://your-domain.com/api/upload` junto con `--send-http-result-output-format=Json`. Consulte [Configuración del servidor duplicati](duplicati-server-configuration.md).
 :::
 
 :::tip
 
 - Reemplace `your-domain.com` con su propio dominio en todos los ejemplos.
-- Confirme que el registro DNS A (o AAAA) del dominio resuelve a su servidor antes de solicitar un certificado.
-- Ambas opciones renuevan certificados automáticamente: Certbot a través de su temporizador systemd, Caddy a través de su administrador de certificados integrado.
+- Confirme que el registro DNS A (o AAAA) del dominio se resuelve en su servidor antes de solicitar un certificado.
+- Ambas opciones renuevan los certificados automáticamente: Certbot a través de su temporizador systemd, Caddy a través de su gestor de certificados integrado.
 - Restrinja el firewall del host al puerto 443, y mantenga `80` y `9666` cerrados al exterior.
 :::

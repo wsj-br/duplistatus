@@ -59,7 +59,7 @@ This file documents essential information for AI agents working in the duplistat
 - **Location**: `data/backups.db`
 - **Security key**: `data/.duplistatus.key` (must have 0400 permissions)
 - **Migrations**: Handled automatically in `src/lib/db-migrations.ts`
-- **Security schema**: Fresh databases create the `api_keys`, `daily_summary_deliveries`, `server_groups`, and group-summary tables in `src/lib/db.ts`; upgrades create them through migrations `4.1`, `4.2`, and `4.4`. Migration `4.3` adds per-user server access. Schema `4.4` adds flat server groups (`servers.group_id`), one-group user access (`users.access_group_id`), and group Daily Summary reports.
+- **Security schema**: Fresh databases create the `api_keys`, `daily_summary_deliveries`, `server_groups`, and group-summary tables in `src/lib/db.ts`; upgrades create them through migrations `4.1`, `4.2`, `4.4`, and `4.5`. Migration `4.3` adds per-user server access. Schema `4.4` adds flat server groups (`servers.group_id`), one-group user access (`users.access_group_id`), and group Daily Summary reports. Schema `4.5` adds group backup-email recipients and an optional `api_keys.group_id` for read keys.
 - **Configuration**: JSON configuration and caches are stored in the `configurations` table, including API-key, IP-allowlist, upload-limit, and Duplicati-version settings.
 
 
@@ -295,7 +295,7 @@ ai-i18n-tools.config.json   # i18n tooling (UI + docs + SVG)
 ### 8. External API keys
 
 - API keys are optional by default (`external_api_require_api_key=false`) and have strict `upload` or `read` scopes. Upload keys authenticate `POST /api/upload`; read keys authenticate `/api/summary`, `/api/lastbackup*`, and `/api/lastbackups*`. While keys are optional, a supplied valid matching-scope key is accepted and tracked; an invalid, disabled, expired, or wrong-scope key is ignored and the request still proceeds. When required, missing or bad keys are rejected.
-- Secrets are generated as random URL-safe values, stored only as SHA-256 hashes, and shown only when created. Use fingerprints in UI/audit data; never log, return, or persist plaintext secrets. Updating a key cannot rotate its scope or secret; create a replacement key.
+- Secrets are generated as random URL-safe values, stored only as SHA-256 hashes, and shown only when created. Use fingerprints in UI/audit data; never log, return, or persist plaintext secrets. Updating a key cannot rotate its scope, secret, or server group; create a replacement key. A new read or upload key may be limited to one group. Existing keys stay unrestricted. Deleting that group disables its keys and must not turn them into unrestricted keys. A valid scoped key stays scoped while API keys are optional. A scoped upload accepts only that group's servers and creates a newly reported server in the group. Anonymous reads still see every server until keys are required.
 - Accepted secret locations are query `api_key`, `X-Api-Key`, `Authorization: Bearer`, and upload-body `Extra.api_key` (Duplicati commonly uses the query form).
 - API-key management routes are admin/session routes protected by CSRF. API keys do not authenticate the dashboard or admin routes, and session cookies do not satisfy external API authentication.
 - Keep upload body-size and rate-limit controls in `upload_limits`; invalid-key attempts and read requests have separate rate limits. An IP allowlist, when enabled, is independent and must also allow the request.

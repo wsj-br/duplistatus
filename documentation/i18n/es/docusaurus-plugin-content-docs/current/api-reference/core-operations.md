@@ -3,7 +3,7 @@
 ## Obtener datos del panel (consolidado) - `/api/dashboard` {/* #get-dashboard-data-consolidated---apidashboard */}
 - **Endpoint**: `/api/dashboard`
 - **Método**: GET
-- **Descripción**: Recupera todos los datos del panel en una única respuesta consolidada, incluidos los resúmenes de los servidores, el resumen general y los datos de gráficos.
+- **Descripción**: Recupera todos los datos del panel en una única respuesta consolidada, incluyendo resúmenes de servidores, resumen general y datos de gráficos.
 - **Respuesta**:
 
   ```json
@@ -54,23 +54,23 @@
   }
   ```
 
-- **Respuestas de Error**:
+- **Respuestas de error**:
   - `500`: Error del servidor al obtener los datos del panel
 - **Notas**:
-  - Este punto final consolida el anterior `/api/servers-summary` (que ha sido eliminado)
+  - Este endpoint consolida el endpoint `/api/servers-summary` anterior (que ha sido eliminado)
   - El campo `overallSummary` contiene los mismos datos que `/api/summary` (que se mantiene para aplicaciones externas)
-  - El campo `chartData` contiene los mismos datos que `/api/chart-data/aggregated` (que aún existe para acceso directo)
-  - Proporciona un mejor rendimiento al reducir múltiples llamadas a la API en una sola solicitud
+  - El campo `chartData` contiene los mismos datos que `/api/chart-data/aggregated` (que sigue existiendo para acceso directo)
+  - Proporciona un mejor rendimiento al reducir múltiples llamadas a la API a una sola solicitud
   - Todos los datos se obtienen en paralelo para un rendimiento óptimo
-  - El campo `secondsSinceLastBackup` muestra el tiempo en segundos desde la última copia de seguridad en todos los servidores
+  - El campo `secondsSinceLastBackup` muestra la hora en segundos desde la última Copia de seguridad en todos los Servidores
 
-## Obtener todos los servidores - `/api/servers` {/* #get-all-servers---apiservers */}
+## Obtener todos los Servidores - `/api/servers` {/* #get-all-servers---apiservers */}
 - **Endpoint**: `/api/servers`
 - **Método**: GET
-- **Descripción**: Recupera una lista de todos los servidores con su información básica. De forma opcional, incluye información de copia de seguridad.
-- **Autenticación**: Requiere una sesión y un token CSRF válidos
+- **Descripción**: Recupera una lista de todos los Servidores con su información básica. Opcionalmente incluye Información de la copia de seguridad.
+- **Autenticación**: Requiere una sesión válida y un token CSRF
 - **Parámetros de consulta**:
-  - `includeBackups` (opcional): Establézcalo en `true` para incluir información de copia de seguridad de cada servidor
+  - `includeBackups` (opcional): Establecer en `true` para incluir Información de la copia de seguridad para cada servidor
 - **Respuesta** (sin parámetros):
 
   ```json
@@ -100,26 +100,26 @@
   ]
   ```
 
-- **Respuestas de Error**:
-  - `401`: No autorizado - Sesión o token CSRF inválido
-  - `500`: Error del servidor al obtener servidores
+- **Respuestas de error**:
+  - `401`: No autorizado - Sesión o token CSRF no válido
+  - `500`: Error del servidor al obtener los Servidores
 - **Notas**:
-  - Devuelve información del servidor incluyendo campos de alias y nota
-  - Cuando `includeBackups=true`, devuelve combinaciones de servidor-copia de seguridad con URLs y estado de contraseña
-  - Consolida el anterior `/api/servers-with-backups` (que ha sido eliminado)
-  - Se utiliza para selección, visualización y propósitos de configuración de servidores
-  - Incluye el campo `hasPassword` para indicar si el servidor tiene contraseña almacenada
+  - Devuelve información del servidor incluyendo los campos Alias y Descripción
+  - Cuando `includeBackups=true`, devuelve combinaciones de servidor y Copia de seguridad con URLs y estado de la Contraseña
+  - Consolida el endpoint `/api/servers-with-backups` anterior (que ha sido eliminado)
+  - Se utiliza para la selección, visualización y Configuración de servidores
+  - Incluye el campo `hasPassword` para indicar si el servidor tiene una Contraseña almacenada
 
-## Obtener detalles del servidor - `/api/servers/:id` {/* #get-server-details---apiserversid */}
+## Obtener Detalles del servidor - `/api/servers/:id` {/* #get-server-details---apiserversid */}
 - **Endpoint**: `/api/servers/:id`
 - **Método**: GET
-- **Descripción**: Recupera información sobre un servidor específico. Puede devolver información básica del servidor o información detallada, incluidas copias de seguridad y datos de gráficos.
-- **Autenticación**: Requiere sesión válida y token CSRF
+- **Descripción**: Recupera información sobre un servidor específico. Puede devolver información básica del servidor o información detallada, incluyendo copias de seguridad y datos de gráficos.
+- **Autenticación**: Requiere una sesión válida y un token CSRF
 - **Parámetros**:
   - `id`: el identificador del servidor
-- **Parámetros de Consulta**:
-  - `includeBackups` (opcional): Establecer a `true` para incluir datos de copia de seguridad
-  - `includeChartData` (opcional): Establecer a `true` para incluir datos de gráfico
+- **Parámetros de consulta**:
+  - `includeBackups` (opcional): Establecer en `true` para incluir datos de copia de seguridad
+  - `includeChartData` (opcional): Establecer en `true` para incluir datos de gráficos
 - **Respuesta** (sin parámetros):
 
   ```json
@@ -150,20 +150,20 @@
   }
   ```
 
-- **Respuestas de Error**:
-  - `401`: No autorizado - Sesión o token CSRF inválido
+- **Respuestas de error**:
+  - `401`: No autorizado - Sesión o token CSRF no válido
   - `404`: Servidor no encontrado
-  - `500`: Error del servidor al obtener detalles del servidor
+  - `500`: Error del servidor al obtener los Detalles del servidor
 - **Notas**:
   - Devuelve información básica del servidor cuando no se proporcionan parámetros de consulta
-  - Al establecer `includeBackups` o `includeChartData` a `true` devuelve datos completos del servidor incluyendo copias de seguridad y chartData
-  - Se utiliza para configuración de servidores y vistas detalladas
+  - Establecer `includeBackups` o `includeChartData` en `true` devuelve los datos completos del servidor, incluyendo copias de seguridad y chartData
+  - Se utiliza para la Configuración del servidor y las vistas de Detalles
 
 ## Actualizar servidor - `/api/servers/:id` {/* #update-server---apiserversid */}
 - **Endpoint**: `/api/servers/:id`
 - **Método**: PATCH
-- **Descripción**: Actualiza los detalles del servidor, incluidos el alias, la nota y la URL del servidor.
-- **Autenticación**: Requiere una sesión y un token CSRF válidos
+- **Descripción**: Actualiza los Detalles del servidor, incluyendo Alias, Descripción y URL del servidor.
+- **Autenticación**: Requiere una sesión válida y un token CSRF
 - **Parámetros**:
   - `id`: el identificador del servidor
 - **Cuerpo de la solicitud**:
@@ -188,17 +188,17 @@
   }
   ```
 
-- **Respuestas de Error**:
-  - `401`: No autorizado - Sesión o token CSRF inválido
+- **Respuestas de error**:
+  - `401`: No autorizado - Sesión o token CSRF no válido
   - `404`: Servidor no encontrado
   - `500`: Error del servidor durante la actualización
 - **Notas**:
-  - Actualiza el alias del servidor, nota y URL del servidor
+  - Actualiza el Alias del servidor, la Descripción y la URL del servidor
   - Todos los campos son opcionales
   - Se permiten cadenas vacías para todos los campos
 
 ## Eliminar servidor - `/api/servers/:id` {/* #delete-server---apiserversid */}
-- **Punto de conexión**: `/api/servers/:id`
+- **Endpoint**: `/api/servers/:id`
 - **Método**: DELETE
 - **Descripción**: Elimina un servidor y todas sus copias de seguridad asociadas.
 - **Autenticación**: Requiere una sesión válida y un token CSRF
@@ -218,20 +218,20 @@
   }
   ```
 
-- **Respuestas de Error**:
-  - `401`: No autorizado - Sesión o token CSRF inválido
+- **Respuestas de error**:
+  - `401`: No autorizado - Sesión o token CSRF no válido
   - `404`: Servidor no encontrado
   - `500`: Error del servidor durante la eliminación
 - **Notas**: 
   - Esta operación es irreversible
-  - Todos los datos de copia de seguridad asociados con el servidor serán eliminados permanentemente
-  - El registro del servidor en sí también será eliminado
-  - Devuelve la cantidad de copias de seguridad y servidores eliminados
+  - Todos los datos de la Copia de seguridad asociados con el servidor se eliminarán permanentemente
+  - El registro del servidor también se eliminará
+  - Devuelve el recuento de copias de seguridad y Servidores eliminados
 
-## Obtener datos del servidor con información de vencimiento - `/api/detail/:serverId` {/* #get-server-data-with-overdue-info---apidetailserverid */}
-- **Punto de conexión**: `/api/detail/:serverId`
+## Obtener datos del servidor con información de copia de seguridad atrasada - `/api/detail/:serverId` {/* #get-server-data-with-overdue-info---apidetailserverid */}
+- **Endpoint**: `/api/detail/:serverId`
 - **Método**: GET
-- **Descripción**: Recupera información detallada del servidor, incluido el estado de copia de seguridad vencida.
+- **Descripción**: Recupera información detallada del servidor, incluido el estado de la copia de seguridad atrasada.
 - **Parámetros**:
   - `serverId`: el identificador del servidor
 
@@ -261,16 +261,16 @@
 
 - **Respuestas de Error**:
   - `404`: Servidor no encontrado
-  - `500`: Error del servidor al obtener detalles del servidor
+  - `500`: Error del servidor al recuperar los detalles del servidor
 - **Notas**:
-  - Devuelve datos del servidor con información de copia de seguridad vencida
-  - Incluye detalles y marcas de tiempo de copia de seguridad vencida
-  - Se utiliza para gestión y monitoreo de copias de seguridad vencidas
+  - Devuelve datos del servidor con información de la copia de seguridad atrasada
+  - Incluye detalles y marcas de tiempo de la copia de seguridad atrasada
+  - Se utiliza para la gestión y supervisión de copias de seguridad atrasadas
 
-## Obtener servidores duplicados - `/api/servers/duplicates` {/* #get-duplicate-servers---apiserversduplicates */}
-- **Punto de conexión**: `/api/servers/duplicates`
+## Obtener Servidores duplicados - `/api/servers/duplicates` {/* #get-duplicate-servers---apiserversduplicates */}
+- **Endpoint**: `/api/servers/duplicates`
 - **Método**: GET
-- **Descripción**: Recupera una lista de servidores duplicados según el ID de la máquina. Los servidores duplicados son servidores que comparten el mismo ID de máquina pero se almacenan como registros independientes en la base de datos.
+- **Descripción**: Recupera una lista de servidores duplicados según el ID de la máquina. Los Servidores duplicados son servidores que comparten el mismo ID de máquina pero se almacenan como registros separados en la base de datos.
 - **Autenticación**: Requiere una sesión válida, un token CSRF y acceso de administrador
 - **Respuesta**:
 
@@ -299,21 +299,21 @@
   ```
 
 - **Respuestas de Error**:
-  - `401`: No autorizado - Sesión o token CSRF inválido
+  - `401`: No autorizado - Sesión o token CSRF no válido
   - `403`: Se requiere acceso de administrador
-  - `500`: Error del servidor al obtener servidores duplicados
+  - `500`: Error del servidor al recuperar los servidores duplicados
 - **Notas**:
-  - Solo los administradores pueden acceder a este punto final
+  - Solo los administradores pueden acceder a este endpoint
   - Devuelve grupos de servidores que comparten el mismo ID de máquina
   - Cada grupo contiene todos los servidores con el mismo ID de máquina
-  - Se utiliza para identificar y fusionar registros de servidores duplicados
-  - Incluye detalles del servidor y conteos de copias de seguridad para cada duplicado
+  - Se utiliza para identificar y Combinar servidores duplicados
+  - Incluye detalles del servidor y recuentos de copias de seguridad para cada duplicado
 
 ## Combinar servidores - `/api/servers/merge` {/* #merge-servers---apiserversmerge */}
-- **Punto de conexión**: `/api/servers/merge`
+- **Endpoint**: `/api/servers/merge`
 - **Método**: POST
-- **Descripción**: Combina varios servidores en un servidor de destino. Todas las copias de seguridad de los servidores de origen se transfieren al servidor de destino y los servidores de origen se eliminan.
-- **Autenticación**: Requiere una sesión válida, token CSRF y acceso de administrador
+- **Descripción**: Combina varios servidores en un servidor Destino. Todas las copias de seguridad de los servidores de origen se transfieren al servidor Destino y los servidores de origen se eliminan.
+- **Autenticación**: Requiere una sesión válida, un token CSRF y acceso de administrador
 - **Cuerpo de la solicitud**:
 
   ```json
@@ -334,17 +334,17 @@
   ```
 
 - **Respuestas de Error**:
-  - `400`: Cuerpo de solicitud no válido, campos obligatorios faltantes o el servidor de destino está en la lista de servidores para combinar
+  - `400`: Cuerpo de solicitud no válido, faltan campos obligatorios o el servidor Destino está en la lista de servidores a combinar
   - `401`: No autorizado - Sesión o token CSRF no válido
   - `403`: Se requiere acceso de administrador
   - `500`: Error del servidor durante la operación de combinación
 - **Notas**:
   - Solo los administradores pueden realizar operaciones de combinación
-  - El servidor de destino no debe estar en la lista de servidores para combinar
-  - Todas las copias de seguridad de los servidores de origen se transfieren al servidor de destino
-  - Los valores duplicados de `backup_id` para el mismo `backup_name` en el servidor combinado se normalizan al ID de la fila de copia de seguridad más reciente
+  - El servidor Destino no debe estar en la lista de servidores a combinar
+  - Todas las copias de seguridad de los servidores de origen se transfieren al servidor Destino
+  - Los valores duplicados de `backup_id` para el mismo `backup_name` en el servidor combinado se normalizan al ID de la fila de la copia de seguridad más reciente
   - Los servidores de origen se eliminan después de una combinación exitosa
   - Esta operación es irreversible
-  - Se utiliza para consolidar registros duplicados de servidores
-  - Valida que oldServerIds sea un array no vacío
-  - Valida que targetServerId esté proporcionado y sea una cadena
+  - Se utiliza para consolidar registros de servidores duplicados
+  - Valida que oldServerIds sea una matriz no vacía
+  - Valida que targetServerId se proporcione y sea una cadena

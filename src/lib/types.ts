@@ -99,6 +99,8 @@ export interface ServerSummary {
   server_url: string;
   alias: string;
   note: string;
+  groupId?: string | null;
+  groupName?: string | null;
   backupInfo: Array<{
     name: string;
     lastBackupDate: string;
@@ -517,6 +519,8 @@ export interface ApiKeyPublic {
   expiresAt: string | null;
   lastUsedAt: string | null;
   usageCount: number;
+  groupId: string | null;
+  groupName: string | null;
 }
 
 export interface UploadLimitsConfig {

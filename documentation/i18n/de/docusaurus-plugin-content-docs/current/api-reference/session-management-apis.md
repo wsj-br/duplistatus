@@ -2,7 +2,7 @@
 
 ## Sitzung erstellen - `/api/session` {/* #create-session---apisession */}
 - **Endpoint**: `/api/session`
-- **Methode**: POST
+- **Method**: POST
 - **Beschreibung**: Erstellt eine neue Sitzung für den Benutzer.
 - **Antwort**:
 
@@ -13,17 +13,17 @@
   }
   ```
 
-- **Fehler-Antworten**:
-  - `500`: Sitzung konnte nicht erstellt werden
+- **Fehler**-Antworten:
+  - `500`: Sitzungserstellung fehlgeschlagen
 - **Hinweise**:
-  - Erstellt eine neue Sitzung mit 24-Stunden-Ablauf
-  - Setzt ein HTTP-only-Sitzungs-Cookie
+  - Erstellt eine neue Sitzung mit 24-stündiger Gültigkeitsdauer
+  - Setzt ein HTTP-only-Sitzungscookie
   - Erforderlich für den Zugriff auf geschützte Endpunkte
 
-## Sitzung überprüfen - `/api/session` {/* #validate-session---apisession */}
+## Sitzung validieren - `/api/session` {/* #validate-session---apisession */}
 - **Endpoint**: `/api/session`
-- **Methode**: GET
-- **Beschreibung**: Überprüft eine bestehende Sitzung.
+- **Method**: GET
+- **Beschreibung**: Validiert eine bestehende Sitzung.
 - **Antwort** (gültig):
 
   ```json
@@ -42,17 +42,17 @@
   }
   ```
 
-- **Fehler-Antworten**:
-  - `401`: Kein Sitzungs-Cookie oder Sitzungs-ID vorhanden
-  - `500`: Sitzung konnte nicht validiert werden
+- **Fehler**-Antworten:
+  - `401`: Kein Sitzungscookie oder keine Sitzungs-ID vorhanden
+  - `500`: Sitzungsvalidierung fehlgeschlagen
 - **Hinweise**:
-  - Überprüft, ob das Sitzungs-Cookie existiert und gültig ist
-  - Gibt die Sitzungs-ID zurück, falls gültig
+  - Überprüft, ob das Sitzungscookie vorhanden und gültig ist
+  - Gibt bei Gültigkeit die Sitzungs-ID zurück
 
 ## Sitzung löschen - `/api/session` {/* #delete-session---apisession */}
 - **Endpoint**: `/api/session`
-- **Methode**: DELETE
-- **Beschreibung**: Löscht die aktuelle Sitzung (Abmelden).
+- **Method**: DELETE
+- **Beschreibung**: Löscht die Aktuell Sitzung (Abmelden).
 - **Antwort**:
 
   ```json
@@ -61,16 +61,16 @@
   }
   ```
 
-- **Fehler-Antworten**:
-  - `500`: Sitzung konnte nicht gelöscht werden
+- **Fehler**-Antworten:
+  - `500`: Sitzungslöschung fehlgeschlagen
 - **Hinweise**:
-  - Löscht die Sitzung vom Server und Client
-  - Entfernt das Sitzungs-Cookie
+  - Löscht die Sitzung auf Server und Client
+  - Entfernt das Sitzungscookie
 
 ## CSRF-Token abrufen - `/api/csrf` {/* #get-csrf-token---apicsrf */}
 - **Endpoint**: `/api/csrf`
-- **Methode**: GET
-- **Beschreibung**: Generiert ein CSRF-Token für die aktuelle Sitzung.
+- **Method**: GET
+- **Beschreibung**: Generiert ein CSRF-Token für die Aktuell Sitzung.
 - **Antwort**:
 
   ```json
@@ -80,10 +80,10 @@
   }
   ```
 
-- **Fehler-Antworten**:
-  - `401`: Keine Sitzung gefunden oder ungültige/abgelaufene Sitzung
-  - `500`: CSRF-Token konnte nicht generiert werden
+- **Fehler**-Antworten:
+  - `401`: Keine Sitzung gefunden oder Sitzung ungültig/Abgelaufen
+  - `500`: CSRF-Token-Generierung fehlgeschlagen
 - **Hinweise**:
   - Erfordert eine gültige Sitzung
-  - CSRF-Token ist für alle Zustandsänderungen erforderlich
-  - Token ist an die aktuelle Sitzung gebunden
+  - CSRF-Token ist für Alle zustandsändernden Operationen erforderlich
+  - Token ist an die Aktuell Sitzung gebunden

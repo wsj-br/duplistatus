@@ -1,56 +1,62 @@
-# Resumen Diario {/* #daily-summary */}
+# Resumen diario {/* #daily-summary */}
 
-Resumen Diario es un modo opcional de notificación que envía **una** instantánea localizada de cada trabajo conocido de copia de seguridad a una hora local exacta. Mientras esté habilitado, los correos electrónicos de copia de seguridad y vencimientos al destinatario predeterminado de Correo Electrónico (Configuración → Correo electrónico → Correo electrónico del destinatario) se pausan. Los destinos adicionales de correo electrónico configurados en [Notificaciones de Copia de Seguridad](backup-notifications-settings.md) continúan recibiendo eventos coincidentes. Las notificaciones NTFY por trabajo continúan. Esas configuraciones permanecen almacenadas y se vuelven activas nuevamente tan pronto como se desactive el Resumen Diario.
+Resumen diario es un modo de notificación opcional que envía **una** instantánea localizada de cada tarea de copia de seguridad conocida a una hora local exacta. Mientras está habilitado, los correos electrónicos de copia de seguridad y de tareas atrasadas al destinatario de Correo electrónico predeterminado (Configuración → Correo electrónico → Correo electrónico del destinatario) se pausan. Los destinos de correo electrónico adicionales configurados en [Notificaciones de copia de seguridad](backup-notifications-settings.md) siguen recibiendo los eventos correspondientes. Las notificaciones NTFY por tarea continúan. Esos ajustes permanecen guardados y vuelven a activarse tan pronto como se desactiva Resumen diario.
 
-La instantánea es el estado **actual** en el momento de envío (el último resultado para cada trabajo). No es un historial de las ejecuciones del día anterior.
+La instantánea es el estado **actual** en el momento del envío (el resultado más reciente para cada tarea). No es un historial de las ejecuciones del día anterior.
 
-![Configuración de Resumen Diario](../../assets/screen-settings-daily-summary.png)
+![Configuración de Resumen diario](../../assets/screen-settings-daily-summary.png)
 
 ## Requisitos {/* #requirements */}
 
-- SMTP debe estar configurado. El correo electrónico se envía una vez, al **Sobrecribir destinatario SMTP** si uno está guardado, de lo contrario al destinatario SMTP desde [Configuración de correo electrónico](/user-guide/settings/email-settings).
-- Verifique su configuración SMTP y asegúrese de que funcione antes de confiar en Resumen Diario.
-- La entrega programada requiere el servicio cron. El despachador se activa una vez al día a la hora de envío UTC almacenada.
+- SMTP debe estar configurado. El correo electrónico se envía una vez, al **Anular destinatario SMTP** si hay uno guardado, de lo contrario al destinatario SMTP de [Configuración de correo electrónico](/user-guide/settings/email-settings). La anulación puede ser una lista separada por comas. Cada dirección recibe el mismo resumen completo, y la lista reemplaza al destinatario predeterminado.
+- Compruebe su configuración SMTP y asegúrese de que funciona antes de confiar en Resumen diario.
+- La entrega programada requiere el servicio cron. El despachador se ejecuta una vez al día a la hora de envío UTC almacenada.
 
-## Qué está incluido {/* #what-is-included */}
+## Qué se incluye {/* #what-is-included */}
 
-Los trabajos conocidos son la **última copia de seguridad observada** para cada servidor y nombre de copia de seguridad — el mismo conjunto que el panel y Configuración → Monitoreo de copias de seguridad.
+Las tareas conocidas son la **última copia de seguridad observada** para cada servidor y Nombre de la copia de seguridad: el mismo conjunto que el panel y Configuración → Supervisión de copia de seguridad.
 
-Los contenedores de estado (Éxito, Advertencia, Error, Fatal, Desconocido) son mutuamente excluyentes y suman la cantidad total de trabajos. **Vencida** se cuenta por separado: un trabajo vencido exitoso sigue siendo Éxito y también vencido.
+Los grupos de estado (Correcto, Advertencia, Error, Fatal, Desconocido) son mutuamente excluyentes y suman el recuento de tareas. **Atrasada** se cuenta por separado: una tarea correcta atrasada sigue siendo Correcto y también atrasada.
 
 ## Programación {/* #schedule */}
 
-Elija una hora `HH:mm` exacta en su **zona horaria del navegador**. duplistatus almacena la programación como UTC y muestra ambos valores en la página (mismo patrón que **Versiones de Duplicati**). Los cambios en esta página se guardan automáticamente. La hora predeterminada de envío para nuevas instalaciones es **01:00 UTC**.
+Elija una `HH:mm` hora exacta en la **zona horaria de su navegador**. duplistatus almacena la programación en UTC y muestra ambos valores en la Página (el mismo patrón que en las **Versiones de duplicati**). Los cambios en esta página se guardan automáticamente. La Hora de envío Predeterminada para instalaciones nuevas es **01:00 UTC**.
 
-- Habilitar o cambiar la programación comienza en la próxima ocurrencia **futura**, nunca un envío sorpresa inmediato.
-- La hora programada siempre envía cuando se activa la tarea cron. **Enviar resumen ahora**, un reintento o un envío anterior el mismo día no lo omite.
+- Habilitar o cambiar la programación comienza en la **siguiente** ocurrencia futura, nunca con un envío sorpresa inmediato.
+- La hora del reloj programada siempre envía cuando se ejecuta la tarea cron. **Enviar resumen ahora**, un reintento o un envío anterior el mismo día no lo omiten.
 
 ## URL del panel público {/* #public-dashboard-url */}
 
-El **URL del panel público** opcional en esta página alimenta el marcador de posición `{duplistatus_link}` en los correos electrónicos de Resumen Diario. Utilice una URL `http://` o `https://` sin barra final. Déjelo vacío para omitir el enlace.
+La **URL del panel público** opcional en esta Página alimenta el marcador de posición `{duplistatus_link}` en los correos electrónicos de Resumen diario. Utilice una URL `http://` o `https://` sin barra diagonal final. Déjela vacía para omitir el enlace.
 
-Cuando `DUPLISTATUS_PUBLIC_URL` está establecido en el entorno, sobreescribe la configuración guardada (ver [Variables de Entorno](/installation/environment-variables)).
+Cuando `DUPLISTATUS_PUBLIC_URL` se establece en el entorno, anula la configuración guardada (consulte [Variables de entorno](/installation/environment-variables)).
 
-## Sobrecribir destinatario SMTP {/* #override-smtp-recipient */}
+## Anular destinatario SMTP {/* #override-smtp-recipient */}
 
-El **Sobrecribir destinatario SMTP** opcional envía el Resumen Diario a una dirección diferente que el destinatario en la configuración de correo electrónico. Déjelo vacío para seguir usando ese valor predeterminado. El valor se almacena en la clave de configuración `daily_summary` (`smtpRecipient`) y se utiliza para envíos programados, **Enviar resumen ahora** y reintentos. Las API de envío aún no aceptan un destinatario en la solicitud.
+El **Anular destinatario SMTP** opcional envía el Resumen diario a una dirección diferente a la del destinatario en Configuración de correo electrónico. Déjelo vacío para seguir usando ese valor predeterminado. También puede introducir direcciones separadas por comas. Cada dirección recibe el mismo resumen completo. La lista reemplaza al destinatario predeterminado, así que incluya su propia dirección si desea seguir recibiéndolo. El valor se almacena en la clave de configuración `daily_summary` (`smtpRecipient`) y se utiliza para envíos programados, **Enviar resumen ahora** y reintentos. Las API de envío todavía no aceptan un destinatario en la solicitud.
 
 ## Comportamiento de reemplazo {/* #replacement-behaviour */}
 
-Cuando Resumen Diario está activado:
+Cuando Resumen diario está activado:
 
-- no se envían correos electrónicos de subida y vencimiento al destinatario predeterminado de correo electrónico
-- los destinos adicionales de correo electrónico en Notificaciones de Copia de Seguridad siguen recibiendo eventos coincidentes (vencido se considera una Advertencia para ese filtro)
-- las notificaciones NTFY por trabajo continúan
-- las marcas de tiempo vencidas no se avanzan cuando no se envió nada, por lo que las alertas vencidas pueden reanudarse inmediatamente cuando se desactiva el modo
-- vista previa de plantilla, pruebas de transporte y **Enviar resumen ahora** aún funcionan
+- el correo electrónico de subida y de tareas atrasadas al destinatario de Correo electrónico predeterminado no se envía
+- los destinos de correo electrónico adicionales en Notificaciones de copia de seguridad siguen recibiendo eventos coincidentes (atrasada cuenta como una Advertencia para ese filtro)
+- las notificaciones NTFY por tarea continúan
+- las marcas de tiempo de tareas atrasadas no avanzan cuando no se envió nada, por lo que las alertas de tareas atrasadas pueden reanudarse inmediatamente cuando se desactiva el modo
+- la vista previa de la plantilla, las pruebas de transporte y **Enviar resumen ahora** siguen funcionando
 
-**Enviar resumen ahora** es una entrega adicional. No consume la próxima ocurrencia programada.
+**Enviar resumen ahora** es una entrega adicional. No consume la siguiente aparición programada.
 
-Las entregas programadas, **Enviar resumen ahora** y los reintentos se registran en el [registro de auditoría](audit-logs-viewer.md) como `daily_summary_sent` (Operaciones del Sistema). Guardar configuración es `daily_summary_updated` (Configuración).
+## Resúmenes de grupo {/* #group-summaries */}
+
+Además del resumen completo, los **Resúmenes de grupo** pueden enviar un correo electrónico independiente para un grupo de servidores. Cada grupo tiene como máximo un informe. Utiliza la misma hora de envío UTC que el resumen completo y se puede habilitar mientras el resumen completo esté desactivado. No pausa el correo electrónico por tarea y no reemplaza el resumen completo del administrador.
+
+Añada un informe eligiendo el grupo, introduciendo una o más direcciones de correo electrónico y guardando. Las direcciones se comprueban individualmente y cada destinatario recibe su propia copia. El asunto comienza con el nombre del grupo. El cuerpo utiliza la misma Plantilla de correo electrónico de resumen diario, con los recuentos y tablas limitados a las tareas de ese grupo. Un grupo vacío, o un grupo sin tareas de copia de seguridad todavía, se omite y el motivo se muestra en el informe. **Vista previa** muestra el ámbito actual. **Enviar ahora** confirma el grupo, los destinatarios y el recuento de servidores antes de enviar. **Error en el reintento** vuelve a enviar el mensaje almacenado solo a los destinatarios que no lo recibieron. Cambiar la pertenencia o los destinatarios, o deshabilitar o eliminar el informe, detiene un reintento pendiente en lugar de enviar el ámbito antiguo.
+
+Las entregas programadas, las de **Enviar resumen ahora** y las de reintento se registran en el [Registro de auditoría](audit-logs-viewer.md) como `daily_summary_sent` (Operaciones del sistema). Guardar la configuración es `daily_summary_updated` (Configuración).
 
 ## Plantillas {/* #templates */}
 
-Edite la plantilla de correo electrónico del Resumen Diario (Markdown) en [Configuración → Plantillas](/user-guide/settings/notification-templates). El asunto predeterminado incluye `{summary_date}` más los recuentos de Éxito, Advertencia, Vencida, Error y Fatal para que la línea de bandeja de entrada resuma la instantánea. Las tareas vencidas pueden solaparse con los recuentos de estado. Los cuerpos de correo electrónico para Éxito, Advertencia/Error, Vencida y Resumen Diario usan todos Markdown. La plantilla predeterminada incluye `{duplistatus_link}` al final cuando una URL de panel público está configurada en esta página o mediante `DUPLISTATUS_PUBLIC_URL`.
+Edite la Plantilla de correo electrónico de resumen diario (Markdown) en [Configuración → Plantillas](/user-guide/settings/notification-templates). El asunto predeterminado incluye `{summary_date}` más los recuentos de Correcto, Advertencia, atrasada, Error y Fatal para que la línea de la bandeja de entrada resuma la instantánea. atrasada puede solaparse con los recuentos de estado. Los cuerpos de los correos electrónicos para Correcto, Advertencia/Error, atrasada y Resumen diario utilizan Markdown. La plantilla predeterminada incluye `{duplistatus_link}` al final cuando se configura una URL del panel público en esta página o mediante `DUPLISTATUS_PUBLIC_URL`.
 
-**Generar vista previa** en esta página abre el mismo diálogo de vista previa que [Configuración → Plantillas](/user-guide/settings/notification-templates): asunto del correo electrónico más HTML del correo electrónico y texto plano. El HTML del correo electrónico sigue el tema claro u oscuro actual.
+**Generar vista previa** en esta página abre el mismo cuadro de diálogo de vista previa que [Configuración → Plantillas](/user-guide/settings/notification-templates): asunto del correo electrónico más HTML del correo y Texto sin formato. El HTML del correo sigue el tema Claro o Oscuro actual.

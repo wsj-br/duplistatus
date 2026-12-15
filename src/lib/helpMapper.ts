@@ -55,6 +55,10 @@ const HELP_MAP: Record<string, HelpMapping> = {
     url: 'user-guide/settings/server-settings',
     pageName: 'Server Settings',
   },
+  'settings:server-groups': {
+    url: 'user-guide/settings/server-groups-settings',
+    pageName: 'Server Groups',
+  },
   'settings:display': {
     url: 'user-guide/settings/display-settings',
     pageName: 'Display Settings',
