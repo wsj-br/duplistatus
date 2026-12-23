@@ -55,6 +55,15 @@ Or manually:
 docker compose down
 ```
 
+## Clean GitHub Actions runs {/* #clean-github-actions-runs */}
+
+```bash
+pnpm actions:cleanup:dry
+pnpm actions:cleanup
+```
+
+Lists or deletes failed and outdated GitHub Actions runs. See [Workspace Admin Scripts & Commands](./workspace-admin-scripts-commands.md#clean-github-actions-runs).
+
 ## Clean Docker environment {/* #clean-docker-environment */}
 
 ```bash

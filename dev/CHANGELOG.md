@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+### Added
+- **GitHub Actions cleanup**: `scripts/cleanup-actions.sh` (`pnpm actions:cleanup` / `pnpm actions:cleanup:dry`) deletes failed, cancelled, timed-out, and startup-failure Actions runs, keeps the newest 3 successful runs of Deploy documentation, Build and Publish Docker Image, and pages-build-deployment, and deletes every successful Dependabot Updates run (`scripts/cleanup-actions.sh`, `package.json`, `documentation/docs/development/workspace-admin-scripts-commands.md`).
+
 ## [1.6.0] - 2026-12-20
 
 ### Fixed

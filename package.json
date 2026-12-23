@@ -48,7 +48,9 @@
     "notices:write": "node scripts/write-third-party-notices.js",
     "check:domutils-compat": "node scripts/check-domutils-compat.js",
     "release:github": "node scripts/release.mjs",
-    "release:github:dry": "node scripts/release.mjs --dry-run"
+    "release:github:dry": "node scripts/release.mjs --dry-run",
+    "actions:cleanup": "bash scripts/cleanup-actions.sh --yes",
+    "actions:cleanup:dry": "bash scripts/cleanup-actions.sh --dry-run"
   },
   "dependencies": {
     "@css-inline/css-inline": "^1.0.1",

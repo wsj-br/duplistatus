@@ -32,6 +32,19 @@ Removes all build artefacts, node_modules directory, and other generated files t
 - pnpm store cache (via `pnpm store prune`)
 - Docker build cache and system prune (images, networks, volumes)
 
+## Clean GitHub Actions runs {/* #clean-github-actions-runs */}
+
+```bash
+pnpm actions:cleanup:dry
+pnpm actions:cleanup
+./scripts/cleanup-actions.sh --dry-run
+./scripts/cleanup-actions.sh
+```
+
+Deletes GitHub Actions workflow runs for this repository. Failed, cancelled, timed-out, and startup-failure runs are removed. Successful **Deploy documentation**, **Build and Publish Docker Image**, and `pages-build-deployment` runs are pruned to the newest 3 of each workflow (`--keep=N` changes that). Every successful **Dependabot Updates** run is deleted. Queued and in-progress runs are left alone.
+
+`pnpm actions:cleanup:dry` (or `--dry-run`) lists the matching runs without deleting them. `pnpm actions:cleanup` deletes without a confirmation prompt. The script itself asks `Delete these N run(s)? [y/N]` unless `--yes` is passed. Requires GitHub CLI (`gh`) authenticated for this repository (`gh auth login`).
+
 ## Clean Docker Compose and Docker environment {/* #clean-docker-compose-and-docker-environment */}
 
 ```bash

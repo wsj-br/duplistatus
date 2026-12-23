@@ -103,6 +103,8 @@ pnpm validate-daily-summary  # Validate daily-summary schedule, snapshot, render
 pnpm take-screenshots     # Take documentation screenshots
 pnpm notices:write        # Regenerate root NOTICES from production deps
 pnpm check:domutils-compat  # After dependency upgrades, see if packages/domutils-compat can be removed
+pnpm actions:cleanup      # Delete failed/old GitHub Actions runs (needs gh)
+pnpm actions:cleanup:dry  # List those runs without deleting
 
 # Docker
 pnpm docker:up            # Build and start Docker containers
