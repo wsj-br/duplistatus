@@ -1,6 +1,6 @@
 # Grupos de servidores {/* #server-groups */}
 
-Administradores gerenciam grupos em **Configurações → Grupos de servidores**. Cada servidor pertence a um grupo ou permanece **Sem grupo**. Os mesmos grupos filtram o painel, limitam um usuário e podem enviar um Resumo diário.
+Administradores gerenciam grupos em **Configurações → Grupos de servidores**. Cada servidor pertence a Um grupo ou permanece **Sem grupo**. Use grupos para filtrar o painel, limitar um Usuário ou uma [API key](api-keys-settings.md), e enviar e-mail de Backup ou um [Resumo diário](daily-summary-settings.md#group-summaries) para as pessoas responsáveis por esse grupo.
 
 ![Grupos de servidores](../../assets/screen-settings-server-groups.png)
 
@@ -16,8 +16,8 @@ A confirmação lista quem ganha ou perde o acesso, incluindo o acesso ao histó
 
 Cada grupo nomeado tem ícones de renomear, backup por e-mail e excluir ao lado do nome. Excluir um grupo desagrupa seus servidores e mantém o histórico de backup deles. Usuários que estavam limitados àquele grupo não veem nenhum servidor até que um administrador atribua acesso novamente. Um Resumo diário habilitado para aquele grupo é interrompido, e as entregas passadas permanecem. As chaves de API de leitura e upload criadas para aquele grupo são desabilitadas e não são transformadas em chaves para cada servidor.
 
-**Destinatários de e-mail de backup** são separados da lista de destinatários do Resumo diário. Os endereços aqui são adicionados a e-mails de resultado de backup e atrasados elegíveis, juntamente com os destinatários já configurados para aquele Servidor ou tarefa. O mesmo endereço recebe uma cópia. Uma lista vazia não altera nada. O NTFY permanece inalterado.
+**Destinatários de e-mail de backup** são separados da lista de destinatários do Resumo diário. Os endereços adicionados aqui são incluídos em e-mails de resultado de backup elegíveis e de itens atrasado. Se um endereço já estiver recebendo o mesmo alerta por meio das Configurações de notificação existentes, o grupo não adiciona outra cópia. Uma lista vazia não altera nada. O NTFY permanece inalterado.
 
 ## Página de servidores {/* #servers-page */}
 
-**Configurações → Servidores** lista os servidores sob seus respectivos grupos assim que um grupo contém um servidor. **Gerenciar grupos de servidores**, ao lado de **Salvar alterações**, abre esta página.
+**Configurações → Servidores** lista os servidores sob seus respectivos grupos assim que um grupo contém um servidor. **Gerenciar grupos de servidores**, ao lado de **Coletar Tudo**, abre esta página.

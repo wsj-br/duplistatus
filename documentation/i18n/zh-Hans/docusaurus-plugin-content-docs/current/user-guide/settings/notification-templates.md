@@ -36,7 +36,7 @@
 
 电子邮件正文采用 Markdown 格式。支持标题、列表、链接和表格。占位符值将作为转义文本插入，且不能引入 Markdown 或 HTML。之前在自定义模板中嵌入的原始 HTML 现在会被转义。NTFY 接收相同的 Markdown，但 GFM 表格除外：标题行会被省略，正文行将作为纯文本发送，适用于任何列布局。
 
-默认的“成功”、“警告/错误”和“备份逾期”正文使用与“每日摘要”相同的 Markdown 样式：标题、加粗值和概览表格。未修改的已存储默认值会在加载时升级；自定义模板则会保留。
+默认的“成功”、“警告/错误”和“逾期”标题以 `{server_group}` 结尾，其正文使用与“每日摘要”相同的 Markdown 样式：一个标题、加粗的值，以及一个包含“服务器组”行的概览表格。未修改的已存储默认值会在加载时升级；自定义模板则会保留。
 
 所有“成功”、“警告/错误”和“备份逾期”模板均支持将被替换为实际值的变量。下表显示了可用的变量：
 
@@ -45,6 +45,7 @@
 | `{server_name}`        | 服务器名称。                             | 成功、警告、逾期 |
 | `{server_alias}`       | 服务器别名。                            | Success, Warning, Overdue |
 | `{server_note}`        | 服务器备注。                            | Success, Warning, Overdue |
+| `{server_group}`       | 服务器组的服务器名称。`-` 当没有组包含服务器时，或者当服务器未分组时。 | 成功，警告，逾期 |
 | `{server_url}`         | duplicati 服务器的 URL web 配置   | Success, Warning, Overdue |
 | `{backup_name}`        | 备份名称。                             | Success, Warning, Overdue |
 | `{status}`             | 备份状态（成功、警告、错误、Fatal）。 | Success, Warning |
@@ -73,6 +74,7 @@
 | `{summary_date}` | 快照的本地日历日期 |
 | `{generated_at}` | 快照生成时间 |
 | `{time_zone}` | 已保存 IANA 时区 |
+| `{server_group}` | 服务器组的服务器名称。`-` 除非快照中的每台服务器都属于同一个命名组。 |
 | `{server_count}` / `{job_count}` | 服务器和已知作业 |
 | `{success_count}` / `{warning_count}` / `{error_count}` / `{fatal_count}` / `{unknown_count}` / `{no_report_count}` | 互斥的状态桶 |
 | `{overdue_count}` | 逾期作业（与状态正交；可与上述桶重叠） |
@@ -89,4 +91,6 @@ Daily Backup Summary — {summary_date} — ✅ {success_count} Success, ⚠️ 
 
 未修改的已存储默认主题将升级为此格式。自定义主题保持不变。`{unknown_count}` 和 `{no_report_count}` 保留在电子邮件正文中，而非默认主题中。
 
-使用 **预览** 可在不发送的情况下渲染电子邮件主题、HTML 和纯文本。成功、警告/错误和逾期预览还包含 NTFY Markdown 有效负载。预览将在对话框中打开。电子邮件 HTML / 纯文本 / NTFY 按钮位于主题上方。电子邮件 HTML 遵循当前浅色或深色主题。
+默认的“每日摘要”正文标题和概览表格包含 `{server_group}`。未修改的已存储默认正文会升级为此格式；自定义正文则会保留。
+
+使用 **预览** 可在不发送的情况下渲染电子邮件主题、电子邮件 HTML 和纯文本。成功、警告/错误和逾期预览还包含 NTFY Markdown 有效负载。预览将在对话框中打开。电子邮件 HTML / 纯文本 / NTFY 按钮位于主题上方。电子邮件 HTML 遵循当前浅色或深色主题。纯文本表格会根据显示宽度填充每一列，因此表情符号和其他宽字符在等宽视图中保持对齐。

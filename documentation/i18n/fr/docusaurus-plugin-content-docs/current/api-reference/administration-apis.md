@@ -216,6 +216,55 @@ Avec des Erreurs :
   - Enregistre les événements d'audit pour les opérations de synchronisation réussies et en Échec
   - Utilise le port Par défaut 8200 s'il n'est pas spécifié
 
+## Configurer le serveur - `/api/servers/setup` {/* #set-up-server---apiserverssetup */}
+- **Endpoint** : `/api/servers/setup`
+- **Méthode** : POST
+- **Description** : Se connecte à un serveur duplicati, applique les paramètres de rapport HTTP dont duplistatus a besoin, et enregistre ou met à jour le serveur dans la base de données locale.
+- **Authentification** : Nécessite une session administrateur et un jeton CSRF
+- **Corps de la requête** :
+
+  ```json
+  {
+    "hostname": "duplicati-server.local",
+    "port": 8200,
+    "password": "your-password",
+    "duplistatusUrl": "http://duplistatus.local:9666/api/upload",
+    "maxLogLines": 500
+  }
+  ```
+
+Pour mettre à jour un serveur existant, envoyez `serverId` et omettez `password` pour réutiliser le Mot de passe duplicati stocké.
+- **Réponse** :
+
+  ```json
+  {
+    "success": true,
+    "serverId": "duplicati-machine-id",
+    "serverName": "Server Name",
+    "serverAlias": "",
+    "serverUrl": "http://duplicati-server.local:8200",
+    "requireApiKey": false,
+    "appliedSettings": {
+      "--send-http-json-urls": "http://duplistatus.local:9666/api/upload",
+      "--send-http-log-level": "Information",
+      "--send-http-max-log-lines": "500",
+      "--allow-paths-in-log-messages": "true"
+    }
+  }
+  ```
+
+- **Réponses d'erreur** :
+  - `400` : Paramètres de requête non valides ou Mot de passe manquant
+  - `401` : Authentification requise ou Échec de la connexion à duplicati
+  - `403` : Accès administrateur requis
+  - `404` : Serveur introuvable
+  - `500` : Échec de la connexion, de la mise à jour des paramètres ou de la vérification
+- **Notes** :
+  - duplicati 2.0.9.106 et versions ultérieures reçoivent `--send-http-json-urls`. Les versions antérieures reçoivent `--send-http-url` et `--send-http-result-output-format=Json`.
+  - `--send-http-log-level=Information` est toujours appliqué. `--allow-paths-in-log-messages=true` est appliqué sur duplicati 2.4.1.0 et versions ultérieures.
+  - Les Clés API dans la chaîne de requête de l'URL du duplistatus sont masquées dans les journaux d'audit.
+  - L'interface utilisateur peut Collecter les journaux de sauvegarde après la configuration avec `/api/backups/collect`.
+
 ## Tester la connexion au serveur - `/api/servers/test-connection` {/* #test-server-connection---apiserverstest-connection */}
 - **Point de terminaison** : `/api/servers/test-connection`
 - **Méthode** : POST
@@ -369,16 +418,16 @@ Avec des Erreurs :
 - **Endpoint** : `/api/server-groups`
 - **Méthode** : GET, POST
 - **Description** : GET renvoie les groupes visibles par l'utilisateur connecté, incluant le nombre de membres. POST crée un groupe. Le nom doit comporter entre 1 et 80 caractères et être unique, indépendamment de la casse. Un serveur appartient à Un groupe ou à aucun.
-- **Authentification** : GET nécessite une session valide et un jeton CSRF. POST nécessite une session d'Administration et un jeton CSRF
+- **Authentication** : La liste des groupes visibles nécessite une session authentifiée. POST et les routes d'administration associées nécessitent un administrateur ; seules les requêtes modifiant l'état nécessitent un jeton CSRF.
 - **Routes associées** :
-  - `GET`, `PATCH` et `DELETE` `/api/server-groups/:id` permettent de lire l'impact de la suppression, de renommer ou de supprimer. La suppression place les serveurs dans Non groupé, efface l'accès au groupe de l'utilisateur sans restaurer l'accès à tous les serveurs, et retire le résumé de ce groupe. Les serveurs, les Sauvegarde et l'historique de livraison demeurent
-  - `GET /api/server-groups/roster` renvoie chaque groupe avec ses Destinataires des e-mails de sauvegarde et chaque serveur, y compris les serveurs non groupés. Nécessite une session d'Administration
-  - `PUT /api/server-groups/:id/recipients` avec `{ "recipients" }` remplace les Adresses e-mail de sauvegarde de ce groupe. La valeur peut être vide. Les adresses sont séparées par des virgules, des points-virgules ou des retours à la ligne. Ces destinataires sont ajoutés aux e-mails de sauvegarde et en retard éligibles et sont distincts du Résumé quotidien
-  - `POST /api/server-groups/moves/preview` avec `{ "serverIds", "groupId" }` prévisualise un déplacement en masse. `groupId` peut être nul pour Non groupé. Les serveurs déjà dans la Cible sont omis. La réponse inclut un `revision` de l'appartenance Actuel
-  - `POST /api/server-groups/moves` avec `{ "serverIds", "groupId", "revision" }` valide cette prévisualisation en une transaction. Un `revision` obsolète renvoie `409` et n'écrit rien
-  - `POST /api/server-groups/impact` avec `{ "serverId", "groupId" }` prévisualise qui obtient ou perd l'accès
-  - `PATCH /api/servers/:serverId/group` avec `{ "groupId" }` (ou `null` pour non groupé) déplace un serveur. Ceci est distinct de la mise à jour des métadonnées du serveur, qui efface toujours les champs URL, Alias et Note omis
-  - La suppression d'un groupe désactive également les clés API de Lecture et de Téléverser qui y sont associées. Leur id de groupe stocké est conservé, de sorte qu'elles ne peuvent pas être réactivées en tant que clés sans restriction
+  - `GET`, `PATCH` et `DELETE` `/api/server-groups/:id` lisent l'impact de la suppression, renomment ou suppriment. La suppression dissocie les Serveurs, efface l'accès au groupe de l'Utilisateur sans restaurer l'accès à tout le serveur, et retire le Résumé quotidien de ce groupe. Les Serveurs, les Sauvegarde et l'historique de livraison demeurent
+  - `GET /api/server-groups/roster` renvoie chaque groupe avec ses Destinataires des e-mails de sauvegarde et chaque Serveur, y compris les serveurs Non groupé. Nécessite une session administrateur
+  - `GET /api/server-groups/:id/recipients` lit les Adresses e-mail de sauvegarde du groupe. `PUT` les remplace en utilisant une chaîne `recipients`. Les adresses sont séparées par des virgules, des points-virgules ou des retours à la ligne ; une chaîne vide efface la liste. Ces Destinataires sont ajoutés aux e-mails de Sauvegarde et en retard éligibles et sont distincts du Résumé quotidien
+  - `POST /api/server-groups/moves/preview` avec `{ "serverIds", "groupId" }` prévisualise un déplacement en masse. `groupId` peut être nul pour Non groupé. Les Serveurs déjà dans la Cible sont omis. La réponse inclut un `revision` de l'appartenance Actuel
+  - `POST /api/server-groups/moves` avec `{ "serverIds", "groupId", "revision" }` valide cet Aperçu en une seule transaction. Un `revision` obsolète renvoie `409` et n'écrit rien
+  - `POST /api/server-groups/impact` avec `{ "serverId", "groupId" }` prévisualise qui obtient ou perd l'Accès serveur
+  - `PATCH /api/servers/:serverId/group` avec `{ "groupId" }` (ou `null` pour non groupé) déplace un Serveur. Ceci est distinct de la mise à jour des métadonnées du serveur, qui efface toujours les champs URL, Alias et Note omis
+  - La suppression d'un groupe désactive également les Clés API de Lecture et de Téléverser qui lui sont associées. Leur identifiant de groupe stocké est conservé, ils ne peuvent donc pas être réactivés en tant que clés sans restriction
   - La fusion de serveurs échoue lorsque la Cible et les sources appartiennent à plus d'un groupe nommé
 
 ### Liste des utilisateurs - `/api/users` {/* #list-users---apiusers */}
@@ -966,10 +1015,10 @@ Avec des Erreurs :
 
 ## Gestion des Journaux de l'application {/* #application-logs-management */}
 
-### Get Application Logs - `/api/application-logs` {/* #get-application-logs---apiapplication-logs */}
-- **Endpoint** : `/api/application-logs`
-- **Method** : GET
-- **Description** : Récupère les entrées des Journaux de l'application à partir des fichiers journaux. Prend en charge la lecture des fichiers journaux actuels et pivotés avec une fonctionnalité de suivi (tail).
+### Obtenir les journaux de l'application - `/api/application-logs` {/* #get-application-logs---apiapplication-logs */}
+- **Point de terminaison** : `/api/application-logs`
+- **Méthode** : GET
+- **Description** : Récupère les entrées des journaux de l'application à partir des fichiers de journaux. Prend en charge la lecture des fichiers de journaux actuels et rotatés avec une fonctionnalité de suivi (tail).
 - **Authentication** : Nécessite des privilèges d'Administration, une session valide et un jeton CSRF
 - **Query Parameters** :
   - `file` (facultatif) : Nom du fichier journal à lire - `application.log`, `application.log.1`, `application.log.2`, etc. S'il n'est pas fourni, renvoie la liste des Fichiers disponibles

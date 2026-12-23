@@ -8,7 +8,7 @@ La documentación utiliza i18n de Docusaurus con inglés como configuración reg
 
 La **traducción por IA** para la interfaz de usuario de la aplicación, Markdown/JSON de Docusaurus, recursos SVG y **plantillas de notificación Predeterminadas** se gestiona mediante [**ai-i18n-tools**](https://www.npmjs.com/package/ai-i18n-tools) desde la **raíz del repositorio**, configurada en `ai-i18n-tools.config.json` (no dentro de `documentation/`). Establezca `OPENROUTER_API_KEY` al ejecutar comandos de traducción.
 
-Para probar una versión no publicada en la misma máquina (`../ai-i18n-tools` predeterminada), cambie la dependencia con `pnpm i18n:tools --local` o `./scripts/link-ai-i18n-tools.sh --local`. Eso vincula tanto la CLI (`pnpm i18n:*`) como la importación de `ai-i18n-tools/runtime`. Recompile el paquete de herramientas después de cambios en la fuente (`pnpm build` en esa versión). Restaure el último paquete npm con `--remote`. No confirme el especificador `link:`.
+Para probar una comprobación no publicada en la misma máquina (`../ai-i18n-tools` Predeterminada), cambie la dependencia con `pnpm i18n:tools --local` o `./scripts/link-ai-i18n-tools.sh --local`. Esto vincula tanto la CLI (`pnpm i18n:*`) como la importación de `ai-i18n-tools/runtime`. El servidor de desarrollo de Next.js sigue esa comprobación hermana automáticamente; reinicie `pnpm dev` después de cambiar. Recompile el paquete de herramientas después de realizar cambios en el código fuente (`pnpm build` en esa comprobación). Restaure el paquete npm más reciente con `--remote`. No confirme el especificador `link:`.
 
 ## Cuándo cambia la documentación en inglés {/* #when-english-documentation-changes */}
 
@@ -46,18 +46,29 @@ Reglas:
   `${t("{{count}} failed", { plurals: true, count: failureCount })}`
 ```
 
-- Las interpolaciones no numéricas (nombres, etiquetas, etc.) son aceptables en la misma cadena plural que `{{count}}`.
+- Las interpolaciones no numéricas (nombres, etiquetas, etc.) funcionan bien en la misma cadena plural que `{{count}}`.
 - `pnpm i18n:extract` marca la fila del catálogo `"plural": true`. `pnpm i18n:translate:ui` completa los formularios CLDR y escribe `src/locales/en-GB.json` (solo claves plurales).
 - `src/i18n.ts` y `src/lib/i18n-server.ts` cargan ese archivo como `sourcePluralFlatBundle` para que el singular/plural en inglés se resuelva en tiempo de ejecución.
 
 ## Plantillas de notificación Predeterminadas {/* #default-notification-templates */}
 
-Configuración → Plantillas → **Restablecer** carga los valores predeterminados desde `src/locales/templates/{locale}.json` (conectado en `src/lib/default-notification-templates.ts`).
+Configuración → Plantillas → **Restablecer** carga los valores predeterminados desde `src/locales/templates/{locale}.json` (integrados en `src/lib/default-notification-templates.ts`). Las plantillas almacenadas residen en la clave de configuración `notification_templates`. Al cargar, `getNotificationTemplates()` en `src/lib/db-utils.ts` reemplaza una plantilla almacenada solo cuando su texto todavía coincide con un valor predeterminado anterior en `src/lib/previous-defaults.ts`. Las plantillas personalizadas se conservan.
 
-1. Editar **`src/locales/templates/en-GB.json`** solo (fuente en inglés).
-2. Ejecutar **`pnpm i18n:translate:json`** (o **`pnpm i18n:translate`**) desde la raíz del repositorio.
-3. Revisar las diferencias: los marcadores de posición como `{backup_name}` y `{problem_table}` deben permanecer sin cambios; `priority` y `tags` son Omitidos por `keyPolicy` en `ai-i18n-tools.config.json`.
-4. Ejecutar **`pnpm i18n:status`** para ver la cobertura del bloque JSON.
+Cuando cambie una plantilla predeterminada, registre primero los valores predeterminados **actuales** y, a continuación, edite la fuente en inglés:
+
+1. Copiar los cuerpos de los **mensajes** de Correcto, Advertencia/Error y atrasada de cada archivo en `src/locales/templates/` a `previousTemplatesMessages`. Añadir un objeto por configuración regional en la parte superior de esa matriz. Usar la etiqueta `version` `{package.json version}-{locale}`, por ejemplo `1.6.0-en-GB`, y mantener el mismo orden de configuración regional que las entradas `1.5.0-*` existentes: `en-GB`, `de`, `es`, `fr`, `pt-BR`, `hi`, `zh-Hans`. Copiar las cadenas exactamente, incluido el salto de línea final. El nombre del campo almacenado es `sucess`.
+2. Copiar el **mensaje** del Resumen diario actual de cada archivo de configuración regional a `previousDailySummaryEmailMessages`. Si el **asunto** del Resumen diario predeterminado también cambia, copiar los asuntos actuales a `previousDailySummaryEmailTitles`.
+3. Editar **`src/locales/templates/en-GB.json`** solo (fuente en inglés).
+4. Ejecutar **`pnpm i18n:translate:json`** (o **`pnpm i18n:translate`**) desde la raíz del repositorio.
+5. Revisar las diferencias: los marcadores de posición como `{backup_name}`, `{server_group}` y `{problem_table}` deben permanecer sin cambios; `priority` y `tags` son Omitido por `keyPolicy` en `ai-i18n-tools.config.json`.
+6. Ejecutar **`pnpm i18n:status`** para ver la cobertura del bloque JSON.
+
+La actualización de coincidencias utiliza el texto almacenado, no la etiqueta de Versión:
+
+- Correcto, Advertencia/Error y atrasada se comparan solo por **mensaje**. Una coincidencia reemplaza toda la plantilla, incluido el Título, con el valor predeterminado actual para el Idioma de la plantilla guardado.
+- El Resumen diario se compara primero por **mensaje**. Una coincidencia reemplaza toda la plantilla del Resumen diario. Si solo el asunto almacenado coincide con un Título predeterminado anterior, solo se reemplaza el asunto.
+
+Incluir cada configuración regional. Un valor predeterminado alemán almacenado se actualiza solo cuando ese cuerpo en alemán aparece en `previous-defaults.ts`.
 
 Consulte la [guía JSON de ai-i18n-tools](https://wsj-br.github.io/ai-i18n-tools/guide/json.html) para ver las banderas (`--locale`, `--force`, etc.).
 

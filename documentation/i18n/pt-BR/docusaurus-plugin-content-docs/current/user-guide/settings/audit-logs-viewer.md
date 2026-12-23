@@ -1,6 +1,6 @@
 # Logs de auditoria {/* #audit-logs */}
 
-O log de auditoria fornece um registro abrangente de todas as alterações no sistema e ações do usuário no **duplistatus**. Isso ajuda a rastrear alterações de configuração, atividades do usuário e operações do sistema para fins de segurança e solução de problemas.
+O Log de auditoria registra eventos como logins, alterações no Grupo de servidores, atualizações de configuração e entregas do Resumo diário. Use-o para investigar alterações e solucionar problemas nas operações do Sistema. Ele não registra todas as interações com a interface.
 
 ![Log de auditoria](../../assets/screen-settings-audit.png)
 

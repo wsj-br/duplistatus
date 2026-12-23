@@ -248,6 +248,7 @@ Email Configuration Details:
         server_name: 'server_name',
         server_alias: 'server_alias',
         server_note: 'server_note',
+        server_group: 'server_group',
         server_url: 'server_url',
         backup_name: 'backup_name',
         backup_date: 'backup_date',

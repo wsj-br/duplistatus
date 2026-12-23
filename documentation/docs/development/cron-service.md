@@ -33,10 +33,10 @@ The cron service includes:
 - **Configuration reload**: `POST /reload-config` - Reload configuration from database
 - **Automatic restart**: The service automatically restarts if it crashes (managed by `docker-entrypoint.sh` in Docker deployments)
 - **Watch mode**: Development mode includes file watching for automatic restarts on code changes
-- **Overdue backup monitoring**: Automated checking and notification of overdue backups (runs every 5 minutes by default)
+- **Overdue backup monitoring**: Automated checking and notification of overdue backups (runs every 10 minutes by default)
 - **Daily summary dispatch**: Sends the current-status snapshot once per day at the stored Daily Summary UTC time (`minute hour * * *`). Default for new installs is 01:00 UTC. Changing the send time reloads this schedule. The same run sends each enabled group summary, including when the full summary is off. The full summary is sent when Daily Summary is enabled and does not re-check the clock.
 - **Audit log cleanup**: Automated cleanup of old audit log entries (runs daily at 2 AM UTC)
-- **Database compact**: Weekly Sunday 04:00 UTC. Deletes backup rows whose server no longer exists, server rows with no remaining backups, leftover `backup_settings` and `overdue_notifications` keys, prunes old Daily Summary delivery rows, and runs SQLite `VACUUM`
+- **Database compact**: Weekly Sunday 04:00 UTC. Deletes backup rows whose server no longer exists, server rows with no remaining backups, leftover `backup_settings` and `overdue_notifications` keys, leftover `user.<userId>` preference rows, prunes old Daily Summary delivery rows, and runs SQLite `VACUUM`
 - **Duplicati version refresh**: Updates cached latest Duplicati channel versions from GitHub Releases. The default is daily at 3 AM UTC; administrators can change the interval and start time in [Settings → Duplicati Versions](../user-guide/settings/duplicati-versions.md).
 - **Flexible scheduling**: Configurable cron expressions for different tasks
 - **Database integration**: Shares the same SQLite database with the main application

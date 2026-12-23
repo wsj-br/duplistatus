@@ -282,4 +282,4 @@ pnpm test-entrypoint
 pnpm validate-daily-summary
 ```
 
-Exécute des vérifications déterministes pour la planification du Résumé quotidien (y compris l'heure d'été), l'agrégation des instantanés (uniquement les dernières Tâches de Sauvegarde), le nettoyage des Paramètres de notification obsolètes, les lignes de Sauvegarde/Serveur orphelines, la désinfection Markdown, les réclamations du registre de livraison et la migration du schéma 4.1 → 4.2 avec des Modèles personnalisés. N'envoie pas d'E-mail ni de NTFY.
+Exécute des vérifications déterministes pour la planification du Résumé quotidien (y compris l'heure d'été), l'agrégation des instantanés (uniquement pour les dernières Tâches de Sauvegarde), le nettoyage des paramètres de notification obsolètes, les lignes de Sauvegarde/serveur orphelines, la désinfection du Markdown, l'alignement des colonnes de tableaux en texte brut, les réclamations du registre de livraison et la migration du schéma 4.1 → 4.2 avec des Modèles personnalisés. N'envoie pas d'E-mail ni de NTFY.

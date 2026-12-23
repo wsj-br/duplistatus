@@ -282,4 +282,4 @@ pnpm test-entrypoint
 pnpm validate-daily-summary
 ```
 
-Ejecuta comprobaciones deterministas para la programación de Resumen diario (incluido el horario de verano), agregación de instantáneas (solo las Tareas de Copia de seguridad más recientes), limpieza de Configuración de notificaciones sobrantes, filas de Copia de seguridad/Servidor huérfanas, saneamiento de Markdown, reclamaciones del libro mayor de entrega y migración del esquema 4.1 → 4.2 con Plantillas personalizadas. No envía Correo electrónico ni NTFY.
+Ejecuta comprobaciones deterministas para la programación del Resumen diario (incluido el horario de verano), la agregación de instantáneas (solo las tareas de Copia de seguridad más recientes), la eliminación de la configuración de notificaciones obsoleta, las filas huérfanas de Copia de seguridad/servidor, la limpieza de Markdown, la alineación de columnas de tablas en texto sin formato, las reclamaciones del registro de entrega y la migración del esquema 4.1 → 4.2 con Plantillas personalizadas. No envía Correo electrónico ni NTFY.

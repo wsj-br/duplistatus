@@ -51,8 +51,8 @@ Fehlerantworten enthalten:
 ### Meldungs-Arrays {/* #message-arrays */}
 Die Felder `messages_array`, `warnings_array` und `errors_array` werden als JSON-Strings in der Datenbank gespeichert und in den API-Antworten als Arrays zurückgegeben. Diese enthalten die tatsächlichen Protokollmeldungen, Warnungen und Fehler aus den Duplicati-Backup-Vorgängen.
 
-### Verfügbare Backups {/* #available-backups */}
-Das Feld `available_backups` enthält ein Array von Zeitstempeln der Backup-Versionen (im ISO-Format), die für die Wiederherstellung verfügbar sind. Dies wird aus den Backup-Protokollmeldungen extrahiert.
+### Verfügbare Sicherungen {/* #available-backups */}
+Das Feld `available_backups` enthält Zeitstempel der Sicherungs-Version (im ISO-Format), die aus dem Protokoll für diesen Durchlauf extrahiert wurden. Es spiegelt wider, was duplicati zum jeweiligen Zeitpunkt gemeldet hat, und überprüft nicht, ob diese Versionen noch wiederhergestellt werden können. Wenn der Bericht die relevanten Protokollzeilen nicht enthielt, ist die detaillierte Liste Nicht verfügbar.
 
 ### Dauer-Felder {/* #duration-fields */}
 - `duration`: Für Menschen lesbares Format (z. B. „00:38:31“)

@@ -6,7 +6,7 @@
 
 ![duplicati 配置](../assets/screen-duplicati-configuration.png)
 
-- 服务器列表将显示 `server name` 或 `server alias (server name)`。
+- 服务器列表将显示 **服务器名称** 或 **服务器别名 (服务器名称)**。
 - 服务器地址在 [设置 → 服务器](settings/server-settings.md) 中进行配置。
 - 当您使用 <IconButton icon="lucide:download" height="16" href="collect-backup-logs" /> [收集备份日志](collect-backup-logs.md) 功能时，应用程序会自动保存服务器的 URL。
 - 如果服务器地址尚未配置，则服务器不会出现在服务器列表中。

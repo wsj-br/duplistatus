@@ -100,7 +100,7 @@ Se a coleta manual de logs de backup falhar:
 
 Verifique também a configuração de DNS dentro do contêiner (veja mais em [DNS Configuration for Podman Containers](../installation/installation.md#configuring-dns-for-podman-containers))
 
-- No **Duplicati 2.4 e posterior**, `/api/v1/systeminfo` lista `machine-id` com um Padrão vazio. O **duplistatus** lê o ID configurado nas Configurações do servidor Duplicati. Se a coleta ainda não conseguir identificar o servidor, defina **Duplicati → Configurações → Opções avançadas → Machine-id** e tente novamente.
+- No **duplicati 2.4 e posterior**, `/api/v1/systeminfo` lista `machine-id` com um Padrão vazio e `/api/v1/serversettings` apenas expõe `--machine-id` quando explicitamente substituído. **Configurar novo servidor** e **Coletar logs de backup** realizam a Leitura de `--machine-id` das configurações do servidor quando presente; caso contrário, eles registram o servidor com um id provisório (`pending-*`) sob seu `MachineName` reportado e o substituem automaticamente pelo `machine-id` real do duplicati quando o primeiro Upload de backup chega.
 
 ### Atualização de uma versão anterior (antes de 0.9.x) e não consegue entrar {/* #upgrade-from-an-earlier-version-before-09x-and-cant-login */}
 

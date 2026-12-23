@@ -23,6 +23,7 @@
 | [`/api/auth/login`](authentication-security#login---apiauthlogin) | POST | 登录 | 身份验证与安全 |
 | [`/api/auth/logout`](authentication-security#logout---apiauthlogout) | POST | 注销 | 身份验证与安全 |
 | [`/api/auth/me`](authentication-security#get-current-user---apiauthme)                                                                              | GET    | 获取当前用户                  | 身份验证与安全 |
+| [`/api/user/preferences`](authentication-security#update-user-preferences---apiuserpreferences)                                                     | PATCH  | 更新用户首选项           | 身份验证与安全 |
 | [`/api/auth/password-policy`](authentication-security#get-password-policy---apiauthpassword-policy)                                                 | GET    | 获取密码策略               | 身份验证与安全 |
 | [`/api/backups/cleanup`](administration-apis#cleanup-backups---apibackupscleanup)                                                                   | POST   | 清理备份                   | 管理            |
 | [`/api/backups/collect`](administration-apis#collect-backups---apibackupscollect)                                                                   | POST   | 收集备份                   | 管理            |
@@ -89,6 +90,7 @@
 | [`/api/servers/:serverId/server-url`](administration-apis#get-server-url---apiserversserveridserver-url)                                            | GET    | 获取服务器 URL                    | 管理            |
 | [`/api/servers/:serverId/server-url`](administration-apis#update-server-url---apiserversserveridserver-url)                                         | PATCH  | 更新服务器 URL                 | 管理            |
 | [`/api/servers/:serverId/group`](administration-apis#server-groups---apiserver-groups)                                                               | PATCH  | 将服务器移动到服务器组            | 管理            |
+| [`/api/servers/setup`](administration-apis#set-up-server---apiserverssetup)                                                                          | POST   | 设置服务器                     | 管理            |
 | [`/api/servers/test-connection`](administration-apis#test-server-connection---apiserverstest-connection)                                            | POST   | 测试服务器连接            | 管理            |
 | [`/api/session`](session-management-apis#create-session---apisession)                                                                               | POST   | 创建会话                    | 会话管理        |
 | [`/api/session`](session-management-apis#delete-session---apisession)                                                                               | DELETE | 删除会话                    | 会话管理        |

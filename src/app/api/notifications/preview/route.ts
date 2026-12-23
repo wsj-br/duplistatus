@@ -17,6 +17,7 @@ const SAMPLE_BACKUP_VALUES: Record<string, string> = {
   server_name: 'fileserver',
   server_alias: 'File server (fileserver)',
   server_note: 'Office NAS',
+  server_group: 'Office',
   server_url: 'https://duplicati.example.invalid',
   backup_name: 'Documents',
   backup_date: '2026-04-01 08:00',

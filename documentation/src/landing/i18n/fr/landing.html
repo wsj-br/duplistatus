@@ -121,16 +121,13 @@
           Open source · Auto-hébergé · Prêt pour Docker
         </div>
         <h1 class="landing-section-title landing-hero-title">
-          Tout vos sauvegardes. <span class="landing-hero-accent">Un&nbsp;tableau de bord.</span>
+          Toutes vos sauvegardes. <span class="landing-hero-accent">Un seul tableau de bord.</span>
         </h1>
         <p class="landing-section-lead">
-          Arrêtez de vous connecter à chaque interface web de Duplicati une par une. duplistatus
-          surveille chaque serveur et chaque tâche depuis un écran unique — pour que vous sachiez que vos
-          sauvegardes sont opérationnelles avant qu'une perte de données ne vous prenne au dépourvu.
+          Découvrez quelles sauvegardes duplicati ont réussi, ont signalé des problèmes ou sont en retard, sans avoir à vous connecter à chaque serveur.
         </p>
         <p class="landing-hero-note">
-          duplistatus utilise le rapport HTTP intégré de Duplicati, il n'y a donc rien à installer sur vos machines de sauvegarde.
-          <!-- TODO(author): add minimum supported Duplicati version -->
+          duplicati envoie les résultats via son rapport HTTP intégré, il n'y a donc aucun agent à installer sur vos machines de sauvegarde.
         </p>
         <div class="landing-cta-row">
           <a class="button button--primary button--lg landing-cta" href="#install">
@@ -153,7 +150,7 @@
           </span>
           <span class="landing-chip">
             <svg class="landing-icon landing-chip-success" aria-hidden="true"><use href="#icon-shield-check"></use></svg>
-            Sécurisé par défaut, protection supplémentaire si nécessaire
+            Connexion au tableau de bord et protection API optionnelle
           </span>
         </div>
       </div>
@@ -163,10 +160,9 @@
   <section class="landing-section">
     <div class="landing-inner">
       <div class="landing-centered">
-        <h2 id="dashboard" class="landing-section-title">La seule question qui compte</h2>
+        <h2 id="dashboard" class="landing-section-title">Voir quelles sauvegardes nécessitent une attention</h2>
         <p class="landing-section-lead">
-          Toutes mes sauvegardes sont-elles en bon état ? Un seul écran y répond, pour chaque serveur, chaque tâche,
-          et chaque exécution.
+          Vérifiez le dernier rapport pour chaque tâche surveillée, puis ouvrez son Historique des sauvegardes pour obtenir des détails.
         </p>
       </div>
       <div class="landing-window">
@@ -202,7 +198,7 @@
           Conçu pour les personnes qui exécutent Duplicati sur plus d'une machine
         </h2>
         <p class="landing-section-lead">
-          Que vous utilisiez un NAS, un ordinateur portable, un VPS ou deux serveurs domestiques, duplistatus les regroupe tous sur un seul écran.
+          Que vous sauvegardiez un NAS, un ordinateur portable, un VPS ou quelques serveurs domestiques, duplistatus les affiche tous sur un seul écran.
         </p>
       </div>
       <div class="landing-benefit-stack">
@@ -212,22 +208,22 @@
               <svg class="landing-icon" aria-hidden="true"><use href="#icon-layout-dashboard"></use></svg>
               <span>01</span>
             </div>
-            <h3 class="landing-benefit-title">Voir chaque sauvegarde en un coup d'œil</h3>
+            <h3 class="landing-benefit-title">Voir le statut de la sauvegarde en un coup d'œil</h3>
             <p class="landing-benefit-body">
-              Une carte par serveur affiche les 10 dernières exécutions de chaque tâche. Passez à une table triable lorsque vous avez de nombreux serveurs, et ouvrez n'importe quelle exécution pour lire son journal complet, y compris les avertissements et les erreurs.
+              Chaque serveur dispose d'une carte qui affiche le statut de jusqu'à 10 exécutions récentes par tâche. Passez à un tableau triable ou utilisez les <a href="/user-guide/settings/server-groups-settings">Groupes de serveurs</a> pour filtrer le tableau de bord, les totaux et les graphiques.
             </p>
             <ul class="landing-point-list">
               <li class="landing-point-item">
                 <span class="landing-point-dot landing-dot-info"></span>
-                Totaux pour les serveurs, les tâches, les exécutions, la taille et le stockage
+                Totaux pour les serveurs, les tâches, les exécutions, la Taille et le Stockage
               </li>
               <li class="landing-point-item">
                 <span class="landing-point-dot landing-dot-info"></span>
-                Tableau de bord à rafraîchissement automatique pour une expérience sur écran mural
+                Actualisation automatique pour les affichages muraux et les écrans de statut
               </li>
               <li class="landing-point-item">
                 <span class="landing-point-dot landing-dot-info"></span>
-                Vérification de la version du serveur Duplicati par rapport à la dernière version GitHub
+                Met en évidence les serveurs qui exécutent une version de duplicati plus ancienne que la dernière version disponible pour leur Canal
               </li>
             </ul>
             <a class="landing-doc-link" href="/user-guide/dashboard">Lire le guide du tableau de bord</a>
@@ -253,22 +249,22 @@
               <svg class="landing-icon" aria-hidden="true"><use href="#icon-triangle-alert"></use></svg>
               <span>02</span>
             </div>
-            <h3 class="landing-benefit-title">Détectez les problèmes avant qu'ils ne deviennent une perte de données</h3>
+            <h3 class="landing-benefit-title">Recevez des alertes lorsque les sauvegardes échouent ou sont en retard</h3>
             <p class="landing-benefit-body">
-              duplistatus détecte automatiquement les sauvegardes en retard, en Avertissement et en Échec et vous alerte par notification push NTFY ou e-mail SMTP.
+              duplistatus vérifie les tâches en retard et envoie des notifications push NTFY ou des E-mail lorsqu'une tâche est en retard ou que duplicati signale des Avertissements ou des Erreurs.
             </p>
             <ul class="landing-point-list">
               <li class="landing-point-item">
                 <span class="landing-point-dot landing-dot-warning"></span>
-                Les vérifications des sauvegardes en retard s'exécutent périodiquement Par défaut
+                Les vérifications en retard s'exécutent toutes les 10 minutes par défaut
               </li>
               <li class="landing-point-item">
                 <span class="landing-point-dot landing-dot-warning"></span>
-                Recevez des Notifications pour chaque tâche avec des filtres par tâche : Désactivé, Tout, Avertissements ou Erreurs
+                Choisissez quels résultats déclenchent des alertes pour chaque tâche : Tout, Avertissements, Erreurs ou Désactivé
               </li>
               <li class="landing-point-item">
                 <span class="landing-point-dot landing-dot-warning"></span>
-                Réduisez le volume de notifications avec l'e-mail de Résumé quotidien.
+                Ajouter des Destinataires e-mail par groupe de serveurs, et choisissez de recevoir un Résumé quotidien pour tous les serveurs ou pour chaque groupe
               </li>
             </ul>
             <a class="landing-doc-link" href="/user-guide/backup-monitoring">En savoir plus sur la Surveillance des sauvegardes</a>
@@ -294,22 +290,22 @@
               <svg class="landing-icon" aria-hidden="true"><use href="#icon-stethoscope"></use></svg>
               <span>03</span>
             </div>
-            <h3 class="landing-benefit-title">Résolvez les problèmes en toute confiance</h3>
+            <h3 class="landing-benefit-title">Enquêter sur une exécution de sauvegarde</h3>
             <p class="landing-benefit-body">
-              Ouvrez n'importe quelle exécution pour lire son journal, avec les Avertissements et Erreurs, et voir quels points de récupération sont disponibles. Des graphiques pour la Durée, la Taille et le Stockage sont disponibles lorsque vous souhaitez plus de Détails.
+              Ouvrez n'importe quelle exécution enregistrée pour voir les Messages, Avertissements et Erreurs signalés par duplicati. Si le rapport inclut des dates de version, vous pouvez également voir quels points de restauration existaient à ce moment-là. Cela ne vérifie pas s'ils peuvent encore être restaurés.
             </p>
             <ul class="landing-point-list">
               <li class="landing-point-item">
                 <span class="landing-point-dot landing-dot-success"></span>
-                Collecte automatique des journaux depuis vos serveurs duplicati
+                Les nouveaux rapports arrivent automatiquement ; importez les anciens journaux à la demande
               </li>
               <li class="landing-point-item">
                 <span class="landing-point-dot landing-dot-success"></span>
-                Versions disponibles affichées pour chaque exécution
+                Le niveau de détail des journaux dépend de ce que duplicati inclut dans le rapport
               </li>
               <li class="landing-point-item">
                 <span class="landing-point-dot landing-dot-success"></span>
-                Graphiques pour la Durée, la Taille et le Stockage
+                Graphiques pour la Durée, la Taille et le Stockage au fil du temps
               </li>
             </ul>
             <a class="landing-doc-link" href="/user-guide/server-details#backup-details">En savoir plus sur les Détails de sauvegarde</a>
@@ -335,9 +331,9 @@
   <section class="landing-section">
     <div class="landing-inner">
       <div class="landing-centered">
-        <h2 id="workflow" class="landing-section-title">De zéro à surveillé en quatre étapes</h2>
+        <h2 id="workflow" class="landing-section-title">Commencez la surveillance en quatre étapes</h2>
         <p class="landing-section-lead">
-          Le déploiement conteneurisé signifie que vous êtes opérationnel en quelques minutes, pas en quelques heures.
+          Déployez le conteneur et commencez à surveiller vos sauvegardes en quelques minutes.
         </p>
       </div>
       <div class="landing-step-grid">
@@ -350,11 +346,11 @@
           </div>
           <h3 class="landing-step-title">Déployer le conteneur</h3>
           <p class="landing-step-body">
-            Récupérez l'image depuis Docker Hub ou GitHub, définissez votre fuseau horaire et montez un
-            volume de données. L'interface Web écoute sur le port 9666. Les migrations de schéma s'appliquent
+            Récupérez l'image depuis Docker Hub ou GitHub Container Registry, définissez votre fuseau horaire et montez un
+            volume de données. L'interface Web écoute sur le Port 9666 par défaut, et les migrations de base de données s'exécutent
             automatiquement au démarrage.
           </p>
-          <a class="button button--primary landing-get-started" href="#install">Démarrage</a> <br />
+          <a class="button button--primary landing-get-started" href="#install">Démarrer</a> <br />
           <a class="landing-doc-link" href="/installation">Guide d'installation</a>
         </div>
         <div class="landing-card landing-card-hover landing-step-card">
@@ -364,15 +360,15 @@
             </div>
             <span class="landing-step-index">Étape 2</span>
           </div>
-          <h3 class="landing-step-title">Pointer duplicati vers duplistatus</h3>
+          <h3 class="landing-step-title">Connectez vos serveurs Duplicati</h3>
           <p class="landing-step-body">
-            Configurez chaque serveur duplicati pour envoyer des rapports JSON via POST vers /api/upload. Ensuite,
-            collectez les journaux historiques afin que les intervalles de surveillance soient remplis automatiquement.
+            Ouvrez <strong>Paramètres → Serveurs</strong>, cliquez sur <a href="/user-guide/settings/server-settings#set-up-new-server">Configurer un nouveau serveur</a>, et saisissez le nom d'hôte, le port et le mot de passe de Duplicati.
+            duplistatus configure les options de rapport appropriées pour cette version de Duplicati et peut importer simultanément l'historique des sauvegardes et les planifications existants.
           </p>
-          <pre class="landing-step-code">--send-http-json-urls=http://host:9666/api/upload
---send-http-log-level=Information
---send-http-max-log-lines=500</pre>
-          <a class="landing-doc-link" href="/installation/duplicati-server-configuration">Configuration de duplicati</a>
+          <p class="landing-step-body">
+            Pour configurer manuellement Duplicati à la place, suivez le guide ci-dessous.
+          </p>
+          <a class="landing-doc-link" href="/installation/duplicati-server-configuration">Guide de configuration de duplicati</a>
         </div>
         <div class="landing-card landing-card-hover landing-step-card">
           <div class="landing-step-header">
@@ -381,27 +377,16 @@
             </div>
             <span class="landing-step-index">Étape 3</span>
           </div>
-          <h3 class="landing-step-title">Configurer les alertes</h3>
+          <h3 class="landing-step-title">Configurer les alertes et la surveillance</h3>
           <p class="landing-step-body">
-            NTFY est déjà configuré. Changez le sujet pour le vôtre, puis scannez le code QR 
-            généré par duplistatus pour le configurer sur votre téléphone.  <br />
-            Configurez les paramètres du serveur E-mail pour commencer à recevoir des e-mails de duplistatus.
+            Définissez la fréquence d'exécution de chaque sauvegarde et les jours autorisés, afin que duplistatus sache quand une sauvegarde est en retard.
+            Pour les alertes push, utilisez le sujet ntfy.sh généré par duplistatus, ou votre propre sujet, et scannez le code QR avec l'application ntfy.
+            Pour l'e-mail, ajoutez un serveur SMTP et choisissez les destinataires.
           </p>
-          <figure class="landing-shot-figure">
-            <button type="button" class="landing-shot-button" data-landing-zoom aria-haspopup="dialog">
-              <img
-                class="landing-benefit-shot no-zoom"
-                data-nozoom
-                src="/assets/screen-settings-monitoring.png"
-                width="1462"
-                height="926"
-                loading="lazy"
-                alt="Paramètres de Surveillance des sauvegardes avec une ligne par tâche de Sauvegarde, indiquant si la surveillance est Activé, l'Intervalle prévu et les Jours autorisés."
-              />
-            </button>
-            <figcaption class="landing-shot-caption">Définissez la fréquence à laquelle chaque Sauvegarde est censée s'exécuter, et les jours.</figcaption>
-          </figure>
-          <a class="landing-doc-link" href="/user-guide/settings/backup-notifications-settings">Paramètres de notification</a>
+          <p class="landing-step-body">
+            Si vous avez configuré Duplicati manuellement, ou si un rapport n'est pas arrivé, utilisez <a href="/user-guide/collect-backup-logs">Collecter les journaux de sauvegarde</a> pour importer les exécutions passées.
+          </p>
+           <a class="landing-doc-link" href="/user-guide/settings/backup-notifications-settings">Paramètres de notification</a>
         </div>
         <div class="landing-card landing-card-hover landing-step-card">
           <div class="landing-step-header">
@@ -412,9 +397,8 @@
           </div>
           <h3 class="landing-step-title">Laissez duplistatus surveiller vos sauvegardes</h3>
           <p class="landing-step-body">
-            duplistatus s'occupe de la surveillance. Si une Sauvegarde est en retard, ou se termine avec des Avertissements ou des Erreurs, 
-            vous recevez une notification ou un E-mail. <br />
-            Pour plus de tranquillité d'esprit, activez le Résumé quotidien optionnel : vous le recevez Tous les jours, même quand tout va bien.
+            duplistatus vous alerte en fonction de vos paramètres de surveillance et de notification.
+            Activez le Résumé quotidien optionnel pour un aperçu par e-mail planifié, même les jours où tout fonctionne correctement.
           </p>
           <figure class="landing-shot-figure">
             <button type="button" class="landing-shot-button" data-landing-zoom aria-haspopup="dialog">
@@ -425,10 +409,10 @@
                 width="1905"
                 height="1080"
                 loading="lazy"
-                alt="Tableau de bord avec une bande d'état pour chaque tâche de Sauvegarde et des panneaux listant les Sauvegardes en retard, les Avertissements et les Erreurs."
+                alt="Tableau de bord avec une bande d'état pour chaque tâche de sauvegarde et des panneaux listant les sauvegardes en retard, les avertissements et les erreurs."
               />
             </button>
-            <figcaption class="landing-shot-caption">Les Sauvegardes en retard et en échec sont visibles en un coup d'œil.</figcaption>
+            <figcaption class="landing-shot-caption">Le tableau de bord met en évidence les sauvegardes en retard et en échec.</figcaption>
           </figure>
           <a class="landing-doc-link" href="/user-guide/overview">Guide de l'Utilisateur</a>
         </div>
@@ -439,9 +423,9 @@
   <section class="landing-section">
     <div class="landing-inner">
       <div class="landing-centered">
-        <h2 id="security" class="landing-section-title">Sécurisé Par défaut. Ajouter plus de protection quand vous en avez besoin.</h2>
+        <h2 id="security" class="landing-section-title">Connexion au tableau de bord avec contrôles réseau et API optionnels</h2>
         <p class="landing-section-lead">
-          La connexion est Activé dès le premier démarrage, donc un homelab privé est protégé dès la sortie de boîte. Ajouter des Clés API et des listes d'autorisation IP lorsque vous l'exposez à Internet.
+          Le tableau de bord nécessite une connexion dès le premier démarrage. Les API externes de téléversement et de lecture ne nécessitent pas de clé API par défaut, afin que Duplicati puisse envoyer des rapports sans configuration supplémentaire. Vous pouvez exiger des clés API et activer des listes d'autorisation IP dans les Paramètres.
         </p>
       </div>
       <div class="landing-feature-grid">
@@ -453,7 +437,7 @@
             <a href="/user-guide/settings/user-management-settings">Connexion avec rôles</a>
           </h3>
           <p class="landing-feature-body">
-            Connectez-vous en tant qu'Administration ou Utilisateur. Limitez les serveurs que chaque utilisateur peut voir.
+            Les administrateurs voient tous les serveurs. Les utilisateurs réguliers peuvent être limités aux serveurs sélectionnés ou à un seul groupe de serveurs.
           </p>
         </article>
         <article class="landing-card landing-card-hover landing-feature-card">
@@ -464,7 +448,7 @@
             <a href="/user-guide/settings/api-keys-settings">Clés API</a>
           </h3>
           <p class="landing-feature-body">
-            Clés distinctes pour les téléversements duplicati et pour les tableaux de bord ou widgets en Lecture seule, avec des limites de Taille et de débit de téléversement.
+            Créez des clés de téléversement pour Duplicati et des clés en lecture seule pour les tableaux de bord et les widgets. Limitez une nouvelle clé à un groupe de serveurs, et définissez des limites de taille et de débit de téléversement.
           </p>
         </article>
         <article class="landing-card landing-card-hover landing-feature-card">
@@ -475,7 +459,7 @@
             <a href="/user-guide/settings/ip-allowlist-settings">Listes d'autorisation IP</a>
           </h3>
           <p class="landing-feature-body">
-            Deux listes d'autorisation indépendantes : une pour l'Interface d'administration, une pour les API externes. Elles protègent contre l'usurpation d'IP client lorsque duplistatus s'exécute derrière un proxy inverse.
+            Définissez des listes d'autorisation distinctes pour le tableau de bord et les API externes. Derrière un proxy inverse, duplistatus n'accepte les adresses client transmises que depuis les proxys que vous marquez comme approuvés.
           </p>
         </article>
         <article class="landing-card landing-card-hover landing-feature-card">
@@ -486,7 +470,7 @@
             <a href="/installation/security-configuration">Protection CSRF</a>
           </h3>
           <p class="landing-feature-body">
-            Les routes basées sur les sessions sont protégées contre la falsification de requête inter-site.
+            Les modifications des paramètres et autres requêtes d'écriture depuis le tableau de bord nécessitent un jeton CSRF.
           </p>
         </article>
         <article class="landing-card landing-card-hover landing-feature-card">
@@ -497,7 +481,7 @@
             <a href="/user-guide/settings/audit-logs-viewer">Journalisation d'audit</a>
           </h3>
           <p class="landing-feature-body">
-            Chaque modification de configuration et chaque Action utilisateur est enregistrée. Filtrez, exportez et définissez la durée de conservation des enregistrements.
+            Examinez les événements tels que les connexions, les modifications de groupe de serveurs et les envois de résumés. Filtrez et exportez les enregistrements, et choisissez la durée de conservation.
           </p>
         </article>
         <article class="landing-card landing-card-hover landing-feature-card">
@@ -508,12 +492,12 @@
             <a href="/user-guide/settings/application-logs-settings">Journaux de l'application</a>
           </h3>
           <p class="landing-feature-body">
-            Une visionneuse réservée à l'Administration vous permet de Rechercher, filtrer et exporter les Journaux de l'application, avec des mises à jour en direct.
+            Les administrateurs peuvent rechercher, filtrer et exporter les journaux de l'application dans une visionneuse mise à jour en temps réel.
           </p>
         </article>
       </div>
       <p class="landing-security-note">
-        Vous l'exposez sur Internet ? Exécutez-le derrière un proxy inverse avec HTTPS.
+        Si duplistatus est accessible depuis Internet, exécutez-le derrière un proxy inverse avec HTTPS.
         <a href="/installation/security-configuration#https-with-a-reverse-proxy">Lire le guide</a>
       </p>
     </div>
@@ -525,8 +509,8 @@
         <div>
           <h2 class="landing-section-title">Conçu pour la communauté de l'auto-hébergement</h2>
           <p class="landing-section-lead">
-            duplistatus est open source, auto-hébergé et conçu pour s'adapter à la façon dont
-            les propriétaires de homelab et les administrateurs système de petites équipes travaillent réellement.
+            duplistatus est open source, auto-hébergé et conçu pour les propriétaires de homelab et
+            les administrateurs système de petites équipes.
           </p>
           <div class="landing-trust-list">
             <div class="landing-trust-item">
@@ -536,8 +520,8 @@
               <div>
                 <h3 class="landing-trust-title">Open source sur GitHub</h3>
                 <p class="landing-trust-body">
-                  Code source complet, problèmes et versions. Contribuez, créez un fork ou auto-hébergez
-                  sans verrouillage propriétaire.
+                  Parcourez le code source, signalez des problèmes et téléchargez les versions. Contribuez ou forkez
+                  le projet, sans verrouillage propriétaire.
                 </p>
                 <a
                   class="landing-doc-link"
@@ -557,7 +541,7 @@
               <div>
                 <h3 class="landing-trust-title">Documentation complète</h3>
                 <p class="landing-trust-body">
-                  Guides d'installation, référence de configuration et Paramètres de sécurité, disponibles en sept langues.
+                  Guides d'installation et de sécurité, un guide utilisateur et une référence API, disponibles en sept langues.
                 </p>
                 <a class="landing-doc-link" href="/intro">Lecture de la documentation</a>
               </div>
@@ -569,8 +553,7 @@
               <div>
                 <h3 class="landing-trust-title">Docker, Portainer et Podman</h3>
                 <p class="landing-trust-body">
-                  Les images sont publiées sur Docker Hub et GitHub. Déployez avec votre moteur de conteneur
-                  préféré — aucune dépendance au-delà d'un seul volume de données.
+                  Les images sont publiées sur Docker Hub et GitHub Container Registry. Déployez avec votre moteur de conteneur préféré et un volume de données persistant.
                 </p>
                 <a class="landing-doc-link" href="/installation">Voir les options d'installation</a>
               </div>
@@ -582,8 +565,7 @@
               <div>
                 <h3 class="landing-trust-title">SQLite + migrations automatiques</h3>
                 <p class="landing-trust-body">
-                  L'état est conservé dans un seul fichier SQLite avec des migrations de schéma appliquées au
-                  démarrage. Sauvegardez le fichier, et c'est tout.
+                  Les migrations de schéma s'exécutent automatiquement au démarrage. Utilisez la <a href="/user-guide/settings/database-maintenance#database-backup">Sauvegarde de la base de données</a>, et conservez le fichier <code>.duplistatus.key</code> correspondant : vous en aurez besoin pour restaurer les paramètres chiffrés.
                 </p>
               </div>
             </div>
@@ -599,7 +581,7 @@
             <div class="landing-card landing-stat-card">
               <div class="landing-stat-value">SQLite</div>
               <div class="landing-stat-label">Base de données</div>
-              <div class="landing-stat-sub">Fichier unique, migration automatique</div>
+              <div class="landing-stat-sub">Migré automatiquement</div>
             </div>
             <div class="landing-card landing-stat-card">
               <div class="landing-stat-value">7</div>
@@ -616,20 +598,20 @@
             <h3 class="landing-arch-title">Architecture en un coup d'œil</h3>
             <div>
               <div class="landing-arch-row">
-                <span class="landing-arch-label">Frontend</span>
+                <span class="landing-arch-label">Application Web</span>
                 <span class="landing-arch-value">Next.js App Router (sortie autonome)</span>
               </div>
               <div class="landing-arch-row">
                 <span class="landing-arch-label">Arrière-plan</span>
-                <span class="landing-arch-value">Service cron séparé (interne uniquement)</span>
+                <span class="landing-arch-value">Service cron séparé, local uniquement par défaut</span>
               </div>
               <div class="landing-arch-row">
                 <span class="landing-arch-label">Base de données</span>
                 <span class="landing-arch-value">SQLite via better-sqlite3</span>
               </div>
               <div class="landing-arch-row">
-                <span class="landing-arch-label">Chiffrement</span>
-                <span class="landing-arch-value">bcrypt (connexion) <br />AES-256-GCM/PBKDF2-SHA256 (secrets)</span>
+                <span class="landing-arch-label">Mots de passe et secrets</span>
+                <span class="landing-arch-value">Hachage de mot de passe bcrypt <br />Chiffrement AES-256-GCM pour les secrets stockés</span>
               </div>
               <div class="landing-arch-row">
                 <span class="landing-arch-label">Déploiement</span>
@@ -648,7 +630,7 @@
               <span class="landing-pill">Actualiser la Version</span>
               <span class="landing-pill">Envoi du Résumé quotidien</span>
               <span class="landing-pill">Nettoyage du journal d'audit</span>
-              <span class="landing-pill">Compactage hebdomadaire de la BDD</span>
+              <span class="landing-pill">Compactage hebdomadaire de la base de données</span>
             </div>
           </div>
           <p class="landing-note">
@@ -665,7 +647,7 @@
       <div class="landing-centered">
         <h2 id="install" class="landing-section-title">Démarrez en quelques minutes</h2>
         <p class="landing-section-lead">
-          Récupérez l'image, montez un volume de données et ouvrez le Port 9666. 
+          Récupérez l'image, montez un volume de données et ouvrez l'interface web sur le Port 9666.
         </p>
       </div>
       <div class="landing-card landing-install-card">
@@ -744,19 +726,19 @@ podman run -d \
             <ol class="landing-post-list">
               <li class="landing-post-item">
                 <span class="landing-post-index">1</span>
-                <span>Ouvrez http://localhost:9666 dans votre navigateur</span>
+                <span>Ouvrez http://localhost:9666 dans votre navigateur.</span>
               </li>
               <li class="landing-post-item">
                 <span class="landing-post-index">2</span>
-                <span>Connexion avec le compte Administration par défaut. Vous êtes invité à modifier le mot de passe Administration par défaut lors de la première connexion.</span>
+                <span>Connexion en tant que <code>admin</code> avec le <code>Duplistatus09</code>. Il vous sera demandé de le modifier lors de la première connexion.</span>
               </li>
               <li class="landing-post-item">
                 <span class="landing-post-index">3</span>
-                <span>Connectez vos serveurs duplicati <a href="/installation/duplicati-server-configuration">en suivant ces instructions</a>, puis utilisez <a href="/user-guide/collect-backup-logs">Collecter les journaux de sauvegarde</a> pour importer l'historique</span>
+                <span>Ouvrez <strong>Paramètres → Serveurs</strong> et cliquez sur <a href="/user-guide/settings/server-settings#set-up-new-server"><strong>Configurer un nouveau serveur</strong></a>, ou <a href="/installation/duplicati-server-configuration">configurez duplicati manuellement</a>. Si vous avez configuré duplicati manuellement, utilisez <a href="/user-guide/collect-backup-logs">Collecter les journaux de sauvegarde</a> pour importer les exécutions précédentes.</span>
               </li>
               <li class="landing-post-item">
                 <span class="landing-post-index">4</span>
-                <span>Vous l'exposez sur Internet ? <a href="/installation/security-configuration">Ajouter plus de protection</a> en activant les Clés API et les listes d'autorisation IP, et placez-le derrière un proxy inverse avec HTTPS.</span>
+                <span>Si duplistatus est accessible depuis Internet, exécutez-le derrière un proxy inverse avec HTTPS et <a href="/installation/security-configuration">activez les Clés API et les listes d'autorisation IP</a>.</span>
               </li>
             </ol>
           </div>

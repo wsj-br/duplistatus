@@ -354,10 +354,35 @@ async function getPageUserId(page: Page): Promise<string | null> {
   });
 }
 
+async function patchScreenshotPreferences(
+  page: Page,
+  patch: Record<string, string>,
+): Promise<void> {
+  const csrfToken = await getCSRFToken(page);
+  const result = await page.evaluate(
+    async ({ token, body }: { token: string; body: Record<string, string> }) => {
+      const response = await fetch('/api/user/preferences', {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-CSRF-Token': token,
+        },
+        credentials: 'include',
+        body: JSON.stringify(body),
+      });
+      return { ok: response.ok, status: response.status };
+    },
+    { token: csrfToken, body: patch },
+  );
+  if (!result.ok) {
+    throw new Error(`Failed to save screenshot preferences (${result.status})`);
+  }
+}
+
 /**
  * Set the capture locale the same way the app stores it: NEXT_LOCALE cookie (SSR)
- * plus this user's `ui-locale:user-<id>` localStorage key (UserLocaleSync).
- * Call this before the next navigation so SSR and the client agree.
+ * plus this user's database preference. Call this before the next navigation so
+ * SSR and the client agree.
  */
 async function setLocale(page: Page, locale: Locale, userId: string): Promise<void> {
   await page.context().addCookies([
@@ -369,12 +394,12 @@ async function setLocale(page: Page, locale: Locale, userId: string): Promise<vo
   ]);
 
   await page.evaluate(
-    ({ loc, uid, maxAge }: { loc: string; uid: string; maxAge: number }) => {
+    ({ loc, maxAge }: { loc: string; maxAge: number }) => {
       document.cookie = `NEXT_LOCALE=${encodeURIComponent(loc)}; path=/; max-age=${maxAge}; SameSite=Lax`;
-      localStorage.setItem(`ui-locale:user-${uid}`, loc);
     },
-    { loc: locale, uid: userId, maxAge: LOCALE_COOKIE_MAX_AGE_SECONDS }
+    { loc: locale, maxAge: LOCALE_COOKIE_MAX_AGE_SECONDS }
   );
+  await patchScreenshotPreferences(page, { uiLocale: locale });
   logDetail(`Set UI locale to ${locale} (user ${userId})`);
 }
 
@@ -499,9 +524,13 @@ async function dismissOverlays(page: Page): Promise<void> {
 }
 
 async function setUserPreference(page: Page, userId: string, key: string, value: string): Promise<void> {
-  await page.evaluate(({ uid, preferenceKey, preferenceValue }: { uid: string; preferenceKey: string; preferenceValue: string }) => {
-    localStorage.setItem(`${preferenceKey}:user-${uid}`, preferenceValue);
-  }, { uid: userId, preferenceKey: key, preferenceValue: value });
+  const preferenceField = key === 'dashboard-view-mode'
+    ? 'dashboardViewMode'
+    : key === 'overview-side-panel'
+      ? 'overviewSidePanel'
+      : key;
+  await patchScreenshotPreferences(page, { [preferenceField]: value });
+  logDetail(`Set ${preferenceField} to ${value} (user ${userId})`);
 }
 
 /**
@@ -762,12 +791,12 @@ async function generateTestData() {
 async function setDarkTheme(page: Page, userId: string) {
   log(`Setting dark theme for user ${userId}...`);
   await page.evaluate((uid) => {
-    // Matches getUserLocalStorageKey('theme', userId) in src/lib/user-local-storage.ts
+    // FOUC cache still read by the root layout inline script
     localStorage.setItem(`theme:user-${uid}`, 'dark');
-    // Legacy key still read by root layout inline script
     localStorage.setItem('theme', 'dark');
     document.documentElement.classList.add('dark');
   }, userId);
+  await patchScreenshotPreferences(page, { theme: 'dark' });
 }
 
 interface SessionUser {
@@ -1255,84 +1284,41 @@ async function switchToTableView(page: Page) {
   log('-------------------------------------------------------');
   log('Switching to table view...');
   try {
-    // Get user ID first to construct the proper localStorage key
-    const userId = await page.evaluate(async () => {
-      // Try to get user ID from API
+    const currentViewMode = await page.evaluate(async () => {
       try {
-        const response = await fetch('/api/auth/me');
-        const data = await response.json();
-        if (data.authenticated && data.user && data.user.id) {
-          return data.user.id;
-        }
-      } catch (e) {
-        // Fallback: try to find user ID in localStorage
-        const keys = Object.keys(localStorage);
-        for (const key of keys) {
-          if (key.includes('user') && key.includes('id') && !key.includes('dashboard')) {
-            const value = localStorage.getItem(key);
-            if (value && value.length > 10) { // UUIDs are longer
-              return value;
-            }
-          }
-        }
+        const response = await fetch('/api/auth/me', { credentials: 'include' });
+        const data = await response.json() as {
+          preferences?: { dashboardViewMode?: string } | null;
+        };
+        return data.preferences?.dashboardViewMode ?? null;
+      } catch {
+        return null;
       }
-      return null;
     });
-    
-    // Check current view mode using the proper user-specific key
-    const currentViewMode = await page.evaluate((uid) => {
-      if (uid) {
-        // Try user-specific key first: dashboard-view-mode:user-{userId}
-        const userKey = `dashboard-view-mode:user-${uid}`;
-        const value = localStorage.getItem(userKey);
-        if (value) {
-          return value;
-        }
-      }
-      
-      // Fallback: search all keys that contain dashboard-view-mode
-      const keys = Object.keys(localStorage);
-      for (const key of keys) {
-        if (key.includes('dashboard-view-mode')) {
-          return localStorage.getItem(key);
-        }
-      }
-      
-      // If not found, return null
-      return null;
-    }, userId);
     
     log(`Current view mode: ${currentViewMode || 'null (default: overview)'}`);
     
-    // If not already in table view, set it directly and reload
+    // If not already in table view, save the preference and reload
     if (currentViewMode !== 'table') {
-      log('Setting view mode to table via localStorage...');
-      
-      // Set localStorage directly using the correct key format
-      await page.evaluate((uid) => {
-        if (uid) {
-          const userKey = `dashboard-view-mode:user-${uid}`;
-          localStorage.setItem(userKey, 'table');
-          console.log(`Set ${userKey} = 'table'`);
-        } else {
-          // Fallback: set a generic key
-          localStorage.setItem('dashboard-view-mode', 'table');
-        }
-      }, userId);
+      log('Setting view mode to table via user preferences...');
+      await patchScreenshotPreferences(page, { dashboardViewMode: 'table' });
       
       // Reload the page to apply the new view mode
       log('Reloading page to apply table view...');
       await page.reload({ waitUntil: PAGE_GOTO_WAIT, timeout: PAGE_GOTO_TIMEOUT_MS });
       await waitForDashboardLoad(page);
       
-      // Verify we're now in table view
-      const newViewMode = await page.evaluate((uid) => {
-        if (uid) {
-          const userKey = `dashboard-view-mode:user-${uid}`;
-          return localStorage.getItem(userKey);
+      const newViewMode = await page.evaluate(async () => {
+        try {
+          const response = await fetch('/api/auth/me', { credentials: 'include' });
+          const data = await response.json() as {
+            preferences?: { dashboardViewMode?: string } | null;
+          };
+          return data.preferences?.dashboardViewMode ?? null;
+        } catch {
+          return null;
         }
-        return localStorage.getItem('dashboard-view-mode');
-      }, userId);
+      });
       
       log(`View mode after reload: ${newViewMode}`);
       
@@ -2849,6 +2835,67 @@ async function captureAvailableBackupsModal(page: Page, locale: Locale, screensh
   }
 }
 
+async function captureSetupServerModal(ctx: CaptureContext): Promise<boolean> {
+  try {
+    await openSettingsSection(ctx.page, 'server', { waitForTable: true });
+    const triggerFound = await waitForScreenshotTarget(ctx.page, 'setup-server-trigger', 5000);
+    if (!triggerFound) {
+      logError('Could not find setup-server-trigger button');
+      return false;
+    }
+    await ctx.page.click('[data-screenshot-target="setup-server-trigger"]');
+
+    const modalFound = await waitForScreenshotTarget(ctx.page, 'setup-server-modal', 5000);
+    if (!modalFound) {
+      logError('Set up new server modal did not appear');
+      return false;
+    }
+    await ctx.page.waitForSelector('#setup-hostname', { state: 'visible', timeout: 5000 });
+    await delay(400);
+
+    const dialogBounds = await ctx.page.evaluate(() => {
+      const modal = document.querySelector('[data-screenshot-target="setup-server-modal"]');
+      if (!modal) return null;
+      const rect = modal.getBoundingClientRect();
+      return {
+        x: Math.max(0, rect.x - 10),
+        y: Math.max(0, rect.y - 10),
+        width: rect.width + 20,
+        height: rect.height + 20,
+      };
+    });
+
+    if (!dialogBounds) {
+      logError('Could not find Set up new server modal bounds');
+      await ctx.page.keyboard.press('Escape');
+      return false;
+    }
+
+    const viewport = ctx.page.viewportSize();
+    const pageWidth = viewport?.width ?? VIEWPORT_WIDTH;
+    const pageHeight = viewport?.height ?? VIEWPORT_HEIGHT;
+    const success = await takeScreenshot(ctx.page, 'screen-setup-server-modal.png', ctx.screenshotDir, {
+      clip: {
+        x: dialogBounds.x,
+        y: dialogBounds.y,
+        width: Math.min(dialogBounds.width, pageWidth - dialogBounds.x),
+        height: Math.min(dialogBounds.height, pageHeight - dialogBounds.y),
+      },
+      screenshotTarget: 'setup-server-modal',
+    });
+    await ctx.page.keyboard.press('Escape');
+    return success;
+  } catch (error) {
+    logError('Error capturing Set up new server modal: ' + (error instanceof Error ? error.message : String(error)));
+    try {
+      await ctx.page.keyboard.press('Escape');
+    } catch {
+      // Ignore
+    }
+    return false;
+  }
+}
+
 async function captureServerOverdueMessage(page: Page, locale: Locale, screenshotDir: string): Promise<boolean> {
   try {
     // Get all servers from database (more reliable than API)
@@ -3484,6 +3531,10 @@ const CAPTURE_PHASES: readonly CapturePhaseSpec[] = [
           settingsShot('notifications', 'screen-settings-notifications.png', true),
           settingsShot('monitoring', 'screen-settings-monitoring.png', true),
           settingsShot('server', 'screen-settings-server.png', true),
+          {
+            filename: 'screen-setup-server-modal.png',
+            run: captureSetupServerModal,
+          },
           settingsShot('server-groups', 'screen-settings-server-groups.png'),
         ],
       },
@@ -3910,7 +3961,8 @@ ${colors.reset}`);
       }
       const averageMs = count > 0 ? totalMs / count : 0;
       const filenames = orderedScreenshotFilenames();
-      log('\n\n' + '='.repeat(60));
+      log('');
+      log('='.repeat(60));
       log('SCREENSHOT GENERATION SUMMARY');
       log('='.repeat(60));
       log(`Preparation (before captures): ${formatDurationHms(preparation1Ms)}`);
@@ -3939,18 +3991,21 @@ ${colors.reset}`);
       const allRows = [headerCells, separatorCells, ...dataRows, averageRow, totalRow];
       const colWidths = headerCells.map((_, column) => Math.max(...allRows.map((row) => row[column].length), 10));
       const padRow = (row: string[]) => '| ' + row.map((cell, column) => cell.padEnd(colWidths[column])).join(' | ') + ' |';
-      log('\n' + padRow(headerCells));
+      log('');
+      log(padRow(headerCells));
       log(padRow(separatorCells));
       for (const row of dataRows) log(padRow(row));
       log(padRow(averageRow));
       log(padRow(totalRow));
 
       const wallMs = scriptStartTime === null ? 0 : Date.now() - scriptStartTime;
-      log('\n' + '='.repeat(60));
+      log('');
+      log('='.repeat(60));
       log(`Total: ${count} | saved ${successful.length} | failed ${failed.length}`);
       log(`Time: capture total ${formatDurationHms(totalMs)} | wall ${formatDurationHms(wallMs)} | preparation ${formatDurationHms(preparation1Ms + preparation2Ms)}`);
       log(`Average per screenshot: ${formatDurationHms(averageMs)}`);
-      log('='.repeat(60) + '\n');
+      log('='.repeat(60));
+      log('');
       if (failed.length > 0) {
         logError(`${failed.length} screenshot(s) failed:`);
         for (const name of failed) logError(`  ${name}`);

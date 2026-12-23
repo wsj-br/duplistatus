@@ -15,7 +15,7 @@
 <br/>
 
 A <IIcon2 icon="lucide:message-square" color="green"/> green icon next to **NTFY** in the sidebar means your settings are valid. If the icon is <IIcon2 icon="lucide:message-square" color="yellow"/> yellow, your settings are not valid.
-When the configuration is not valid, the NTFY checkboxes in the [`Backup Notifications`](backup-notifications-settings.md) tab will also be greyed out.
+When the configuration is not valid, the NTFY checkboxes in the [**Backup Notifications**](backup-notifications-settings.md) tab will also be greyed out.
 
 
 ## Available Actions {/* #available-actions */}

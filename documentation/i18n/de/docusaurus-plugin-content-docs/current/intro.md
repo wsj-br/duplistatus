@@ -4,17 +4,17 @@
 
 ## Funktionen {/* #features */}
 
-- **Schnelle Einrichtung**: Einfache containerisierte Bereitstellung, mit Images auf Docker Hub und GitHub verfügbar.
-- **Vereinigtes Dashboard**: Zeigen Sie Backup-Status, Verlauf, duplicati-Version und Details für alle Server an einem Ort an.
-- **Servergruppen**: Weisen Sie jeden Server einer benannten Gruppe zu oder lassen Sie ihn Nicht gruppiert. Filtern Sie das Dashboard, beschränken Sie ein Benutzerkonto auf eine Gruppe, senden Sie die Tägliche Zusammenfassung dieser Gruppe und begrenzen Sie einen neuen API-Schlüssel auf die Gruppe.
-- **Backup-Überwachung**: Automatisierte Prüfung und Alarmierung bei überfälligen geplanten Backups.
-- **Datenvisualisierung & Protokolle**: Interaktive Diagramme und automatische Protokollsammlung von duplicati-Servern.
-- **Benachrichtigungen & Warnungen**: Integrierte Unterstützung für NTFY und SMTP-E-Mail für Backup-Warnungen, einschließlich Benachrichtigungen für überfällige Backups.
-- **Benutzerverwaltung**: Anmeldung mit Admin- und Benutzerrollen, konfigurierbare Passwortrichtlinien, Kontosperrung und Benutzerverwaltung.
-- **Sicherheitskonfiguration**: Optionaler zusätzlicher Schutz, API-Schlüssel für duplicati-Uploads und Homepage-Widgets (mit Upload-Größen- und Ratenbegrenzungen), unabhängige IP-Zulassungslisten für die Admin-Oberfläche und die externen APIs, Anti-Spoofing-Schutz und Anleitungen für HTTPS-Reverse-Proxys.
-- **Audit-Protokollierung**: Vollständiger Audit-Pfad aller Systemänderungen und Benutzeraktionen mit erweiterten Filtern, Exportfunktionen und konfigurierbaren Aufbewahrungszeiträumen.
-- **Anwendungsprotokoll-Viewer**: Admin-Oberfläche zum Anzeigen, Suchen und Exportieren von Anwendungsprotokollen direkt über die Weboberfläche mit Echtzeit-Überwachungsfunktionen.
-- **Mehrsprachige Unterstützung**: Oberfläche und Dokumentation verfügbar in Englisch, Französisch, Deutsch, Spanisch, brasilianischem Portugiesisch, Hindi und vereinfachtem Chinesisch.
+- **Schnelleinrichtung**: Einfache containerbasierte Bereitstellung mit Images auf Docker Hub und GitHub.
+- **Einheitliches Dashboard**: Status der Sicherung, Verlauf, duplicati-Version und Details für alle Server an einem Ort anzeigen.
+- **Servergruppen**: Jeden Server einer benannten Gruppe zuweisen oder nicht gruppiert lassen. Filtern Sie das Dashboard, gewähren Sie einem Benutzer oder einem neuen API-Schlüssel Zugriff auf eine Gruppe und legen Sie separate Empfänger für Sicherungswarnungen und tägliche Zusammenfassungen der Gruppe fest.
+- **Backup-Überwachung**: Automatisierte Überprüfung und Benachrichtigung bei überfälligen geplanten Sicherungen.
+- **Data Visualisation & Logs**: Diagramme und Protokolle aus eingehenden duplicati-Berichten mit bedarfsgesteuerter Erfassung historischer Protokolle.
+- **Notifications & Alerts**: Integrierte Unterstützung für NTFY und SMTP-E-Mail für Backup-Warnungen, einschließlich Benachrichtigungen bei überfälligen Sicherungen.
+- **User Management**: Anmeldung mit Admin- und Benutzerrollen, konfigurierbare Passwortrichtlinien, Kontosperrung und Benutzerverwaltung.
+- **Security Configuration**: Optionaler zusätzlicher Schutz, API-Schlüssel für duplicati-Uploads und Homepage-Widgets (mit Upload-Größen- und Ratenbegrenzungen), unabhängige IP-Zulassungslisten für die Admin-Oberfläche und die Externe APIs, Anti-Spoofing-Schutz sowie Anleitungen für HTTPS-Reverse-Proxys.
+- **Audit-Protokollierung**: Überprüfen Sie aufgezeichnete Ereignisse wie Anmeldungen, Konfigurationsänderungen und Benachrichtigungszustellungen mit Filter-, Export- und konfigurierbaren Aufbewahrungsfunktionen.
+- **Anwendungsprotokoll-Viewer**: Admin-Schnittstelle zum Anzeigen, Suchen und Exportieren von Anwendungsprotokollen direkt über die Weboberfläche mit Funktionen zur Echtzeitüberwachung.
+- **Mehrsprachige Unterstützung**: Benutzeroberfläche und Dokumentation verfügbar in Englisch, Französisch, Deutsch, Spanisch, brasilianischem Portugiesisch, Hindi und vereinfachtem Chinesisch.
 
 ## Installation {/* #installation */}
 
@@ -27,7 +27,7 @@ Details finden Sie im [Installationshandbuch](installation/installation.md).
 
 ## Konfiguration der duplicati-Server (erforderlich) {/* #duplicati-servers-configuration-required */}
 
-Sobald Ihr **duplistatus**-Server einsatzbereit ist, müssen Sie Ihre **Duplicati**-Server so konfigurieren, dass sie Sicherungsprotokolle an **duplistatus** senden, wie im Abschnitt [duplicati-Konfiguration](installation/duplicati-server-configuration.md) des Installationshandbuchs beschrieben. Ohne diese Konfiguration empfängt das Dashboard keine Sicherungsdaten von Ihren Duplicati-Servern.
+Sobald Ihr **duplistatus** Server betriebsbereit ist, können Administratoren jeden duplicati Server über [Neuen Server einrichten](user-guide/settings/server-settings.md) verbinden. Sie können duplicati auch selbst konfigurieren, wie im Abschnitt [duplicati-Konfiguration](installation/duplicati-server-configuration.md) des Installationshandbuchs beschrieben. Ohne diese Konfiguration empfängt das Dashboard keine Sicherungsdaten von Ihren duplicati Servern.
 
 ## Benutzerhandbuch {/* #user-guide */}
 

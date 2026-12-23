@@ -2,31 +2,31 @@
 
 # Authentication & Security {/* #authentication--security */}
 
-The API uses a combination of session-based authentication and CSRF protection for all database write operations to prevent unauthorized access and potential denial-of-service attacks. External APIs used by Duplicati and Homepage stay CSRF-exempt. They can optionally require a scoped API key and/or an IP allowlist (both off by default). `/api/upload` also has a configurable body-size cap and rate limit.
+Application APIs use session-based authentication and protect authenticated writes with CSRF tokens. External APIs used by Duplicati and Homepage do not use sessions or CSRF tokens. They can require a scoped API key, an IP allowlist, or both. Neither is required by default. `/api/upload` also has a configurable body-size cap and rate limit.
 
 ## Session-Based Authentication {/* #session-based-authentication */}
 
-Protected endpoints require a valid session cookie and CSRF token. The session system provides secure authentication for all protected operations.
+Protected GET requests require an authenticated session cookie, but no CSRF token. Protected writes also require a CSRF token. An authenticated session expires 90 days after login. Activity and CSRF refreshes do not extend the server-side expiry. Production startup and database restore clear existing sessions. The **Remember me** checkbox only stores the username in the browser.
 
 ### Session Management {/* #session-management */}
-1. **Create Session**: POST to `/api/session` to create a new session
-2. **Get CSRF Token**: GET `/api/csrf` to obtain a CSRF token for the session
-3. **Include in Requests**: Send session cookie and CSRF token with protected requests
-4. **Validate Session**: GET `/api/session` to check if session is still valid
-5. **Delete Session**: DELETE `/api/session` to logout and clear session
+1. **Start a session**: GET `/api/csrf` to obtain a token and a pre-login session cookie.
+2. **Log in**: POST credentials to `/api/auth/login` with the cookie and `X-CSRF-Token` header. Keep the new `sessionId` cookie returned by login.
+3. **Use protected APIs**: Send the new cookie. For writes, fetch a token from `/api/csrf` after login and include it in `X-CSRF-Token`.
+4. **Check or end the session**: GET `/api/auth/me` for the authenticated user, or POST to `/api/auth/logout` with the cookie and token to log out.
 
 ### CSRF Protection {/* #csrf-protection */}
-All state-changing operations require a valid CSRF token that matches the current session. The CSRF token must be included in the `X-CSRF-Token` header for protected endpoints.
+For protected writes, pass the token for the current session in the `X-CSRF-Token` header. Request a new token after login because login replaces the pre-login session.
 
 ### Protected Endpoints {/* #protected-endpoints */}
-All endpoints that modify database data require session authentication and CSRF token:
+Examples of authenticated application API routes:
 
 - **Server Management**: `/api/servers/:id` (PATCH, DELETE), `/api/servers/:id/server-url` (PATCH), `/api/servers/:id/password` (PATCH, GET)
+- **Server Groups**: `/api/server-groups` (GET, POST), plus [group administration routes](administration-apis.md#server-groups---apiserver-groups)
 - **Configuration Management**: `/api/configuration/email` (GET, POST, DELETE), `/api/configuration/unified` (GET), `/api/configuration/ntfy` (GET), `/api/configuration/notifications` (GET, POST), `/api/configuration/backup-settings` (POST), `/api/configuration/templates` (POST), `/api/configuration/overdue-tolerance` (GET, POST), `/api/configuration/daily-summary` (GET, POST), `/api/configuration/daily-summary/send` (POST), `/api/configuration/daily-summary/retry` (POST), `/api/configuration/daily-summary/preview` (POST)
 - **Notification System**: `/api/notifications/test` (POST), `/api/notifications/preview` (POST), `/api/notification-channel-alerts` (GET, POST) - administrator required; POST also requires a CSRF token
 - **Cron Configuration**: `/api/cron-config` (GET, POST)
 - **Cron Proxy**: `/api/cron/*` (GET, POST) - proxies requests to the cron service. POST requires an administrator. The cron process binds to `127.0.0.1` by default; mutating cron-service routes require `X-Cron-Service-Secret` when `CRON_SERVICE_SECRET` is set.
-- **Session Management**: `/api/session` (POST, GET, DELETE), `/api/csrf` (GET)
+- **Group Daily Summaries**: `/api/configuration/daily-summary/group-reports` (GET, POST), plus [group report administration routes](configuration-apis.md#group-summaries---apiconfigurationdaily-summarygroup-reports)
 - **Chart Data**: `/api/chart-data/*` (GET)
 - **Dashboard**: `/api/dashboard` (GET)
 - **Server Details**: `/api/servers` (GET), `/api/servers/:id` (GET), `/api/detail/:serverId` (GET)
@@ -35,6 +35,7 @@ All endpoints that modify database data require session authentication and CSRF 
 - **Database Management**: `/api/database/backup` (GET), `/api/database/restore` (POST) - admin required
 - **Application Logs**: `/api/application-logs` (GET), `/api/application-logs/export` (GET) - admin required
 - **Backup Collection**: `/api/backups/collect` (POST) - requires session and CSRF token
+- **Server setup**: `/api/servers/setup` (POST) - requires administrator session and CSRF token
 - **Backup Schedule Sync**: `/api/backups/sync-schedule` (POST) - requires session and CSRF token
 - **Overdue Check**: `/api/notifications/check-overdue` (POST) - requires session and CSRF token
 - **Clear Overdue Timestamps**: `/api/notifications/clear-overdue-timestamps` (POST) - requires session and CSRF token
@@ -52,30 +53,22 @@ These routes do not use session cookies or CSRF. Authentication is optional and 
 When **Require API keys** is off, the first four routes accept requests with or without a key: a valid matching-scope key is recorded; a bad key is ignored. When the switch is on, they return `401` without a valid key and `403` when the key scope does not match. `/api/health` and `/api/ping` never use keys. See [API Keys](../user-guide/settings/api-keys-settings.md) and [IP Allowlist](../user-guide/settings/ip-allowlist-settings.md).
 
 ### Usage Example (Session + CSRF) {/* #usage-example-session--csrf */}
+For a same-origin request after login, the browser sends the session cookie automatically:
+
 ```typescript
-// 1. Create session
-const sessionResponse = await fetch('/api/session', { method: 'POST' });
-const { sessionId } = await sessionResponse.json();
+const csrfResponse = await fetch('/api/csrf');
+if (!csrfResponse.ok) throw new Error('Could not get a CSRF token');
+const { token } = await csrfResponse.json();
 
-// 2. Get CSRF token
-const csrfResponse = await fetch('/api/csrf', {
-  headers: { 'Cookie': `session=${sessionId}` }
-});
-const { csrfToken } = await csrfResponse.json();
-
-// 3. Make protected request
-const response = await fetch('/api/servers/server-id', {
-  method: 'PATCH',
+const response = await fetch('/api/server-groups', {
+  method: 'POST',
   headers: {
     'Content-Type': 'application/json',
-    'X-CSRF-Token': csrfToken,
-    'Cookie': `session=${sessionId}`
+    'X-CSRF-Token': token
   },
-  body: JSON.stringify({
-    alias: 'Updated Server Name',
-    note: 'Updated notes'
-  })
+  body: JSON.stringify({ name: 'Office' })
 });
+if (!response.ok) throw new Error('Could not create the group');
 ```
 
 ## Authentication Endpoints {/* #authentication-endpoints */}
@@ -84,7 +77,7 @@ const response = await fetch('/api/servers/server-id', {
 - **Endpoint**: `/api/auth/login`
 - **Method**: POST
 - **Description**: Authenticates a user and creates a session. Supports account locking after failed attempts and password change requirements.
-- **Authentication**: Requires valid session and CSRF token (but no logged-in user)
+- **Authentication**: Send the pre-login session cookie and CSRF token from `/api/csrf`. No logged-in user is required.
 - **Request Body**:
   ```json
   {
@@ -114,7 +107,7 @@ const response = await fetch('/api/servers/server-id', {
 - **Notes**:
   - Account is locked after 5 failed login attempts for 15 minutes
   - Failed login attempts are tracked and logged
-  - Session cookie is automatically set in the response
+  - Login replaces the pre-login session and sets a new `sessionId` cookie with a 90-day maximum age
   - If user has `mustChangePassword` flag set, they should be redirected to change password page
   - All login attempts (successful and failed) are logged to audit log
 
@@ -153,6 +146,10 @@ const response = await fetch('/api/servers/server-id', {
       "username": "admin",
       "isAdmin": true,
       "mustChangePassword": false
+    },
+    "preferences": {
+      "uiLocale": "en-GB",
+      "theme": "system"
     }
   }
   ```
@@ -168,6 +165,38 @@ const response = await fetch('/api/servers/server-id', {
 - **Notes**:
   - Can be called without a logged-in user (returns `authenticated: false`)
   - Useful for checking authentication status on page load
+  - When signed in, `preferences` is the stored display and language object, or `null` if that user has not saved preferences yet
+
+### Update User Preferences - `/api/user/preferences` {/* #update-user-preferences---apiuserpreferences */}
+- **Endpoint**: `/api/user/preferences`
+- **Method**: PATCH
+- **Description**: Updates display and language preferences for the signed-in user. Unknown fields are ignored. Invalid known fields are rejected.
+- **Authentication**: Requires a signed-in session and CSRF token
+- **Request Body** (partial):
+  ```json
+  {
+    "uiLocale": "de",
+    "theme": "dark",
+    "formatLocale": "en-GB"
+  }
+  ```
+- **Response** (success):
+  ```json
+  {
+    "preferences": {
+      "uiLocale": "de",
+      "theme": "dark",
+      "formatLocale": "en-GB"
+    }
+  }
+  ```
+- **Error Responses**: Include `error` and `errorCode` for client-side translation.
+  - `400`: Invalid preferences — `errorCode: "PREFERENCES_INVALID"`
+  - `401`: Authentication required
+  - `500`: Internal server error — `errorCode: "INTERNAL_ERROR"`
+- **Notes**:
+  - Reads and writes only the current user's `user.<userId>` configuration row
+  - A missing row is created from defaults plus the supplied fields
 
 ### Change Password - `/api/auth/change-password` {/* #change-password---apiauthchange-password */}
 - **Endpoint**: `/api/auth/change-password`
@@ -254,6 +283,7 @@ Auth endpoints return a stable `errorCode` (and, on success, `successCode`) in a
 | `/api/auth/login` | — | `REQUIRED_CREDENTIALS`, `INVALID_CREDENTIALS`, `ACCOUNT_LOCKED`, `DATABASE_NOT_READY`, `INTERNAL_ERROR` |
 | `/api/auth/logout` | `LOGGED_OUT` | `NO_ACTIVE_SESSION`, `INTERNAL_ERROR` |
 | `/api/auth/me` | — | `INTERNAL_ERROR` |
+| `/api/user/preferences` | — | `PREFERENCES_INVALID`, `INTERNAL_ERROR` |
 | `/api/auth/change-password` | `PASSWORD_CHANGED` | `NEW_PASSWORD_REQUIRED`, `POLICY_NOT_MET`, `USER_NOT_FOUND`, `CURRENT_PASSWORD_INCORRECT`, `NEW_PASSWORD_SAME_AS_CURRENT`, `INTERNAL_ERROR` |
 | `/api/auth/password-policy` | — | `POLICY_RETRIEVE_FAILED` |
 

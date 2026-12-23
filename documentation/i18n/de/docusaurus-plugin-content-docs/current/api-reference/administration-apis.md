@@ -216,6 +216,55 @@ Mit Fehlern:
   - Protokolliert Audit-Ereignisse für erfolgreiche und fehlgeschlagene Synchronisierungsvorgänge
   - Verwendet den Standard-Port 8200, falls nicht anders angegeben
 
+## Server einrichten - `/api/servers/setup` {/* #set-up-server---apiserverssetup */}
+- **Endpoint**: `/api/servers/setup`
+- **Method**: POST
+- **Beschreibung**: Stellt eine Verbindung zu einem duplicati Server her, wendet die für duplistatus erforderlichen HTTP-Berichtseinstellungen an und registriert oder aktualisiert den Server in der lokalen Datenbank.
+- **Authentication**: Erfordert eine Administratorsitzung und ein CSRF-Token
+- **Request Body**:
+
+  ```json
+  {
+    "hostname": "duplicati-server.local",
+    "port": 8200,
+    "password": "your-password",
+    "duplistatusUrl": "http://duplistatus.local:9666/api/upload",
+    "maxLogLines": 500
+  }
+  ```
+
+Um einen vorhandenen Server zu aktualisieren, senden Sie `serverId` und lassen Sie `password` weg, um das gespeicherte duplicati-Passwort wiederzuverwenden.
+- **Response**:
+
+  ```json
+  {
+    "success": true,
+    "serverId": "duplicati-machine-id",
+    "serverName": "Server Name",
+    "serverAlias": "",
+    "serverUrl": "http://duplicati-server.local:8200",
+    "requireApiKey": false,
+    "appliedSettings": {
+      "--send-http-json-urls": "http://duplistatus.local:9666/api/upload",
+      "--send-http-log-level": "Information",
+      "--send-http-max-log-lines": "500",
+      "--allow-paths-in-log-messages": "true"
+    }
+  }
+  ```
+
+- **Fehlerantworten**:
+  - `400`: Ungültige Anforderungsparameter oder Fehlendes Passwort
+  - `401`: Authentifizierung erforderlich oder Anmeldung fehlgeschlagen bei duplicati
+  - `403`: Administratorzugriff erforderlich
+  - `404`: Server nicht gefunden
+  - `500`: Verbindung, Aktualisierung der Einstellungen oder Überprüfung Fehlgeschlagen
+- **Hinweise**:
+  - duplicati 2.0.9.106 und höher erhalten `--send-http-json-urls`. Ältere Versionen erhalten `--send-http-url` und `--send-http-result-output-format=Json`.
+  - `--send-http-log-level=Information` wird immer angewendet. `--allow-paths-in-log-messages=true` wird ab duplicati 2.4.1.0 angewendet.
+  - API-Schlüssel in der Abfragezeichenfolge der duplistatus-URL werden in den Audit-Protokollen geschwärzt.
+  - Die Benutzeroberfläche kann nach der Einrichtung mit Backup-Protokolle sammeln `/api/backups/collect`.
+
 ## Serververbindung testen - `/api/servers/test-connection` {/* #test-server-connection---apiserverstest-connection */}
 - **Endpunkt**: `/api/servers/test-connection`
 - **Methode**: POST
@@ -369,16 +418,16 @@ Mit Fehlern:
 - **Endpoint**: `/api/server-groups`
 - **Method**: GET, POST
 - **Description**: GET gibt die für den angemeldeten Benutzer sichtbaren Gruppen inklusive Mitgliederanzahl zurück. POST erstellt eine Gruppe. Der Name ist 1–80 Zeichen lang und muss unabhängig von der Groß-/Kleinschreibung eindeutig sein. Ein Server gehört zu einer Gruppe oder zu keiner.
-- **Authentication**: GET erfordert eine gültige Sitzung und einen CSRF-Token. POST erfordert eine Administrator-Sitzung und einen CSRF-Token
-- **Related routes**:
-  - `GET`, `PATCH` und `DELETE` `/api/server-groups/:id` Lesen von Auswirkungen beim Löschen, Umbenennen oder Löschen. Das Löschen hebt die Gruppenzuordnung der Server auf, löscht den Gruppenzugriff des Benutzers, ohne den Zugriff auf alle Server wiederherzustellen, und beendet die Zusammenfassung dieser Gruppe. Server, Sicherungen und Übermittlungsverlauf bleiben erhalten
-  - `GET /api/server-groups/roster` gibt jede Gruppe mit ihren E-Mail-Empfängern für Backups sowie jeden Server zurück, einschließlich nicht gruppierter Server. Erfordert eine Administrator-Sitzung
-  - `PUT /api/server-groups/:id/recipients` mit `{ "recipients" }` ersetzt die E-Mail-Adressen für Backups dieser Gruppe. Der Wert kann leer sein. Adressen werden durch Komma, Semikolon oder Zeilenumbruch getrennt. Diese Empfänger werden zu berechtigten Backup- und überfällig-E-Mails hinzugefügt und sind von der Tägliche Zusammenfassung getrennt
-  - `POST /api/server-groups/moves/preview` mit `{ "serverIds", "groupId" }` zeigt eine Massenverschiebung in der Vorschau an. `groupId` kann für Nicht gruppiert null sein. Server, die sich bereits am Ziel befinden, werden ausgelassen. Die Antwort enthält eine `revision` der aktuellen Mitgliedschaft
+- **Authentifizierung**: Das Auflisten sichtbarer Gruppen erfordert eine authentifizierte Sitzung. POST und die zugehörigen Administrationsrouten erfordern einen Administrator; nur zustandsändernde Anforderungen erfordern ein CSRF-Token.
+- **Zugehörige Routen**:
+  - `GET`, `PATCH` und `DELETE` `/api/server-groups/:id` lesen die Auswirkungen des Löschens, führen ein Umbenennen durch oder führen ein Löschen aus. Das Löschen gruppiert die Server auseinander, löscht den Gruppenzugriff des Benutzers, ohne den Zugriff auf alle Server wiederherzustellen, und beendet die Zusammenfassung dieser Gruppe. Server, Sicherung und Übermittlungsverlauf bleiben erhalten
+  - `GET /api/server-groups/roster` gibt jede Gruppe mit ihren E-Mail-Empfängern für Backups sowie jeden Server zurück, einschließlich der Server, die Nicht gruppiert sind. Erfordert eine Administratorsitzung
+  - `GET /api/server-groups/:id/recipients` liest die E-Mail-Adressen für Backups der Gruppe. `PUT` ersetzt diese mithilfe einer `recipients` Zeichenfolge. Adressen werden durch Komma, Semikolon oder Zeilenumbruch getrennt; eine leere Zeichenfolge löscht die Liste. Diese Empfänger werden zu berechtigten Sicherungs- und überfällig-E-Mails hinzugefügt und sind von der Tägliche Zusammenfassung getrennt
+  - `POST /api/server-groups/moves/preview` mit `{ "serverIds", "groupId" }` zeigt eine Vorschau einer Massenverschiebung an. `groupId` kann für Nicht gruppiert null sein. Server, die sich bereits am Ziel befinden, werden ausgelassen. Die Antwort enthält eine `revision` der Aktuell Mitgliedschaft
   - `POST /api/server-groups/moves` mit `{ "serverIds", "groupId", "revision" }` führt diese Vorschau in einer Transaktion aus. Ein veralteter `revision` gibt `409` zurück und schreibt nichts
-  - `POST /api/server-groups/impact` mit `{ "serverId", "groupId" }` zeigt in der Vorschau an, wer Zugriff erhält oder verliert
-  - `PATCH /api/servers/:serverId/group` mit `{ "groupId" }` (oder `null` für Nicht gruppiert) verschiebt einen Server. Dies ist unabhängig von der Aktualisierung der Server-Metadaten, bei der ausgelassene URL-, Alias- und Notiz-Felder weiterhin gelöscht werden
-  - Das Löschen einer Gruppe deaktiviert auch Lese- und Hochladen-API-Schlüssel, die für diese Gruppe gelten. Ihre gespeicherte Gruppen-ID bleibt erhalten, sodass sie nicht als uneingeschränkte Schlüssel reaktiviert werden können
+  - `POST /api/server-groups/impact` mit `{ "serverId", "groupId" }` zeigt eine Vorschau an, wer Zugriff erhält oder verliert
+  - `PATCH /api/servers/:serverId/group` mit `{ "groupId" }` (oder `null` für Nicht gruppiert) verschiebt einen Server. Dies ist getrennt von der Server-Metadatenaktualisierung, welche weiterhin ausgelassene URL-, Alias- und Notiz-Felder löscht
+  - Das Löschen einer Gruppe deaktiviert auch API-Schlüssel zum Lesen und Hochladen, die auf diese Gruppe beschränkt sind. Ihre gespeicherte Gruppen-ID bleibt erhalten, sodass sie nicht als uneingeschränkte Schlüssel wieder Aktiviert werden können
   - Das Zusammenführen von Servern schlägt fehl, wenn das Ziel und die Quellen zu mehr als einer benannten Gruppe gehören
 
 ### Benutzer auflisten - `/api/users` {/* #list-users---apiusers */}
@@ -643,10 +692,10 @@ Mit Fehlern:
   - Das Feld `details` enthält geparstes JSON mit zusätzlichem Kontext
   - Alle Überwachungsprotokoll-Abfragen werden protokolliert
 
-### Get Audit Log Filter Values - `/api/audit-log/filters` {/* #get-audit-log-filter-values---apiaudit-logfilters */}
+### Filterwerte für das Überwachungsprotokoll abrufen - `/api/audit-log/filters` {/* #get-audit-log-filter-values---apiaudit-logfilters */}
 - **Endpoint**: `/api/audit-log/filters`
 - **Method**: GET
-- **Description**: Ruft eindeutige Filterwerte ab, die zum Filtern von Überwachungsprotokollen verfügbar sind. Gibt alle unterschiedlichen Aktionen, Kategorien und Status zurück, die in der Überwachungsprotokoll-Datenbank existieren. Nützlich zum Befüllen von Filter-Dropdowns in der UI.
+- **Beschreibung**: Ruft eindeutige Filterwerte ab, die für das Filtern von Überwachungsprotokollen verfügbar sind. Gibt alle unterschiedlichen Aktionen, Kategorien und Status zurück, die in der Datenbank des Überwachungsprotokolls vorhanden sind. Nützlich zum Auffüllen von Filter-Dropdowns in der Benutzeroberfläche.
 - **Authentication**: Erfordert eine gültige Sitzung und ein CSRF-Token (angemeldeter Benutzer erforderlich)
 - **Response**:
 

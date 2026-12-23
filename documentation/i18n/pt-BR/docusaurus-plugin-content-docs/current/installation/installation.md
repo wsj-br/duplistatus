@@ -253,9 +253,9 @@ podman pod rm -f duplistatus-pod
 
 ## Configuração essencial {/* #essential-configuration */}
 
-1. Configure seus [Servidores Duplicati](duplicati-server-configuration.md) para enviar mensagens de log de backup para o duplistatus (obrigatório). No Duplicati 2.0.9.106 e versões posteriores, use `--send-http-json-urls` conforme descrito nesse guia.
+1. Configure seus [servidores duplicati](duplicati-server-configuration.md) para enviar mensagens de log de backup para o duplistatus (obrigatório). Os administradores podem aplicar as configurações em [**Configurar novo servidor**](../user-guide/settings/server-settings.md#set-up-new-server). No Duplicati 2.0.9.106 e versões posteriores, a alternativa manual é `--send-http-json-urls`, conforme descrito nesse guia.
 2. Entrar no duplistatus – veja as instruções no [Guia do Usuário](../user-guide/overview.md#accessing-the-dashboard).
-3. Coletar logs de backup iniciais – use o recurso [Coletar logs de backup](../user-guide/collect-backup-logs.md) para preencher o banco de dados com dados históricos de backup de todos os seus servidores Duplicati. Isso também atualiza automaticamente os intervalos de Monitoramento de backup com base na configuração de cada servidor.
+3. Coletar logs de backup iniciais – **Configurar novo servidor** pode coletá-los imediatamente. Você também pode usar [Coletar logs de backup](../user-guide/collect-backup-logs.md) para preencher o banco de dados com dados históricos de backup de todos os seus servidores duplicati. Isso também atualiza automaticamente os intervalos de Monitoramento de backup com base na configuração de cada servidor.
 4. Configurar definições do servidor – configure aliases e notas do servidor em [Configurações → Servidor](../user-guide/settings/server-settings.md) para tornar seu painel mais informativo.
 5. Configurar definições do NTFY – configure notificações via NTFY em [Configurações → NTFY](../user-guide/settings/ntfy-settings.md).
 6. Configurar definições de e-mail – configure notificações por e-mail em [Configurações → E-mail](../user-guide/settings/email-settings.md).

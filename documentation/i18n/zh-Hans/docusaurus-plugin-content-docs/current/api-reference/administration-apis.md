@@ -216,6 +216,55 @@
   - 记录成功和失败同步操作的审计事件
   - 未指定时使用默认端口 8200
 
+## 设置服务器 - `/api/servers/setup` {/* #set-up-server---apiserverssetup */}
+- **端点**: `/api/servers/setup`
+- **方法**: POST
+- **描述**: 连接到 duplicati 服务器，应用 duplistatus 所需的 HTTP 报告设置，并在本地数据库中注册或更新该服务器。
+- **身份验证**: 需要管理员会话和 CSRF 令牌
+- **请求正文**:
+
+  ```json
+  {
+    "hostname": "duplicati-server.local",
+    "port": 8200,
+    "password": "your-password",
+    "duplistatusUrl": "http://duplistatus.local:9666/api/upload",
+    "maxLogLines": 500
+  }
+  ```
+
+若要更新现有服务器，请发送 `serverId` 并省略 `password` 以复用已存储的 duplicati 密码。
+- **响应**:
+
+  ```json
+  {
+    "success": true,
+    "serverId": "duplicati-machine-id",
+    "serverName": "Server Name",
+    "serverAlias": "",
+    "serverUrl": "http://duplicati-server.local:8200",
+    "requireApiKey": false,
+    "appliedSettings": {
+      "--send-http-json-urls": "http://duplistatus.local:9666/api/upload",
+      "--send-http-log-level": "Information",
+      "--send-http-max-log-lines": "500",
+      "--allow-paths-in-log-messages": "true"
+    }
+  }
+  ```
+
+- **错误响应**:
+  - `400`: 请求参数无效或缺少密码
+  - `401`: 需要身份验证或 duplicati 登录失败
+  - `403`: 需要管理员访问权限
+  - `404`: 未找到服务器
+  - `500`: 连接、设置更新或验证失败
+- **注意**:
+  - duplicati 2.0.9.106 及更高版本接收 `--send-http-json-urls`。旧版本接收 `--send-http-url` 和 `--send-http-result-output-format=Json`。
+  - `--send-http-log-level=Information` 始终会被应用。`--allow-paths-in-log-messages=true` 会在 duplicati 2.4.1.0 及更高版本上应用。
+  - duplistatus URL 中的查询字符串 API 密钥会在审计日志中被脱敏。
+  - 设置完成后，UI 可以通过 `/api/backups/collect` 收集备份日志。
+
 ## 测试服务器连接 - `/api/servers/test-connection` {/* #test-server-connection---apiserverstest-connection */}
 - **端点**：`/api/servers/test-connection`
 - **方法**：POST
@@ -369,17 +418,17 @@
 - **端点**：`/api/server-groups`
 - **方法**：GET, POST
 - **描述**：GET 返回当前登录用户可见的组，包括成员数量。POST 创建一个组。名称长度为 1–80 个字符，且忽略大小写唯一。一个服务器属于一个组或不属于任何组。
-- **身份验证**：GET 需要有效的会话和 CSRF 令牌。POST 需要管理员会话和 CSRF 令牌
+- **身份验证**：列出可见组需要已验证的会话。POST 和相关的管理路由需要管理员权限；仅状态更改请求需要 CSRF 令牌。
 - **相关路由**：
-  - `GET`、`PATCH` 和 `DELETE` `/api/server-groups/:id` 读取删除影响、重命名或删除。删除操作会将服务器移出组，清除用户组访问权限而不恢复全部服务器访问权限，并停用该组的摘要。服务器、备份和交付历史记录保持不变
-  - `GET /api/server-groups/roster` 返回每个组及其备份邮件收件人以及每个服务器，包括未分组的服务器。需要管理员会话
-  - `PUT /api/server-groups/:id/recipients` 和 `{ "recipients" }` 替换该组的备份电子邮件地址。该值可以为空。地址以逗号、分号或换行符分隔。这些收件人会被添加到符合条件的备份和逾期邮件中，并与每日摘要分开
-  - `POST /api/server-groups/moves/preview` 和 `{ "serverIds", "groupId" }` 预览批量移动。`groupId` 可以为 null（未分组）。已在目标组中的服务器将被忽略。响应包含当前成员资格的 `revision`
+  - `GET`、`PATCH` 和 `DELETE` `/api/server-groups/:id` 用于读取删除影响、重命名或删除。删除操作会取消服务器的分组，清除用户组访问权限（而不恢复全部服务器访问权限），并停用该组的摘要。服务器、备份和交付历史记录将保留
+  - `GET /api/server-groups/roster` 返回全部组及其备份邮件收件人以及每台服务器，包括未分组的服务器。需要管理员会话
+  - `GET /api/server-groups/:id/recipients` 读取该组的备份电子邮件地址。`PUT` 使用 `recipients` 字符串替换它们。地址以逗号、分号或换行符分隔；空字符串将清除列表。这些收件人会被添加到符合条件的备份和逾期邮件中，并与每日摘要分开
+  - `POST /api/server-groups/moves/preview` 和 `{ "serverIds", "groupId" }` 用于预览批量移动。`groupId` 可以为 null（表示未分组）。已在目标组中的服务器将被忽略。响应包含当前成员资格的 `revision`
   - `POST /api/server-groups/moves` 和 `{ "serverIds", "groupId", "revision" }` 在一个事务中提交该预览。过期的 `revision` 将返回 `409` 且不执行任何写入
-  - `POST /api/server-groups/impact` 和 `{ "serverId", "groupId" }` 预览谁将获得或失去访问权限
-  - `PATCH /api/servers/:serverId/group` 和 `{ "groupId" }`（或 `null` 用于未分组）移动一个服务器。这与服务器元数据更新分开，后者仍会清除省略的 URL、别名和备注字段
+  - `POST /api/server-groups/impact` 和 `{ "serverId", "groupId" }` 用于预览谁将获得或失去访问权限
+  - `PATCH /api/servers/:serverId/group` 和 `{ "groupId" }`（或 `null` 用于未分组）移动一台服务器。这与服务器元数据更新分开，后者仍会清除已省略的 URL、别名和备注字段
   - 删除组还会禁用作用于该组的读取和上传 API 密钥。它们存储的组 ID 会被保留，因此它们无法被重新启用为不受限制的密钥
-  - 当目标和源属于多个命名组时，合并服务器会失败
+  - 当目标和源属于多个命名组时，合并服务器将失败
 
 ### 列出用户 - `/api/users` {/* #list-users---apiusers */}
 - **端点**：`/api/users`

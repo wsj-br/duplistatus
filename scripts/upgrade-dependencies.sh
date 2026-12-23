@@ -16,6 +16,9 @@
 #      doctor had to revert (the safe version breaks the build), it force-applies
 #      the safe version anyway and reports the build errors so the code can be
 #      made compatible (a shell script cannot fix the code itself).
+#   4. Optional project reminder: if scripts/check-domutils-compat.js exists,
+#      run it after the upgrades so a temporary compatibility wrapper is not
+#      forgotten. Projects without that file skip this step.
 #
 # Shells cannot export environment changes to a parent process; nvm must run in
 # your interactive shell (see https://github.com/nvm-sh/nvm/issues/2124). Run:
@@ -824,6 +827,32 @@ _peers_phase() {
   return 0
 }
 
+# --- optional project reminder ------------------------------------------------
+# Run a project-provided compatibility check after upgrades. The file is
+# optional so this upgrader stays usable in projects that do not ship it.
+# Informational only: a "keep the wrapper" result never fails the upgrade.
+_compat_reminder_phase() {
+  COMPAT_REMINDER=""
+  local check="$REPO_ROOT/scripts/check-domutils-compat.js"
+  [ -f "$check" ] || return 0
+
+  echo ""
+  upgrade_log "🔍  Checking whether packages/domutils-compat can be removed..."
+  local out rc
+  out=$(cd "$REPO_ROOT" && node "$check" 2>&1)
+  rc=$?
+  printf '%s\n' "$out" | pr -o 4 -T
+  COMPAT_REMINDER="$out"
+  if [ "$rc" -ne 0 ]; then
+    upgrade_warn "   ↳ Compatibility check returned non-zero (non-fatal; review in the summary)."
+  elif printf '%s\n' "$out" | grep -q 'No installed package still needs the wrapper'; then
+    upgrade_warn "   ↳ The wrapper can be removed. See the summary and packages/domutils-compat/README.md."
+  else
+    upgrade_ok "   ↳ Reminder recorded. Review the summary after the upgrade."
+  fi
+  return 0
+}
+
 # --- summary ------------------------------------------------------------------
 _print_summary() {
   echo ""
@@ -890,6 +919,12 @@ _print_summary() {
   fi
 
   echo ""
+  if [ -n "${COMPAT_REMINDER:-}" ]; then
+    upgrade_log "domutils-compat reminder:"
+    printf '%s\n' "$COMPAT_REMINDER" | pr -o 4 -T
+    echo ""
+  fi
+
   upgrade_log "Manifest snapshot (restore if needed): ${SNAPSHOT_DIR}"
   echo ""
 }
@@ -901,7 +936,7 @@ _upgrade_dependencies() {
 
   local PKG_MGR NCU_REJECT SNAPSHOT_DIR
   local REVERTED_PKGS="" FORCED_PKGS="" SEC_REMAINING="" SEC_VERIFY_LOG=""
-  local VULN_BEFORE="" VULN_AFTER="" SEC_VERIFY_FAILED=0 PEER_ISSUES=""
+  local VULN_BEFORE="" VULN_AFTER="" SEC_VERIFY_FAILED=0 PEER_ISSUES="" COMPAT_REMINDER=""
   local -a WORKSPACE_DIRS=()
 
   echo ""
@@ -942,6 +977,7 @@ _upgrade_dependencies() {
 
   _security_phase
   _peers_phase
+  _compat_reminder_phase
   _print_summary
 
   cd "$orig_pwd" 2>/dev/null || true

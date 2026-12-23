@@ -9,6 +9,8 @@ La base de données est stockée dans le répertoire de données de l'applicatio
 - **Volume Docker** : `duplistatus_data:/app/data`
 - **Nom de fichier** : `backups.db`
 
+Le répertoire de données contient également `.duplistatus.key`, qui est nécessaire pour restaurer les paramètres chiffrés. Voir [Database Backup](../user-guide/settings/database-maintenance.md#database-backup).
+
 ## Système de migration de base de données {/* #database-migration-system */}
 
 duplistatus utilise un système de migration automatisé pour gérer les changements de schéma de base de données entre les versions.
@@ -25,10 +27,10 @@ Voici les versions de migration historiques qui ont amené la base de données �
 - **Schéma v4.1** (Application v1.5.x) : Ajout de `api_keys` et des clés de configuration par défaut pour l'authentification par clé API optionnelle, les listes d'autorisation IP et les limites de téléversement
 - **Schéma v4.2** (Application v1.5.x) : Ajout du registre `daily_summary_deliveries` et de la configuration `daily_summary` par défaut pour les notifications de résumé quotidien optionnelles
 - **Schéma v4.3** (Application v1.5.x) : Ajout de `users.access_all_servers` et `user_servers` pour l'accès serveur par utilisateur
-- **Schéma v4.4** (Application v1.5.x) : Ajout de `server_groups`, `servers.group_id`, `users.access_group_id`, regroupement des rapports de Résumé quotidien et lignes de distribution par destinataire
-- **Schéma v4.5** (Application v1.5.x) : Ajout de `server_groups.notification_recipients_json` pour les Destinataires des e-mails de sauvegarde et `api_keys.group_id` pour un groupe optionnel sur une clé de Lecture ou de Téléverser
+- **Schema v4.4** (Application v1.6.0) : Ajout de `server_groups`, `servers.group_id`, `users.access_group_id`, regroupement des rapports de Daily Summary, et lignes de livraison par destinataire
+- **Schema v4.5** (Application v1.6.0) : Ajout de `server_groups.notification_recipients_json` pour les Backup email recipients et `api_keys.group_id` pour un groupe optionnel sur une clé de Read ou de Upload
 
-La version actuelle de l'application (v1.5.x) utilise le **Schéma v4.5** comme dernière version du schéma de base de données.
+Version 1.6.0 Uses **Schema v4.5**.
 
 ### Processus de migration {/* #migration-process */}
 
@@ -167,9 +169,10 @@ Stocke les paramètres de configuration de l'application.
 - `ntfy_config` : Paramètres de notification NTFY
 - `overdue_tolerance` : Paramètres de tolérance pour les Sauvegarde en retard
 - `notification_templates` : Modèles de message de notification
-- `daily_summary` : Mode Résumé quotidien, planification, fuseau horaire, URL du tableau de bord public facultative et remplacement facultatif du Destinataire SMTP (`smtpRecipient` ; vide utilise les Paramètres e-mail ; une liste séparée par des virgules remplace ce destinataire et chaque adresse reçoit le même résumé)
-- `cron_service` : Planifications des tâches cron, y compris `daily-summary-dispatch` (`minute hour * * *` depuis `daily_summary.utcTime`)
-- `audit_retention_days` : Période de Rétention des journaux d'audit (Par défaut : 90 jours)
+- `daily_summary` : mode Résumé quotidien, planification, fuseau horaire, URL du tableau de bord public facultative et remplacement du Destinataire SMTP facultatif (`smtpRecipient` ; vide utilise les Paramètres e-mail ; une liste séparée par des virgules remplace ce destinataire et chaque adresse reçoit le même résumé)
+- `cron_service` : planifications de tâches cron, incluant `daily-summary-dispatch` (`minute hour * * *` depuis `daily_summary.utcTime`)
+- `audit_retention_days` : période de Rétention des journaux d'audit (Par défaut : 90 jours)
+- `user.<userId>` : préférences d'affichage et de Langue par Utilisateur (JSON). Créées quand l'Utilisateur enregistre ou importe ses préférences pour la première fois. Supprimées avec le compte Utilisateur.
 
 ### Table de Version de base de données {/* #database-version-table */}
 
@@ -314,9 +317,9 @@ Les sessions sont stockées dans la base de données avec une solution de repli 
 - **Stockage principal** : table de sessions basée sur la base de données
 - **Solution de repli** : stockage en mémoire (support hérité ou cas d'Erreur)
 - **ID de session** : chaîne aléatoire sécurisée cryptographiquement
-- **Expiration** : délai d'expiration de session configurable
-- **Protection CSRF** : protection contre la falsification de requête intersite
-- **Nettoyage automatique** : les sessions expirées sont automatiquement supprimées
+- **Expiration** : 90 jours à compter de la création de la session ; la connexion démarre une nouvelle session. Le démarrage en production et la Database Restore effacent les sessions existantes.
+- **Protection CSRF** : Protection contre la falsification de requête intersite
+- **Nettoyage automatique** : Les sessions Expired sont automatiquement supprimées
 
 ### Points de terminaison de l'API de session {/* #session-api-endpoints */}
 

@@ -63,10 +63,10 @@ Al hacer clic en un distintivo de estado en el panel de control (vista de tabla)
 - **Estadísticas de la copia de seguridad**: Un resumen de los contadores, tamaños y duración informados.
 - **Resumen del registro**: El número de mensajes informados.
 - **Versiones disponibles**: Una lista de versiones disponibles (solo se muestra si la información se recibió en los registros).
-- **Mensajes/Advertencias/Errores**: Los registros de ejecución completos. El subtítulo indica si el registro fue truncado por el servidor duplicati.
+- **Mensajes/Advertencias/Errores**: Las entradas del registro de ejecución recibidas de duplicati. El subtítulo indica cuándo el informe contiene menos entradas que el total reportado.
 
 <br/>
 
 :::note
-Consulte las [instrucciones de Configuración de duplicati](../installation/duplicati-server-configuration.md) para aprender cómo configurar el servidor duplicati para enviar registros de ejecución completos y evitar el truncamiento.
+Las [instrucciones de Configuración de duplicati](../installation/duplicati-server-configuration.md#log-lines-and-available-versions) explican cómo incluir entradas de registro y ajustar el límite de informes. Las versiones disponibles se reportan a partir de la ejecución seleccionada; duplistatus no verifica que esas versiones aún puedan restaurarse.
 :::

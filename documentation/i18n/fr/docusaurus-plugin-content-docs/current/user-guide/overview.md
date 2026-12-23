@@ -35,6 +35,8 @@ Utilisez ces identifiants pour la première utilisation (ou après une mise à n
 
 Sélectionnez la Langue de l'interface utilisateur dans le coin supérieur droit <IconButton icon="lucide:languages" label="Langue" />, ou dans <IconButton icon="lucide:user" label="Nom d'utilisateur" /> après la connexion (voir ci-dessous).
 
+Une connexion réussie démarre une session qui expire après 90 jours. Le redémarrage d'une instance de production ou la restauration de sa base de données efface les sessions, vous devrez donc effectuer une nouvelle Connexion. **Se souvenir de moi** enregistre uniquement le Nom d'utilisateur dans le navigateur.
+
 4. Après la connexion, le tableau de bord principal s'affichera automatiquement (sans données lors de la première utilisation)
 
 ## Aperçu de l'interface utilisateur {/* #user-interface-overview */}
@@ -69,32 +71,36 @@ La barre d'outils de l'application offre un accès pratique aux fonctions et par
   </thead>
   <tbody>
     <tr>
+      <td style={{whiteSpace: 'nowrap'}}><IconButton label="Tous les serveurs visibles" /></td>
+      <td>Filtrer les serveurs par groupe de serveurs. Voir [Groupes de serveurs](settings/server-groups-settings.md). <br/> _Non visible si aucun groupe de serveurs n'est configuré ou si tous les groupes sont vides._</td>
+    </tr>
+    <tr>
       <td style={{whiteSpace: 'nowrap'}}><IconButton icon="lucide:search" /> &nbsp; Filtrer</td>
       <td>Rechercher et filtrer les serveurs par ID, URL ou nom de tâche de sauvegarde.</td>
     </tr>
     <tr>
       <td style={{whiteSpace: 'nowrap'}}><IconButton icon="lucide:rotate-ccw" /> &nbsp; Actualiser l'écran</td>
-      <td>Exécuter une actualisation manuelle immédiate de toutes les données</td>
+      <td>Exécuter une actualisation manuelle immédiate de toutes les données à l'écran</td>
     </tr>
     <tr>
       <td style={{whiteSpace: 'nowrap'}}><IconButton label="Actualisation automatique" /></td>
-      <td>Activer ou désactiver la fonction d'actualisation automatique. Configurer dans [Paramètres d'affichage](settings/display-settings.md) <br/> _Clic droit_ pour ouvrir la page Paramètres d'affichage</td>
+      <td>Activer ou désactiver la fonctionnalité d'actualisation automatique. À configurer dans [Paramètres d'affichage](settings/display-settings.md) <br/> _Clic droit_ pour ouvrir la page Paramètres d'affichage</td>
     </tr>
     <tr>
       <td style={{whiteSpace: 'nowrap'}}><SvgButton svgFilename="ntfy.svg" /> &nbsp; Ouvrir NTFY</td>
-      <td>Ouvrir le serveur NTFY configuré pour votre sujet de notification. <br/> _Clic droit_ pour afficher un code QR afin de configurer votre appareil pour recevoir des notifications de duplistatus.</td>
+      <td>Ouvrir le serveur NTFY configuré pour votre sujet de notification. <br/> _Clic droit_ pour afficher un code QR afin de Configurez votre appareil pour recevoir des notifications de duplistatus.</td>
     </tr>
     <tr>
       <td style={{whiteSpace: 'nowrap'}}><SvgButton svgFilename="duplicati_logo.svg" href="duplicati-configuration" /> &nbsp; [Configuration de duplicati](duplicati-configuration.md)</td>
-      <td>Ouvrir l'interface Web du serveur Duplicati sélectionné <br/> _Clic droit_ pour ouvrir l'interface héritée de Duplicati (`/ngax`) dans un nouvel onglet</td>
+      <td>Ouvrir l'interface Web du serveur duplicati sélectionné <br/> _Clic droit_ pour ouvrir l'interface utilisateur héritée de duplicati (`/ngax`) dans un nouvel onglet</td>
     </tr>
     <tr>
-      <td style={{whiteSpace: 'nowrap'}}><IconButton icon="lucide:download" href="collect-backup-logs" /> &nbsp; [Collecter les journaux de sauvegarde](collect-backup-logs.md)</td>
-      <td>Se connecter aux serveurs Duplicati et récupérer les journaux de sauvegarde <br/> _Clic droit_ pour collecter les journaux de tous les serveurs configurés</td>
+      <td style={{whiteSpace: 'nowrap'}}><IconButton icon="lucide:download" href="collect-backup-logs" /> &nbsp; [Collecter les journaux](collect-backup-logs.md)</td>
+      <td>Se connecter aux serveurs duplicati et récupérer les journaux de sauvegarde <br/> _Clic droit_ pour collecter les journaux de tous les serveurs configurés</td>
     </tr>
     <tr>
       <td style={{whiteSpace: 'nowrap'}}><IconButton icon="lucide:siren" tone="alert" href="delivery-failures" /> &nbsp; [Échecs de distribution](delivery-failures.md)</td>
-      <td>Affiché aux administrateurs en cas d'échec de distribution par e-mail ou NTFY. Si aucun échec n'est enregistré, le bouton est masqué. Voir [Échecs de distribution](delivery-failures.md).</td>
+      <td>Affiché aux administrateurs lorsque la distribution par E-mail ou NTFY échoue. Si aucun échec n'est enregistré, le bouton est masqué. Voir [Échecs de distribution](delivery-failures.md).</td>
     </tr>
     <tr>
       <td style={{whiteSpace: 'nowrap'}}><IconButton icon="lucide:settings" href="settings/backup-notifications-settings" /> &nbsp; [Paramètres](settings/backup-notifications-settings.md)</td>
@@ -102,18 +108,18 @@ La barre d'outils de l'application offre un accès pratique aux fonctions et par
     </tr>
     <tr>
       <td style={{whiteSpace: 'nowrap'}}><IconButton icon="lucide:user" label="nom d'utilisateur" /></td>
-      <td>Afficher l'utilisateur connecté, le type d'utilisateur (`Admin`, `User`), cliquer pour le menu utilisateur (inclut la sélection de la langue). Voir plus dans [Gestion des utilisateurs](settings/user-management-settings.md)</td>
+      <td>Afficher l'utilisateur connecté, le type d'utilisateur (**Administration**, **Utilisateur**), cliquer pour le menu utilisateur (inclut la sélection de la Langue). Voir plus dans [Gestion des utilisateurs](settings/user-management-settings.md)</td>
     </tr>
     <tr>
       <td style={{whiteSpace: 'nowrap'}}><IconButton icon="lucide:book-open-text" href="overview" /> &nbsp; Guide de l'utilisateur</td>
-      <td>Ouvrir le [Guide de l'utilisateur](overview.md) à la section pertinente pour la page que vous consultez actuellement. L'infobulle affiche "Aide pour [Nom de la page]" pour indiquer quelle documentation sera ouverte.</td>
+      <td>Ouvrir le [Guide de l'utilisateur](overview.md) à la section pertinente pour la page que vous consultez actuellement. L'info-bulle affiche "Aide pour [Nom de la page]" pour indiquer quelle documentation sera ouverte.</td>
     </tr>
   </tbody>
 </table>
 
 ### Menu Utilisateur {/* #user-menu */}
 
-Cliquer sur le bouton utilisateur ouvre un menu déroulant avec des options spécifiques à l'utilisateur. Les options du menu diffèrent selon que vous êtes connecté en tant qu'administrateur ou utilisateur régulier. Les deux rôles peuvent modifier la langue de l'interface via le sous-menu **Langue**. La langue sélectionnée est enregistrée par utilisateur sur ce navigateur (et non comme paramètre système global), afin que différents comptes puissent conserver des langues différentes. Langues prises en charge : anglais, français, allemand, espagnol, portugais brésilien, hindi et chinois simplifié.
+Cliquer sur le bouton Utilisateur ouvre un menu déroulant contenant des options spécifiques à l'utilisateur. Les options du menu diffèrent selon que vous êtes connecté en tant qu'administrateur ou en tant qu'utilisateur standard. Les deux rôles peuvent modifier la langue de l'interface via le sous-menu **Langue**. La langue sélectionnée est Enregistré sur le compte connecté (et non en tant que paramètre au niveau du Système), de sorte que différents comptes peuvent conserver des langues différentes et que le choix suit l'utilisateur sur un autre navigateur. Langues prises en charge : anglais, français, allemand, espagnol, portugais brésilien, hindi et chinois simplifié.
 
 <table>
   <tr>
@@ -128,10 +134,10 @@ Cliquer sur le bouton utilisateur ouvre un menu déroulant avec des options spé
 
 ## Configuration essentielle {/* #essential-configuration */}
 
-1. Configurez vos [serveurs Duplicati](../installation/duplicati-server-configuration.md) pour envoyer des messages de journal de sauvegarde à duplistatus (requis).
-2. Collecter les journaux de sauvegarde initiaux – utilisez la fonction [Collecter les journaux de sauvegarde](collect-backup-logs.md) pour remplir la base de données avec les données de sauvegarde historiques de tous vos serveurs Duplicati. Cela met également à jour automatiquement les intervalles de surveillance des sauvegardes en fonction de la configuration de chaque serveur.
+1. Configurez vos [serveurs duplicati](../installation/duplicati-server-configuration.md) pour envoyer les messages de journaux de sauvegarde à duplistatus (requis). Les administrateurs peuvent le faire depuis [Paramètres → Serveurs](settings/server-settings.md) avec [**Configurer un nouveau serveur**](settings/server-settings.md#set-up-new-server).
+2. Collecter les journaux de sauvegarde initiaux – **Configurer un nouveau serveur** peut les collecter immédiatement. Vous pouvez également utiliser [Collecter les journaux de sauvegarde](collect-backup-logs.md) pour remplir la base de données avec les données de sauvegarde historiques de tous vos serveurs duplicati. Cela met également à jour automatiquement les intervalles de Surveillance des sauvegardes en fonction de la configuration de chaque serveur.
 3. Configurer les paramètres du serveur – configurez des alias et des notes de serveur dans [Paramètres → Serveur](settings/server-settings.md) pour rendre votre tableau de bord plus informatif.
-4. Configurer les paramètres NTFY – configurez les notifications via NTFY dans [Paramètres → NTFY](settings/ntfy-settings.md).
+4. Configurer les paramètres NTFY – configurez les Notifications via NTFY dans [Paramètres → NTFY](settings/ntfy-settings.md).
 5. Configurer les paramètres e-mail – configurez les notifications par e-mail dans [Paramètres → E-mail](settings/email-settings.md).
 6. Configurer les notifications de sauvegarde – configurez les notifications par sauvegarde ou par serveur dans [Paramètres → Notifications de sauvegarde](settings/backup-notifications-settings.md).
 7. Restreindre l'accès en option – créez des [Clés API](settings/api-keys-settings.md) et/ou des [listes d'autorisation IP](settings/ip-allowlist-settings.md) si vous souhaitez protéger `/api/upload` et l'interface d'administration. Les deux sont Désactivé par défaut.

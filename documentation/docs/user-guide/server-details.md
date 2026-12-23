@@ -66,10 +66,10 @@ Clicking on a status badge in the dashboard (table view) or any row in the backu
 - **Backup Statistics**: A summary of reported counters, sizes, and duration.
 - **Log Summary**: The number of reported messages.
 - **Available Versions**: A list of available versions (only displayed if the information was received in the logs).
-- **Messages/Warnings/Errors**: The complete execution logs. The subtitle indicates if the log was truncated by the Duplicati server. 
+- **Messages/Warnings/Errors**: The execution log entries received from Duplicati. The subtitle indicates when the report contains fewer entries than the reported total.
 
 <br/>
 
 :::note
-Refer to the [Duplicati Configuration instructions](../installation/duplicati-server-configuration.md) to learn how to configure Duplicati server to send complete execution logs and avoid truncation.
+The [Duplicati Configuration instructions](../installation/duplicati-server-configuration.md#log-lines-and-available-versions) explain how to include log entries and adjust the reporting limit. Available versions are reported as of the selected run; duplistatus does not verify that those versions can still be restored.
 :::

@@ -1,6 +1,6 @@
 # Server Groups {/* #server-groups */}
 
-Administrators manage groups on **Settings → Server Groups**. Each server belongs to one group or stays **Ungrouped**. The same groups filter the dashboard, limit a user, and can send a Daily Summary.
+Administrators manage groups on **Settings → Server Groups**. Each server belongs to one group or stays **Ungrouped**. Use groups to filter the dashboard, limit a user or an [API key](api-keys-settings.md), and send backup email or a [Daily Summary](daily-summary-settings.md#group-summaries) to the people responsible for that group.
 
 ![Server Groups](../../assets/screen-settings-server-groups.png)
 
@@ -16,8 +16,8 @@ The confirmation lists who gains or loses access, including access to existing b
 
 Each named group has rename, backup-email, and delete icons beside its name. Deleting a group ungroups its servers and keeps their backup history. Users who were limited to that group see no servers until an administrator assigns access again. An enabled Daily Summary for that group stops, and past deliveries stay. Read and upload API keys created for that group are disabled and are not turned into keys for every server.
 
-**Backup email recipients** is separate from the Daily Summary recipient list. Addresses here are added to eligible backup-result and overdue emails, together with the recipients already configured for that server or job. The same address is sent one copy. An empty list changes nothing. NTFY is unchanged.
+**Backup email recipients** is separate from the Daily Summary recipient list. Addresses here are added to eligible backup-result and overdue emails. If an address is already receiving the same alert through the existing notification settings, the group does not add another copy. An empty list changes nothing. NTFY is unchanged.
 
 ## Servers page {/* #servers-page */}
 
-**Settings → Servers** lists servers under their group once a group contains a server. **Manage server groups**, next to **Save Changes**, opens this page.
+**Settings → Servers** lists servers under their group once a group contains a server. **Manage server groups**, next to **Collect All**, opens this page.

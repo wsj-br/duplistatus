@@ -60,7 +60,7 @@ This file documents essential information for AI agents working in the duplistat
 - **Security key**: `data/.duplistatus.key` (must have 0400 permissions)
 - **Migrations**: Handled automatically in `src/lib/db-migrations.ts`
 - **Security schema**: Fresh databases create the `api_keys`, `daily_summary_deliveries`, `server_groups`, and group-summary tables in `src/lib/db.ts`; upgrades create them through migrations `4.1`, `4.2`, `4.4`, and `4.5`. Migration `4.3` adds per-user server access. Schema `4.4` adds flat server groups (`servers.group_id`), one-group user access (`users.access_group_id`), and group Daily Summary reports. Schema `4.5` adds group backup-email recipients and an optional `api_keys.group_id` for read keys.
-- **Configuration**: JSON configuration and caches are stored in the `configurations` table, including API-key, IP-allowlist, upload-limit, and Duplicati-version settings.
+- **Configuration**: JSON configuration and caches are stored in the `configurations` table, including API-key, IP-allowlist, upload-limit, and Duplicati-version settings. Per-user display and language preferences are stored under `user.<userId>`.
 
 
 
@@ -68,9 +68,9 @@ This file documents essential information for AI agents working in the duplistat
 
 - **Runtime**: i18next (`src/i18n.ts`, `I18nProvider` in root layout). Client components use `useTranslation()` **+** `t('Exact English phrase')` at the point of use (English source string = key). Server Components and other non-React code use `getServerI18n()` from `src/lib/i18n-server.ts` and `i18n.t('…')` with the same literal keys. **Do not** add feature-level wrapper hooks or shared “content” objects for UI strings — `ai-i18n-tools extract` scans literal `t('…')` in `src/`.
 - **Catalog / flat bundles**: `src/locales/strings.json`, `de.json`, `fr.json`, `es.json`, `pt-BR.json`, `hi.json`, `zh-Hans.json` (updated via `pnpm i18n:extract` and translate commands).
-- **Default notification templates**: `src/locales/templates/en-GB.json` (source) and per-locale `{locale}.json` outputs (updated via `pnpm i18n:translate:json`); loaded by `src/lib/default-notification-templates.ts`.
+- **Default notification templates**: `src/locales/templates/en-GB.json` (source) and per-locale `{locale}.json` outputs (updated via `pnpm i18n:translate:json`); loaded by `src/lib/default-notification-templates.ts`. When changing a default, first copy the current bodies from **every** locale file into `src/lib/previous-defaults.ts` so unmodified stored templates can be upgraded. See [Default notification templates](documentation/docs/development/translation-workflow.md#default-notification-templates).
 - **Config**: `ai-i18n-tools.config.json` at repo root (`sourceLocale`: `en-GB`, `targetLocales`, UI roots, Docusaurus paths, glossary, `cacheDir`).
-- **URLs**: No locale prefix in app routes; language is applied with `loadLocale` + `i18n.changeLanguage`. The active locale uses the `NEXT_LOCALE` cookie for SSR; the durable preference is per authenticated user in `localStorage` (`ui-locale:user-`*, see `src/lib/ui-locale-client.ts` and `UserLocaleSync`). Legacy `/{locale}/…` URLs are redirected at the edge (see `src/proxy.ts`).
+- **URLs**: No locale prefix in app routes; language is applied with `loadLocale` + `i18n.changeLanguage`. The active locale uses the `NEXT_LOCALE` cookie for SSR; the durable preference is per authenticated user in the database (`user.<userId>`, see `src/lib/user-preferences.ts` and `UserLocaleSync`). Legacy `/{locale}/…` URLs are redirected at the edge (see `src/proxy.ts`).
 
 
 
@@ -102,6 +102,7 @@ pnpm validate-csv-export  # Validate CSV export functionality
 pnpm validate-daily-summary  # Validate daily-summary schedule, snapshot, renderer, ledger, and 4.2 migration
 pnpm take-screenshots     # Take documentation screenshots
 pnpm notices:write        # Regenerate root NOTICES from production deps
+pnpm check:domutils-compat  # After dependency upgrades, see if packages/domutils-compat can be removed
 
 # Docker
 pnpm docker:up            # Build and start Docker containers
@@ -119,8 +120,8 @@ pnpm i18n:translate:json
 pnpm i18n:status
 pnpm i18n:editor          # ai-i18n-tools editor (if used)
 pnpm i18n:glossary-generate
-pnpm i18n:tools --local   # Link sibling ../ai-i18n-tools (do not commit)
-pnpm i18n:tools --remote  # Restore latest npm ai-i18n-tools
+pnpm i18n:tools --local   # Link sibling ../ai-i18n-tools (do not commit); restart pnpm dev afterwards
+pnpm i18n:tools --remote  # Restore latest npm ai-i18n-tools; restart pnpm dev afterwards
 
 # Documentation package (delegates to root for translate)
 cd documentation && pnpm translate   # same as pnpm i18n:translate at root
@@ -234,6 +235,7 @@ ai-i18n-tools.config.json   # i18n tooling (UI + docs + SVG)
 - Run `pnpm i18n:extract` after adding or changing `t('…')` strings so `strings.json` stays current.
 - After adding or changing `{ plurals: true }` calls, also run `pnpm i18n:translate:ui` so source-locale `one`/`other` forms and `src/locales/en-GB.json` stay current.
 - Documentation, landing HTML, and SVG translation use the same `ai-i18n-tools.config.json`; glossary UI terms come from each `ui[]` catalog with `uiGlossary` left on (default), currently `src/locales/strings.json`.
+- When changing default notification templates, copy the current Success, Warning/Error, Overdue, and Daily Summary defaults from **all** `src/locales/templates/*.json` files into `src/lib/previous-defaults.ts` **before** editing `en-GB.json`. Label Success/Warning/Overdue entries `{version}-{locale}` (for example `1.6.0-de`) in the same locale order as the existing `1.5.0-*` rows. Then edit `en-GB.json` and run `pnpm i18n:translate:json`. Matching is by exact stored text: Success/Warning/Overdue compare the message and replace the whole template; Daily Summary compares the body first, then the subject. Customized templates are kept.
 
 
 
@@ -259,7 +261,7 @@ ai-i18n-tools.config.json   # i18n tooling (UI + docs + SVG)
 - Communicates via REST API on dedicated port
 - Base configuration is stored under `cron_service`; the Duplicati version task is always enabled and receives its schedule from `duplicati_version_check`
 - Daily summary dispatch is always enabled and receives its cron expression from `daily_summary.utcTime` (`minute hour * * *` UTC; default 01:00). The same run sends enabled group summaries after the full summary. Group reports use that clock and do not pause per-job email. Reload the service with `POST /reload-config` after changing the Daily Summary send time
-- The `database-compact` task is always enabled weekly (Sunday 04:00 UTC). It removes backup rows whose server is missing, server rows with no backups, leftover notification settings, and vacuums SQLite
+- The `database-compact` task is always enabled weekly (Sunday 04:00 UTC). It removes backup rows whose server is missing, server rows with no backups, leftover notification settings, leftover `user.<userId>` preference rows, and vacuums SQLite
 - Reload the service with `POST /reload-config` after changing the Duplicati version schedule
 
 
@@ -318,8 +320,16 @@ ai-i18n-tools.config.json   # i18n tooling (UI + docs + SVG)
 - Latest channel releases (`stable`, `beta`, `experimental`, `canary`) are fetched from GitHub and cached under `duplicati_versions`. Schedule settings (`daily`, `12h`, or `6h` plus UTC start time `HH:mm`) are stored under `duplicati_version_check`; the cache is not a separate table.
 - Startup refreshes stale caches, the cron task refreshes on schedule, and the admin refresh route supports a forced manual refresh. Failed GitHub refreshes retain the previous cache. The refresh service uses `data/.duplicati-version-refresh.lock` to prevent concurrent updates.
 - GET settings access is authenticated; schedule changes and forced refreshes require admin access plus CSRF. After saving the schedule, reload the cron service configuration. Do not live-query Duplicati servers for release comparisons.
-- `showDashboardVersion` is a per-user browser setting in `localStorage`; it does not control the always-visible dashboard table Version column.
-- UI language is a per-user browser setting in `localStorage` (`ui-locale`); the `NEXT_LOCALE` cookie mirrors the active locale for SSR and the login page.
+- `showDashboardVersion` is a per-user preference stored in the database; it does not control the always-visible dashboard table Version column.
+- UI language is a per-user preference stored in the database; the `NEXT_LOCALE` cookie mirrors the active locale for SSR and the login page.
+
+
+
+### 11. Temporary `domutils` compatibility wrapper
+
+- `packages/domutils-compat` is a temporary stand-in for unpatched `domutils`. `pnpm-workspace.yaml` redirects every `domutils` install to it so Cheerio, html-to-text, SVGO, and Docusaurus can keep calling helpers that 4.1 moved to `domhandler`.
+- After dependency upgrades, `source ./scripts/upgrade-dependencies.sh` runs `pnpm check:domutils-compat`. You can also run that command yourself. Remove the wrapper, workspace entry, override, and Dockerfile copy only when that check reports that no installed package still needs it. Then reinstall, audit, and rebuild the app and docs.
+- Keep the reminder in `dev/TODO.md` until the wrapper is gone.
 
 
 
@@ -399,6 +409,7 @@ export async function POST(request: NextRequest) {
 | File                                                    | Purpose                                                 |
 | ------------------------------------------------------- | ------------------------------------------------------- |
 | `src/lib/default-notification-templates.ts`             | Default notification template JSON loader               |
+| `src/lib/previous-defaults.ts`                          | Previous default templates used to upgrade unmodified stored copies |
 | `src/locales/templates/en-GB.json`                      | English source for default notification templates       |
 | `src/lib/db.ts`                                         | Database connection and operations                      |
 | `src/lib/db-utils.ts`                                   | Configuration helpers, version cache, and derived data  |

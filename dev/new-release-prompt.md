@@ -52,17 +52,17 @@ items over exhaustive coverage.
 
 ## 3. Create the release notes file
 
-- Create `documentation/docs/release-notes/<VERSION>.md`.
-- **Only edit the English docs** under `documentation/docs/`. Do **not** touch translated
-  files under `documentation/i18n/` — those are produced by the i18n tooling.
+- Create `release-notes/<VERSION>.md`.
+- Release notes are English-only. Do **not** add them to `documentation/docs/` and do
+  **not** touch translated files under `documentation/i18n/`.
 - Base tone, heading style, and anchor format on these existing examples (read them
   first). **Do not** copy their bottom `## Changelog` dump of every change — that
   pattern is deprecated by this prompt:
-  - [`documentation/docs/release-notes/1.4.1.md`](../documentation/docs/release-notes/1.4.1.md)
+  - [`release-notes/1.4.1.md`](../release-notes/1.4.1.md)
     (full feature release)
-  - [`documentation/docs/release-notes/1.3.2.md`](../documentation/docs/release-notes/1.3.2.md)
+  - [`release-notes/1.3.2.md`](../release-notes/1.3.2.md)
     (maintenance / security release)
-  - [`documentation/docs/release-notes/1.3.0.md`](../documentation/docs/release-notes/1.3.0.md)
+  - [`release-notes/1.3.0.md`](../release-notes/1.3.0.md)
     (feature release with API changes)
 
 ### Required structure
@@ -187,14 +187,14 @@ This project is licensed under the [Apache License 2.0](https://github.com/wsj-b
   GitHub Discussions link; Discussions is not enabled on the repository. The
   license link uses `blob/master`, the same as the changelog.
 - Set the previous version in **Migration notes** to the most recent existing release
-  notes file (the highest version currently in `documentation/docs/release-notes/`).
+  notes file (the highest version currently in `release-notes/`).
 - Use British/repo-consistent spelling to match existing notes (e.g. "internationalisation").
 
-## 4. Register the release notes in the docs sidebar
+## 4. Leave the documentation Release Notes page unchanged
 
-- Edit [`documentation/sidebars.ts`](../documentation/sidebars.ts) and add the new entry
-  `'release-notes/<VERSION>'` at the **top** of the release-notes `items` array (newest
-  first), e.g. above `'release-notes/1.4.1'`.
+- The documentation site has a single [Release Notes](../documentation/docs/release-notes.md)
+  page that links to [GitHub Releases](https://github.com/wsj-br/duplistatus/releases).
+- Do **not** add a versioned notes page or a new sidebar entry for this release.
 
 ## 5. Update the changelog
 
@@ -213,7 +213,7 @@ This project is licensed under the [Apache License 2.0](https://github.com/wsj-b
 
 ## 6. Regenerate README.md, the Docker Hub README, and the GitHub release notes
 
-Run this from the repository root, with no extra flags, after the docs release notes
+Run this from the repository root, with no extra flags, after the release notes
 and the changelog heading exist:
 
 ```bash
@@ -228,7 +228,7 @@ rewrites all three files:
 - `README_dockerhub.md` — Docker Hub README (absolute image and document URLs, Docker
   Hub alert formatting).
 - `RELEASE_NOTES_github_<VERSION>.md` — GitHub release body, generated from
-  `documentation/docs/release-notes/<VERSION>.md`. This file is gitignored. Do not pass
+  `release-notes/<VERSION>.md`. This file is gitignored. Do not pass
   `--notes-only`; that flag skips the two README files.
 
 If the script fails, fix the source (`documentation/docs/intro.md` or the release notes)
@@ -256,7 +256,7 @@ If any command fails:
 
 Before finishing, confirm:
 
-- [ ] `documentation/docs/release-notes/<VERSION>.md` exists, follows the structure, and
+- [ ] `release-notes/<VERSION>.md` exists, follows the structure, and
       reads cleanly for end users as **highlights**, not a changelog dump.
 - [ ] The notes do **not** restate every `dev/CHANGELOG.md` Unreleased/version bullet
       (no mirroring Added/Changed/Fixed/Security list).
@@ -266,7 +266,8 @@ Before finishing, confirm:
 - [ ] **Support** uses the absolute `https://wsj-br.github.io/duplistatus/…` URLs
       from the skeleton and does not mention GitHub Discussions. The license link
       uses `blob/master`.
-- [ ] The new file is listed in `documentation/sidebars.ts` (newest first).
+- [ ] `documentation/docs/release-notes.md` still links to GitHub Releases, and
+      `documentation/sidebars.ts` still lists the single `release-notes` page.
 - [ ] `dev/CHANGELOG.md` has the new `## [<VERSION>] - <date>` section and a fresh empty
       `## Unreleased` section.
 - [ ] `./scripts/generate-readme-from-intro.sh` has been run, and `README.md`,

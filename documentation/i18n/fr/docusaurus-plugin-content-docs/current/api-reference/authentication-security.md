@@ -1,39 +1,40 @@
 # Authentification et sécurité {/* #authentication--security */}
 
-L'API utilise une combinaison d'authentification basée sur les sessions et de protection CSRF pour toutes les opérations d'écriture en base de données afin d'empêcher les accès non autorisés et les attaques potentielles par déni de service. Les API externes utilisées par duplicati et Homepage restent exemptées de CSRF. Elles peuvent éventuellement exiger une clé API avec une portée définie et/ou une Liste blanche IP (toutes deux désactivées par défaut). `/api/upload` dispose également d'une limite de taille de corps et d'un taux de limitation configurables.
+Les API de l'application utilisent une authentification basée sur les sessions et protègent les écritures authentifiées avec des jetons CSRF. Les API externes utilisées par duplicati et Homepage n'utilisent ni sessions ni jetons CSRF. Elles peuvent nécessiter une clé d'API étendue, une Liste blanche IP, ou les deux. Aucune n'est requise Par défaut. `/api/upload` dispose également d'une limite de taille de corps et d'une limitation de débit configurables.
 
 ## Authentification basée sur les sessions {/* #session-based-authentication */}
 
-Les points de terminaison protégés nécessitent un cookie de session valide et un jeton CSRF. Le système de session fournit une authentification sécurisée pour toutes les opérations protégées.
+Les requêtes GET protégées nécessitent un cookie de session authentifié, mais pas de jeton CSRF. Les écritures protégées nécessitent également un jeton CSRF. Une session authentifiée Expire 90 jours après la Connexion. L'activité et les rafraîchissements CSRF ne prolongent pas l'expiration côté Serveur. Le démarrage de la production et la Restaurer la base de données effacent les sessions existantes. La case à cocher **Se souvenir de moi** stocke uniquement le Nom d'utilisateur dans le navigateur.
 
-### Gestion des sessions {/* #session-management */}
-1. **Créer une session** : POST vers `/api/session` pour créer une nouvelle session
-2. **Obtenir un jeton CSRF** : GET `/api/csrf` pour obtenir un jeton CSRF pour la session
-3. **Inclure dans les requêtes** : Envoyer le cookie de session et le jeton CSRF avec les requêtes protégées
-4. **Valider la session** : GET `/api/session` pour vérifier si la session est toujours valide
-5. **Supprimer la session** : DELETE `/api/session` pour la Déconnexion et Effacer la session
+### Session Management {/* #session-management */}
+1. **Start a session**: GET `/api/csrf` pour obtenir un jeton et un cookie de session de pré-connexion.
+2. **Log in**: POST les identifiants vers `/api/auth/login` avec le cookie et l'en-tête `X-CSRF-Token`. Conservez le nouveau cookie `sessionId` renvoyé par la Connexion.
+3. **Use protected APIs**: Envoyez le nouveau cookie. Pour les écritures, récupérez un jeton depuis `/api/csrf` après la Connexion et incluez-le dans `X-CSRF-Token`.
+4. **Check or end the session**: GET `/api/auth/me` pour l'Utilisateur authentifié, ou POST vers `/api/auth/logout` avec le cookie et le jeton pour se déconnecter.
 
-### Protection CSRF {/* #csrf-protection */}
-Toutes les opérations modifiant l'état nécessitent un jeton CSRF valide correspondant à la session Actuel. Le jeton CSRF doit être inclus dans l'en-tête `X-CSRF-Token` pour les points de terminaison protégés.
+### CSRF Protection {/* #csrf-protection */}
+Pour les écritures protégées, passez le jeton pour la session Actuel dans l'en-tête `X-CSRF-Token`. Demandez un nouveau jeton après la Connexion car la Connexion remplace la session de pré-connexion.
 
-### Points de terminaison protégés {/* #protected-endpoints */}
-Tous les points de terminaison qui modifient les données de la base de données nécessitent une authentification par session et un jeton CSRF :
+### Protected Endpoints {/* #protected-endpoints */}
+Exemples de routes d'API d'application authentifiées :
 
-- **Gestion du Serveur** : `/api/servers/:id` (PATCH, DELETE), `/api/servers/:id/server-url` (PATCH), `/api/servers/:id/password` (PATCH, GET)
+- **Gestion des serveurs** : `/api/servers/:id` (PATCH, DELETE), `/api/servers/:id/server-url` (PATCH), `/api/servers/:id/password` (PATCH, GET)
+- **Groupes de serveurs** : `/api/server-groups` (GET, POST), plus [routes d'administration de groupe](administration-apis.md#server-groups---apiserver-groups)
 - **Gestion de la configuration** : `/api/configuration/email` (GET, POST, DELETE), `/api/configuration/unified` (GET), `/api/configuration/ntfy` (GET), `/api/configuration/notifications` (GET, POST), `/api/configuration/backup-settings` (POST), `/api/configuration/templates` (POST), `/api/configuration/overdue-tolerance` (GET, POST), `/api/configuration/daily-summary` (GET, POST), `/api/configuration/daily-summary/send` (POST), `/api/configuration/daily-summary/retry` (POST), `/api/configuration/daily-summary/preview` (POST)
-- **Système de notification** : `/api/notifications/test` (POST), `/api/notifications/preview` (POST), `/api/notification-channel-alerts` (GET, POST) - Administration requis ; POST nécessite également un jeton CSRF
-- **Configuration Cron** : `/api/cron-config` (GET, POST)
-- **Proxy Cron** : `/api/cron/*` (GET, POST) - transmet les requêtes au service cron. POST nécessite un Administration. Le processus cron se lie à `127.0.0.1` Par défaut ; la mutation des routes du service cron nécessite `X-Cron-Service-Secret` quand `CRON_SERVICE_SECRET` est défini.
-- **Gestion des sessions** : `/api/session` (POST, GET, DELETE), `/api/csrf` (GET)
-- **Données de graphique** : `/api/chart-data/*` (GET)
+- **Système de notification** : `/api/notifications/test` (POST), `/api/notifications/preview` (POST), `/api/notification-channel-alerts` (GET, POST) - administrateur requis ; POST nécessite également un jeton CSRF
+- **Cron Configuration**: `/api/cron-config` (GET, POST)
+- **Cron Proxy**: `/api/cron/*` (GET, POST) - relaie les requêtes vers le service cron. POST nécessite un Administration. Le processus cron se lie à `127.0.0.1` Par défaut ; la modification des routes du service cron nécessite `X-Cron-Service-Secret` quand `CRON_SERVICE_SECRET` est défini.
+- **Group Daily Summaries**: `/api/configuration/daily-summary/group-reports` (GET, POST), plus [group report administration routes](configuration-apis.md#group-summaries---apiconfigurationdaily-summarygroup-reports)
+- **Chart Data**: `/api/chart-data/*` (GET)
 - **Tableau de bord** : `/api/dashboard` (GET)
-- **Détails du Serveur** : `/api/servers` (GET), `/api/servers/:id` (GET), `/api/detail/:serverId` (GET)
-- **Journal d'audit** : `/api/audit-log` (GET), `/api/audit-log/download` (GET), `/api/audit-log/filters` (GET), `/api/audit-log/retention` (PATCH), `/api/audit-log/cleanup` (POST) - Administration requis pour les opérations d'écriture
-- **Gestion des utilisateurs** : `/api/users` (GET, POST, PATCH, DELETE) - Administration requis
-- **Gestion de la base de données** : `/api/database/backup` (GET), `/api/database/restore` (POST) - Administration requis
-- **Journaux de l'application** : `/api/application-logs` (GET), `/api/application-logs/export` (GET) - Administration requis
-- **Collecte de Sauvegarde** : `/api/backups/collect` (POST) - nécessite une session et un jeton CSRF
-- **Synchronisation du planning de Sauvegarde** : `/api/backups/sync-schedule` (POST) - nécessite une session et un jeton CSRF
+- **Détails du serveur** : `/api/servers` (GET), `/api/servers/:id` (GET), `/api/detail/:serverId` (GET)
+- **Journal d'audit** : `/api/audit-log` (GET), `/api/audit-log/download` (GET), `/api/audit-log/filters` (GET), `/api/audit-log/retention` (PATCH), `/api/audit-log/cleanup` (POST) - Administration requise pour les opérations d'écriture
+- **Gestion des utilisateurs** : `/api/users` (GET, POST, PATCH, DELETE) - Administration requise
+- **Gestion de base de données** : `/api/database/backup` (GET), `/api/database/restore` (POST) - Administration requise
+- **Journaux de l'application** : `/api/application-logs` (GET), `/api/application-logs/export` (GET) - Administration requise
+- **Collection de sauvegarde** : `/api/backups/collect` (POST) - nécessite une session et un jeton CSRF
+- **Configuration du serveur** : `/api/servers/setup` (POST) - nécessite une session d'administration et un jeton CSRF
+- **Synchronisation du calendrier de sauvegarde** : `/api/backups/sync-schedule` (POST) - nécessite une session et un jeton CSRF
 - **Vérifier en retard** : `/api/notifications/check-overdue` (POST) - nécessite une session et un jeton CSRF
 - **Effacer les horodatages en retard** : `/api/notifications/clear-overdue-timestamps` (POST) - nécessite une session et un jeton CSRF
 
@@ -49,32 +50,23 @@ Ces routes n'utilisent pas de cookies de session ni de CSRF. L'authentification 
 
 Quand **Require API keys** est Désactivé, les quatre premières routes acceptent les requêtes avec ou sans clé : une clé valide avec la bonne Portée est enregistrée ; une clé incorrecte est ignorée. Quand l'option est Activé, elles renvoient `401` sans clé valide et `403` quand la Portée de la clé ne correspond pas. `/api/health` et `/api/ping` n'utilisent Jamais de clés. Voir [Clés API](../user-guide/settings/api-keys-settings.md) et [Liste blanche IP](../user-guide/settings/ip-allowlist-settings.md).
 
-### Exemple d'Utilisations (Session + CSRF) {/* #usage-example-session--csrf */}
+### Usage Example (Session + CSRF) {/* #usage-example-session--csrf */}
+Pour une requête de même origine après la Connexion, le navigateur envoie automatiquement le cookie de session :
 
 ```typescript
-// 1. Create session
-const sessionResponse = await fetch('/api/session', { method: 'POST' });
-const { sessionId } = await sessionResponse.json();
+const csrfResponse = await fetch('/api/csrf');
+if (!csrfResponse.ok) throw new Error('Could not get a CSRF token');
+const { token } = await csrfResponse.json();
 
-// 2. Get CSRF token
-const csrfResponse = await fetch('/api/csrf', {
-  headers: { 'Cookie': `session=${sessionId}` }
-});
-const { csrfToken } = await csrfResponse.json();
-
-// 3. Make protected request
-const response = await fetch('/api/servers/server-id', {
-  method: 'PATCH',
+const response = await fetch('/api/server-groups', {
+  method: 'POST',
   headers: {
     'Content-Type': 'application/json',
-    'X-CSRF-Token': csrfToken,
-    'Cookie': `session=${sessionId}`
+    'X-CSRF-Token': token
   },
-  body: JSON.stringify({
-    alias: 'Updated Server Name',
-    note: 'Updated notes'
-  })
+  body: JSON.stringify({ name: 'Office' })
 });
+if (!response.ok) throw new Error('Could not create the group');
 ```
 
 ## Points de terminaison d'authentification {/* #authentication-endpoints */}
@@ -83,8 +75,8 @@ const response = await fetch('/api/servers/server-id', {
 - **Endpoint** : `/api/auth/login`
 - **Méthode** : POST
 - **Description** : Authentifie un utilisateur et crée une session. Prend en charge le verrouillage du compte après des tentatives infructueuses et les exigences de changement de mot de passe.
-- **Authentification** : Nécessite une session valide et un jeton CSRF (mais aucun utilisateur connecté)
-- **Corps de la requête** :
+- **Authentication**: Envoyez le cookie de session de pré-connexion et le jeton CSRF depuis `/api/csrf`. Aucun Utilisateur connecté n'est requis.
+- **Request Body**:
 
   ```json
   {
@@ -108,18 +100,18 @@ const response = await fetch('/api/servers/server-id', {
   }
   ```
 
-- **Réponses d'erreur** : Toutes les réponses d'erreur incluent `error` (message en anglais) et `errorCode` (code stable pour la traduction côté client).
+- **Réponses d'erreur** : Tout les réponses d'erreur incluent `error` (message en anglais) et `errorCode` (code stable pour la traduction côté client).
   - `400` : Nom d'utilisateur ou mot de passe manquant — `errorCode: "REQUIRED_CREDENTIALS"`
   - `401` : Nom d'utilisateur ou mot de passe incorrect — `errorCode: "INVALID_CREDENTIALS"`
-  - `403` : Compte verrouillé en raison d'un trop grand nombre de tentatives de connexion infructueuses — `errorCode: "ACCOUNT_LOCKED"` (inclut `lockedUntil`, `minutesRemaining`)
+  - `403` : Compte verrouillé en raison d'un trop grand nombre de tentatives de connexion ayant échoué — `errorCode: "ACCOUNT_LOCKED"` (inclut `lockedUntil`, `minutesRemaining`)
   - `500` : Erreur interne du serveur — `errorCode: "INTERNAL_ERROR"`
   - `503` : Base de données non prête — `errorCode: "DATABASE_NOT_READY"`
 - **Notes** :
-  - Le compte est verrouillé après 5 tentatives de connexion infructueuses pendant 15 minutes
-  - Les tentatives de connexion infructueuses sont suivies et enregistrées
-  - Le cookie de session est automatiquement défini dans la réponse
-  - Si l'indicateur `mustChangePassword` est défini pour l'utilisateur, celui-ci doit être redirigé vers la page de changement de mot de passe
-  - Toutes les tentatives de connexion (réussies et infructueuses) sont enregistrées dans le Journal d'audit
+  - Le compte est verrouillé après 5 tentatives de connexion ayant échoué pendant 15 minutes
+  - Les tentatives de connexion ayant échoué sont suivies et consignées
+  - La connexion remplace la session pré-connexion et définit un nouveau cookie `sessionId` avec un Âge maximum de 90 jours
+  - Si l'Utilisateur a l'indicateur `mustChangePassword` défini, il doit être redirigé vers la Page Changer le mot de passe
+  - Tout les tentatives de connexion (réussies et ayant échoué) sont consignées dans le Journal d'audit
 
 ### Déconnexion - `/api/auth/logout` {/* #logout---apiauthlogout */}
 - **Endpoint** : `/api/auth/logout`
@@ -159,6 +151,10 @@ const response = await fetch('/api/servers/server-id', {
       "username": "admin",
       "isAdmin": true,
       "mustChangePassword": false
+    },
+    "preferences": {
+      "uiLocale": "en-GB",
+      "theme": "system"
     }
   }
   ```
@@ -172,11 +168,47 @@ const response = await fetch('/api/servers/server-id', {
   }
   ```
 
-- **Réponses d'erreur** : Incluent `error` et `errorCode` pour la traduction côté client.
+- **Réponses d'erreur** : Incluez `error` et `errorCode` pour la traduction côté client.
   - `500` : Erreur interne du serveur — `errorCode: "INTERNAL_ERROR"`
 - **Notes** :
   - Peut être appelé sans utilisateur connecté (renvoie `authenticated: false`)
-  - Utile pour vérifier le statut d'authentification au chargement de la page
+  - Utile pour vérifier l'état de l'authentification lors du chargement de la page
+  - Lorsqu'on est connecté, `preferences` est l'objet d'affichage et de langue enregistré, ou `null` si l'utilisateur n'a pas encore enregistré de préférences
+
+### Mettre à jour les préférences de l'Utilisateur - `/api/user/preferences` {/* #update-user-preferences---apiuserpreferences */}
+- **Endpoint** : `/api/user/preferences`
+- **Method** : PATCH
+- **Description** : Met à jour les préférences d'affichage et de Langue pour l'utilisateur connecté. Les champs Inconnu sont ignorés. Les champs connus non valides sont rejetés.
+- **Authentification** : nécessite une session connectée et un jeton CSRF
+- **Corps de la requête** (Partiel) :
+
+  ```json
+  {
+    "uiLocale": "de",
+    "theme": "dark",
+    "formatLocale": "en-GB"
+  }
+  ```
+
+- **Réponse** (succès) :
+
+  ```json
+  {
+    "preferences": {
+      "uiLocale": "de",
+      "theme": "dark",
+      "formatLocale": "en-GB"
+    }
+  }
+  ```
+
+- **Réponses d'erreur** : Incluez `error` et `errorCode` pour la traduction côté client.
+  - `400` : Préférences non valides — `errorCode: "PREFERENCES_INVALID"`
+  - `401` : Authentification requise
+  - `500` : Erreur interne du serveur — `errorCode: "INTERNAL_ERROR"`
+- **Remarques** :
+  - Lit et écrit uniquement la ligne de configuration `user.<userId>` de l'Utilisateur Actuel
+  - Une ligne manquante est créée à partir des valeurs par défaut et des champs fournis
 
 ### Changer le mot de passe - `/api/auth/change-password` {/* #change-password---apiauthchange-password */}
 - **Endpoint** : `/api/auth/change-password`
@@ -271,6 +303,7 @@ Les points de terminaison d'authentification renvoient un `errorCode` Stable (et
 | `/api/auth/login` | — | `REQUIRED_CREDENTIALS`, `INVALID_CREDENTIALS`, `ACCOUNT_LOCKED`, `DATABASE_NOT_READY`, `INTERNAL_ERROR` |
 | `/api/auth/logout` | `LOGGED_OUT` | `NO_ACTIVE_SESSION`, `INTERNAL_ERROR` |
 | `/api/auth/me` | — | `INTERNAL_ERROR` |
+| `/api/user/preferences` | — | `PREFERENCES_INVALID`, `INTERNAL_ERROR` |
 | `/api/auth/change-password` | `PASSWORD_CHANGED` | `NEW_PASSWORD_REQUIRED`, `POLICY_NOT_MET`, `USER_NOT_FOUND`, `CURRENT_PASSWORD_INCORRECT`, `NEW_PASSWORD_SAME_AS_CURRENT`, `INTERNAL_ERROR` |
 | `/api/auth/password-policy` | — | `POLICY_RETRIEVE_FAILED` |
 

@@ -30,6 +30,8 @@ Utilisez la fonction de Sauvegarde de la base de données intégrée :
 
 Pour plus de Détails, consultez la documentation sur la [Maintenance de la base de données](../user-guide/settings/database-maintenance.md#database-backup).
 
+Pour une restauration complète sur une autre instance, conservez également le fichier `/app/data/.duplistatus.key` correspondant. L'exportation de la base de données ne l'inclut pas. Gardez la clé privée et conservez ses permissions `0400`. Sans cette clé, vous devrez saisir à nouveau les paramètres chiffrés tels que les mots de passe SMTP et du serveur duplicati.
+
 ### Si vous utilisez une version antérieure à 1.2.1 {/* #if-youre-running-a-version-before-121 */}
 
 #### Sauvegarde {/* #backup */}
@@ -156,6 +158,17 @@ Recherchez des messages tels que :
 - `"All migrations completed successfully"`
 
 ## Notes de migration spécifiques à la Version {/* #version-specific-migration-notes */}
+
+### Mise à niveau vers la Version 1.6.0 (Schéma v4.5) {/* #upgrading-to-version-160-schema-v45 */}
+
+- Les migrations 4.4 et 4.5 s'exécutent automatiquement au démarrage. Les serveurs existants démarrent non groupés ; l'historique des sauvegardes, l'accès utilisateur et les portées des clés API sont préservés. Aucun regroupement ni remplacement de clé n'est requis.
+- Si vous utilisez des [clés de téléversement à portée de groupe](../user-guide/settings/api-keys-settings.md), déplacez les serveurs déjà enregistrés dans le groupe correspondant avant de les basculer vers ces clés. Un nouveau serveur rejoint le groupe de la clé lors de son premier téléversement ; un serveur déjà enregistré par **Collecter les journaux de sauvegarde** n'est pas déplacé par un téléversement.
+- Le démarrage en production efface les sessions existantes. Connectez-vous à nouveau après la mise à niveau. Les nouvelles sessions authentifiées expirent après 90 jours, sauf si elles sont invalidées plus tôt.
+- Après la prochaine connexion, les valeurs de navigateur existantes pour la langue, le thème, la locale de formatage et les autres paramètres d'affichage sont importées une seule fois sur le compte connecté.
+- L'intervalle de vérification des retards déjà enregistré reste inchangé. Les nouvelles installations vérifient la présence de sauvegardes en retard toutes les 10 minutes.
+- Les modèles de notification enregistrés et non modifiés sont mis à jour automatiquement pour inclure `{server_group}`. Si vous avez personnalisé un modèle, ajoutez `{server_group}` vous-même, ou réinitialisez ce modèle ou tous les modèles par défaut dans [Paramètres → Modèles](../user-guide/settings/notification-templates.md).
+
+Consultez les [notes de version](../release-notes.md) pour connaître les changements.
 
 ### Mise à niveau vers la Version 0.9.x ou ultérieure (Schéma v4.0) {/* #upgrading-to-version-09x-or-later-schema-v40 */}
 
@@ -288,15 +301,15 @@ Si vous utilisez Podman et rencontrez des problèmes de connectivité réseau ap
 
 Si vous devez revenir à une Version précédente :
 
-1. **Arrêter le conteneur** : `docker stop <container-name>` (ou `podman stop <container-name>`)
-2. **Trouver votre Sauvegarde** : 
-   - Si vous avez créé une Sauvegarde via l'interface web (Version 1.2.1+), utilisez ce fichier de Sauvegarde téléchargé
-   - Si vous avez créé une Sauvegarde de volume manuelle, extrayez-la d'abord
-   - Les sauvegardes de migration automatiques se trouvent dans le répertoire de données (fichiers `.db` horodatés)
-3. **Restaurer la base de données** : 
-   - **Pour les sauvegardes via l'interface web (Version 1.2.1+)** : Utilisez la fonction de restauration dans `Settings → Database Maintenance` (voir [Maintenance de la base de données](../user-guide/settings/database-maintenance.md#database-restore))
-   - **Pour les sauvegardes manuelles** : Remplacez `backups.db` dans votre répertoire/volume de données par le fichier de Sauvegarde
-4. **Utiliser la Version d'image précédente** : Récupérez et exécutez l'image de conteneur précédente
+1. **Arrêtez le conteneur** : `docker stop <container-name>` (ou `podman stop <container-name>`)
+2. **Recherchez votre Sauvegarde** : 
+   - Si vous avez créé une sauvegarde via l'interface web (Version 1.2.1+), utilisez ce fichier de sauvegarde téléchargé
+   - Si vous avez créé une sauvegarde manuelle de volume, extrayez-la d'abord
+   - Les sauvegardes de migration automatique se trouvent dans le répertoire de données (fichiers `.db` horodatés)
+3. **Restaurez la base de données** : 
+   - **Pour les sauvegardes via l'interface web (Version 1.2.1+)** : Utilisez la fonction de restauration dans **Paramètres → Maintenance de la base de données** (voir [Maintenance de la base de données](../user-guide/settings/database-maintenance.md#database-restore))
+   - **Pour les sauvegardes manuelles** : Remplacez `backups.db` dans votre répertoire/volume de données par le fichier de sauvegarde
+4. **Utilisez la Version précédente de l'image** : Récupérez et exécutez l'image de conteneur précédente
 5. **Démarrer le conteneur** : Démarrez avec la Version précédente
 
 :::warning
@@ -355,13 +368,15 @@ docker inspect duplistatus --format '{{.Config.Image}}'
 | 0.6.x et antérieur         | v1.0           | Schéma initial                                     |
 | 0.7.x                      | v2.0, v3.0     | Ajout de configurations, renommage de machines → Serveurs |
 | 0.8.x                      | v3.1           | Champs de Sauvegarde améliorés, prise en charge du chiffrement |
-| 0.9.x, 1.0.x, 1.1.x, 1.2.x, 1.3.x | v4.0           | Contrôle d'accès Utilisateur, authentification, journalisation d'audit |
+| 0.9.x–1.4.x                | v4.0           | Contrôle d'accès Utilisateur, authentification, journalisation d'audit |
+| 1.5.x                      | v4.1–v4.3      | Clés API, Résumé quotidien, et Accès serveur par utilisateur |
+| 1.6.0                      | v4.4, v4.5     | Groupes de serveurs, Résumé quotidien et Destinataires des e-mails de sauvegarde de groupe, et Clés API à portée de groupe |
 
 ## Obtenir de l'Aide {/* #getting-help */}
 
-- **Documentation** : [Guide de l'Utilisateur](../user-guide/overview.md)
+- **Documentation** : [Guide de l'utilisateur](../user-guide/overview.md)
 - **Référence API** : [Documentation de l'API](../api-reference/overview.md)
-- **Changements de l'API** : [Changements de l'API incompatibles avec les versions précédentes](api-changes.md)
-- **Notes de version** : Vérifier les notes de version spécifiques à la Version pour des changements détaillés
+- **Modifications de l'API** : [Modifications de l'API incompatibles avec les versions précédentes](api-changes.md)
+- **Notes de version** : Vérifier les [notes de version](../release-notes.md) pour obtenir des détails sur les changements
 - **Communauté** : [GitHub Discussions](https://github.com/wsj-br/duplistatus/discussions)
 - **Problèmes** : [GitHub Issues](https://github.com/wsj-br/duplistatus/issues)

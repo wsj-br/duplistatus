@@ -4,6 +4,8 @@
 
 Dieser Bereich zeigt aggregierte Statistiken für die Server an, die der angemeldete Benutzer sehen kann. Ein Administrator sieht jeden Server. Ein Nicht-Administrator sieht jeden Server, es sei denn, ein Administrator schränkt dieses Konto unter [Benutzer](settings/user-management-settings.md#server-visibility) ein. Ein Gruppenfilter schränkt die Summen, Karten, Tabellen und Diagramme weiter auf diese Gruppe ein.
 
+Wenn noch keine Server registriert sind, zeigt das Dashboard **Keine Server gefunden** mit Anweisungen an, **Einstellungen → Server** zu öffnen und auf [**Neuen Server einrichten**](settings/server-settings.md#set-up-new-server) zu klicken oder **Backup-Protokolle sammeln** in der Symbolleiste klicken. **Servereinstellungen öffnen** führt zu Einstellungen → Server.
+
 ![Dashboard summary - overview](../assets/screen-dashboard-summary.png)
 ![Dashboard summary - table](../assets/screen-dashboard-summary-table.png)
 
@@ -15,6 +17,8 @@ Dieser Bereich zeigt aggregierte Statistiken für die Server an, die der angemel
 - **Gesamtgröße hochgeladen**: Die gesamte Datenmenge, die vom duplicati-Server zum Ziel hochgeladen wurde (z. B. lokaler Speicher, FTP, Cloud-Anbieter).
 - **Überfällige Backups** (Tabelle): Die Anzahl der überfälligen Backups. Siehe [Backup-Benachrichtigungen](settings/backup-notifications-settings.md).
 - **Layout-Umschalter**: Wechselt zwischen dem Karten-Layout (Standard) und dem Tabellen-Layout.
+
+Diese Titel behalten **Gesamt** bei, wenn **Alle sichtbaren Server** ausgewählt ist, einschließlich der Fälle, in denen der Gruppenfilter ausgeblendet ist, weil keine Gruppe einen Server enthält. Wenn eine Gruppe oder **Nicht gruppiert** ausgewählt ist, wird **Gesamt** durch diesen Namen ersetzt, zum Beispiel **Büro-Server** und **Büro-Sicherungsaufträge**. Ein Konto, das auf eine Gruppe beschränkt ist, verwendet den Namen dieser Gruppe. **Überfällige Backups** bleibt unverändert.
 
 :::tip Sehen Sie doppelte Server?
 Wenn derselbe Server mehr als einmal in der Übersicht erscheint, verwenden Sie [Einstellungen → Datenbankwartung → Doppelte Server zusammenführen](settings/database-maintenance.md#merge-duplicate-servers), um sie zusammenzuführen. Duplikate können auftreten, wenn Sie duplicati neu installieren oder aktualisieren, da sich die `machine_id` des Servers ändern kann und **duplistatus** ihn dann als neuen Server behandelt.
@@ -62,7 +66,7 @@ Die Panel-Ansicht bietet zwei Informationsanzeigen, die durch Klicken auf die Sc
 
 ![Status-Panel](../assets/screen-overview-side-status.png)
 
-- Metriken: Zeigt Diagramme mit Dauer, Dateigröße und Speichergröße im Zeitverlauf für den aggregierten oder ausgewählten Server an. Wenn kein Server ausgewählt ist, lautet die Beschriftung **Alle Server** für jeden sichtbaren Server und **Alle Server in {group name\}**, wenn eine Gruppe oder **Nicht gruppiert** ausgewählt ist. Ein auf eine Gruppe beschränktes Konto sieht **Alle Server in {group name\}**. Das Tabellenlayout verwendet dieselbe Beschriftung unter der Serverliste.
+- Metriken: Anzeigen von Diagrammen mit Dauer, Dateigröße und Speichergröße über die Zeit. Wenn kein einzelner Server ausgewählt ist, lautet die Beschriftung **Alle Server** für alle sichtbaren Server oder enthält den Gruppennamen, zum Beispiel **Alle Server in Office** oder **Alle Server in Nicht gruppiert**. Benutzer, die auf eine Gruppe beschränkt sind, sehen den Namen dieser Gruppe. Das Tabellenlayout verwendet dieselbe Beschriftung unter der Serverliste.
 
 ![Diagramm-Panel](../assets/screen-overview-side-charts.png)
 
@@ -114,12 +118,12 @@ Die Metriken-Diagramme unter der Tabelle verwenden dieselbe Beschriftung wie die
 
 ### Benachrichtigungen-Symbole {/* #notifications-icons */}
 
-| Symbol                                                                                                                               | Benachrichtigungsoption | Beschreibung                                                                                         |
+| Symbol                                                                                                                             | Benachrichtigungsoption | Beschreibung                                                                                        |
 |------------------------------------------------------------------------------------------------------------------------------------|---------------------|-----------------------------------------------------------------------------------------------------|
-| <IconButton icon="lucide:message-square-off" style={{border: 'none', padding: 0, color: '#9ca3af', background: 'transparent'}} />  | Aus                 | Es werden keine Benachrichtigungen gesendet, wenn ein neues Backup-Protokoll empfangen wird                                     |
-| <IconButton icon="lucide:message-square-more" style={{border: 'none', padding: 0, color: '#60a5fa', background: 'transparent'}} /> | Alle                 | Benachrichtigungen werden für jedes neue Backup-Protokoll gesendet, unabhängig von dessen Status.                      |
-| <IconButton icon="lucide:message-square-more" style={{border: 'none', padding: 0, color: '#fbbf24', background: 'transparent'}} /> | Warnungen            | Benachrichtigungen werden nur für Backup-Protokolle mit dem Status Warnung, Unbekannt, Fehler oder Fatal gesendet. |
-| <IconButton icon="lucide:message-square-more" style={{border: 'none', padding: 0, color: '#f87171', background: 'transparent'}} /> | Fehler              | Benachrichtigungen werden nur für Backup-Protokolle mit dem Status Fehler oder Fatal gesendet.                    |
+| <IconButton icon="lucide:message-square-off" style={{border: 'none', padding: 0, color: '#9ca3af', background: 'transparent'}} />  | Aus                 | Es werden keine Benachrichtigungen gesendet, wenn eine neue Sicherung empfangen wird.                |
+| <IconButton icon="lucide:message-square-more" style={{border: 'none', padding: 0, color: '#60a5fa', background: 'transparent'}} /> | Alle                | Benachrichtigungen werden für jede neue Sicherung gesendet, unabhängig von ihrem Status.             |
+| <IconButton icon="lucide:message-square-more" style={{border: 'none', padding: 0, color: '#fbbf24', background: 'transparent'}} /> | Warnungen           | Benachrichtigungen werden nur für Sicherungen mit dem Status Warnung, Unbekannt, Fehler oder Fatal gesendet. |
+| <IconButton icon="lucide:message-square-more" style={{border: 'none', padding: 0, color: '#f87171', background: 'transparent'}} /> | Fehler              | Benachrichtigungen werden nur für Sicherungen mit dem Status Fehler oder Fatal gesendet.            |
 
 :::note
 Diese Benachrichtigungseinstellung gilt nur, wenn **duplistatus** ein neues Backup-Protokoll von einem duplicati-Server empfängt. Benachrichtigungen bei Überfälligkeit werden separat konfiguriert und unabhängig von dieser Einstellung gesendet.

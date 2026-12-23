@@ -39,7 +39,7 @@
 "{ "Data": { "DeletedFiles": 0, "DeletedFolders": 0, "ModifiedFiles": 0, "ExaminedFiles": 15399, "OpenedFiles": 1861, "AddedFiles": 1861, "SizeOfModifiedFiles": 0, "SizeOfAddedFiles": 13450481, "SizeOfExaminedFiles": 11086692615, "SizeOfOpenedFiles": 13450481, "NotProcessedFiles": 0, "AddedFolders": 419, "TooLargeFiles": 0, "FilesWithError": 0, "ModifiedFolders": 0, "ModifiedSymlinks": 0, "AddedSymlinks": 0, "DeletedSymlinks": 0, "PartialBackup": false, "Dryrun": false, "MainOperation": "Backup", "ParsedResult": "Success", "Interrupted": false, "Version": "2.1.0.5 (2.1.0.5_stable_2025-03-04)", "EndTime": "2025-04-21T23:46:38.3568274Z", "BeginTime": "2025-04-21T23:45:46.9712217Z", "Duration": "00:00:51.3856057", "WarningsActualLength": 0, "ErrorsActualLength": 0, "BackendStatistics": { "BytesUploaded": 8290314, "BytesDownloaded": 53550393, "KnownFileSize": 9920312634, "LastBackupDate": "2025-04-22T00:45:46+01:00", "BackupListCount": 6, "ReportedQuotaError": false, "ReportedQuotaWarning": false, "MainOperation": "Backup", "ParsedResult": "Success", "Interrupted": false, "Version": "2.1.0.5 (2.1.0.5_stable_2025-03-04)", "BeginTime": "2025-04-21T23:45:46.9712252Z", "Duration": "00:00:00", "WarningsActualLength": 0, "ErrorsActualLength": 0 } }, "Extra": { "OperationName": "Backup", "machine-id": "66f5ffc7ff474a73a3c9cba4ac7bfb65", "machine-name": "WSJ-SER5", "backup-name": "WSJ-SER5 Local files", "backup-id": "DB-2" } } "
 ```
 
-इससे एक App Blueprint उत्पन्न हुआ, जिसे मैंने `Prototype this App` पर क्लिक करने से पहले थोड़ा संशोधित किया (जैसा कि नीचे दिया गया है):
+इससे एक App Blueprint जनरेट हुआ, जिसे मैंने **Prototype this App** पर क्लिक करने से पहले थोड़ा संशोधित किया (नीचे दिए अनुसार):
 
 ![appblueprint](/img/app-blueprint.png)
 
@@ -93,7 +93,7 @@
 
 ### प्रॉम्प्ट जनरेट करने के लिए AI का उपयोग करना {/* #using-ai-to-generate-the-prompt */}
 
-मैंने Cursor Chat (`Manual` मोड, `Auto` मॉडल) का उपयोग करके एक विस्तृत प्रॉम्प्ट बनाया:
+मैंने Cursor Chat (**Manual** मोड, **Auto** मॉडल) का उपयोग करके एक विस्तृत प्रॉम्प्ट बनाया:
 
 > कृपया इस कोडबेस से एक Next.js एप्लिकेशन प्रोटोटाइप का पूर्ण कार्यान्वयन तैयार करने के लिए एक योजना बनाएं। आपके कार्यान्वयन को सटीक दृश्य सौंदर्य, उपयोगकर्ता अनुभव और नेविगेशन प्रवाह को बनाए रखने के लिए प्रदान किए गए कोडबेस का गहन विश्लेषण करना चाहिए। डेटा स्टोरेज के लिए, SQLite3 का उपयोग करें। [sample backup report](../api-reference/database-values) दस्तावेज़ में पाई गई संरचना और सामग्री का उपयोग करके डेटाबेस तैयार करें और उसे पॉप्युलेट करें, यह सुनिश्चित करते हुए कि JSON का प्रत्येक फ़ील्ड पूरी तरह से एकीकृत और संरक्षित है।
 
@@ -141,7 +141,7 @@ AI ने निम्नलिखित प्रॉम्प्ट जनर�
 
 ### कार्यान्वयन यात्रा शुरू करें {/* #start-the-implementation-journey */}
 
-मैंने `+` बटन पर क्लिक करके एक नई चैट बनाई, `Agent` मोड पर स्विच किया, और Ctrl+Shift+V (टेक्स्ट के रूप में) का उपयोग करके प्रॉम्प्ट पेस्ट किया।
+मैंने **+** बटन पर क्लिक करके एक नई चैट बनाई, **Agent** मोड पर स्विच किया, और Ctrl+Shift+V का उपयोग करके प्रॉम्प्ट को पेस्ट किया (टेक्स्ट के रूप में)।
 
 योजना जनरेट होने के बाद, मैंने कार्यान्वयन शुरू करने के लिए चैट में `please, implement this plan` टाइप किया।
 

@@ -88,7 +88,7 @@ async function main() {
     minify: true,
     plugins: [aliasAtToSrcPlugin()],
     // Native addons must remain external.
-    external: ['better-sqlite3', 'bcrypt'],
+    external: ['better-sqlite3', 'bcrypt', '@css-inline/css-inline'],
     // When ESM dependencies (e.g. node-cron) use `import.meta.url` at module top
     // level, esbuild substitutes `import.meta` with `{}` in CJS output, leaving
     // `import.meta.url` undefined. That makes calls like

@@ -26,9 +26,5 @@
   "sidebar.mainSidebar.category.Development": {
     "message": "Entwicklung",
     "description": "The label for category 'Development' in sidebar 'mainSidebar'"
-  },
-  "sidebar.mainSidebar.category.Release Notes": {
-    "message": "Versionshinweise",
-    "description": "The label for category 'Release Notes' in sidebar 'mainSidebar'"
   }
 }

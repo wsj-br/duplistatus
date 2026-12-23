@@ -220,7 +220,7 @@
       }
     ],
     "cronConfig": {
-      "cronExpression": "*/20 * * * *",
+      "cronExpression": "*/10 * * * *",
       "enabled": true
     },
     "notificationFrequency": "every_day",

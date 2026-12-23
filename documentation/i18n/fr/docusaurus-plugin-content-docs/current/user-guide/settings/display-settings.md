@@ -1,6 +1,6 @@
 # Affichage {/* #display */}
 
-Configurer les préférences de l'interface utilisateur et de l'affichage.
+Configurer les préférences de l'interface utilisateur et de l'affichage. Ces choix sont Enregistré sur le compte connecté, ils suivent donc l'Utilisateur sur différents navigateurs et restent en place après une Déconnexion, après l'effacement des données du site et après le redémarrage du conteneur.
 
 ![Paramètres d'affichage](../../assets/screen-settings-display.png)
 

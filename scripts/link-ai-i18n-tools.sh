@@ -2,6 +2,8 @@
 #
 # Switch this repo between a sibling local checkout of ai-i18n-tools and the
 # published npm package. Prints the resolved version afterwards.
+# next.config.ts follows a linked checkout outside this repo automatically.
+# Restart `pnpm dev` after switching.
 #
 # Usage:
 #   ./scripts/link-ai-i18n-tools.sh --local

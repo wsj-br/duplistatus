@@ -100,7 +100,7 @@ Wenn die manuelle Sammlung der Backup-Protokolle fehlschlägt:
 
 Prüfen Sie auch die DNS-Konfiguration innerhalb des Containers (weitere Informationen unter [DNS Configuration for Podman Containers](../installation/installation.md#configuring-dns-for-podman-containers))
 
-- Unter **duplicati 2.4 und neuer** listet `/api/v1/systeminfo` `machine-id` mit einem leeren Standardwert auf. **duplistatus** liest die konfigurierte ID aus den duplicati-Servereinstellungen. Wenn die Sammlung den Server immer noch nicht identifizieren kann, setzen Sie **duplicati → Einstellungen → Erweiterte Optionen → Machine-id** und versuchen Sie es erneut.
+- Auf **duplicati 2.4 und später** listet `/api/v1/systeminfo` `machine-id` mit einem leeren Standard auf und `/api/v1/serversettings` macht `--machine-id` nur verfügbar, wenn es explizit überschrieben wird. **Neuen Server einrichten** und **Backup-Protokolle sammeln** lesen `--machine-id` aus den Server-Einstellungen, sofern vorhanden; andernfalls registrieren sie den Server mit einer vorläufigen ID (`pending-*`) unter seinem gemeldeten `MachineName` und ersetzen diese automatisch durch die echte `machine-id` von duplicati, sobald das erste Backup-Hochladen eintrifft.
 
 ### Upgrade von einer früheren Version (vor 0.9.x) und Anmeldung nicht möglich {/* #upgrade-from-an-earlier-version-before-09x-and-cant-login */}
 

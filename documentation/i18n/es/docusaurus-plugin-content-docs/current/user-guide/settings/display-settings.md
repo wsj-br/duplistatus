@@ -1,6 +1,6 @@
 # Pantalla {/* #display */}
 
-Configurar las preferencias de la interfaz de usuario y de pantalla.
+Configurar la interfaz de usuario y las preferencias de visualización. Estas opciones se guardan en la cuenta con la que se ha iniciado sesión, por lo que siguen al Usuario entre navegadores y se mantienen después de Cerrar sesión, tras borrar los datos del sitio y después de reiniciar el contenedor.
 
 ![Configuración de pantalla](../../assets/screen-settings-display.png)
 

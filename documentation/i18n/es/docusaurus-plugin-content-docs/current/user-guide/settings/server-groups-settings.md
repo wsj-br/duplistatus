@@ -1,6 +1,6 @@
 # Grupos de servidores {/* #server-groups */}
 
-Los administradores gestionan los grupos en **Configuración → Grupos de servidores**. Cada servidor pertenece a un grupo o permanece **Sin agrupar**. Los mismos grupos filtran el panel de control, limitan a un usuario y pueden enviar un Resumen diario.
+Los administradores gestionan los grupos en **Configuración → Grupos de servidores**. Cada servidor pertenece a un grupo o permanece **Sin agrupar**. Utilice los grupos para filtrar el panel, limitar a un usuario o una [API key](api-keys-settings.md), y enviar correos de copia de seguridad o un [Resumen diario](daily-summary-settings.md#group-summaries) a las personas responsables de dicho grupo.
 
 ![Grupos de servidores](../../assets/screen-settings-server-groups.png)
 
@@ -16,8 +16,8 @@ La confirmación detalla quién gana o pierde el acceso, incluyendo el acceso al
 
 Cada grupo nombrado tiene iconos de cambio de nombre, correo electrónico de copia de seguridad y eliminar junto a su nombre. Eliminar un grupo desagrupa sus servidores y conserva su historial de copias de seguridad. Los usuarios que estaban limitados a ese grupo no ven servidores hasta que un administrador les asigna acceso nuevamente. Un resumen diario habilitado para ese grupo se detiene, y las entregas anteriores permanecen. Las claves API de lectura y subida creadas para ese grupo se deshabilitan y no se convierten en claves para cada servidor.
 
-**Destinatarios de correos de copia de seguridad** es independiente de la lista de destinatarios del Resumen diario. Las direcciones añadidas aquí se incluyen en los correos electrónicos de resultados de copia de seguridad y de tareas atrasadas que cumplan los requisitos, junto con los destinatarios ya configurados para ese Servidor o tarea. Se envía una copia a la misma dirección. Una lista vacía no cambia nada. NTFY permanece sin cambios.
+**Destinatarios de correos de copia de seguridad** es independiente de la lista de destinatarios del Resumen diario. Las direcciones indicadas aquí se añaden a los correos electrónicos elegibles de resultados de copia de seguridad y de alertas atrasadas. Si una dirección ya recibe la misma alerta a través de la configuración de notificaciones existente, el grupo no añade otra copia. Una lista vacía no cambia nada. NTFY permanece sin cambios.
 
 ## Página de servidores {/* #servers-page */}
 
-**Configuración → Servidores** enumera los servidores bajo su grupo una vez que un grupo contiene un servidor. **Gestionar grupos de servidores**, junto a **Guardar cambios**, abre esta página.
+**Configuración → Servidores** enumera los servidores bajo su grupo una vez que un grupo contiene un servidor. **Gestionar grupos de servidores**, junto a **Recopilar todo**, abre esta página.

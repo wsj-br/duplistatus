@@ -252,5 +252,5 @@ If you need assistance updating your integration:
 - **API Reference**: Check the [API Reference](../api-reference/overview.md) for current endpoint documentation
 - **External APIs**: See [External APIs](../api-reference/external-apis.md) for detailed endpoint documentation
 - **Migration Guide**: Review the [Migration Guide](version_upgrade.md) for general migration information
-- **Release Notes**: Review version-specific [Release Notes](../release-notes/0.8.x.md) for additional context
+- **Release Notes**: Review the [Release Notes](../release-notes.md) for additional context
 - **Support**: Open an issue on [GitHub](https://github.com/wsj-br/duplistatus/issues) for support

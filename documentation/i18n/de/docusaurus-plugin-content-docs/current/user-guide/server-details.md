@@ -63,10 +63,10 @@ Durch Klicken auf ein Status-Badge im Dashboard (Tabellenansicht) oder auf eine 
 - **Backup-Statistiken**: Eine Zusammenfassung der gemeldeten Zähler, Größen und Dauer.
 - **Protokollzusammenfassung**: Die Anzahl der gemeldeten Meldungen.
 - **Verfügbare Versionen**: Eine Liste der verfügbaren Versionen (wird nur angezeigt, wenn die Informationen in den Protokollen empfangen wurden).
-- **Meldungen/Warnungen/Fehler**: Die vollständigen Ausführungsprotokolle. Der Untertitel gibt an, ob das Protokoll vom duplicati-Server gekürzt wurde.
+- **Meldungen/Warnungen/Fehler**: Die Ausführungsprotokolleinträge, die von duplicati empfangen wurden. Der Untertitel gibt an, wann der Bericht weniger Einträge enthält als die gemeldete Gesamtzahl.
 
 <br/>
 
 :::note
-Beachten Sie die [duplicati-Konfiguration-Anweisungen](../installation/duplicati-server-configuration.md), um zu erfahren, wie Sie den duplicati-Server so konfigurieren, dass er vollständige Ausführungsprotokolle sendet und eine Kürzung vermieden wird.
+Die [Anleitungen zur duplicati-Konfiguration](../installation/duplicati-server-configuration.md#log-lines-and-available-versions) erläutern, wie Protokolleinträge einbezogen und das Berichtslimit angepasst werden. Verfügbare Versionen werden ab dem ausgewählten Durchlauf gemeldet; duplistatus überprüft nicht, ob diese Versionen noch wiederhergestellt werden können.
 :::

@@ -39,7 +39,7 @@
 "{ "Data": { "DeletedFiles": 0, "DeletedFolders": 0, "ModifiedFiles": 0, "ExaminedFiles": 15399, "OpenedFiles": 1861, "AddedFiles": 1861, "SizeOfModifiedFiles": 0, "SizeOfAddedFiles": 13450481, "SizeOfExaminedFiles": 11086692615, "SizeOfOpenedFiles": 13450481, "NotProcessedFiles": 0, "AddedFolders": 419, "TooLargeFiles": 0, "FilesWithError": 0, "ModifiedFolders": 0, "ModifiedSymlinks": 0, "AddedSymlinks": 0, "DeletedSymlinks": 0, "PartialBackup": false, "Dryrun": false, "MainOperation": "Backup", "ParsedResult": "Success", "Interrupted": false, "Version": "2.1.0.5 (2.1.0.5_stable_2025-03-04)", "EndTime": "2025-04-21T23:46:38.3568274Z", "BeginTime": "2025-04-21T23:45:46.9712217Z", "Duration": "00:00:51.3856057", "WarningsActualLength": 0, "ErrorsActualLength": 0, "BackendStatistics": { "BytesUploaded": 8290314, "BytesDownloaded": 53550393, "KnownFileSize": 9920312634, "LastBackupDate": "2025-04-22T00:45:46+01:00", "BackupListCount": 6, "ReportedQuotaError": false, "ReportedQuotaWarning": false, "MainOperation": "Backup", "ParsedResult": "Success", "Interrupted": false, "Version": "2.1.0.5 (2.1.0.5_stable_2025-03-04)", "BeginTime": "2025-04-21T23:45:46.9712252Z", "Duration": "00:00:00", "WarningsActualLength": 0, "ErrorsActualLength": 0 } }, "Extra": { "OperationName": "Backup", "machine-id": "66f5ffc7ff474a73a3c9cba4ac7bfb65", "machine-name": "WSJ-SER5", "backup-name": "WSJ-SER5 Local files", "backup-id": "DB-2" } } "
 ```
 
-这生成了一个应用蓝图，我在点击 `Prototype this App` 之前对其进行了微调（如下所示）：
+这生成了一个应用蓝图，我在点击 **Prototype this App** 之前对其进行了轻微修改（如下所示）：
 
 ![appblueprint](/img/app-blueprint.png)
 
@@ -93,7 +93,7 @@
 
 ### 使用 AI 生成提示词 {/* #using-ai-to-generate-the-prompt */}
 
-我使用 Cursor Chat 创建了一个详细的提示词（`Manual` 模式，`Auto` 模型）：
+我使用 Cursor Chat 创建了一个详细的提示词（**Manual** 模式，**Auto** 模型）：
 
 > 优化这段文字，作为 Cursor AI 工具的提示词，以生成应用程序原型的实现：
 > 
@@ -143,7 +143,7 @@ AI 生成了以下提示词：
 
 ### 开始实施之旅 {/* #start-the-implementation-journey */}
 
-我通过点击 `+` 按钮创建了一个新聊天，切换到 `Agent` 模式，并使用 Ctrl+Shift+V（作为文本）粘贴了提示词。
+我通过点击 **+** 按钮创建了一个新聊天，切换到 **Agent** 模式，并使用 Ctrl+Shift+V（作为文本）粘贴了该提示词。
 
 计划生成后，我在聊天中输入 `please, implement this plan` 以开始实施。
 

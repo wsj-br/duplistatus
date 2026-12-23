@@ -60,7 +60,7 @@ _右键点击_ 应用程序工具栏中的 <IconButton icon="lucide:download" />
 
 备份日志收集要求可以从 **duplistatus** 安装位置访问 duplicati 服务器。如果遇到问题，请验证以下内容：
 
-- 确认主机名（或 IP 地址）和端口号正确。您可以通过在浏览器中访问 duplicati 服务器 UI 来测试这一点（例如 `http://hostname:port`）。
-- 检查 **duplistatus** 是否可以连接到 duplicati 服务器。一个常见问题是 DNS 名称解析（系统无法通过主机名找到服务器）。请参阅 [故障排除部分](troubleshooting.md#collect-backup-logs-not-working) 了解更多信息。
-- 确保您提供的密码正确。
-- 在 duplicati 2.4+ 版本上，当系统信息选项默认值为空时，收集功能会从 duplicati 服务器设置中读取 machine-id。
+- 请确认主机名（或 IP 地址）和端口号是否正确。您可以通过在浏览器中访问 duplicati 服务器界面（例如 `http://hostname:port`）来测试这一点。
+- 检查 **duplistatus** 是否可以连接到 duplicati 服务器。一个常见的问题是 DNS 名称解析（系统无法通过主机名找到服务器）。更多信息请参阅 [故障排除部分](troubleshooting.md#collect-backup-logs-not-working)。
+- 确保您提供的密码正确无误。
+- 在 duplicati 2.4+ 版本中，`/api/v1/systeminfo` 会将 `machine-id` 选项留空作为默认值，并且仅在显式覆盖时 `/api/v1/serversettings` 才会包含 `--machine-id`。当两者均未提供 ID 时，**duplistatus** 会使用服务器的 `MachineName` 分配一个临时服务器 ID (`pending-*`)，并在首次备份上传到达时自动将其合并到 duplicati 真实的 `machine-id` 中。

@@ -9,13 +9,13 @@
 | Setting                 | Description                                                      |
 |:------------------------|:-----------------------------------------------------------------|
 | **SMTP Server Host**    | Your email provider's SMTP server (e.g., `smtp.gmail.com`).      |
-| **SMTP Server Port**    | Port number (typically `25` for Plain SMTP, `587` for STARTTLS, or `465` for Direct SSL/TLS). |
+| **SMTP Server Port**    | Port number (typically `25` for Plain SMTP, `587` for STARTTLS, or `465` for Direct SSL/TLS). The field keeps the digits you type and starts empty until a value is saved. |
 | **Connection Type**     | Select between Plain SMTP, STARTTLS, or Direct SSL/TLS. Defaults to Direct SSL/TLS for new configurations. |
 | **SMTP Authentication** | Toggle to enable or disable SMTP authentication. When disabled, username and password fields are not required. |
 | **SMTP Username**       | Your email address or username (required when authentication is enabled). |
 | **SMTP Password**       | Your email password or app-specific password (required when authentication is enabled). |
 | **Sender Name**         | Display name shown as the sender in email notifications (optional, defaults to "duplistatus"). |
-| **From Address**        | Email address shown as the sender. Required for Plain SMTP connections or when authentication is disabled. Defaults to SMTP username when authentication is enabled. Note that some email providers will override the `From Address` with the `SMTP Server Username`. |
+| **From Address**        | Email address shown as the sender. Required for Plain SMTP connections or when authentication is disabled. Defaults to SMTP username when authentication is enabled. Note that some email providers will override the **From Address** with the **SMTP Server Username**. |
 | **Recipient Email**     | The email address to receive notifications. Must be a valid email address format. |
 
 

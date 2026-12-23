@@ -5,10 +5,12 @@
 ## Get Aggregated Chart Data - `/api/chart-data/aggregated` {/* #get-aggregated-chart-data---apichart-dataaggregated */}
 - **Endpoint**: `/api/chart-data/aggregated`
 - **Method**: GET
-- **Description**: Retrieves aggregated chart data with optional time range filtering.
+- **Description**: Retrieves chart data aggregated across the servers visible to the signed-in user.
+- **Authentication**: Requires an authenticated session. No CSRF token is needed for this GET.
 - **Query Parameters**:
   - `startDate` (optional): Start date for filtering (ISO format)
   - `endDate` (optional): End date for filtering (ISO format)
+  - `group` (optional): A server group ID, `ungrouped`, or `all`. Omit it or use `all` to include all visible servers. A missing or inaccessible requested group returns an empty array.
 - **Response**:
   ```json
   [
@@ -26,12 +28,11 @@
   ```
 - **Error Responses**:
   - `400`: Invalid date parameters
+  - `401`: Missing or invalid authenticated session
   - `500`: Server error fetching chart data
 - **Notes**:
-  - Supports time range filtering with startDate and endDate parameters
-  - When startDate and endDate are omitted, the last 3 months are returned (the widest dashboard chart range)
-  - Validates date format before processing
-  - Returns aggregated data across all servers
+  - The default start date is 90 days ago; the default end date is now.
+  - The `group` parameter uses the same visibility rules as [dashboard data](core-operations.md#get-dashboard-data-consolidated---apidashboard).
 
 ## Get Server Chart Data - `/api/chart-data/server/:serverId` {/* #get-server-chart-data---apichart-dataserverserverid */}
 - **Endpoint**: `/api/chart-data/server/:serverId`

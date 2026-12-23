@@ -9,6 +9,8 @@
 - **Docker 卷**：`duplistatus_data:/app/data`
 - **文件名**：`backups.db`
 
+数据目录还包含 `.duplistatus.key`，这是还原加密设置所必需的。请参阅 [Database Backup](../user-guide/settings/database-maintenance.md#database-backup)。
+
 ## 数据库迁移系统 {/* #database-migration-system */}
 
 duplistatus 使用自动化迁移系统来处理不同版本间的数据库架构变更。
@@ -25,10 +27,10 @@ duplistatus 使用自动化迁移系统来处理不同版本间的数据库架�
 - **架构 v4.1**（应用程序 v1.5.x）：添加了 `api_keys` 和用于可选 API 密钥身份验证、IP 白名单和上传限制的默认配置键
 - **架构 v4.2**（应用程序 v1.5.x）：添加了 `daily_summary_deliveries` 分类账和用于可选每日摘要通知的默认 `daily_summary` 配置
 - **架构 v4.3**（应用程序 v1.5.x）：添加了 `users.access_all_servers` 和 `user_servers` 以实现用户级服务器访问
-- **架构 v4.4**（应用程序 v1.5.x）：添加了 `server_groups`、`servers.group_id`、`users.access_group_id`、分组每日摘要报告以及按收件人分发的行
-- **架构 v4.5**（应用程序 v1.5.x）：添加了用于备份邮件收件人的 `server_groups.notification_recipients_json` 以及用于读取或上传密钥的可选组的 `api_keys.group_id`
+- **Schema v4.4** (应用程序 v1.6.0)：添加了 `server_groups`、`servers.group_id`、`users.access_group_id`、每日摘要报告组和每个收件人的投递行
+- **Schema v4.5** (应用程序 v1.6.0)：为备份邮件收件人添加了 `server_groups.notification_recipients_json`，并为读取或上传密钥上的可选组添加了 `api_keys.group_id`
 
-当前应用程序版本 (v1.5.x) 使用 **架构 v4.5** 作为最新的数据库架构版本。
+版本 1.6.0 使用 **Schema v4.5**。
 
 ### 迁移过程 {/* #migration-process */}
 
@@ -167,9 +169,10 @@ duplistatus 使用自动化迁移系统来处理不同版本间的数据库架�
 - `ntfy_config`: NTFY 通知设置
 - `overdue_tolerance`: 备份逾期容差设置
 - `notification_templates`: 通知消息模板
-- `daily_summary`: 每日摘要模式、计划、时区、可选的公共仪表板 URL 以及可选的 SMTP 收件人覆盖（`smtpRecipient`；留空则使用电子邮件设置；以逗号分隔的列表将替换该收件人，且每个地址都会收到相同的摘要）
-- `cron_service`: Cron 任务计划，包括 `daily-summary-dispatch`（`minute hour * * *`，来自 `daily_summary.utcTime`）
+- `daily_summary`: 每日摘要模式、计划、时区、可选的公共仪表板 URL 和可选的 SMTP 收件人覆盖（`smtpRecipient`；留空则使用电子邮件设置；逗号分隔的列表将替换该收件人，且每个地址都会收到相同的摘要）
+- `cron_service`: Cron 任务计划，包括 `daily-summary-dispatch`（`minute hour * * *` 来自 `daily_summary.utcTime`）
 - `audit_retention_days`: 审计日志保留期限（默认：90 天）
+- `user.<userId>`: 每个用户的显示和语言首选项（JSON）。在用户首次保存或导入首选项时创建。随用户账户一同删除。
 
 ### 数据库版本表 {/* #database-version-table */}
 
@@ -314,9 +317,9 @@ duplistatus 使用自动化迁移系统来处理不同版本间的数据库架�
 - **主要存储**：数据库支持的会话表
 - **后备**：内存存储（旧版本支持或错误情况）
 - **会话 ID**：加密安全的随机字符串
-- **过期**：可配置的会话超时
-- **CSRF 保护**：跨站请求伪造保护
-- **自动清理**：过期的会话会被自动移除
+- **Expiration**：从会话创建起 90 天；登录将启动新会话。生产环境启动和数据库还原会清除现有会话。
+- **CSRF Protection**：跨站请求伪造保护
+- **Automatic Cleanup**：自动移除过期的会话
 
 ### 会话 API 端点 {/* #session-api-endpoints */}
 

@@ -2,9 +2,11 @@
 
 Pour que cette application fonctionne correctement, chacun de vos serveurs duplicati doit être configuré pour envoyer des rapports HTTP pour chaque exécution de sauvegarde au serveur **duplistatus**.
 
-Appliquez cette configuration à chacun de vos serveurs duplicati :
+Les administrateurs peuvent appliquer cette configuration depuis **duplistatus** : ouvrez **Paramètres → Serveurs**, cliquez sur [Configurer un nouveau serveur](../user-guide/settings/server-settings.md#set-up-new-server), saisissez le Nom d'hôte, le Port et le Mot de passe de duplicati, confirmez l'URL de **duplistatus** et laissez **Collecter les journaux de sauvegarde maintenant** sur Activé si vous souhaitez que l'historique existant soit importé immédiatement. **duplistatus** se connecte à duplicati, écrit les options de rapport pour cette Version de duplicati et enregistre le serveur. Vous pouvez également sélectionner un serveur déjà enregistré pour mettre à jour ses paramètres de rapport.
 
-1. **Configurer** le rapport de résultat de sauvegarde : Sur la Page de Configuration de duplicati, sélectionnez `Settings` et, dans la section `Default Options`, incluez les options suivantes.
+Pour configurer Duplicati vous-même, appliquez cette configuration à chacun de vos serveurs Duplicati :
+
+1. **Configurer la sauvegarde :** Sur la Page de Configuration de duplicati, sélectionnez **Paramètres** et, dans la section **Par défaut**, incluez les options suivantes.
 
 ![Configuration de duplicati](/img/duplicati-options.png)
 
@@ -23,7 +25,7 @@ Consultez la documentation de duplicati sur les [HTTP notifications](https://doc
     | `send-http-max-log-lines`        | `500`                                    |
     | `allow-paths-in-log-messages` | `true`                                  |
 
-Alternativement, vous pouvez cliquer sur `Edit as text` et Copier les lignes ci-dessous, en remplaçant `my.local.server` par votre adresse de serveur réelle.
+Alternativement, vous pouvez cliquer sur **Modifier** en tant que texte et Copier les lignes ci-dessous, en remplaçant `my.local.server` par votre Adresse du serveur réelle.
 
 ```bash
 --send-http-json-urls=http://my.local.server:9666/api/upload
@@ -110,7 +112,7 @@ L'URL de Téléverser doit être accessible **depuis le processus Duplicati**, e
 
 Collecter les journaux de sauvegarde fonctionne dans la direction opposée : depuis le conteneur **duplistatus**, `localhost:8200` n'est pas Duplicati sur l'hôte. Utilisez l'IP de l'hôte, `host.docker.internal` (Docker Desktop, ou un hôte supplémentaire que vous avez configuré), ou le nom du conteneur Duplicati.
 
-2. **Facultatif - Autoriser l'accès distant à l'interface utilisateur :** Si vous souhaitez accéder à l'interface web de Duplicati directement depuis les liens du tableau de bord **duplistatus**, connectez-vous à [l'interface utilisateur de Duplicati](https://docs.duplicati.com/getting-started/set-up-a-backup-in-the-ui), sélectionnez `Settings` et autorisez l'accès distant, y compris une liste de noms d'hôte (ou utilisez `*`). Si vous ignorez cette étape, **duplistatus** continuera de recevoir les rapports de sauvegarde, mais les liens directs vers l'interface utilisateur de Duplicati ne fonctionneront pas.
+2. **Optionnel - Autoriser l'accès à l'interface distante :** Si vous souhaitez accéder à l'interface web de duplicati directement depuis les liens du tableau de bord **duplistatus**, effectuez une Connexion sur [l'interface utilisateur de Duplicati](https://docs.duplicati.com/getting-started/set-up-a-backup-in-the-ui), sélectionnez **Paramètres**, et autorisez l'accès distant, en incluant une liste de noms d'hôtes (ou utilisez `*`). Si vous ignorez cette étape, **duplistatus** recevra toujours les rapports de Sauvegarde, mais les liens directs vers l'interface utilisateur de duplicati ne fonctionneront pas.
 
 :::info
 Si vous n'activez pas l'accès à distance dans duplicati, les liens dans **duplistatus** pour accéder à l'__interface utilisateur de duplicati__ ne fonctionneront pas.

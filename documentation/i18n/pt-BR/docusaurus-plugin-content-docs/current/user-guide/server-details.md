@@ -62,11 +62,11 @@ Clicar em um selo de status no painel (exibição em tabela) ou em qualquer linh
 - **Informações do backup**: A Data/Hora do backup e seu ID.
 - **Estatísticas do backup**: Um resumo dos contadores relatados, tamanhos e Duração.
 - **Resumo do log**: O Número de Mensagens relatadas.
-- **Versões disponíveis**: Uma lista de versões disponíveis (exibida apenas se as informações foram recebidas nos logs).
-- **Mensagens/Avisos/Erros**: Os logs de execução completos. O subtítulo indica se o log foi truncado pelo servidor duplicati.
+- **Versões disponíveis**: Uma lista de versões disponíveis (exibida apenas se a informação tiver sido recebida nos logs).
+- **Mensagens/Avisos/Erros**: As entradas de log de execução recebidas do duplicati. O subtítulo indica quando o relatório contém menos entradas do que o total relatado.
 
 <br/>
 
 :::note
-Consulte as [Instruções de Configuração do duplicati](../installation/duplicati-server-configuration.md) para saber como configurar o servidor duplicati para enviar logs de execução completos e evitar o truncamento.
+As [instruções de Configuração do duplicati](../installation/duplicati-server-configuration.md#log-lines-and-available-versions) explicam como incluir entradas de log e ajustar o limite de relatório. As versões disponíveis são relatadas a partir da execução selecionada; o duplistatus não verifica se essas versões ainda podem ser restauradas.
 :::

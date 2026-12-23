@@ -14,11 +14,11 @@ Dans l'interface utilisateur, les sauvegardes en retard sont affichées avec une
 |:--------:|:---------------------------|:--------------------------------------------------|:-------------------|
 |    1     | **Dernière sauvegarde**            | L'horodatage de la dernière sauvegarde réussie.      | `2024-01-01 08:00` |
 |    2     | **Intervalle prévu**      | La fréquence de sauvegarde configurée.                  | `1 day`            |
-|    3     | **Sauvegarde suivante calculée** | `Last Backup` + `Expected Interval`               | `2024-01-02 08:00` |
+|    3     | **Calcul de la prochaine sauvegarde** | **Dernière sauvegarde** + **Intervalle prévu**           | `2024-01-02 08:00` |
 |    4     | **Tolérance**              | La période de grâce configurée (Heure supplémentaire autorisée). | `1 hour`           |
-|    5     | **Prochaine sauvegarde prévue**   | `Calculated Next Backup` + `Tolerance`            | `2024-01-02 09:00` |
+|    5     | **Prochaine sauvegarde prévue**   | **Calcul de la prochaine sauvegarde** + **Tolérance**        | `2024-01-02 09:00` |
 
-Une sauvegarde est considérée comme **en retard** si l'heure actuelle est postérieure à l'heure de `Expected Next Backup`.
+Une sauvegarde est considérée comme **en retard** si l'heure actuelle est postérieure à l'heure de la **Prochaine sauvegarde prévue**.
 
 <ZoomMermaid>
 
@@ -46,13 +46,13 @@ gantt
 
 **Exemples basés sur la chronologie ci-dessus :**
 
-- À `2024-01-01 21:00` (🔹Vérifier 1), la sauvegarde est **à l'heure**.
-- À `2024-01-02 08:30` (🔹Vérifier 2), la sauvegarde est **à l'heure**, car elle est toujours dans la période de tolérance.
-- À `2024-01-02 10:00` (🔹Vérifier 3), la sauvegarde est **en retard**, car cela se situe après l'heure de `Expected Next Backup`.
+- À `2024-01-01 21:00` (🔹Vérification 1), la sauvegarde est **à l'heure**.
+- À `2024-01-02 08:30` (🔹Vérification 2), la sauvegarde est **à l'heure**, car elle se situe toujours dans la période de tolérance.
+- À `2024-01-02 10:00` (🔹Vérification 3), la sauvegarde est **en retard**, car cela intervient après l'heure de la **Prochaine sauvegarde prévue**.
 
 ## Vérifications périodiques {/* #periodic-checks */}
 
-**duplistatus** effectue des vérifications périodiques des sauvegardes en retard à des intervalles configurables. L'intervalle par défaut est de 20 minutes, mais vous pouvez le configurer dans [Paramètres → Surveillance des sauvegardes](settings/backup-monitoring-settings.md).
+**duplistatus** effectue des vérifications périodiques des sauvegardes en retard à des intervalles configurables. L'intervalle Par défaut est de 10 minutes, mais vous pouvez le Configurer dans [Paramètres → Surveillance des sauvegardes](settings/backup-monitoring-settings.md).
 
 ## Configuration automatique {/* #automatic-configuration */}
 

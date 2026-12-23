@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { db, dbOps, parseDurationToSeconds } from '@/lib/db';
-import { dbUtils, getConfigBackupSettings, invalidateDataCache, clearRequestCache } from '@/lib/db-utils';
+import { adoptProvisionalServerForUpload, dbUtils, getConfigBackupSettings, invalidateDataCache, clearRequestCache } from '@/lib/db-utils';
 import { extractAvailableBackups } from '@/lib/utils';
 import { v4 as uuidv4 } from 'uuid';
 import fs from 'fs';
@@ -224,6 +224,15 @@ export async function POST(request: NextRequest) {
         { status: 400 }
       );
     }
+
+    // If this server was previously onboarded or collected before Duplicati reported
+    // its machine-id (Duplicati 2.4+ leaves systeminfo machine-id empty by default),
+    // promote that provisional server to the real machine-id before duplicate checks.
+    adoptProvisionalServerForUpload(
+      extraFields['machine-id'],
+      extraFields['machine-name'],
+      uploadGroupId
+    );
 
     // Check for duplicate backup
     const backupDate = new Date(beginTime).toISOString();

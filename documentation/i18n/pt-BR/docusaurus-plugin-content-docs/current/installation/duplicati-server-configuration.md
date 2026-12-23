@@ -2,9 +2,11 @@
 
 Para que este aplicativo funcione corretamente, cada um dos seus servidores duplicati precisa ser configurado para enviar relatórios HTTP de cada execução de backup para o servidor **duplistatus**.
 
-Aplique esta configuração a cada um dos seus servidores duplicati:
+Os administradores podem aplicar esta configuração a partir do **duplistatus**: abra **Configurações → Servidores**, clique em [Configurar novo servidor](../user-guide/settings/server-settings.md#set-up-new-server), insira o Nome de host, Porta e Senha do duplicati, confirme a URL do **duplistatus** e deixe a opção **Coletar logs de backup agora** como Ativado se desejar que o histórico existente seja importado imediatamente. O **duplistatus** conecta-se ao duplicati, grava as opções de relatório para aquela Versão do duplicati e registra o servidor. Você também pode selecionar um servidor já registrado para atualizar suas configurações de relatório.
 
-1. **Configurar o relatório de resultados de backup:** Na página de Configuração do duplicati, selecione `Settings` e, na seção `Default Options`, inclua as seguintes opções.
+Para configurar o duplicati por conta própria, aplique esta configuração a cada um dos seus servidores duplicati:
+
+1. **Configurar relatório de resultados de backup:** Na Página de Configuração do duplicati, selecione **Configurações** e, na seção **Opções Padrão**, inclua as seguintes opções.
 
 ![Configuração do duplicati](/img/duplicati-options.png)
 
@@ -23,7 +25,7 @@ Consulte a documentação de [HTTP notifications](https://docs.duplicati.com/mon
     | `send-http-max-log-lines`        | `500`                                    |
     | `allow-paths-in-log-messages` | `true`                                  |
 
-Alternativamente, você pode clicar em `Edit as text` e Copiar as linhas abaixo, substituindo `my.local.server` pelo seu Endereço do servidor real.
+Alternativamente, você pode clicar em **Editar como texto** e Copiar as linhas abaixo, substituindo `my.local.server` pelo seu Endereço do servidor real.
 
 ```bash
 --send-http-json-urls=http://my.local.server:9666/api/upload
@@ -110,7 +112,7 @@ A URL de Upload deve estar acessível **a partir do processo do duplicati**, nã
 
 Coletar logs de backup é a direção inversa: a partir do contêiner **duplistatus**, `localhost:8200` não é o duplicati no host. Use o IP do host, `host.docker.internal` (Docker Desktop, ou um host extra que você configurou), ou o nome do contêiner do duplicati.
 
-2. **Opcional - Permitir acesso remoto à interface:** Se você deseja acessar a interface web do Duplicati diretamente pelos links do painel do **duplistatus**, faça o Entrar no [Duplicati's UI](https://docs.duplicati.com/getting-started/set-up-a-backup-in-the-ui), selecione `Settings` e permita o acesso remoto, incluindo uma lista de nomes de host (ou use `*`). Se você pular esta etapa, o **duplistatus** ainda receberá relatórios de Backup, mas os links diretos para a interface do Duplicati não funcionarão.
+2. **Opcional - Permitir acesso remoto à interface:** Se você deseja acessar a interface web do duplicati diretamente pelos links do painel **duplistatus**, Entrar no [Duplicati's UI](https://docs.duplicati.com/getting-started/set-up-a-backup-in-the-ui), selecione **Configurações** e permita o acesso remoto, incluindo uma lista de nomes de host (ou use `*`). Se você pular esta etapa, o **duplistatus** ainda receberá relatórios de backup, mas os links diretos para a interface do duplicati não funcionarão.
 
 :::info
 Se você não Ativar o acesso remoto no Duplicati, os links no **Duplistatus** para acessar a __Duplicati UI__ não funcionarão.

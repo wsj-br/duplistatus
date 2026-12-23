@@ -17,8 +17,8 @@
 - [ ] सभी टेस्ट पास हो गए हैं (devel मोड, लोकल, docker और podman में)।
 - [ ] `pnpm docker:up` के साथ एक Docker कंटेनर शुरू करें और डेवलपमेंट एनवायरनमेंट तथा Docker कंटेनर के बीच संस्करण की स्थिरता को सत्यापित करने के लिए `scripts/compare-versions.sh` चलाएं (इसके लिए Docker कंटेनर का चलना आवश्यक है)। यह स्क्रिप्ट SQLite संस्करणों की तुलना केवल मेजर संस्करण के आधार पर करती है (उदाहरण के लिए, 3.45.1 और 3.51.1 को संगत माना जाता है), और Node, npm, तथा duplistatus संस्करणों की सटीक तुलना करती है।
 - [ ] दस्तावेज़ अपडेट हैं, स्क्रीनशॉट अपडेट करें (`pnpm take-screenshots` का उपयोग करें)
-- [ ] रिलीज़ नोट्स `documentation/docs/release-notes/VERSION.md` में तैयार हैं।
-- [ ] `documentation/docs/intro.md` से `README.md`, `README_dockerhub.md`, और `RELEASE_NOTES_github_VERSION.md` को रिफ्रेश करने के लिए `pnpm release:github:dry` चलाएं। यदि `README.md` बदलता है तो उसे कमिट करें, फिर तब तक ड्राई-रन चलाएं जब तक वर्किंग ट्री क्लीन न हो जाए।
+- [ ] रिलीज़ नोट्स `release-notes/VERSION.md` में तैयार किए गए हैं।
+- [ ] `documentation/docs/intro.md` से `README.md`, `README_dockerhub.md`, और `RELEASE_NOTES_github_VERSION.md` को रिफ्रेश करें करने के लिए `pnpm release:github:dry` चलाएं। यदि यह बदलता है तो `README.md` को कमिट करें, फिर तब तक ड्राई-रन दोबारा चलाएं जब तक कि वर्किंग ट्री क्लीन न रहे।
 
 ## रिलीज़ प्रक्रिया का अवलोकन {/* #release-process-overview */}
 
@@ -55,11 +55,11 @@
 2. **"Releases"** अनुभाग पर जाएं (या दाईं ओर के साइडबार में "Releases" पर क्लिक करें)।
 3. **"Draft a new release."** पर क्लिक करें।
 4. **"Choose a tag"** फ़ील्ड में, अपना नया संस्करण संख्या `vMAJOR.MINOR.PATCH` प्रारूप में टाइप करें (उदाहरण के लिए, `v1.2.0`)। यह एक नया टैग बनाएगा।
-5. लक्ष्य शाखा के रूप में `master` चुनें।
-6. एक **release title** जोड़ें (उदाहरण के लिए, "Release v1.2.0")।
-7. इस संस्करण में किए गए परिवर्तनों का दस्तावेजीकरण करने वाला एक **description** जोड़ें। आप यह कर सकते हैं:
-   - `RELEASE_NOTES_github_VERSION.md` से सामग्री कॉपी करें (`scripts/generate-readme-from-intro.sh` द्वारा उत्पन्न)
-   - या `documentation/docs/release-notes/` से रिलीज़ नोट्स का संदर्भ लें (लेकिन ध्यान दें कि GitHub रिलीज़ में सापेक्ष लिंक काम नहीं करेंगे)
+5. `master` को लक्ष्य ब्रांच के रूप में चुनें।
+6. एक **शीर्षक** जोड़ें (उदाहरण के लिए, "Release v1.2.0")।
+7. इस संस्करण में किए गए परिवर्तनों का दस्तावेज़ीकरण करने के लिए एक **विवरण** जोड़ें। आप यह कर सकते हैं:
+   - `RELEASE_NOTES_github_VERSION.md` से सामग्री कॉपी करें (`scripts/generate-readme-from-intro.sh` द्वारा जनरेट की गई)
+   - या `release-notes/` से रिलीज़ नोट्स का संदर्भ लें (लेकिन ध्यान दें कि GitHub रिलीज़ में सापेक्ष लिंक काम नहीं करेंगे)
 8. **"Publish release."** पर क्लिक करें।
 
 **क्या स्वचालित रूप से होता है:**
@@ -72,7 +72,7 @@
 
 ## विधि 2: कमांड लाइन (वैकल्पिक) {/* #method-2-command-line-alternative */}
 
-उस कमिट से जिसे रिलीज़ किया जाना चाहिए (आमतौर पर `master`, पहले ही पुश किया जा चुका है), एक साफ़ वर्किंग ट्री और `documentation/docs/release-notes/VERSION.md` के साथ:
+उस कमिट से जिसे रिलीज़ किया जाना चाहिए (आमतौर पर `master`, जिसे पहले ही पुश किया जा चुका है), एक क्लीन वर्किंग ट्री और `release-notes/VERSION.md` के साथ:
 
 ```bash
 pnpm release:github:dry   # regenerate README.md and GitHub notes; stop if tracked files changed
@@ -194,7 +194,7 @@ pnpm run deploy
 
 ### GitHub के लिए रिलीज़ नोट्स तैयार करना {/* #preparing-release-notes-for-github */}
 
-जब `generate-readme-from-intro.sh` स्क्रिप्ट को चलाया जाता है, तो यह स्वचालित रूप से GitHub रिलीज़ नोट्स तैयार करती है। यह `documentation/docs/release-notes/VERSION.md` से रिलीज़ नोट्स पढ़ती है (जहाँ VERSION को `package.json` से निकाला जाता है) और प्रोजेक्ट रूट में `RELEASE_NOTES_github_VERSION.md` बनाती है।
+`generate-readme-from-intro.sh` स्क्रिप्ट चलने पर स्वचालित रूप से GitHub रिलीज़ नोट्स जनरेट करती है। यह `release-notes/VERSION.md` से रिलीज़ नोट्स पढ़ती है (जहाँ VERSION को `package.json` से निकाला जाता है) और प्रोजेक्ट रूट में `RELEASE_NOTES_github_VERSION.md` बनाती है।
 
 **उदाहरण:**
 
@@ -221,7 +221,7 @@ pnpm release:github:dry
 - `package.json` से संस्करण निकालती है
 - `documentation/docs/intro.md` से `README.md` जनरेट करती है (Docusaurus एडमोनिशन को GitHub-शैली के अलर्ट में बदलती है, लिंक और छवियों को परिवर्तित करती है)
 - Docker Hub के लिए `README_dockerhub.md` बनाती है (Docker Hub-संगत फ़ॉर्मेटिंग के साथ)
-- `documentation/docs/release-notes/VERSION.md` से `RELEASE_NOTES_github_VERSION.md` जनरेट करती है (लिंक और छवियों को एब्सोल्यूट URL में बदलती है)
-- `doctoc` का उपयोग करके विषय-सूची (table of contents) को अपडेट करती है
+- `release-notes/VERSION.md` से `RELEASE_NOTES_github_VERSION.md` जनरेट करता है (लिंक और छवियों को एब्सोल्यूट URL में बदलता है)
+- `doctoc` का उपयोग करके विषय-सूची (table of contents) को अपडेट करता है
 
 अपनी रिलीज़ के साथ अपडेट की गई `README.md` को कमिट और पुश करें।

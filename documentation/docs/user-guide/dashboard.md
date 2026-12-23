@@ -6,6 +6,8 @@
 
 This section displays aggregated statistics for the servers the signed-in user can see. Administrators see every server. A non-admin user sees every server unless an administrator limits that account in [Users](settings/user-management-settings.md#server-visibility). A group filter further limits the totals, cards, table, and charts to that group.
 
+If no servers are registered yet, the dashboard shows **No servers found** with instructions to open **Settings → Servers** and click [**Set up new server**](settings/server-settings.md#set-up-new-server), or to use **Collect backup logs** in the toolbar. **Open server settings** goes to Settings → Servers.
+
 ![Dashboard summary - overview](../assets/screen-dashboard-summary.png)
 ![Dashboard summary - table](../assets/screen-dashboard-summary-table.png)
 
@@ -16,7 +18,9 @@ This section displays aggregated statistics for the servers the signed-in user c
 - **Total Storage Used**: The total storage space used by backups on the backup destination (e.g., cloud storage, FTP server, local drive), based on the latest backup logs.                
 - **Total Uploaded Size**: The total amount of data uploaded from the Duplicati server to the destination (e.g., local storage, FTP, cloud provider).                                       
 - **Overdue Backups** (table): The number of backups that are overdue. See [Backup Notifications Settings](settings/backup-notifications-settings.md)                          
-- **Layout Toggle**: Switches between the Cards layout (default) and the Table layout.                                                                                                  
+- **Layout Toggle**: Switches between the Cards layout (default) and the Table layout.
+
+These titles keep **Total** when **All visible servers** is selected, including when the group filter is hidden because no group contains a server. When one group or **Ungrouped** is selected, **Total** is replaced by that name, for example **Office Servers** and **Office Backup Jobs**. An account limited to one group uses that group's name. **Overdue Backups** stays the same.
 
 :::tip Seeing duplicated servers?
 If the same server appears more than once on the dashboard, use [Settings → Database Maintenance → Merge Duplicate Servers](settings/database-maintenance.md#merge-duplicate-servers) to consolidate them. Duplicates can occur when you reinstall or upgrade Duplicati, because the server's `machine_id` may change and **duplistatus** then treats it as a new server.
@@ -64,7 +68,7 @@ The panel view offers two informational displays, accessible by clicking the top
 
 ![status panel](../assets/screen-overview-side-status.png)
 
-- Metrics: Show charts with duration, file size and storage size over time for the aggregated or selected server. With no server selected, the caption is **All Servers** for every visible server, and **All Servers in \{group name\}** when one group or **Ungrouped** is selected. An account limited to one group sees **All Servers in \{group name\}**. The table layout uses the same caption under the server list.
+- Metrics: Show charts with duration, file size, and storage size over time. With no individual server selected, the caption is **All Servers** for all visible servers or includes the group name, for example **All Servers in Office** or **All Servers in Ungrouped**. Users limited to one group see that group's name. The table layout uses the same caption under the server list.
 
 ![charts panel](../assets/screen-overview-side-charts.png)
 

@@ -1,6 +1,6 @@
 # Exibir {/* #display */}
 
-Configurar preferências de interface do usuário e exibição.
+Configurar a interface do usuário e as preferências de exibição. Essas escolhas são Salvo na conta conectada, portanto, elas acompanham o Usuário entre navegadores e permanecem definidas após o logout, após a limpeza dos dados do site e após a reinicialização do contêiner.
 
 ![Configurações de exibição](../../assets/screen-settings-display.png)
 

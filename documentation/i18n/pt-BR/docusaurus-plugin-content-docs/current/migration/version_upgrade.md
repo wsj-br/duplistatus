@@ -30,6 +30,8 @@ Use a função de Backup de banco de dados integrada:
 
 Para mais Detalhes, consulte a documentação de [Manutenção do banco de dados](../user-guide/settings/database-maintenance.md#database-backup).
 
+Para uma restauração completa em outra instância, preserve também o arquivo `/app/data/.duplistatus.key` correspondente. A exportação do banco de dados não o inclui. Mantenha a chave privada e retenha suas permissões `0400`. Sem essa chave, você precisará inserir novamente as configurações criptografadas, como senhas de SMTP e do servidor duplicati.
+
 ### Se você estiver executando uma versão anterior à 1.2.1 {/* #if-youre-running-a-version-before-121 */}
 
 #### Backup {/* #backup */}
@@ -156,6 +158,17 @@ Procure por mensagens como:
 - `"All migrations completed successfully"`
 
 ## Notas de migração específicas da Versão {/* #version-specific-migration-notes */}
+
+### Atualizando para a Versão 1.6.0 (Esquema v4.5) {/* #upgrading-to-version-160-schema-v45 */}
+
+- As migrações 4.4 e 4.5 são executadas automaticamente na inicialização. Os servidores existentes iniciam como Sem grupo; o Histórico de backup, o acesso do Usuário e os escopos de chaves de API são preservados. Não é necessário reagrupar ou substituir chaves.
+- Se você usa [group-scoped upload keys](../user-guide/settings/api-keys-settings.md), mova os servidores já registrados para o grupo correspondente antes de alterná-los para essas chaves. Um novo servidor entra no grupo da chave em seu primeiro Upload; um servidor já registrado por **Coletar logs de backup** não é movido por um upload.
+- A inicialização em produção limpa as sessões existentes. Entre novamente após a atualização. Novas sessões autenticadas expiram após 90 dias, a menos que sejam invalidadas antes.
+- Após o próximo Entrar, os valores de navegador existentes para idioma, tema, Local de formato e as outras Configurações de exibição são importados uma vez para a conta conectada.
+- Um intervalo de verificação de backup atrasado armazenado existente permanece inalterado. Novas instalações verificam se há Backups atrasados a cada 10 minutos.
+- Modelos de notificação armazenados não modificados são atualizados automaticamente para incluir `{server_group}`. Se você personalizou um modelo, adicione `{server_group}` manualmente ou redefina esse modelo ou todos os Modelos para o Padrão em [Configurações → Modelos](../user-guide/settings/notification-templates.md).
+
+Consulte as [release notes](../release-notes.md) para saber o que mudou.
 
 ### Atualizando para a Versão 0.9.x ou posterior (Esquema v4.0) {/* #upgrading-to-version-09x-or-later-schema-v40 */}
 
@@ -288,15 +301,15 @@ Se você estiver usando o Podman e encontrar problemas de conectividade de rede 
 
 Se você precisar reverter para uma Versão Anterior:
 
-1. **Parar o contêiner**: `docker stop <container-name>` (ou `podman stop <container-name>`)
-2. **Encontrar seu Backup**: 
-   - Se você criou um Backup usando a interface web (Versão 1.2.1+), use esse arquivo de Backup baixado
-   - Se você criou um Backup de volume manual, extraia-o primeiro
+1. **Interrompa o container**: `docker stop <container-name>` (ou `podman stop <container-name>`)
+2. **Encontre seu Backup**: 
+   - Se você criou um backup usando a interface web (Versão 1.2.1+), use esse arquivo de backup baixado
+   - Se você criou um backup de volume manual, extraia-o primeiro
    - Backups de migração automática estão localizados no diretório de dados (arquivos `.db` com carimbo de data/hora)
-3. **Restaurar o banco de dados**: 
-   - **Para backups da interface web (Versão 1.2.1+)**: Use a função de restauração em `Settings → Database Maintenance` (consulte [Manutenção do banco de dados](../user-guide/settings/database-maintenance.md#database-restore))
-   - **Para backups manuais**: Substitua `backups.db` no seu diretório/volume de dados pelo arquivo de Backup
-4. **Usar a Versão de imagem anterior**: Faça o pull e execute a imagem de contêiner anterior
+3. **Restaure o banco de dados**: 
+   - **Para backups da interface web (Versão 1.2.1+)**: Use a função de restauração em **Configurações → Manutenção do banco de dados** (consulte [Manutenção do banco de dados](../user-guide/settings/database-maintenance.md#database-restore))
+   - **Para backups manuais**: Substitua `backups.db` no seu diretório/volume de dados pelo arquivo de backup
+4. **Use a Versão anterior da imagem**: Faça o pull e execute a imagem do container anterior
 5. **Iniciar o contêiner**: Inicie com a Versão anterior
 
 :::warning
@@ -355,13 +368,15 @@ docker inspect duplistatus --format '{{.Config.Image}}'
 | 0.6.x e anteriores         | v1.0           | Esquema inicial                                    |
 | 0.7.x                      | v2.0, v3.0     | Adicionadas configurações, renomeado máquinas → Servidores |
 | 0.8.x                      | v3.1           | Campos de Backup aprimorados, suporte a criptografia |
-| 0.9.x, 1.0.x, 1.1.x, 1.2.x, 1.3.x | v4.0           | Controle de acesso de Usuário, autenticação, log de auditoria |
+| 0.9.x–1.4.x                | v4.0           | Controle de acesso do usuário, autenticação, log de auditoria |
+| 1.5.x                      | v4.1–v4.3      | Chaves de API, Resumo diário e acesso ao Servidor por usuário |
+| 1.6.0                      | v4.4, v4.5     | Grupos de servidores, Resumo diário de grupo e Destinatários de e-mail de backup, e Chaves de API com escopo de grupo |
 
 ## Obtendo Ajuda {/* #getting-help */}
 
 - **Documentação**: [Guia do Usuário](../user-guide/overview.md)
 - **Referência da API**: [Documentação da API](../api-reference/overview.md)
 - **Alterações na API**: [Alterações na API incompatíveis com versões anteriores](api-changes.md)
-- **Notas de Lançamento**: Verificar notas de lançamento específicas da Versão para alterações detalhadas
+- **Notas de Lançamento**: Verificar as [release notes](../release-notes.md) para alterações detalhadas
 - **Comunidade**: [Discussões no GitHub](https://github.com/wsj-br/duplistatus/discussions)
 - **Problemas**: [Problemas no GitHub](https://github.com/wsj-br/duplistatus/issues)

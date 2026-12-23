@@ -1,6 +1,6 @@
 # Registro de auditoría {/* #audit-logs */}
 
-El registro de auditoría proporciona un historial completo de todos los cambios del sistema y las acciones de usuario en **duplistatus**. Esto ayuda a realizar un seguimiento de los cambios de configuración, las actividades de los usuarios y las operaciones del sistema con fines de seguridad y resolución de problemas.
+El Registro de auditoría registra eventos como inicios de sesión, cambios en el Grupo de servidores, actualizaciones de configuración y entregas del Resumen diario. Úselo para investigar cambios y solucionar problemas en las operaciones del Sistema. No registra todas las interacciones con la interfaz.
 
 ![Registro de auditoría](../../assets/screen-settings-audit.png)
 

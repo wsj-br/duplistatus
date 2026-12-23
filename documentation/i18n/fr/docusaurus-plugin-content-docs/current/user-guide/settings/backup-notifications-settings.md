@@ -22,7 +22,7 @@ Lorsque le **Résumé quotidien** est activé, les e-mails envoyés au destinata
 
 Utilisez le champ **Filtrer par nom de serveur** pour trouver des sauvegardes par nom de serveur ou par alias.
 
-Les administrateurs peuvent ouvrir **Gérer les groupes de destinataires** pour modifier les adresses stockées dans [Groupes de serveurs](server-groups-settings.md#group-actions). Ces adresses sont ajoutées aux e-mails de sauvegarde et aux e-mails en retard éligibles. Les destinataires sur cette page restent en place, et la même adresse reçoit une copie.
+Les administrateurs peuvent ouvrir **Gérer les groupes de destinataires** pour modifier les adresses enregistrées dans [Groupes de serveurs](server-groups-settings.md#group-actions). Ces adresses sont ajoutées aux e-mails de sauvegarde et d'alerte pour retard éligibles, sans ajouter de copie supplémentaire pour les adresses recevant déjà l'alerte. Les destinataires de cette page restent inchangés.
 
 <br/>
 
@@ -49,11 +49,11 @@ Les Destinations supplémentaires permettent d'envoyer des notifications à des 
 
 La configuration des Destinations supplémentaires est indiquée par des icônes contextuelles à côté des noms de serveur et de sauvegarde :
 
-- **Icône de serveur** <IconButton icon="lucide:settings-2" style={{border: 'none', padding: 0, color: 'inherit', background: 'transparent'}} /> : Apparaît à côté des noms de serveur lorsque des Destinations supplémentaires par défaut sont configurées au niveau du serveur.
+- **Icône de serveur** <IconButton icon="lucide:settings-2" style={{border: 'none', padding: 0, color: 'inherit', background: 'transparent'}} /> : apparaît à côté des noms de serveur lorsque des Destinations supplémentaires par défaut sont configurées au niveau du serveur.
 
-- **Icône de sauvegarde** <IconButton icon="lucide:external-link" style={{border: 'none', padding: 0, color: '#60a5fa', background: 'transparent'}} /> (bleue) : apparaît à côté des noms de sauvegarde lorsque des destinations supplémentaires personnalisées sont configurées (remplaçant les paramètres par défaut du serveur).
+- **Icône de sauvegarde** <IconButton icon="lucide:external-link" style={{border: 'none', padding: 0, color: '#60a5fa', background: 'transparent'}} /> (bleue) : apparaît à côté des noms de sauvegarde lorsque des destinations supplémentaires Personnalisé sont configurées (remplaçant les valeurs par défaut du serveur).
 
-- **Icône de sauvegarde** <IconButton icon="lucide:external-link" style={{border: 'none', padding: 0, color: '#64748b', background: 'transparent'}} /> (grise) : apparaît à côté des noms de sauvegarde lorsque la sauvegarde hérite des destinations supplémentaires des paramètres par défaut du serveur.
+- **Icône de sauvegarde** <IconButton icon="lucide:external-link" style={{border: 'none', padding: 0, color: '#64748b', background: 'transparent'}} /> (grise) : apparaît à côté des noms de sauvegarde lorsque la sauvegarde hérite des destinations supplémentaires à partir des valeurs par défaut du serveur.
 
 Si aucune icône n'est affichée, le serveur ou la sauvegarde n'a pas de destinations supplémentaires configurées.
 
@@ -64,13 +64,13 @@ Si aucune icône n'est affichée, le serveur ou la sauvegarde n'a pas de destina
 Vous pouvez configurer des destinations supplémentaires par défaut au niveau du serveur, dont toutes les sauvegardes sur ce serveur hériteront automatiquement.
 
 1. Accédez à [Paramètres → Notifications de sauvegarde](backup-notifications-settings.md).
-2. Le tableau est regroupé par serveur, avec des lignes d'en-tête de serveur distinctes indiquant le Nom du serveur, l'Alias et le Nombre de sauvegardes.
-   - **Note** : Pour les serveurs ne comportant qu'une seule sauvegarde, une ligne fusionnée est affichée au lieu d'un en-tête de serveur distinct. Les paramètres par défaut au niveau du serveur ne peuvent pas être configurés directement à partir des lignes fusionnées. Si vous devez configurer les paramètres par défaut du serveur pour un serveur à sauvegarde unique, vous pouvez le faire en ajoutant temporairement une autre sauvegarde à ce serveur, ou les Destinations supplémentaires de la sauvegarde hériteront automatiquement de tous les paramètres par défaut du serveur existants.
+2. Le tableau est regroupé par serveur, avec des lignes d'en-tête de serveur distinctes affichant le Nom du serveur, l'Alias et le Nombre de sauvegardes.
+   - **Note** : Pour les serveurs ne contenant qu'une seule sauvegarde, une ligne fusionnée est affichée au lieu d'un en-tête de serveur distinct. Les valeurs par défaut au niveau du serveur ne peuvent pas être configurées directement à partir des lignes fusionnées. Si vous devez configurer les valeurs par défaut du serveur pour un serveur à sauvegarde unique, vous pouvez le faire en ajoutant temporairement une autre sauvegarde à ce serveur, ou les Destinations supplémentaires de la sauvegarde hériteront automatiquement de toute valeur par défaut existante du serveur.
 3. Cliquez n'importe où sur une ligne de serveur pour développer la section **Destinations supplémentaires par défaut pour ce serveur**.
 4. Configurez les paramètres par défaut suivants :
    - **Événement de notification** : choisissez les événements qui déclenchent des notifications vers les destinations supplémentaires (**Tout**, **Avertissements**, **Erreurs** ou **Désactivé**).
-   - **E-mails supplémentaires** : saisissez une ou plusieurs adresses e-mail (séparées par des virgules) qui recevront des notifications pour toutes les sauvegardes sur ce serveur. Cliquez sur le bouton d'icône <IconButton icon="lucide:send-horizontal" style={{border: 'none', padding: 0, color: 'inherit', background: 'transparent'}} /> pour envoyer un e-mail de test aux adresses saisies dans le champ.
-   - **Sujet NTFY supplémentaire** : saisissez un nom de sujet NTFY personnalisé où les notifications seront publiées pour toutes les sauvegardes sur ce serveur. Cliquez sur le bouton d'icône <IconButton icon="lucide:send-horizontal" style={{border: 'none', padding: 0, color: 'inherit', background: 'transparent'}} /> pour envoyer une notification de test vers le sujet, ou cliquez sur le bouton d'icône <IconButton icon="lucide:qr-code" style={{border: 'none', padding: 0, color: 'inherit', background: 'transparent'}} /> pour afficher un code QR pour le sujet afin de Configurez votre appareil pour recevoir des notifications.
+   - **E-mails supplémentaires** : saisissez une ou plusieurs adresses e-mail (séparées par des virgules) qui recevront des notifications pour toutes les sauvegardes sur ce serveur. Cliquez sur le bouton d'icône <IconButton icon="lucide:send-horizontal" style={{border: 'none', padding: 0, color: 'inherit', background: 'transparent'}} /> pour envoyer un e-mail de test aux adresses présentes dans le champ.
+   - **Sujet NTFY supplémentaire** : saisissez un nom de Sujet NTFY personnalisé où les notifications seront Publié pour toutes les sauvegardes sur ce serveur. Cliquez sur le bouton d'icône <IconButton icon="lucide:send-horizontal" style={{border: 'none', padding: 0, color: 'inherit', background: 'transparent'}} /> pour envoyer une notification de test vers le sujet, ou cliquez sur le bouton d'icône <IconButton icon="lucide:qr-code" style={{border: 'none', padding: 0, color: 'inherit', background: 'transparent'}} /> pour afficher un code QR pour le sujet afin de Configurez votre appareil pour recevoir des notifications.
 
 **Gestion des paramètres par défaut du serveur :**
 
@@ -84,12 +84,12 @@ Les sauvegardes individuelles héritent automatiquement des paramètres par déf
 1. Cliquez n'importe où sur une ligne de sauvegarde pour développer sa section **Destinations supplémentaires**.
 2. Configurez les paramètres suivants :
    - **Événement de notification** : choisissez les événements qui déclenchent des notifications vers les destinations supplémentaires (**Tout**, **Avertissements**, **Erreurs** ou **Désactivé**).
-   - **E-mails supplémentaires** : saisissez une ou plusieurs adresses e-mail (séparées par des virgules) qui recevront des notifications en plus du destinataire global. Cliquez sur le bouton d'icône <IconButton icon="lucide:send-horizontal" style={{border: 'none', padding: 0, color: 'inherit', background: 'transparent'}} /> pour envoyer un e-mail de test aux adresses saisies dans le champ.
-   - **Sujet NTFY supplémentaire** : saisissez un nom de sujet NTFY personnalisé où les notifications seront publiées en plus du sujet par défaut. Cliquez sur le bouton d'icône <IconButton icon="lucide:send-horizontal" style={{border: 'none', padding: 0, color: 'inherit', background: 'transparent'}} /> pour envoyer une notification de test vers le sujet, ou cliquez sur le bouton d'icône <IconButton icon="lucide:qr-code" style={{border: 'none', padding: 0, color: 'inherit', background: 'transparent'}} /> pour afficher un code QR pour le sujet afin de Configurez votre appareil pour recevoir des notifications.
+   - **E-mails supplémentaires** : saisissez une ou plusieurs adresses e-mail (séparées par des virgules) qui recevront des notifications en plus du destinataire global. Cliquez sur le bouton d'icône <IconButton icon="lucide:send-horizontal" style={{border: 'none', padding: 0, color: 'inherit', background: 'transparent'}} /> pour envoyer un e-mail de test aux adresses présentes dans le champ.
+   - **Sujet NTFY supplémentaire** : saisissez un nom de Sujet NTFY personnalisé où les notifications seront Publié en plus du sujet par défaut. Cliquez sur le bouton d'icône <IconButton icon="lucide:send-horizontal" style={{border: 'none', padding: 0, color: 'inherit', background: 'transparent'}} /> pour envoyer une notification de test vers le sujet, ou cliquez sur le bouton d'icône <IconButton icon="lucide:qr-code" style={{border: 'none', padding: 0, color: 'inherit', background: 'transparent'}} /> pour afficher un code QR pour le sujet afin de Configurez votre appareil pour recevoir des notifications.
 
 **Indicateurs d'héritage :**
 
-- **Icône de lien** <IconButton icon="lucide:link" style={{border: 'none', padding: 0, color: '#3b82f6', background: 'transparent'}} /> en bleu : indique que la valeur est héritée des paramètres par défaut du serveur. Cliquer sur le champ créera une substitution pour modification.
+- **Icône de lien** <IconButton icon="lucide:link" style={{border: 'none', padding: 0, color: '#3b82f6', background: 'transparent'}} /> en bleu : indique que la valeur est héritée des valeurs par défaut du serveur. Cliquer sur le champ créera une substitution pour l'édition.
 - **Icône de lien rompu** <IconButton icon="lucide:link-2-off" style={{border: 'none', padding: 0, color: '#3b82f6', background: 'transparent'}} /> en bleu : indique que la valeur a été substituée. Cliquez sur l'icône pour revenir à l'héritage.
 
 **Comportement des Destinations supplémentaires :**

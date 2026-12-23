@@ -2,8 +2,14 @@ import { randomBytes } from 'crypto';
 import { dbOps, ensureDatabaseInitialized } from './db';
 
 // Session configuration
-const SESSION_DURATION_HOURS = 24; // 24 hours
+export const SESSION_DURATION_DAYS = 90;
+export const SESSION_MAX_AGE_SECONDS = SESSION_DURATION_DAYS * 24 * 60 * 60;
+const SESSION_DURATION_MS = SESSION_MAX_AGE_SECONDS * 1000;
 const CSRF_TOKEN_DURATION_MINUTES = 30; // 30 minutes
+
+function getSessionExpiresAt(from: Date = new Date()): Date {
+  return new Date(from.getTime() + SESSION_DURATION_MS);
+}
 
 // Helper to check if sessions table exists (for graceful handling during migration)
 function isSessionsTableAvailable(): boolean {
@@ -88,7 +94,7 @@ function cleanupExpiredLegacyEntries(): void {
 export function createSession(userId: string | null = null, ipAddress?: string, userAgent?: string): string {
   const sessionId = randomBytes(32).toString('hex');
   const now = new Date();
-  const expiresAt = new Date(now.getTime() + SESSION_DURATION_HOURS * 60 * 60 * 1000);
+  const expiresAt = getSessionExpiresAt(now);
   
   // Try database-backed storage first
   // Important: Check both isSessionsTableAvailable() AND dbOps exists

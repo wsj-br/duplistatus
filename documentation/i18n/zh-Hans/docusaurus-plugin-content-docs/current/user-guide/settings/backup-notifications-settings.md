@@ -22,7 +22,7 @@
 
 使用 **按服务器名称筛选** 字段可通过服务器名称或别名查找备份。
 
-管理员可以打开 **管理组收件人** 来编辑存储在 [服务器组](server-groups-settings.md#group-actions) 上的地址。这些地址会被添加到符合条件的备份和逾期邮件中。此页面上的收件人设置保持不变，且同一地址只会收到一份副本。
+管理员可以打开 **管理组收件人** 来编辑存储在 [服务器组](server-groups-settings.md#group-actions) 上的地址。这些地址会被添加到符合条件的备份和逾期电子邮件中，且不会为已经接收该提醒的地址添加额外副本。此页面上的收件人将保持不变。
 
 <br/>
 
@@ -49,11 +49,11 @@
 
 其他目标位置的配置由服务器和备份名称旁边的上下文图标指示：
 
-- **服务器图标** <IconButton icon="lucide:settings-2" style={{border: 'none', padding: 0, color: 'inherit', background: 'transparent'}} />：当在服务器级别配置了默认的其他目标位置时，显示在服务器名称旁边。
+- **服务器图标** <IconButton icon="lucide:settings-2" style={{border: 'none', padding: 0, color: 'inherit', background: 'transparent'}} />：当在服务器级别配置了默认其他目标位置时，显示在服务器名称旁边。
 
-- **备份图标** <IconButton icon="lucide:external-link" style={{border: 'none', padding: 0, color: '#60a5fa', background: 'transparent'}} />（蓝色）：当配置了自定义的其他目标位置（覆盖服务器默认值）时，显示在备份名称旁边。
+- **备份图标** <IconButton icon="lucide:external-link" style={{border: 'none', padding: 0, color: '#60a5fa', background: 'transparent'}} />（蓝色）：当配置了自定义其他目标位置（覆盖服务器默认设置）时，显示在备份名称旁边。
 
-- **备份图标** <IconButton icon="lucide:external-link" style={{border: 'none', padding: 0, color: '#64748b', background: 'transparent'}} />（灰色）：当备份从服务器默认设置继承其他目标位置时，显示在备份名称旁边。
+- **备份图标** <IconButton icon="lucide:external-link" style={{border: 'none', padding: 0, color: '#64748b', background: 'transparent'}} />（灰色）：当备份继承了服务器默认的其他目标位置时，显示在备份名称旁边。
 
 如果没有显示图标，则说明服务器或备份未配置其他目标位置。
 
@@ -64,13 +64,13 @@
 您可以在服务器级别配置默认的其他目标位置，该服务器上的所有备份都将自动继承这些设置。
 
 1. 导航至 [设置 → 备份通知](backup-notifications-settings.md)。
-2. 表格按服务器分组，具有明显的服务器标题行，显示服务器名称、别名和备份计数。
-   - **注意**：对于仅有一个备份的服务器，会显示合并行，而不是单独的服务器标题。无法直接从合并行配置服务器默认设置。如果您需要为单备份服务器配置服务器默认设置，可以通过在该服务器上临时添加另一个备份来实现，或者备份的“其他目标位置”将自动从任何现有的服务器默认设置中继承。
+2. 表格按服务器分组，具有不同的服务器标题行，显示服务器名称、别名和备份计数。
+   - **注意**：对于仅有一个备份的服务器，将显示合并行，而不是单独的服务器标题。无法直接从合并行配置服务器级默认设置。如果您需要为单备份服务器配置服务器默认设置，可以通过临时向该服务器添加另一个备份来实现，或者备份的其他目标位置将自动从任何现有的服务器默认设置中继承。
 3. 点击服务器行中的任意位置以展开 **此服务器的默认其他目标位置** 部分。
 4. 配置以下默认设置：
    - **通知事件**：选择哪些事件会触发发送到其他目标位置的通知（**全部**、**警告**、**错误** 或 **关闭**）。
-   - **其他电子邮件**：输入一个或多个电子邮件地址（以逗号分隔），这些地址将接收此服务器上所有备份的通知。点击 <IconButton icon="lucide:send-horizontal" style={{border: 'none', padding: 0, color: 'inherit', background: 'transparent'}} /> 图标按钮可向字段中的地址发送测试电子邮件。
-   - **其他 NTFY 主题**：输入自定义 NTFY 主题名称，此服务器上所有备份的通知都将发布到该主题。点击 <IconButton icon="lucide:send-horizontal" style={{border: 'none', padding: 0, color: 'inherit', background: 'transparent'}} /> 图标按钮可向该主题发送测试通知，或点击 <IconButton icon="lucide:qr-code" style={{border: 'none', padding: 0, color: 'inherit', background: 'transparent'}} /> 图标按钮可显示该主题的二维码，以便配置您的设备以接收通知。
+   - **其他电子邮件**：输入一个或多个电子邮件地址（以逗号分隔），这些地址将接收此服务器上所有备份的通知。点击 <IconButton icon="lucide:send-horizontal" style={{border: 'none', padding: 0, color: 'inherit', background: 'transparent'}} /> 图标按钮可向该字段中的地址发送测试电子邮件。
+   - **其他 NTFY 主题**：输入一个自定义 NTFY 主题名称，通知将发布到该主题以供此服务器上的所有备份使用。点击 <IconButton icon="lucide:send-horizontal" style={{border: 'none', padding: 0, color: 'inherit', background: 'transparent'}} /> 图标按钮可向该主题发送测试通知，或点击 <IconButton icon="lucide:qr-code" style={{border: 'none', padding: 0, color: 'inherit', background: 'transparent'}} /> 图标按钮可显示该主题的二维码，以便配置您的设备以接收通知。
 
 **服务器默认管理：**
 
@@ -84,12 +84,12 @@
 1. 点击备份行中的任意位置以展开其 **其他目标位置** 部分。
 2. 配置以下设置：
    - **通知事件**：选择哪些事件会触发发送到其他目标位置的通知（**全部**、**警告**、**错误** 或 **关闭**）。
-   - **其他电子邮件**：输入一个或多个电子邮件地址（以逗号分隔），这些地址将在全局收件人之外接收通知。点击 <IconButton icon="lucide:send-horizontal" style={{border: 'none', padding: 0, color: 'inherit', background: 'transparent'}} /> 图标按钮可向字段中的地址发送测试电子邮件。
-   - **其他 NTFY 主题**：输入自定义 NTFY 主题名称，通知将在默认主题之外发布到该主题。点击 <IconButton icon="lucide:send-horizontal" style={{border: 'none', padding: 0, color: 'inherit', background: 'transparent'}} /> 图标按钮可向该主题发送测试通知，或点击 <IconButton icon="lucide:qr-code" style={{border: 'none', padding: 0, color: 'inherit', background: 'transparent'}} /> 图标按钮可显示该主题的二维码，以便配置您的设备以接收通知。
+   - **其他电子邮件**：输入一个或多个电子邮件地址（以逗号分隔），这些地址将在全局收件人之外接收通知。点击 <IconButton icon="lucide:send-horizontal" style={{border: 'none', padding: 0, color: 'inherit', background: 'transparent'}} /> 图标按钮可向该字段中的地址发送测试电子邮件。
+   - **其他 NTFY 主题**：输入一个自定义 NTFY 主题名称，通知将在默认主题之外发布到该主题。点击 <IconButton icon="lucide:send-horizontal" style={{border: 'none', padding: 0, color: 'inherit', background: 'transparent'}} /> 图标按钮可向该主题发送测试通知，或点击 <IconButton icon="lucide:qr-code" style={{border: 'none', padding: 0, color: 'inherit', background: 'transparent'}} /> 图标按钮可显示该主题的二维码，以便配置您的设备以接收通知。
 
 **继承指示器：**
 
-- **链接图标** <IconButton icon="lucide:link" style={{border: 'none', padding: 0, color: '#3b82f6', background: 'transparent'}} />（蓝色）：表示该值是从服务器默认设置继承的。点击该字段将创建一个覆盖以进行编辑。
+- **链接图标** <IconButton icon="lucide:link" style={{border: 'none', padding: 0, color: '#3b82f6', background: 'transparent'}} />（蓝色）：表示该值继承自服务器默认设置。点击该字段将创建覆盖以进行编辑。
 - **断开的链接图标** <IconButton icon="lucide:link-2-off" style={{border: 'none', padding: 0, color: '#3b82f6', background: 'transparent'}} />（蓝色）：表示该值已被覆盖。点击该图标可恢复为继承状态。
 
 **其他目标位置行为：**

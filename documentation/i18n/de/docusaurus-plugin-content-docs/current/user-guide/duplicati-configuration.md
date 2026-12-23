@@ -6,9 +6,9 @@ Sie können einen Server aus der Dropdown-Liste auswählen. Wenn Sie bereits ein
 
 ![duplicati-Konfiguration](../assets/screen-duplicati-configuration.png)
 
-- Die Liste der Server zeigt die `server name` oder `server alias (server name)` an.
+- Die Liste der Server zeigt den **Servername** oder den **Server-Alias (Servername)** an.
 - Serveradressen werden unter [Einstellungen → Server](settings/server-settings.md) konfiguriert.
-- Die Anwendung speichert die URL eines Servers automatisch, wenn Sie die <IconButton icon="lucide:download" height="16" href="collect-backup-logs" /> [Backup-Protokolle sammeln](collect-backup-logs.md)-Funktion verwenden.
+- Die Anwendung speichert die URL eines Servers automatisch, wenn Sie die Funktion <IconButton icon="lucide:download" height="16" href="collect-backup-logs" /> [Backup-Protokolle sammeln](collect-backup-logs.md) verwenden.
 - Server erscheinen nicht in der Serverliste, wenn ihre Adresse nicht konfiguriert wurde.
 
 ## Zugriff auf die alte duplicati-Benutzeroberfläche {/* #accessing-the-old-duplicati-ui */}

@@ -16,9 +16,9 @@ Antes de lanzar una nueva versión, asegúrese de haber completado lo siguiente:
 - [ ] El Número de Versión está actualizado en `package.json` (use `scripts/update-version.sh` para sincronizarlo en todos los Archivos).
 - [ ] Todos los tests pasan (en modo devel, local, docker y podman). 
 - [ ] Inicie un contenedor Docker con `pnpm docker:up` y ejecute `scripts/compare-versions.sh` para verificar la coherencia de la versión entre el entorno de desarrollo y el contenedor Docker (requiere que el contenedor Docker esté en ejecución). Este script compara las versiones de SQLite solo por versión principal (p. ej., 3.45.1 y 3.51.1 se consideran compatibles) y compara las versiones de Node, npm y duplistatus de forma exacta.
-- [ ] La documentación está al día, actualice las capturas de pantalla (use `pnpm take-screenshots`)
-- [ ] Las notas de la versión están preparadas en `documentation/docs/release-notes/VERSION.md`.
-- [ ] Ejecute `pnpm release:github:dry` para Actualizar `README.md`, `README_dockerhub.md` y `RELEASE_NOTES_github_VERSION.md` desde `documentation/docs/intro.md`. Confirme `README.md` si cambia y, a continuación, vuelva a ejecutar la simulación (dry-run) hasta que el árbol de trabajo permanezca limpio.
+- [ ] La documentación está actualizada, actualiza las capturas de pantalla (usa `pnpm take-screenshots`)
+- [ ] Las notas de la versión están preparadas en `release-notes/VERSION.md`.
+- [ ] Ejecuta `pnpm release:github:dry` para actualizar `README.md`, `README_dockerhub.md` y `RELEASE_NOTES_github_VERSION.md` desde `documentation/docs/intro.md`. Haz commit de `README.md` si cambia, luego ejecuta el dry-run de nuevo hasta que el árbol de trabajo permanezca limpio.
 
 ## Resumen del proceso de lanzamiento {/* #release-process-overview */}
 
@@ -55,12 +55,12 @@ Una vez completada la fusión, cree un GitHub release:
 2. Diríjase a la sección **"Releases"** (o haga clic en "Releases" en la barra lateral derecha).
 3. Haga clic en **"Draft a new release."**
 4. En el campo **"Choose a tag"**, escriba su nuevo Número de Versión con el formato `vMAJOR.MINOR.PATCH` (p. ej., `v1.2.0`). Esto creará una nueva etiqueta.
-5. Seleccione `master` como la rama de Destino.
-6. Añada un **Título** de versión (p. ej., "Release v1.2.0").
-7. Añada una **Descripción** que documente los cambios en esta Versión. Puede:
+5. Selecciona `master` como la rama de destino.
+6. Añade un **título de la versión** (p. ej., "Release v1.2.0").
+7. Añade una **descripción** que documente los cambios en esta versión. Puedes:
    - Copiar el contenido de `RELEASE_NOTES_github_VERSION.md` (generado por `scripts/generate-readme-from-intro.sh`)
-   - O hacer referencia a las notas de la versión de `documentation/docs/release-notes/` (pero tenga en cuenta que los enlaces de tipo Relativo no funcionarán en las versiones de GitHub)
-8. Haga clic en **"Publish release."**
+   - O hacer referencia a las notas de la versión de `release-notes/` (pero ten en cuenta que los enlaces relativos no funcionarán en los lanzamientos de GitHub)
+8. Haz clic en **"Publish release."**
 
 **Lo que sucede de forma automática:**
 - Se crea una nueva etiqueta Git
@@ -72,7 +72,7 @@ Una vez completada la fusión, cree un GitHub release:
 
 ## Método 2: Línea de comandos (Alternativa) {/* #method-2-command-line-alternative */}
 
-Desde la confirmación (commit) que debe publicarse (normalmente `master`, ya enviada), con un árbol de trabajo limpio y `documentation/docs/release-notes/VERSION.md` en su lugar:
+Desde el commit que debe lanzarse (normalmente `master`, ya enviado), con un árbol de trabajo limpio y `release-notes/VERSION.md` configurado:
 
 ```bash
 pnpm release:github:dry   # regenerate README.md and GitHub notes; stop if tracked files changed
@@ -194,7 +194,7 @@ Despliegue las actualizaciones de la documentación:
 
 ### Preparación de las notas de la versión para GitHub {/* #preparing-release-notes-for-github */}
 
-El script `generate-readme-from-intro.sh` genera automáticamente las notas de la versión de GitHub al ejecutarse. Lee las notas de la versión de `documentation/docs/release-notes/VERSION.md` (donde la Versión se extrae de `package.json`) y crea `RELEASE_NOTES_github_VERSION.md` en la raíz del proyecto.
+El script `generate-readme-from-intro.sh` genera automáticamente las notas de la versión de GitHub al ejecutarse. Lee las notas de la versión de `release-notes/VERSION.md` (donde VERSION se extrae de `package.json`) y crea `RELEASE_NOTES_github_VERSION.md` en la raíz del proyecto.
 
 **Ejemplo:**
 
@@ -221,7 +221,7 @@ Este script:
 - Extrae la versión de `package.json`
 - Genera `README.md` a partir de `documentation/docs/intro.md` (convierte las advertencias de Docusaurus en alertas al estilo de GitHub, convierte enlaces e imágenes)
 - Crea `README_dockerhub.md` para Docker Hub (con formato compatible con Docker Hub)
-- Genera `RELEASE_NOTES_github_VERSION.md` a partir de `documentation/docs/release-notes/VERSION.md` (convierte enlaces e imágenes en URL absolutas)
-- Actualiza la tabla de contenido usando `doctoc`
+- Genera `RELEASE_NOTES_github_VERSION.md` a partir de `release-notes/VERSION.md` (convierte los enlaces y las imágenes en URLs absolutas)
+- Actualiza la tabla de contenidos usando `doctoc`
 
 Confirme y envíe el `README.md` actualizado junto con su versión.

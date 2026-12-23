@@ -6,10 +6,10 @@
 
 ![duplicati कॉन्फ़िगरेशन](../assets/screen-duplicati-configuration.png)
 
-- सर्वर की सूची `server name` या `server alias (server name)` को दिखाएगी।
-- सर्वर पते [सेटिंग्स → सर्वर](settings/server-settings.md) में कॉन्फ़िगर किए जाते हैं।
+- सर्वर की सूची **सर्वर का नाम** या **सर्वर उपनाम (सर्वर का नाम)** दिखाएगी।
+- सर्वर पते [Settings → Server](settings/server-settings.md) में कॉन्फ़िगर किए जाते हैं।
 - जब आप <IconButton icon="lucide:download" height="16" href="collect-backup-logs" /> [बैकअप लॉग एकत्र करें](collect-backup-logs.md) सुविधा का उपयोग करते हैं, तो एप्लिकेशन स्वचालित रूप से सर्वर का URL सहेज लेता है।
-- यदि सर्वर का पता कॉन्फ़िगर नहीं किया गया है, तो सर्वर सूची में दिखाई नहीं देंगे।
+- यदि सर्वर का पता कॉन्फ़िगर नहीं किया गया है, तो सर्वर, सर्वर सूची में दिखाई नहीं देंगे।
 
 ## पुराने duplicati UI तक पहुँचना {/* #accessing-the-old-duplicati-ui */}
 

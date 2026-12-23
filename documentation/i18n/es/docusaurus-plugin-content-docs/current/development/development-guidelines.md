@@ -53,7 +53,8 @@ Para ver las versiones exactas, consulte [`package.json`](https://github.com/wsj
 - bcrypt
 - express (servicio cron), node-cron
 - nodemailer, qrcode
-- ai-i18n-tools, i18next, react-i18next (canalización de traducción de interfaz y documentación)
+- `@css-inline/css-inline` (inlining de CSS para correo electrónico)
+- ai-i18n-tools, i18next, react-i18next (pipeline de traducción de IU y documentación)
 
 ### Comprobación de tipos y Linting {/* #type-checking--linting */}
 - TypeScript (modo estricto)
@@ -61,9 +62,9 @@ Para ver las versiones exactas, consulte [`package.json`](https://github.com/wsj
 - ESLint (configuración plana `eslint.config.mjs` + `eslint-config-next`; ejecutar mediante `pnpm lint` → `eslint .`)
 - webpack
 
-### Compilación y despliegue {/* #build--deployment */}
-- Salida independiente de Next.js (`output: 'standalone'`) con punto de entrada de contenedor que inicia `server.js`. El seguimiento de archivos sigue ejecutándose para la imagen de tiempo de ejecución de Docker; `outputFileTracingExcludes` en `next.config.ts` elimina los paquetes solo de compilación (webpack, nativos del compilador SWC, esbuild, minificadores CSS) y precompilaciones de `better-sqlite3` que no sean de Linux. No excluya `@swc/helpers`, `sharp` ni las precompilaciones de sqlite para Linux.
-- Docker (base node:alpine) con compilaciones multiarquitectura (AMD64, ARM64). La imagen compila solo la aplicación Next.js (no el sitio Docusaurus); la Versión de pnpm se toma de `packageManager` en `package.json`
+### Build & Deployment {/* #build--deployment */}
+- Salida standalone de Next.js (`output: 'standalone'`) con punto de entrada de contenedor que inicia `server.js`. El rastreo de archivos sigue ejecutándose para la imagen de tiempo de ejecución de Docker; `outputFileTracingExcludes` en `next.config.ts` elimina los paquetes exclusivos de compilación (webpack, binarios nativos del compilador SWC, esbuild, minificadores de CSS) y los prebuilds de `better-sqlite3` que no son de Linux y los binarios de css-inline. No excluya `@swc/helpers`, `sharp`, los prebuilds de sqlite para Linux ni los binarios nativos de css-inline para Linux.
+- Docker (base node:alpine) con compilaciones multiarquitectura (AMD64, ARM64). La imagen compila solo la aplicación Next.js (no el sitio de Docusaurus); la versión de pnpm se toma de `packageManager` en `package.json`
 - Flujos de trabajo de GitHub Acciones para CI/CD
 - Inkscape para logotipos e imágenes
 - Docusaurus para la documentación

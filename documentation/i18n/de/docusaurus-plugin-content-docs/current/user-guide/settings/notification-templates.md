@@ -36,7 +36,7 @@ Eine Auswahl für die **Vorlagensprache** oben auf der Seite ermöglicht es Ihne
 
 E-Mail-Inhalte sind in Markdown verfasst. Überschriften, Listen, Links und Tabellen werden unterstützt. Platzhalterwerte werden als maskierter Text eingefügt und können kein Markdown oder HTML enthalten. Zuvor eingebettetes rohes HTML in angepassten Vorlagen wird jetzt maskiert. NTFY empfängt dasselbe Markdown, mit Ausnahme von GFM-Tabellen: Die Kopfzeile wird weggelassen und die Inhaltszeilen werden für jedes Spaltenlayout als Nur-Text gesendet.
 
-Die Standardinhalte für Erfolgreich, Warnung/Fehler und Überfällig verwenden denselben Markdown-Stil wie die Tägliche Zusammenfassung: eine Überschrift, fett gedruckte Werte und eine Übersichtstabelle. Unveränderte gespeicherte Standards werden beim Laden aktualisiert; angepasste Vorlagen bleiben erhalten.
+Die Standardtitel für Erfolgreich, Warnung/Fehler und überfällig enden mit `{server_group}`, und ihre Hauptteile verwenden denselben Markdown-Stil wie die Tägliche Zusammenfassung: eine Überschrift, fettgedruckte Werte und eine Übersichtstabelle, die eine Zeile für die Servergruppe enthält. Unveränderte gespeicherte Standardeinstellungen werden beim Laden aktualisiert; angepasste Vorlagen bleiben erhalten.
 
 Alle Vorlagen für Erfolgreich, Warnung/Fehler und Überfällig unterstützen Variablen, die durch tatsächliche Werte ersetzt werden. Die folgende Tabelle zeigt die verfügbaren Variablen:
 
@@ -45,6 +45,7 @@ Alle Vorlagen für Erfolgreich, Warnung/Fehler und Überfällig unterstützen Va
 | `{server_name}`        | Name des Servers.                             | Erfolgreich, Warnung, Überfällig |
 | `{server_alias}`       | Alias des Servers.                            | Erfolgreich, Warnung, Überfällig |
 | `{server_note}`        | Notiz für den Server.                            | Erfolgreich, Warnung, überfällig |
+| `{server_group}`       | Name der Servergruppe. `-` wenn keine Gruppe einen Server enthält oder wenn der Server nicht gruppiert ist. | Erfolgreich, Warnung, überfällig |
 | `{server_url}`         | URL des duplicati-Servers für die Webkonfiguration   | Erfolgreich, Warnung, überfällig |
 | `{backup_name}`        | Name des Backups.                             | Erfolgreich, Warnung, überfällig |
 | `{status}`             | Backup-Status (Erfolgreich, Warnung, Fehler, Fatal). | Erfolgreich, Warnung |
@@ -73,6 +74,7 @@ Vorlagen für die Tägliche Zusammenfassung verwenden einen anderen Satz an Vari
 | `{summary_date}` | Lokales Kalenderdatum des Snapshots |
 | `{generated_at}` | Zeitpunkt der Snapshot-Erstellung |
 | `{time_zone}` | IANA-Zeitzone gespeichert |
+| `{server_group}` | Name der Servergruppe. `-` es sei denn, jeder Server im Snapshot gehört zur selben benannten Gruppe. |
 | `{server_count}` / `{job_count}` | Server und bekannte Aufträge |
 | `{success_count}` / `{warning_count}` / `{error_count}` / `{fatal_count}` / `{unknown_count}` / `{no_report_count}` | Sich gegenseitig ausschließende Status-Buckets |
 | `{overdue_count}` | Überfällige Aufträge (orthogonal zum Status; können sich mit den obigen Buckets überschneiden) |
@@ -89,4 +91,6 @@ Daily Backup Summary — {summary_date} — ✅ {success_count} Success, ⚠️ 
 
 Unveränderte gespeicherte Standard-Betreffzeilen werden auf dieses Format aktualisiert. Angepasste Betreffzeilen bleiben unverändert. `{unknown_count}` und `{no_report_count}` verbleiben im E-Mail-Text, nicht im Standard-Betreff.
 
-Verwenden Sie **Vorschau**, um den E-Mail-Betreff, das E-Mail-HTML und den Nur-Text ohne Versand zu rendern. Vorschauen für Erfolgreich, Warnung/Fehler und Überfällig enthalten auch die NTFY-Markdown-Nutzlast. Die Vorschau öffnet sich in einem Dialogfeld. Die Schaltflächen für E-Mail-HTML / Nur-Text / NTFY befinden sich über dem Betreff. E-Mail-HTML folgt dem aktuellen hellen oder Dunkel-Design.
+Die Überschrift des Hauptteils und die Übersichtstabelle der standardmäßigen Täglichen Zusammenfassung enthalten `{server_group}`. Unveränderte gespeicherte Standard-Hauptteile werden auf dieses Format aktualisiert; angepasste Hauptteile bleiben erhalten.
+
+Verwenden Sie **Vorschau**, um den E-Mail-Betreff, das HTML und den Nur-Text darzustellen, ohne die Nachricht zu senden. Vorschauen für Erfolgreich, Warnung/Fehler und überfällig enthalten zudem die NTFY-Markdown-Nutzlast. Die Vorschau öffnet sich in einem Dialogfeld. Die Schaltflächen für E-Mail-HTML / Nur-Text / NTFY befinden sich über dem Betreff. E-Mail-HTML folgt dem aktuellen hellen oder dunklen Design. Tabellen im Nur-Text-Format füllen jede Spalte entsprechend der Anzeigebreite auf, sodass Emojis und andere breite Zeichen in einer monospaced-Ansicht ausgerichtet bleiben.

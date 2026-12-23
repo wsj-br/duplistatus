@@ -3,10 +3,12 @@
 ## Obtener datos de gráfico agregados - `/api/chart-data/aggregated` {/* #get-aggregated-chart-data---apichart-dataaggregated */}
 - **Endpoint**: `/api/chart-data/aggregated`
 - **Método**: GET
-- **Descripción**: Recupera datos de gráfico agregados con filtrado de rango de tiempo (opcional).
+- **Descripción**: Recupera datos de gráfico agregados de todos los servidores visibles para el usuario que ha iniciado sesión.
+- **Autenticación**: Requiere una sesión autenticada. No se necesita un token CSRF para este GET.
 - **Parámetros de consulta**:
   - `startDate` (opcional): Fecha de inicio para el filtrado (formato ISO)
   - `endDate` (opcional): Fecha de finalización para el filtrado (formato ISO)
+  - `group` (opcional): Un ID de grupo de servidores, `ungrouped`, o `all`. Omítalo o utilice `all` para incluir todos los servidores visibles. Si el grupo solicitado falta o no es accesible, se devuelve una matriz vacía.
 - **Respuesta**:
 
   ```json
@@ -25,13 +27,12 @@
   ```
 
 - **Respuestas de error**:
-  - `400`: Fecha no válida parámetros
-  - `500`: Error del servidor al recuperar datos del gráfico
+  - `400`: Fecha no válida
+  - `401`: Sesión autenticada faltante o no válida
+  - `500`: Error del servidor al recuperar los datos del gráfico
 - **Notas**:
-  - Admite filtrado de rango de tiempo con los parámetros startDate y endDate
-  - Cuando se omiten startDate y endDate, se devuelven los últimos 3 meses (el rango de gráfico del panel más amplio)
-  - Valida el formato de fecha antes de procesar
-  - Devuelve datos agregados en Todos los servidores
+  - La fecha de inicio Predeterminada es hace 90 días; la fecha de finalización predeterminada es ahora.
+  - El parámetro `group` utiliza las mismas reglas de visibilidad que los [datos del panel](core-operations.md#get-dashboard-data-consolidated---apidashboard).
 
 ## Obtener datos de gráfico del servidor - `/api/chart-data/server/:serverId` {/* #get-server-chart-data---apichart-dataserverserverid */}
 - **Endpoint**: `/api/chart-data/server/:serverId`

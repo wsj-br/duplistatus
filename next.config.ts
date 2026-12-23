@@ -1,11 +1,37 @@
+import fs from "node:fs";
+import path from "node:path";
 import type { NextConfig } from "next";
 
 // Set by npm/pnpm when running package scripts (e.g. `pnpm build`). Avoid importing package.json here — that retriggers Turbopack NFT “whole project traced” warnings tied to next.config.
 const version = process.env.npm_package_version ?? "dev";
 
+// Turbopack refuses files outside the project root. `pnpm i18n:tools --local`
+// links `node_modules/ai-i18n-tools` to a sibling checkout, so the dev server
+// needs that checkout as an additional root. `--remote` installs a normal
+// package inside `node_modules`, and this returns undefined.
+function linkedAiI18nToolsRoot(): string | undefined {
+  const projectRoot = process.cwd();
+  const installedPath = path.join(projectRoot, "node_modules", "ai-i18n-tools");
+  let realPath: string;
+  try {
+    realPath = fs.realpathSync(installedPath);
+  } catch {
+    return undefined;
+  }
+
+  const relative = path.relative(projectRoot, realPath);
+  const outsideProject =
+    relative === ".." ||
+    relative.startsWith(`..${path.sep}`) ||
+    path.isAbsolute(relative);
+  return outsideProject ? realPath : undefined;
+}
+
+const linkedAiI18nTools = linkedAiI18nToolsRoot();
+
 const ourWebpack: NextConfig["webpack"] = (config, { isServer, webpack }) => {
   if (isServer) {
-    config.externals.push("better-sqlite3");
+    config.externals.push("better-sqlite3", "@css-inline/css-inline");
   }
 
   config.watchOptions = {
@@ -89,6 +115,7 @@ const ourWebpack: NextConfig["webpack"] = (config, { isServer, webpack }) => {
 
 const nextConfig: NextConfig = {
   output: "standalone",
+  serverExternalPackages: ["@css-inline/css-inline"],
   devIndicators: false,
   turbopack: {},
   experimental: {
@@ -96,6 +123,13 @@ const nextConfig: NextConfig = {
     // Proxy buffers every request body. Default is 10MB, which truncates
     // database restore uploads. 256MB covers a 200MB backup plus multipart framing.
     proxyClientMaxBodySize: "256mb",
+    ...(linkedAiI18nTools
+      ? {
+          turbopackAdditionalRoots: {
+            "ai-i18n-tools": { path: linkedAiI18nTools },
+          },
+        }
+      : {}),
   },
   pageExtensions: ["ts", "tsx", "js", "jsx", "md", "mdx"],
   distDir: ".next",
@@ -107,9 +141,9 @@ const nextConfig: NextConfig = {
   // state. The node_modules globs drop build-only packages that NFT follows
   // through `next/dist/server/next` (webpack, SWC compiler natives, esbuild,
   // CSS minifiers). Keep `@swc/helpers`, `sharp`/`@img` (`next/image`),
-  // `better-sqlite3` linux prebuilds (amd64 + arm64, gnu + musl), and PostCSS
-  // (email inlining). Route traces did not include `@types`, ESLint, docs, or
-  // Playwright, so those are not excluded here.
+  // `better-sqlite3` linux prebuilds (amd64 + arm64, gnu + musl), css-inline
+  // Linux natives, and PostCSS. Route traces did not include `@types`, ESLint,
+  // docs, or Playwright, so those are not excluded here.
   outputFileTracingExcludes: {
     "*": [
       "**/data/**",
@@ -132,6 +166,10 @@ const nextConfig: NextConfig = {
       "**/node_modules/mdn-data/**",
       "**/node_modules/better-sqlite3/prebuilds/darwin-*",
       "**/node_modules/better-sqlite3/prebuilds/win32-*",
+      "**/node_modules/@css-inline/css-inline-darwin-*/**",
+      "**/node_modules/@css-inline/css-inline-win32-*/**",
+      "**/node_modules/@css-inline/css-inline-android-*/**",
+      "**/node_modules/@css-inline/css-inline-linux-arm-gnueabihf/**",
       "**/node_modules/@swc/helpers/src/**",
       "**/node_modules/@swc/helpers/scripts/**",
     ],
@@ -142,8 +180,17 @@ const nextConfig: NextConfig = {
   // (`esm/_interop_require_default.js`), crashing the container at startup.
   // Relies on `nodeLinker: hoisted` (pnpm-workspace.yaml) so the package lives
   // at top-level `node_modules`. See vercel/next.js#48017, #65636, #50072.
+  // css-inline loads a platform `.node` binary through a dynamic require, so
+  // keep the Linux gnu and musl packages for amd64 and arm64 in the trace.
   outputFileTracingIncludes: {
-    "*": ["./node_modules/@swc/helpers/**/*"],
+    "*": [
+      "./node_modules/@swc/helpers/**/*",
+      "./node_modules/@css-inline/css-inline/**/*",
+      "./node_modules/@css-inline/css-inline-linux-x64-gnu/**/*",
+      "./node_modules/@css-inline/css-inline-linux-x64-musl/**/*",
+      "./node_modules/@css-inline/css-inline-linux-arm64-gnu/**/*",
+      "./node_modules/@css-inline/css-inline-linux-arm64-musl/**/*",
+    ],
   },
   // Next.js treats localhost and 127.0.0.1 as different origins. The default
   // allowlist includes localhost; 127.0.0.1 is needed when opening the app by IP.

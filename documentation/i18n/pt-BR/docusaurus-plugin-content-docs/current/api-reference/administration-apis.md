@@ -216,6 +216,55 @@ Com Erros:
   - Registra eventos de auditoria para operações de sincronização com Sucesso e com Falha
   - Usa a Porta Padrão 8200 se não especificada
 
+## Configurar servidor - `/api/servers/setup` {/* #set-up-server---apiserverssetup */}
+- **Endpoint**: `/api/servers/setup`
+- **Método**: POST
+- **Descrição**: Conecta-se a um servidor duplicati, aplica as configurações de relatório HTTP que o duplistatus precisa e registra ou atualiza o servidor no banco de dados local.
+- **Autenticação**: Requer uma sessão de administrador e um token CSRF
+- **Corpo da solicitação**:
+
+  ```json
+  {
+    "hostname": "duplicati-server.local",
+    "port": 8200,
+    "password": "your-password",
+    "duplistatusUrl": "http://duplistatus.local:9666/api/upload",
+    "maxLogLines": 500
+  }
+  ```
+
+Para atualizar um servidor existente, envie `serverId` e omita `password` para reutilizar a senha do duplicati armazenada.
+- **Resposta**:
+
+  ```json
+  {
+    "success": true,
+    "serverId": "duplicati-machine-id",
+    "serverName": "Server Name",
+    "serverAlias": "",
+    "serverUrl": "http://duplicati-server.local:8200",
+    "requireApiKey": false,
+    "appliedSettings": {
+      "--send-http-json-urls": "http://duplistatus.local:9666/api/upload",
+      "--send-http-log-level": "Information",
+      "--send-http-max-log-lines": "500",
+      "--allow-paths-in-log-messages": "true"
+    }
+  }
+  ```
+
+- **Respostas de erro**:
+  - `400`: Parâmetros de solicitação inválidos ou Senha ausente
+  - `401`: Autenticação necessária ou Falha no login do duplicati
+  - `403`: Acesso de administrador necessário
+  - `404`: Servidor não encontrado
+  - `500`: Falha na conexão, atualização de configurações ou verificação
+- **Notas**:
+  - O duplicati 2.0.9.106 e versões posteriores recebem `--send-http-json-urls`. Versões mais antigas recebem `--send-http-url` e `--send-http-result-output-format=Json`.
+  - `--send-http-log-level=Information` é sempre aplicado. `--allow-paths-in-log-messages=true` é aplicado no duplicati 2.4.1.0 e versões posteriores.
+  - As Chaves de API na string de consulta na URL do duplistatus são omitidas nos logs de auditoria.
+  - A interface do usuário pode Coletar logs de backup após a configuração com `/api/backups/collect`.
+
 ## Testar conexão do servidor - `/api/servers/test-connection` {/* #test-server-connection---apiserverstest-connection */}
 - **Endpoint**: `/api/servers/test-connection`
 - **Método**: POST
@@ -369,16 +418,16 @@ Com Erros:
 - **Endpoint**: `/api/server-groups`
 - **Método**: GET, POST
 - **Descrição**: GET retorna os grupos visíveis para o usuário conectado, incluindo contagens de membros. POST cria um grupo. O Nome tem de 1 a 80 caracteres e é único, ignorando maiúsculas e minúsculas. Um Servidor pertence a um grupo ou a Nenhum.
-- **Autenticação**: GET requer uma sessão válida e um token CSRF. POST requer uma sessão de Admin e um token CSRF
+- **Authentication**: Listar grupos visíveis requer uma sessão autenticada. POST e as rotas de administração relacionadas exigem um administrador; apenas solicitações que alteram o estado exigem um token CSRF.
 - **Rotas relacionadas**:
-  - `GET`, `PATCH` e `DELETE` `/api/server-groups/:id` leem o impacto da exclusão, renomeiam ou excluem. A exclusão remove os servidores do grupo, limpa o acesso do grupo de usuários sem restaurar o acesso a todos os servidores e desativa o Resumo diário desse grupo. Servidores, Backup e histórico de entrega permanecem
-  - `GET /api/server-groups/roster` retorna todos os grupos com seus Destinatários de e-mail de backup e todos os servidores, incluindo servidores sem grupo. Requer uma sessão de Admin
-  - `PUT /api/server-groups/:id/recipients` com `{ "recipients" }` substitui os Endereços de e-mail de backup desse grupo. O valor pode estar vazio. Os endereços são separados por vírgula, ponto e vírgula ou nova linha. Esses destinatários são adicionados a e-mails de backup e atrasados elegíveis e são separados do Resumo diário
-  - `POST /api/server-groups/moves/preview` com `{ "serverIds", "groupId" }` visualiza uma movimentação em massa. `groupId` pode ser nulo para Sem grupo. Servidores que já estão no Destino são omitidos. A resposta inclui um `revision` da associação Atual
-  - `POST /api/server-groups/moves` com `{ "serverIds", "groupId", "revision" }` confirma essa visualização em uma transação. Um `revision` obsoleto retorna `409` e não grava nada
-  - `POST /api/server-groups/impact` com `{ "serverId", "groupId" }` visualiza quem ganha ou perde acesso
+  - `GET`, `PATCH` e `DELETE` `/api/server-groups/:id` leem o impacto da exclusão, renomeiam ou excluem. A exclusão remove os Servidores do grupo, limpa o acesso do Usuário ao grupo sem restaurar o acesso a todos os servidores e encerra o Resumo diário desse grupo. Servidores, Backup e histórico de entrega permanecem
+  - `GET /api/server-groups/roster` retorna todos os grupos com seus Destinatários de e-mail de backup e todos os Servidores, incluindo servidores Sem grupo. Requer uma sessão de administrador
+  - `GET /api/server-groups/:id/recipients` lê os Endereços de e-mail de backup do grupo. `PUT` os substitui usando uma string `recipients`. Os endereços são separados por vírgula, ponto e vírgula ou nova linha; uma string vazia limpa a lista. Esses destinatários são adicionados a e-mails de backup e atrasados elegíveis e são separados do Resumo diário
+  - `POST /api/server-groups/moves/preview` com `{ "serverIds", "groupId" }` visualiza uma movimentação em massa. `groupId` pode ser nulo para Sem grupo. Servidores já no Destino são omitidos. A resposta inclui um `revision` da associação Atual
+  - `POST /api/server-groups/moves` com `{ "serverIds", "groupId", "revision" }` confirma essa Visualizar em uma transação. Um `revision` obsoleto retorna `409` e não grava nada
+  - `POST /api/server-groups/impact` com `{ "serverId", "groupId" }` visualiza quem ganha ou perde o Acesso ao servidor
   - `PATCH /api/servers/:serverId/group` com `{ "groupId" }` (ou `null` para sem grupo) move um servidor. Isso é separado da atualização de metadados do servidor, que ainda limpa os campos de URL, Alias e Nota omitidos
-  - Excluir um grupo também desabilita as Chaves de API de Leitura e upload vinculadas a ele. O id do grupo armazenado é mantido, portanto, elas não podem ser reabilitadas como chaves irrestritas
+  - Excluir um grupo também desabilita as Chaves de API de Leitura e Upload vinculadas a ele. O id de grupo armazenado delas é mantido, portanto, elas não podem ser reabilitadas como chaves irrestritas
   - A mesclagem de servidores falha quando o Destino e as origens pertencem a mais de um grupo nomeado
 
 ### Listar usuários - `/api/users` {/* #list-users---apiusers */}

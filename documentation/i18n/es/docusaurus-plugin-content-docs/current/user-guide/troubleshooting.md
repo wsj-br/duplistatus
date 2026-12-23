@@ -100,7 +100,7 @@ Si la recopilación manual de registros de copia de seguridad falla:
 
 Compruebe también la configuración de DNS dentro del contenedor (consulte más en [DNS Configuration for Podman Containers](../installation/installation.md#configuring-dns-for-podman-containers))
 
-- En **Duplicati 2.4 y versiones posteriores**, `/api/v1/systeminfo` enumera `machine-id` con un valor predeterminado vacío. **duplistatus** lee el id configurado de la configuración del servidor Duplicati. Si la recopilación aún no puede identificar el servidor, establezca **Duplicati → Configuración → Opciones avanzadas → Machine-id** y vuelva a intentarlo.
+- En **duplicati 2.4 y posteriores**, `/api/v1/systeminfo` enumera `machine-id` con una Predeterminada vacía y `/api/v1/serversettings` solo expone `--machine-id` cuando se anula explícitamente. **Configurar nuevo servidor** y **Recopilar registros de copia de seguridad** leen `--machine-id` de la Configuración del servidor cuando está presente; de lo contrario, registran el servidor con un id provisional (`pending-*`) bajo su `MachineName` notificado y lo reemplazan automáticamente con el `machine-id` real de duplicati cuando llega la primera Subir de copia de seguridad.
 
 ### Actualización desde una versión anterior (antes de 0.9.x) y no puedo iniciar sesión {/* #upgrade-from-an-earlier-version-before-09x-and-cant-login */}
 

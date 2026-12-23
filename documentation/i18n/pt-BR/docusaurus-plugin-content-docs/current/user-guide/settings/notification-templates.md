@@ -36,7 +36,7 @@ Um seletor de **Idioma do modelo** na parte superior da Página permite que voc�
 
 Os corpos dos e-mails são em Markdown. Títulos, listas, links e tabelas são suportados. Valores de espaço reservado são inseridos como texto com escape e não podem introduzir Markdown ou HTML. HTML bruto incorporado anteriormente em modelos personalizados agora tem escape. O NTFY recebe o mesmo Markdown, exceto tabelas GFM: a linha de cabeçalho é omitida e as linhas do corpo são enviadas como Texto sem formatação, para qualquer layout de coluna.
 
-Os corpos Padrão de Sucesso, Aviso/Erro e Backup atrasado usam o mesmo estilo Markdown do Resumo diário: um título, valores em negrito e uma visão geral de tabela. Padrões armazenados não modificados são atualizados ao carregar; modelos personalizados são mantidos.
+Os títulos padrão de Sucesso, Aviso/Erro e Atrasado terminam com `{server_group}`, e seus corpos usam o mesmo estilo Markdown do Resumo diário: um cabeçalho, valores em negrito e uma tabela de visão geral que inclui uma linha de Grupo. Os padrões armazenados não modificados são atualizados ao carregar; os modelos personalizados são mantidos.
 
 Todos os modelos de Sucesso, Aviso/Erro e Backup atrasado suportam variáveis que serão substituídas por valores reais. A tabela a seguir mostra as variáveis disponíveis:
 
@@ -45,6 +45,7 @@ Todos os modelos de Sucesso, Aviso/Erro e Backup atrasado suportam variáveis qu
 | `{server_name}`        | Nome do servidor.                             | Sucesso, Aviso, Atrasado |
 | `{server_alias}`       | Alias do servidor.                            | Sucesso, Aviso, Atrasado |
 | `{server_note}`        | Nota para o servidor.                            | Sucesso, Aviso, Atrasado |
+| `{server_group}`       | Nome do grupo de servidores. `-` quando nenhum grupo contém um servidor, ou quando o servidor está sem grupo. | Sucesso, Aviso, Atrasado |
 | `{server_url}`         | URL do servidor duplicati de configuração web   | Sucesso, Aviso, Atrasado |
 | `{backup_name}`        | Nome do backup.                             | Sucesso, Aviso, Atrasado |
 | `{status}`             | Status do Backup (Sucesso, Aviso, Erro, Fatal). | Sucesso, Aviso |
@@ -73,6 +74,7 @@ Os modelos de Resumo diário usam um conjunto diferente de variáveis para o sna
 | `{summary_date}` | Data do calendário local do snapshot |
 | `{generated_at}` | Hora em que o snapshot foi gerado |
 | `{time_zone}` | Fuso horário IANA salvo |
+| `{server_group}` | Nome do grupo de servidores. `-` a menos que todos os servidores no snapshot pertençam ao mesmo grupo nomeado. |
 | `{server_count}` / `{job_count}` | Servidores e tarefas conhecidas |
 | `{success_count}` / `{warning_count}` / `{error_count}` / `{fatal_count}` / `{unknown_count}` / `{no_report_count}` | Categorias de status mutuamente exclusivas |
 | `{overdue_count}` | Tarefas atrasado (ortogonal ao status; pode sobrepor as categorias acima) |
@@ -89,4 +91,6 @@ Daily Backup Summary — {summary_date} — ✅ {success_count} Success, ⚠️ 
 
 Assuntos padrão armazenados não modificados são atualizados para este formato. Assuntos personalizados permanecem inalterados. `{unknown_count}` e `{no_report_count}` permanecem no corpo do e-mail, não no assunto padrão.
 
-Use **Visualizar** para renderizar o assunto do e-mail, HTML do e-mail e Texto sem formatação sem enviar. As visualizações de Sucesso, Aviso/Erro e atrasado também incluem o payload Markdown do NTFY. A visualização abre em uma caixa de diálogo. Os botões HTML do e-mail / Texto sem formatação / NTFY ficam acima do assunto. O HTML do e-mail segue o tema Claro ou Escuro atual.
+O cabeçalho do corpo do Resumo diário padrão e a tabela de visão geral incluem `{server_group}`. Os corpos padrão armazenados não modificados são atualizados para este formato; os corpos personalizados são mantidos.
+
+Use **Visualizar** para renderizar o assunto do e-mail, o HTML e o texto sem formatação sem enviá-los. As visualizações de Sucesso, Aviso/Erro e atrasado também incluem o payload Markdown do NTFY. A visualização é aberta em uma caixa de diálogo. Os botões HTML do e-mail / Texto sem formatação / NTFY ficam acima do assunto. O HTML do e-mail segue o tema Atual claro ou Escuro. As tabelas de texto sem formatação preenchem cada coluna de acordo com a largura de exibição, para que emojis e outros caracteres largos permaneçam alinhados em uma visualização monoespaçada.

@@ -22,6 +22,8 @@ Cree una copia de seguridad de toda su base de datos para su custodia o fines de
 - **Formato .db**: Recomendado para copias de seguridad periódicas. Crea una copia exacta del archivo de base de datos utilizando la API de copia de seguridad de SQLite, lo que garantiza la coherencia incluso mientras la base de datos está en uso.
 - **Formato .sql**: Útil para migración, inspección o cuando necesite editar los datos antes de restaurarlos. Contiene todas las sentencias SQL necesarias para volver a crear la base de datos.
 
+Ninguno de los formatos incluye `/app/data/.duplistatus.key`. Realice una copia de seguridad de ese archivo también si necesita restaurar la configuración cifrada en otra instancia. Mantenga la clave privada y conserve sus permisos `0400`.
+
 **Prácticas recomendadas:**
 
 - Cree copias de seguridad periódicas antes de realizar operaciones importantes (limpieza, fusión, etc.)
@@ -65,6 +67,7 @@ Se crea automáticamente una copia de seguridad de seguridad, pero se recomienda
 
 - Si la restauración falla, la base de datos original se restaura automáticamente desde la copia de seguridad de seguridad
 - Asegúrese de que el archivo de copia de seguridad no esté dañado y coincida con el formato esperado
+- Para un traslado a otra instancia, restaure el `.duplistatus.key` correspondiente en el directorio de datos antes de iniciar la aplicación con la base de datos restaurada. Sin la clave coincidente, deberá volver a introducir la configuración cifrada, como las contraseñas de SMTP y del servidor duplicati.
 - Para bases de datos grandes, el proceso de restauración puede tardar varios minutos
 
 <br/>

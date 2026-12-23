@@ -4,6 +4,8 @@
 
 Esta sección muestra estadísticas agregadas de los servidores que el usuario que ha iniciado sesión puede ver. Los administradores ven todos los servidores. Un usuario que no sea administrador ve todos los servidores a menos que un administrador limite esa cuenta en [Usuarios](settings/user-management-settings.md#server-visibility). Un filtro de grupo limita aún más los totales, las tarjetas, la tabla y los gráficos a ese grupo.
 
+Si aún no hay servidores registrados, el panel muestra **No se encontraron servidores** con instrucciones para abrir **Configuración → Servidores** y hacer clic en [**Configurar nuevo servidor**](settings/server-settings.md#set-up-new-server), o para usar **Recopilar registros de copia de seguridad** en la barra de herramientas. **Abrir configuración del servidor** dirige a Configuración → Servidores.
+
 ![Resumen del panel - resumen](../assets/screen-dashboard-summary.png)
 ![Resumen del panel - tabla](../assets/screen-dashboard-summary-table.png)
 
@@ -15,6 +17,9 @@ Esta sección muestra estadísticas agregadas de los servidores que el usuario q
 - **Tam. total subido**: La cantidad total de datos subidos desde el servidor duplicati al destino (p. ej., almacenamiento local, FTP, proveedor de nube).                                       
 - **Copias de seguridad atrasadas** (tabla): El número de copias de seguridad que están atrasadas. Consulte [Configuración de notificaciones de copia de seguridad](settings/backup-notifications-settings.md)                          
 - **Alternancia de diseño**: Cambia entre el diseño de tarjetas (Predeterminada) y el diseño de tabla.
+
+Estos títulos mantienen **Total** cuando **Todos los servidores visibles** está seleccionado, incluso cuando el filtro de grupo está oculto porque ningún grupo contiene un servidor. Cuando un grupo o **Sin agrupar** está
+seleccionado, **Total** se sustituye por ese nombre, por ejemplo **Servidores de la oficina** y **Tareas de copia de seguridad de la oficina**. Una cuenta limitada a un grupo utiliza el nombre de ese grupo. **Copias de seguridad atrasadas** se mantiene igual.
 
 :::tip Nota: ¿Ve servidores duplicados?
 Si el mismo servidor aparece más de una vez en el panel, utilice [Configuración → Mantenimiento de base de datos → Combinar servidores duplicados](settings/database-maintenance.md#merge-duplicate-servers) para consolidarlos. Los duplicados pueden ocurrir cuando reinstala o actualiza duplicati, porque el `machine_id` del servidor puede cambiar y **duplistatus** lo trata entonces como un servidor nuevo.
@@ -62,7 +67,7 @@ La vista del panel ofrece dos pantallas informativas, accesibles haciendo clic e
 
 ![panel de estado](../assets/screen-overview-side-status.png)
 
-- Métricas: Muestra gráficos con la duración, el tamaño de archivo y el tamaño de almacenamiento a lo largo del tiempo para el servidor agregado o seleccionado. Sin ningún servidor seleccionado, el título es **Todos los servidores** para cada servidor visible, y **Todos los servidores en {group name\}** cuando se selecciona un grupo o **Sin agrupar**. Una cuenta limitada a un grupo ve **Todos los servidores en {group name\}**. El diseño de tabla utiliza el mismo título debajo de la lista de servidores.
+- Métricas: Mostrar gráficos con duración, tam. de archivo y tam. de alm. a lo largo del tiempo. Si no hay ningún servidor seleccionado, el título es **Todos los servidores** para todos los servidores visibles o incluye el nombre del grupo, por ejemplo **Todos los servidores en Office** o **Todos los servidores en Sin agrupar**. Los usuarios limitados a un grupo ven el nombre de ese grupo. El diseño de la tabla utiliza el mismo título debajo de la lista de servidores.
 
 ![panel de gráficos](../assets/screen-overview-side-charts.png)
 
@@ -114,12 +119,12 @@ Los gráficos de Métricas debajo de la tabla utilizan el mismo título que el p
 
 ### Iconos de Notificaciones {/* #notifications-icons */}
 
-| Icono                                                                                                                               | Opción de notificación | Descripción                                                                                         |
+| Icon                                                                                                                               | Notification Option | Descripción                                                                                         |
 |------------------------------------------------------------------------------------------------------------------------------------|---------------------|-----------------------------------------------------------------------------------------------------|
-| <IconButton icon="lucide:message-square-off" style={{border: 'none', padding: 0, color: '#9ca3af', background: 'transparent'}} />  | Desactivado                 | No se enviarán notificaciones cuando se reciba un nuevo registro de copia de seguridad                                     |
-| <IconButton icon="lucide:message-square-more" style={{border: 'none', padding: 0, color: '#60a5fa', background: 'transparent'}} /> | Todos                 | Se enviarán notificaciones para cada nuevo registro de copia de seguridad, independientemente de su Estado.                      |
-| <IconButton icon="lucide:message-square-more" style={{border: 'none', padding: 0, color: '#fbbf24', background: 'transparent'}} /> | Advertencias            | Se enviarán notificaciones solo para los registros de copia de seguridad con un Estado de Advertencia, Desconocido, Error o Fatal. |
-| <IconButton icon="lucide:message-square-more" style={{border: 'none', padding: 0, color: '#f87171', background: 'transparent'}} /> | Errores              | Se enviarán notificaciones solo para los registros de copia de seguridad con un Estado de Error o Fatal.                    |
+| <IconButton icon="lucide:message-square-off" style={{border: 'none', padding: 0, color: '#9ca3af', background: 'transparent'}} />  | Desactivado                 | No se enviarán notificaciones cuando se reciba un nuevo registro de Copia de seguridad                                     |
+| <IconButton icon="lucide:message-square-more" style={{border: 'none', padding: 0, color: '#60a5fa', background: 'transparent'}} /> | Todos                 | Se enviarán notificaciones para cada nuevo registro de Copia de seguridad, independientemente de su Estado.                      |
+| <IconButton icon="lucide:message-square-more" style={{border: 'none', padding: 0, color: '#fbbf24', background: 'transparent'}} /> | Advertencias            | Se enviarán notificaciones solo para registros de Copia de seguridad con un Estado de Advertencia, Desconocido, Error o Fatal. |
+| <IconButton icon="lucide:message-square-more" style={{border: 'none', padding: 0, color: '#f87171', background: 'transparent'}} /> | Errores              | Se enviarán notificaciones solo para registros de Copia de seguridad con un Estado de Error o Fatal.                    |
 
 :::note
 Esta Configuración de notificaciones solo se aplica cuando **duplistatus** recibe un nuevo registro de copia de seguridad de un servidor duplicati. Las notificaciones de Copia de seguridad atrasada se configuran por separado y se enviarán independientemente de esta configuración.

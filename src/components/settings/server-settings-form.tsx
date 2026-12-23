@@ -22,6 +22,7 @@ import { getCSRFToken, authenticatedRequestWithRecovery } from '@/lib/client-ses
 import { TogglePasswordInput } from '@/components/ui/toggle-password-input';
 import { DuplicatiVersionBadge } from '@/components/dashboard/duplicati-version-badge';
 import { ManageServerGroupsLink } from '@/components/settings/server-groups-settings';
+import { SetupServerButton } from '@/components/settings/setup-server-modal';
 import { serversUseGroups } from '@/lib/group-visibility';
 interface ServerSettingsFormProps {
   serverAddresses: ServerAddress[];
@@ -806,7 +807,9 @@ export function ServerSettingsForm({ serverAddresses }: ServerSettingsFormProps)
         </CardHeader>
         <CardContent className="space-y-4">
           <p className="text-muted-foreground">{t("No servers have been registered yet.")}</p>
-          <div className="flex justify-end">
+          <p className="text-muted-foreground">{t("Click Set up new server to connect to Duplicati and apply the HTTP reporting settings automatically.")}</p>
+          <div className="flex flex-wrap items-center gap-3">
+            <SetupServerButton />
             <ManageServerGroupsLink />
           </div>
         </CardContent>
@@ -1245,73 +1248,72 @@ export function ServerSettingsForm({ serverAddresses }: ServerSettingsFormProps)
             })}
           </div>
 
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between pt-6 gap-4">
-            <div className="flex gap-3">
-              <Button
-                onClick={handleSave}
-                disabled={isSaving || hasInvalidUrls || !hasChanges}
-                variant="gradient"
-              >
-                {isSaving ? (
-                  <>
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    {t("Saving...")}
-                  </>
-                ) : (
-                  t("Save Changes")
-                )}
-              </Button>
-              <Button
-                onClick={handleTestAllConnections}
-                variant="outline"
-                disabled={isTestingAll || hasChanges || connections.filter(conn => conn.server_url && conn.server_url.trim() !== '').length === 0}
-              >
-                {isTestingAll ? (
-                  <>
-                    <Loader2 className="h-4 w-4 animate-spin" />
-                    <span className="hidden sm:inline">{t("Testing All...")}</span>
-                    <span className="sm:hidden">{t("Testing...")}</span>
-                  </>
-                ) : (
-                  <>
-                    <FastForward className="h-4 w-4" />
-                    <span className="hidden sm:inline">{t("Test All")}</span>
-                    <span className="sm:hidden">{t("Test All")}</span>
-                  </>
-                )}
-              </Button>
-              <CollectAllButton
-                servers={connections}
-                variant="outline"
-                showText={true}
-                showInstructionToast={false}
-                disabled={isSaving || isTestingAll || hasChanges}
-                onCollectionStart={(showInstructionToast) => {
-                  if (showInstructionToast) {
-                    toast({
-                      title: t("Starting Collection"),
-                      description: t("Collecting backup logs from all configured servers..."),
-                      duration: 4000,
-                    });
-                  }
-                }}
-                onServerStatusUpdate={(serverId, status) => {
-                  setConnections(prev => prev.map(conn => {
-                    if (conn.id === serverId) {
-                      // Map statuses for backup collection
-                      let mappedStatus = status as ConnectionStatus;
-                      if (status === 'testing') {
-                        mappedStatus = 'collecting';
-                      } else if (status === 'success') {
-                        mappedStatus = 'collected';
-                      }
-                      return { ...conn, connectionStatus: mappedStatus };
+          <div className="flex flex-wrap items-center gap-3 pt-6">
+            <Button
+              onClick={handleSave}
+              disabled={isSaving || hasInvalidUrls || !hasChanges}
+              variant="gradient"
+            >
+              {isSaving ? (
+                <>
+                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  {t("Saving...")}
+                </>
+              ) : (
+                t("Save Changes")
+              )}
+            </Button>
+            <Button
+              onClick={handleTestAllConnections}
+              variant="outline"
+              disabled={isTestingAll || hasChanges || connections.filter(conn => conn.server_url && conn.server_url.trim() !== '').length === 0}
+            >
+              {isTestingAll ? (
+                <>
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                  <span className="hidden sm:inline">{t("Testing All...")}</span>
+                  <span className="sm:hidden">{t("Testing...")}</span>
+                </>
+              ) : (
+                <>
+                  <FastForward className="h-4 w-4" />
+                  <span className="hidden sm:inline">{t("Test All")}</span>
+                  <span className="sm:hidden">{t("Test All")}</span>
+                </>
+              )}
+            </Button>
+            <CollectAllButton
+              servers={connections}
+              variant="outline"
+              showText={true}
+              showInstructionToast={false}
+              disabled={isSaving || isTestingAll || hasChanges}
+              onCollectionStart={(showInstructionToast) => {
+                if (showInstructionToast) {
+                  toast({
+                    title: t("Starting Collection"),
+                    description: t("Collecting backup logs from all configured servers..."),
+                    duration: 4000,
+                  });
+                }
+              }}
+              onServerStatusUpdate={(serverId, status) => {
+                setConnections(prev => prev.map(conn => {
+                  if (conn.id === serverId) {
+                    // Map statuses for backup collection
+                    let mappedStatus = status as ConnectionStatus;
+                    if (status === 'testing') {
+                      mappedStatus = 'collecting';
+                    } else if (status === 'success') {
+                      mappedStatus = 'collected';
                     }
-                    return conn;
-                  }));
-                }}
-              />
-            </div>
+                    return { ...conn, connectionStatus: mappedStatus };
+                  }
+                  return conn;
+                }));
+              }}
+            />
+            <SetupServerButton />
             <ManageServerGroupsLink />
           </div>
         </CardContent>

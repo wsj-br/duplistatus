@@ -2,9 +2,11 @@
 
 为了使此应用程序正常工作，您的每个 duplicati 服务器都需要配置为将每次备份运行的 HTTP 报告发送到 **duplistatus** 服务器。
 
-将此配置应用到您的每个 duplicati 服务器：
+管理员可以从 **duplistatus** 应用此配置：打开 **Settings → Servers**，点击 [设置新服务器](../user-guide/settings/server-settings.md#set-up-new-server)，输入 duplicati 主机名、端口和密码，确认 **duplistatus** URL，如果希望立即导入现有历史记录，请将 **立即收集备份日志** 设为 开启。**duplistatus** 会连接到 duplicati，写入该 duplicati 版本的报告选项，并注册服务器。您也可以选择已注册的服务器来更新其报告设置。
 
-1. **配置备份结果报告：** 在 duplicati 配置页面上，选择 `Settings`，并在 `Default Options` 部分中包含以下选项。
+若要自行配置 duplicati，请将此配置应用于您的每台 duplicati 服务器：
+
+1. **配置备份结果报告：** 在 duplicati 配置页面上，选择 **Settings**，并在 **Default Options** 部分中，包含以下选项。
 
 ![duplicati 配置](/img/duplicati-options.png)
 
@@ -23,7 +25,7 @@
     | `send-http-max-log-lines`        | `500`                                    |
     | `allow-paths-in-log-messages` | `true`                                  |
 
-或者，您可以点击 `Edit as text` 并复制下方的行，将 `my.local.server` 替换为您实际的服务器地址。
+或者，您可以点击 **Edit as text** 并复制以下行，将 `my.local.server` 替换为您实际的服务器地址。
 
 ```bash
 --send-http-json-urls=http://my.local.server:9666/api/upload
@@ -110,7 +112,7 @@ duplicati 无法设置自定义 HTTP 标头。查询参数是发送密钥的受�
 
 Collect Backup Logs 的方向相反：从 **duplistatus** 容器来看，`localhost:8200` 并不是主机上的 Duplicati。请使用主机 IP、`host.docker.internal`（Docker Desktop 或您配置的额外主机）或 Duplicati 容器名称。
 
-2. **可选 - 允许远程 UI 访问：** 如果您希望直接从 **duplistatus** 仪表板链接访问 duplicati Web 界面，请登录 [Duplicati 的 UI](https://docs.duplicati.com/getting-started/set-up-a-backup-in-the-ui)，选择 `Settings`，并允许远程访问（包括主机名列表，或使用 `*`）。如果您跳过此步骤，**duplistatus** 仍将接收备份报告，但指向 duplicati UI 的直接链接将无法使用。
+2. **可选 - 允许远程 UI 访问：** 如果您希望直接从 **duplistatus** 仪表板链接访问 duplicati Web 界面，请登录 [Duplicati's UI](https://docs.duplicati.com/getting-started/set-up-a-backup-in-the-ui)，选择 **Settings**，并允许远程访问，包括主机名列表（或使用 `*`）。如果您跳过此步骤，**duplistatus** 仍将接收备份报告，但指向 duplicati UI 的直接链接将无法工作。
 
 :::info
 如果您未在 duplicati 中启用远程访问，**Duplistatus** 中用于访问 __Duplicati UI__ 的链接将无法使用。

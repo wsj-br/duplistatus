@@ -1,41 +1,42 @@
 # Autenticação e Segurança {/* #authentication--security */}
 
-A API usa uma combinação de autenticação baseada em sessão e proteção CSRF para todas as operações de escrita no banco de dados para evitar acesso não autorizado e possíveis ataques de negação de serviço. APIs externas usadas pelo duplicati e Homepage permanecem isentas de CSRF. Elas podem, opcionalmente, exigir uma chave de API com escopo e/ou uma Lista de permissão de IP (ambas Desativado por Padrão). `/api/upload` também possui um limite de tamanho de corpo e limite de taxa configuráveis.
+As APIs do aplicativo usam autenticação baseada em sessão e protegem gravações autenticadas com tokens CSRF. As APIs externas usadas pelo duplicati e Homepage não usam sessões ou tokens CSRF. Elas podem exigir uma chave de API com escopo, uma Lista de permissão de IP, ou ambos. Nenhum dos dois é exigido por Padrão. `/api/upload` também possui um limite de tamanho de corpo e limite de taxa configuráveis.
 
 ## Autenticação Baseada em Sessão {/* #session-based-authentication */}
 
-Endpoints protegidos exigem um cookie de sessão válido e um token CSRF. O sistema de sessão fornece autenticação segura para todas as operações protegidas.
+Solicitações GET protegidas exigem um cookie de sessão autenticado, mas nenhum token CSRF. Gravações protegidas também exigem um token CSRF. Uma sessão autenticada Expira 90 dias após o Entrar. A atividade e as atualizações de CSRF não estendem a expiração do lado do servidor. A inicialização de produção e a Restauração de banco de dados limpam as sessões existentes. A caixa de seleção **Lembrar-me** apenas armazena o Nome de usuário no navegador.
 
-### Gerenciamento de Sessão {/* #session-management */}
-1. **Criar Sessão**: POST para `/api/session` para criar uma nova sessão
-2. **Obter Token CSRF**: GET `/api/csrf` para obter um token CSRF para a sessão
-3. **Incluir nas Requisições**: Envie o cookie de sessão e o token CSRF com as requisições protegidas
-4. **Validar Sessão**: GET `/api/session` para Verificar se a sessão ainda é válida
-5. **Excluir Sessão**: DELETE `/api/session` para sair e Limpar a sessão
+### Session Management {/* #session-management */}
+1. **Start a session**: GET `/api/csrf` para obter um token e um cookie de sessão pré-login.
+2. **Log in**: POST de credenciais para `/api/auth/login` com o cookie e o cabeçalho `X-CSRF-Token`. Mantenha o novo cookie `sessionId` retornado pelo login.
+3. **Use protected APIs**: Envie o novo cookie. Para gravações, busque um token em `/api/csrf` após o login e inclua-o em `X-CSRF-Token`.
+4. **Check or end the session**: GET `/api/auth/me` para o Usuário autenticado, ou POST para `/api/auth/logout` com o cookie e o token para sair.
 
-### Proteção CSRF {/* #csrf-protection */}
-Todas as operações que alteram o estado exigem um token CSRF válido que corresponda à sessão Atual. O token CSRF deve ser incluído no cabeçalho `X-CSRF-Token` para endpoints protegidos.
+### CSRF Protection {/* #csrf-protection */}
+Para gravações protegidas, passe o token da sessão Atual no cabeçalho `X-CSRF-Token`. Solicite um novo token após o login, pois o login substitui a sessão pré-login.
 
-### Endpoints Protegidos {/* #protected-endpoints */}
-Todos os endpoints que modificam dados do banco de dados exigem autenticação de sessão e token CSRF:
+### Protected Endpoints {/* #protected-endpoints */}
+Exemplos de rotas de API de aplicativo autenticadas:
 
 - **Gerenciamento de Servidor**: `/api/servers/:id` (PATCH, DELETE), `/api/servers/:id/server-url` (PATCH), `/api/servers/:id/password` (PATCH, GET)
-- **Configurações**: `/api/configuration/email` (GET, POST, DELETE), `/api/configuration/unified` (GET), `/api/configuration/ntfy` (GET), `/api/configuration/notifications` (GET, POST), `/api/configuration/backup-settings` (POST), `/api/configuration/templates` (POST), `/api/configuration/overdue-tolerance` (GET, POST), `/api/configuration/daily-summary` (GET, POST), `/api/configuration/daily-summary/send` (POST), `/api/configuration/daily-summary/retry` (POST), `/api/configuration/daily-summary/preview` (POST)
-- **Sistema de Notificação**: `/api/notifications/test` (POST), `/api/notifications/preview` (POST), `/api/notification-channel-alerts` (GET, POST) - Admin necessário; POST também exige um token CSRF
-- **Configuração de Cron**: `/api/cron-config` (GET, POST)
-- **Proxy de Cron**: `/api/cron/*` (GET, POST) - faz proxy de requisições para o serviço de cron. POST exige um Admin. O processo de cron vincula-se a `127.0.0.1` por Padrão; a mutação de rotas do serviço de cron exige `X-Cron-Service-Secret` Quando `CRON_SERVICE_SECRET` está definido.
-- **Gerenciamento de Sessão**: `/api/session` (POST, GET, DELETE), `/api/csrf` (GET)
-- **Dados de Gráfico**: `/api/chart-data/*` (GET)
+- **Grupos de servidores**: `/api/server-groups` (GET, POST), além de [rotas de administração de grupo](administration-apis.md#server-groups---apiserver-groups)
+- **Gerenciamento de configuração**: `/api/configuration/email` (GET, POST, DELETE), `/api/configuration/unified` (GET), `/api/configuration/ntfy` (GET), `/api/configuration/notifications` (GET, POST), `/api/configuration/backup-settings` (POST), `/api/configuration/templates` (POST), `/api/configuration/overdue-tolerance` (GET, POST), `/api/configuration/daily-summary` (GET, POST), `/api/configuration/daily-summary/send` (POST), `/api/configuration/daily-summary/retry` (POST), `/api/configuration/daily-summary/preview` (POST)
+- **Sistema de notificação**: `/api/notifications/test` (POST), `/api/notifications/preview` (POST), `/api/notification-channel-alerts` (GET, POST) - administrador necessário; POST também requer um token CSRF
+- **Cron Configuration**: `/api/cron-config` (GET, POST)
+- **Cron Proxy**: `/api/cron/*` (GET, POST) - faz proxy de solicitações para o serviço cron. POST requer um Admin. O processo cron vincula-se a `127.0.0.1` por Padrão; a mutação de rotas do serviço cron requer `X-Cron-Service-Secret` quando `CRON_SERVICE_SECRET` está definido.
+- **Group Daily Summaries**: `/api/configuration/daily-summary/group-reports` (GET, POST), mais [rotas de administração de relatório de grupo](configuration-apis.md#group-summaries---apiconfigurationdaily-summarygroup-reports)
+- **Chart Data**: `/api/chart-data/*` (GET)
 - **Dashboard**: `/api/dashboard` (GET)
 - **Detalhes do Servidor**: `/api/servers` (GET), `/api/servers/:id` (GET), `/api/detail/:serverId` (GET)
-- **Log de auditoria**: `/api/audit-log` (GET), `/api/audit-log/download` (GET), `/api/audit-log/filters` (GET), `/api/audit-log/retention` (PATCH), `/api/audit-log/cleanup` (POST) - Admin necessário para operações de escrita
-- **Gerenciamento de usuários**: `/api/users` (GET, POST, PATCH, DELETE) - Admin necessário
-- **Gerenciamento de Banco de Dados**: `/api/database/backup` (GET), `/api/database/restore` (POST) - Admin necessário
+- **Log de auditoria**: `/api/audit-log` (GET), `/api/audit-log/download` (GET), `/api/audit-log/filters` (GET), `/api/audit-log/retention` (PATCH), `/api/audit-log/cleanup` (POST) - admin necessário para operações de escrita
+- **Gerenciamento de usuários**: `/api/users` (GET, POST, PATCH, DELETE) - admin necessário
+- **Gerenciamento de banco de dados**: `/api/database/backup` (GET), `/api/database/restore` (POST) - Admin necessário
 - **Logs do aplicativo**: `/api/application-logs` (GET), `/api/application-logs/export` (GET) - Admin necessário
-- **Coleção de Backup**: `/api/backups/collect` (POST) - exige sessão e token CSRF
-- **Sincronização de Agendamento de Backup**: `/api/backups/sync-schedule` (POST) - exige sessão e token CSRF
-- **Verificar atrasado**: `/api/notifications/check-overdue` (POST) - exige sessão e token CSRF
-- **Limpar Timestamps de atrasado**: `/api/notifications/clear-overdue-timestamps` (POST) - exige sessão e token CSRF
+- **Coleção de Backup**: `/api/backups/collect` (POST) - requer sessão e token CSRF
+- **Configuração do servidor**: `/api/servers/setup` (POST) - requer sessão de administrador e token CSRF
+- **Sincronização de agendamento de Backup**: `/api/backups/sync-schedule` (POST) - requer sessão e token CSRF
+- **Verificar atrasado**: `/api/notifications/check-overdue` (POST) - requer sessão e token CSRF
+- **Limpar carimbos de data/hora atrasado**: `/api/notifications/clear-overdue-timestamps` (POST) - requer sessão e token CSRF
 
 ### Endpoints Externos {/* #external-endpoints */}
 Essas rotas não usam cookies de sessão ou CSRF. A autenticação é opcional e configurada em Configurações:
@@ -49,32 +50,23 @@ Essas rotas não usam cookies de sessão ou CSRF. A autenticação é opcional e
 
 Quando **Require API keys** está Desativado, as quatro primeiras rotas aceitam requisições com ou sem uma chave: uma chave válida com escopo correspondente é registrada; uma chave incorreta é ignorada. Quando a chave está Ativado, elas retornam `401` sem uma chave válida e `403` Quando o escopo da chave não corresponde. `/api/health` e `/api/ping` Nunca usam chaves. Veja [Chaves de API](../user-guide/settings/api-keys-settings.md) e [Lista de permissão de IP](../user-guide/settings/ip-allowlist-settings.md).
 
-### Exemplo de Usos (Sessão + CSRF) {/* #usage-example-session--csrf */}
+### Usage Example (Session + CSRF) {/* #usage-example-session--csrf */}
+Para uma solicitação de mesma origem após o login, o navegador envia o cookie de sessão automaticamente:
 
 ```typescript
-// 1. Create session
-const sessionResponse = await fetch('/api/session', { method: 'POST' });
-const { sessionId } = await sessionResponse.json();
+const csrfResponse = await fetch('/api/csrf');
+if (!csrfResponse.ok) throw new Error('Could not get a CSRF token');
+const { token } = await csrfResponse.json();
 
-// 2. Get CSRF token
-const csrfResponse = await fetch('/api/csrf', {
-  headers: { 'Cookie': `session=${sessionId}` }
-});
-const { csrfToken } = await csrfResponse.json();
-
-// 3. Make protected request
-const response = await fetch('/api/servers/server-id', {
-  method: 'PATCH',
+const response = await fetch('/api/server-groups', {
+  method: 'POST',
   headers: {
     'Content-Type': 'application/json',
-    'X-CSRF-Token': csrfToken,
-    'Cookie': `session=${sessionId}`
+    'X-CSRF-Token': token
   },
-  body: JSON.stringify({
-    alias: 'Updated Server Name',
-    note: 'Updated notes'
-  })
+  body: JSON.stringify({ name: 'Office' })
 });
+if (!response.ok) throw new Error('Could not create the group');
 ```
 
 ## Endpoints de Autenticação {/* #authentication-endpoints */}
@@ -83,7 +75,7 @@ const response = await fetch('/api/servers/server-id', {
 - **Endpoint**: `/api/auth/login`
 - **Method**: POST
 - **Description**: Autentica um usuário e cria uma sessão. Suporta bloqueio de conta após tentativas com falha e requisitos de alteração de senha.
-- **Authentication**: Requer sessão válida e token CSRF (mas nenhum usuário logado)
+- **Authentication**: Envie o cookie de sessão pré-login e o token CSRF de `/api/csrf`. Nenhum Usuário logado é necessário.
 - **Request Body**:
 
   ```json
@@ -108,18 +100,18 @@ const response = await fetch('/api/servers/server-id', {
   }
   ```
 
-- **Error Responses**: Todos os erros de resposta incluem `error` (mensagem em inglês) e `errorCode` (código estável para tradução no lado do cliente).
+- **Respostas de erro**: Todos as respostas de erro incluem `error` (mensagem em inglês) e `errorCode` (código Estável para tradução no lado do cliente).
   - `400`: Nome de usuário ou senha ausentes — `errorCode: "REQUIRED_CREDENTIALS"`
   - `401`: Nome de usuário ou senha inválidos — `errorCode: "INVALID_CREDENTIALS"`
-  - `403`: Conta bloqueada devido a muitas tentativas de login com falha — `errorCode: "ACCOUNT_LOCKED"` (inclui `lockedUntil`, `minutesRemaining`)
+  - `403`: Conta Bloqueado devido a muitas tentativas de login com Falha — `errorCode: "ACCOUNT_LOCKED"` (inclui `lockedUntil`, `minutesRemaining`)
   - `500`: Erro interno do servidor — `errorCode: "INTERNAL_ERROR"`
   - `503`: Banco de dados não está pronto — `errorCode: "DATABASE_NOT_READY"`
-- **Notes**:
-  - A conta é bloqueada após 5 tentativas de login com falha por 15 minutos
-  - Tentativas de login com falha são rastreadas e registradas
-  - O cookie de sessão é definido automaticamente na resposta
-  - Se o usuário tiver a flag `mustChangePassword` definida, ele deve ser redirecionado para a página de alteração de senha
-  - Todas as tentativas de login (bem-sucedidas e com falha) são registradas no Log de auditoria
+- **Notas**:
+  - A conta é bloqueada após 5 tentativas de login com Falha por 15 minutos
+  - Tentativas de login com Falha são rastreadas e registradas
+  - O login substitui a sessão pré-login e define um novo cookie `sessionId` com uma Idade máxima de 90 dias
+  - Se o Usuário tiver a flag `mustChangePassword` definida, ele deve ser redirecionado para a Página de Alterar senha
+  - Todos as tentativas de login (bem-sucedidas e com Falha) são registradas no Log de auditoria
 
 ### Logout - `/api/auth/logout` {/* #logout---apiauthlogout */}
 - **Endpoint**: `/api/auth/logout`
@@ -159,6 +151,10 @@ const response = await fetch('/api/servers/server-id', {
       "username": "admin",
       "isAdmin": true,
       "mustChangePassword": false
+    },
+    "preferences": {
+      "uiLocale": "en-GB",
+      "theme": "system"
     }
   }
   ```
@@ -172,11 +168,47 @@ const response = await fetch('/api/servers/server-id', {
   }
   ```
 
-- **Error Responses**: Incluem `error` e `errorCode` para tradução no lado do cliente.
+- **Respostas de erro**: Incluem `error` e `errorCode` para tradução no lado do cliente.
   - `500`: Erro interno do servidor — `errorCode: "INTERNAL_ERROR"`
-- **Notes**:
-  - Pode ser chamado sem um usuário logado (retorna `authenticated: false`)
+- **Notas**:
+  - Pode ser chamado sem um usuário conectado (retorna `authenticated: false`)
   - Útil para verificar o status de autenticação no carregamento da página
+  - Quando conectado, `preferences` é o objeto de exibição e idioma armazenado, ou `null` se esse usuário ainda não tiver salvo as preferências
+
+### Atualizar preferências do usuário - `/api/user/preferences` {/* #update-user-preferences---apiuserpreferences */}
+- **Endpoint**: `/api/user/preferences`
+- **Método**: PATCH
+- **Descrição**: Atualiza as preferências de exibição e idioma para o usuário conectado. Campos desconhecidos são ignorados. Campos conhecidos inválidos são rejeitados.
+- **Autenticação**: Requer uma sessão iniciada e um token CSRF
+- **Corpo da solicitação** (Parcial):
+
+  ```json
+  {
+    "uiLocale": "de",
+    "theme": "dark",
+    "formatLocale": "en-GB"
+  }
+  ```
+
+- **Response** (sucesso):
+
+  ```json
+  {
+    "preferences": {
+      "uiLocale": "de",
+      "theme": "dark",
+      "formatLocale": "en-GB"
+    }
+  }
+  ```
+
+- **Respostas de erro**: Incluem `error` e `errorCode` para tradução no lado do cliente.
+  - `400`: Preferências inválidas — `errorCode: "PREFERENCES_INVALID"`
+  - `401`: Autenticação necessária
+  - `500`: Erro interno do servidor — `errorCode: "INTERNAL_ERROR"`
+- **Notas**:
+  - Lê e grava apenas a linha de configuração do `user.<userId>` do usuário Atual
+  - Uma linha ausente é Criado a partir dos padrões mais os campos fornecidos
 
 ### Alterar senha - `/api/auth/change-password` {/* #change-password---apiauthchange-password */}
 - **Endpoint**: `/api/auth/change-password`
@@ -271,6 +303,7 @@ Os endpoints de autenticação retornam um `errorCode` Estável (e, em caso de S
 | `/api/auth/login` | — | `REQUIRED_CREDENTIALS`, `INVALID_CREDENTIALS`, `ACCOUNT_LOCKED`, `DATABASE_NOT_READY`, `INTERNAL_ERROR` |
 | `/api/auth/logout` | `LOGGED_OUT` | `NO_ACTIVE_SESSION`, `INTERNAL_ERROR` |
 | `/api/auth/me` | — | `INTERNAL_ERROR` |
+| `/api/user/preferences` | — | `PREFERENCES_INVALID`, `INTERNAL_ERROR` |
 | `/api/auth/change-password` | `PASSWORD_CHANGED` | `NEW_PASSWORD_REQUIRED`, `POLICY_NOT_MET`, `USER_NOT_FOUND`, `CURRENT_PASSWORD_INCORRECT`, `NEW_PASSWORD_SAME_AS_CURRENT`, `INTERNAL_ERROR` |
 | `/api/auth/password-policy` | — | `POLICY_RETRIEVE_FAILED` |
 

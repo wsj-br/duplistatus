@@ -9,7 +9,7 @@
 
   ```json
   {
-    "cronExpression": "*/20 * * * *",
+    "cronExpression": "*/10 * * * *",
     "enabled": true
   }
   ```
@@ -30,7 +30,7 @@
 
   ```json
   {
-    "interval": "20min"
+    "interval": "10min"
   }
   ```
 
@@ -69,10 +69,10 @@
   ```
 
 - **Notas**:
-  - Realiza peticiones proxy al servicio cron en `127.0.0.1`
-  - Reenvía `CRON_SERVICE_SECRET` como `X-Cron-Service-Secret` cuando está Activado
-  - Devuelve 503 si el servicio cron no está disponible
+  - Realiza un proxy de las solicitudes al servicio de cron en `127.0.0.1`
+  - Reenvía `CRON_SERVICE_SECRET` como `X-Cron-Service-Secret` cuando está configurado
+  - Devuelve un error 503 si el servicio de cron no está disponible
   - Admite los métodos GET y POST
-  - Se utiliza para la gestión del servicio cron desde la interfaz web
-  - `POST /trigger/daily-summary-dispatch` es rechazado por el servicio cron; utilice `/api/configuration/daily-summary/send` en su lugar
-  - `POST /trigger/database-compact` ejecuta la compactación semanal inmediatamente (copias de seguridad/Servidores huérfanos y Configuración de notificaciones, además de `VACUUM` de SQLite)
+  - Se utiliza para la gestión del servicio de cron desde la interfaz web
+  - `POST /trigger/daily-summary-dispatch` es rechazado por el servicio de cron; utilice `/api/configuration/daily-summary/send` en su lugar
+  - `POST /trigger/database-compact` ejecuta la compactación semanal inmediatamente (copias de seguridad/servidores huérfanos, configuración de notificaciones y filas de preferencias de usuario restantes, además de `VACUUM` de SQLite)

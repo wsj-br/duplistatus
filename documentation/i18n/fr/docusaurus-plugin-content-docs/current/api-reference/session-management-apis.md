@@ -3,7 +3,7 @@
 ## Créer une session - `/api/session` {/* #create-session---apisession */}
 - **Endpoint** : `/api/session`
 - **Méthode** : POST
-- **Description** : Crée une nouvelle session pour l'utilisateur.
+- **Description** : Crée une session non authentifiée. Utilisez [le flux de connexion](authentication-security.md#session-management) pour authentifier un utilisateur.
 - **Réponse** :
 
   ```json
@@ -13,17 +13,16 @@
   }
   ```
 
-- **Réponses d'erreur** :
+- **Réponses en cas d'erreur** :
   - `500` : Échec de la création de la session
 - **Notes** :
-  - Crée une nouvelle session avec une expiration de 24 heures
-  - Définit un cookie de session HTTP-only
-  - Requis pour accéder aux points de terminaison protégés
+  - Définit le cookie hérité HTTP-only `session` avec un Âge maximum de 90 jours
+  - N'accorde pas l'accès aux endpoints qui nécessitent un utilisateur connecté
 
 ## Valider une session - `/api/session` {/* #validate-session---apisession */}
 - **Endpoint** : `/api/session`
 - **Méthode** : GET
-- **Description** : Valide une session existante.
+- **Description** : Valide une session existante. Cela ne permet pas de Vérifier si un utilisateur est connecté ; utilisez `GET /api/auth/me` pour cela.
 - **Réponse** (valide) :
 
   ```json
@@ -49,10 +48,10 @@
   - Vérifie si le cookie de session existe et est valide
   - Renvoie l'ID de session si valide
 
-## Supprimer la session - `/api/session` {/* #delete-session---apisession */}
+## Supprimer une session - `/api/session` {/* #delete-session---apisession */}
 - **Endpoint** : `/api/session`
-- **Method** : DELETE
-- **Description** : Supprime la session Actuel (Déconnexion).
+- **Méthode** : DELETE
+- **Description** : Invalide la session Actuel. Pour une Déconnexion de compte normale, utilisez [`POST /api/auth/logout`](authentication-security.md#logout---apiauthlogout).
 - **Réponse** :
 
   ```json
@@ -61,29 +60,28 @@
   }
   ```
 
-- **Réponses d'erreur** :
+- **Réponses en cas d'erreur** :
   - `500` : Échec de la suppression de la session
 - **Notes** :
-  - Supprime la session du serveur et du client
-  - Supprime le cookie de session
+  - Efface la session du Serveur et du client
+  - Efface le cookie hérité `session`
 
-## Obtenir le jeton CSRF - `/api/csrf` {/* #get-csrf-token---apicsrf */}
+## Obtenir un jeton CSRF - `/api/csrf` {/* #get-csrf-token---apicsrf */}
 - **Endpoint** : `/api/csrf`
 - **Méthode** : GET
-- **Description** : Génère un jeton CSRF pour la session Actuel.
+- **Description** : Obtient un jeton CSRF pour la session Actuel. Si aucun cookie de session n'est présent, cet endpoint crée une session de pré-connexion.
 - **Réponse** :
 
   ```json
   {
-    "csrfToken": "csrf-token-string",
+    "token": "csrf-token-string",
     "message": "CSRF token generated successfully"
   }
   ```
 
-- **Réponses d'erreur** :
-  - `401` : Aucune session trouvée ou session invalide/expirée
+- **Réponses en cas d'erreur** :
   - `500` : Échec de la génération du jeton CSRF
 - **Notes** :
-  - Nécessite une session valide
-  - Un jeton CSRF est requis pour tout changement d'état
-  - Le jeton est lié à la session actuel
+  - Ne nécessite pas d'Utilisateur connecté
+  - Le jeton est lié à la session Actuel. Demandez-en un autre après que la connexion a créé une nouvelle session.
+  - La réponse définit `sessionId` ; l'actualisation du cookie ne prolonge pas l'expiration côté Serveur d'une session existante.

@@ -51,8 +51,8 @@ As respostas de erro incluem:
 ### Matrizes de mensagens {/* #message-arrays */}
 Os campos `messages_array`, `warnings_array` e `errors_array` são armazenados como strings JSON no banco de dados e retornados como matrizes nas respostas da API. Eles contêm as mensagens de log, Avisos e Erros reais das operações de backup do duplicati.
 
-### Backups disponíveis {/* #available-backups */}
-O campo `available_backups` contém uma matriz de carimbos de data/Hora da Versão do backup (no formato ISO) que estão disponíveis para restauração. Isso é extraído das mensagens de log de backup.
+### Backups Disponíveis {/* #available-backups */}
+O campo `available_backups` contém os carimbos de data/hora da Versão do Backup (no formato ISO) extraídos do log para aquela execução. Ele reflete o que o duplicati relatou na Hora e não verifica se essas versões ainda podem ser restauradas. Se o relatório não incluiu as linhas de log relevantes, a lista detalhada está Indisponível.
 
 ### Campos de Duração {/* #duration-fields */}
 - `duration`: Formato legível por humanos (por exemplo, "00:38:31")

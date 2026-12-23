@@ -53,7 +53,8 @@ Pour les versions exactes, voir [`package.json`](https://github.com/wsj-br/dupli
 - bcrypt
 - express (service cron), node-cron
 - nodemailer, qrcode
-- ai-i18n-tools, i18next, react-i18next (pipeline de traduction de l'interface et de la documentation)
+- `@css-inline/css-inline` (inlining CSS pour e-mail)
+- ai-i18n-tools, i18next, react-i18next (pipeline de traduction de l'interface utilisateur et de la documentation)
 
 ### Vérification de type et linting {/* #type-checking--linting */}
 - TypeScript (mode strict)
@@ -61,10 +62,10 @@ Pour les versions exactes, voir [`package.json`](https://github.com/wsj-br/dupli
 - ESLint (configuration flat `eslint.config.mjs` + `eslint-config-next` ; exécution via `pnpm lint` → `eslint .`)
 - webpack
 
-### Build et déploiement {/* #build--deployment */}
-- Sortie autonome Next.js (`output: 'standalone'`) avec point d'entrée de conteneur démarrant `server.js`. Le traçage de fichiers s'exécute toujours pour l'image d'exécution Docker ; `outputFileTracingExcludes` dans `next.config.ts` supprime les paquets de build uniquement (webpack, natifs du compilateur SWC, esbuild, minificateurs CSS) et les pré-builds `better-sqlite3` non-Linux. N'excluez pas `@swc/helpers`, `sharp` ou les pré-builds sqlite Linux.
+### Build & Deployment {/* #build--deployment */}
+- Sortie autonome Next.js (`output: 'standalone'`) avec point d'entrée de conteneur démarrant `server.js`. Le traçage de fichiers s'exécute toujours pour l'image d'exécution Docker ; `outputFileTracingExcludes` dans `next.config.ts` supprime les paquets de build uniquement (webpack, binaires natifs du compilateur SWC, esbuild, minificateurs CSS) ainsi que les pré-builds `better-sqlite3` non-Linux et les binaires css-inline. N'excluez pas `@swc/helpers`, `sharp`, les pré-builds sqlite Linux ou les binaires natifs css-inline Linux.
 - Docker (base node:alpine) avec builds multi-architectures (AMD64, ARM64). L'image construit uniquement l'application Next.js (pas le site Docusaurus) ; la version pnpm est extraite de `packageManager` dans `package.json`
-- Workflows GitHub Actions pour CI/CD
+- Workflows GitHub Actions pour l'intégration et le déploiement continus (CI/CD)
 - Inkscape pour les logos et les images
 - Docusaurus pour la documentation
 - Greenfish Icon Editor pour les icônes

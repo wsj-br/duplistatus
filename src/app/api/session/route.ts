@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { createSession, validateSession, deleteSession } from '@/lib/session-csrf';
+import { createSession, validateSession, deleteSession, SESSION_MAX_AGE_SECONDS } from '@/lib/session-csrf';
 
 // Create a new session
 export async function POST() {
@@ -17,7 +17,7 @@ export async function POST() {
       httpOnly: true,
       secure: false, // Always false since application runs over HTTP
       sameSite: isProduction ? 'strict' : 'lax',
-      maxAge: 24 * 60 * 60 // 24 hours
+      maxAge: SESSION_MAX_AGE_SECONDS
     });
     
     return response;

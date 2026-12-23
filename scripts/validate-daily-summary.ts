@@ -26,6 +26,7 @@ import {
 } from '../src/lib/daily-summary-ledger';
 import { renderMarkdownEmail, renderMarkdownNtfyText, substitutePlainTemplate } from '../src/lib/notification-template-renderer';
 import { truncateNtfyAtLineBoundary, utf8ByteLength } from '../src/lib/notification-template-validation';
+import { displayWidth } from '../src/lib/unicode-display-width';
 import { defaultNotificationTemplatesEn } from '../src/lib/default-notification-templates';
 import { previousDailySummaryEmailTitles } from '../src/lib/previous-defaults';
 import type { BackupNotificationConfig, DailySummaryConfig, DailySummaryRenderedPayload } from '../src/lib/types';
@@ -218,6 +219,8 @@ function testRenderer(): void {
   assert.equal(rendered.html.includes('href="javascript:'), false);
   assert.ok(rendered.html.includes('a | b **notbold**'));
   assert.ok(rendered.html.includes('<table'));
+  assert.ok(rendered.html.includes('style='));
+  assert.equal(rendered.html.includes('<style'), false);
   const ntfy = truncateNtfyAtLineBoundary('one\ntwo\nthree', 20, 'omitted');
   assert.ok(utf8ByteLength(ntfy) <= 20 + utf8ByteLength('\nomitted'));
   const plain = substitutePlainTemplate('Hello {name}', { name: '*not markdown*' });
@@ -260,6 +263,46 @@ function testRenderer(): void {
     'Daily Backup Summary — 2026-04-01 — ✅ 12 Success, ⚠️ 3 Warning, 🕑 2 Overdue, 🛑 1 Error, ❌ 4 Fatal'
   );
   pass('default subject counts, overdue independent of status');
+
+  const aligned = renderMarkdownEmail(
+    'Summary',
+    [
+      '| Metric | Value |',
+      '| --- | --- |',
+      '| 🖧 Group | Infrastructure |',
+      '| 🖥️ Servers | 7 |',
+      '| ⚠️ Warnings / 🛑 Errors / 💀 Fatal / ❓ Unknown | 3 / 1 / 0 / 0 |',
+      '| ❓ No report received | 0 |',
+      '',
+      '| Server | Status | Result |',
+      '| --- | --- | --- |',
+      '| Archive Server | ✅ Success | 17/12/2026, 18:25 |',
+      '| DevOps Tools | 🛑 Error | 20/12/2026, 18:10 |',
+      '| DNS Server | ⚠️ Warning | 20/12/2026, 18:25 |',
+      '| Monitoring | ❓ Unknown | 20/12/2026, 18:55 |',
+      '| 文件服务器 | ✅ Success | 20/12/2026, 18:10 |',
+    ].join('\n'),
+    {}
+  );
+  const tableBlocks = aligned.text
+    .split(/\n{2,}/)
+    .map((block) => block.split('\n').filter((line) => line.trim() !== ''))
+    .filter((block) => block.length > 1);
+  assert.equal(tableBlocks.length, 2);
+  for (const block of tableBlocks) {
+    const columnStarts = block.map((line) => {
+      const starts = [0];
+      const gap = / {3,}/g;
+      let match = gap.exec(line);
+      while (match) {
+        starts.push(displayWidth(line.slice(0, match.index + match[0].length)));
+        match = gap.exec(line);
+      }
+      return starts.join(',');
+    });
+    assert.equal(new Set(columnStarts).size, 1);
+  }
+  pass('plain-text tables align columns by display width');
 }
 
 function testLedger(): void {

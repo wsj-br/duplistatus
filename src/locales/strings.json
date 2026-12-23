@@ -171,7 +171,7 @@
     "locations": [
       {
         "file": "src/components/settings/daily-summary-group-reports.tsx",
-        "line": 213
+        "line": 214
       }
     ]
   },
@@ -252,7 +252,7 @@
     "locations": [
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 618
+        "line": 617
       },
       {
         "file": "src/components/settings/duplicati-version-settings-form.tsx",
@@ -310,7 +310,7 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 888
+        "line": 891
       }
     ]
   },
@@ -441,7 +441,7 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 70
+        "line": 72
       }
     ]
   },
@@ -473,6 +473,31 @@
       {
         "file": "src/components/settings/display-settings-form.tsx",
         "line": 514
+      }
+    ]
+  },
+  "44978413": {
+    "source": "Max log lines",
+    "translated": {
+      "pt-BR": "Máximo de linhas de log",
+      "de": "Maximale Protokollzeilen",
+      "es": "Máximo de líneas de registro",
+      "fr": "Nombre max. de lignes de journal",
+      "zh-Hans": "最大日志行数",
+      "hi": "अधिकतम लॉग पंक्तियाँ"
+    },
+    "models": {
+      "pt-BR": "google/gemini-3.1-flash-lite-preview",
+      "de": "google/gemini-3.1-flash-lite-preview",
+      "es": "google/gemini-3.1-flash-lite-preview",
+      "fr": "google/gemini-3.1-flash-lite-preview",
+      "zh-Hans": "google/gemini-3.1-flash-lite-preview",
+      "hi": "google/gemini-3.1-flash-lite-preview"
+    },
+    "locations": [
+      {
+        "file": "src/components/settings/setup-server-modal.tsx",
+        "line": 523
       }
     ]
   },
@@ -613,11 +638,11 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 49
+        "line": 50
       },
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 93
+        "line": 96
       }
     ]
   },
@@ -725,7 +750,7 @@
     "locations": [
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 1031
+        "line": 1030
       },
       {
         "file": "src/components/settings/backup-notifications-form.tsx",
@@ -757,6 +782,31 @@
       {
         "file": "src/components/settings/backup-notifications-form.tsx",
         "line": 1861
+      }
+    ]
+  },
+  "74358269": {
+    "source": "Use 0 for unlimited log lines.",
+    "translated": {
+      "pt-BR": "Use 0 para linhas de log ilimitadas.",
+      "de": "Verwenden Sie 0 für unbegrenzte Protokollzeilen.",
+      "es": "Use 0 para líneas de registro ilimitadas.",
+      "fr": "Utilisez 0 pour un nombre illimité de lignes de journal.",
+      "zh-Hans": "输入 0 表示不限制日志行数。",
+      "hi": "असीमित लॉग पंक्तियों के लिए 0 का उपयोग करें।"
+    },
+    "models": {
+      "pt-BR": "google/gemini-3.1-flash-lite-preview",
+      "de": "google/gemini-3.1-flash-lite-preview",
+      "es": "google/gemini-3.1-flash-lite-preview",
+      "fr": "google/gemini-3.1-flash-lite-preview",
+      "zh-Hans": "google/gemini-3.1-flash-lite-preview",
+      "hi": "google/gemini-3.1-flash-lite-preview"
+    },
+    "locations": [
+      {
+        "file": "src/components/settings/setup-server-modal.tsx",
+        "line": 532
       }
     ]
   },
@@ -1778,7 +1828,7 @@
       },
       {
         "file": "src/lib/daily-summary.ts",
-        "line": 175
+        "line": 176
       }
     ]
   },
@@ -1865,7 +1915,7 @@
       },
       {
         "file": "src/lib/daily-summary.ts",
-        "line": 174
+        "line": 175
       }
     ]
   },
@@ -2274,6 +2324,10 @@
         "line": 1184
       },
       {
+        "file": "src/components/settings/setup-server-modal.tsx",
+        "line": 478
+      },
+      {
         "file": "src/components/settings/user-management-form.tsx",
         "line": 1576
       }
@@ -2445,11 +2499,11 @@
       },
       {
         "file": "src/components/dashboard/dashboard-layout.tsx",
-        "line": 133
+        "line": 134
       },
       {
         "file": "src/components/dashboard/dashboard-layout.tsx",
-        "line": 142
+        "line": 143
       },
       {
         "file": "src/components/password-change-guard.tsx",
@@ -2457,7 +2511,7 @@
       },
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 1662
+        "line": 1661
       }
     ]
   },
@@ -2484,7 +2538,7 @@
     "locations": [
       {
         "file": "src/components/app-header.tsx",
-        "line": 75
+        "line": 73
       }
     ]
   },
@@ -2511,7 +2565,7 @@
     "locations": [
       {
         "file": "src/components/app-header.tsx",
-        "line": 76
+        "line": 74
       }
     ]
   },
@@ -2538,7 +2592,7 @@
     "locations": [
       {
         "file": "src/components/app-header.tsx",
-        "line": 135
+        "line": 133
       }
     ]
   },
@@ -2565,7 +2619,7 @@
     "locations": [
       {
         "file": "src/components/app-header.tsx",
-        "line": 145
+        "line": 143
       },
       {
         "file": "src/components/ui/back-button.tsx",
@@ -2596,7 +2650,7 @@
     "locations": [
       {
         "file": "src/components/app-header.tsx",
-        "line": 160
+        "line": 158
       }
     ]
   },
@@ -2623,11 +2677,11 @@
     "locations": [
       {
         "file": "src/components/app-header.tsx",
-        "line": 170
+        "line": 168
       },
       {
         "file": "src/components/dashboard/dashboard-table.tsx",
-        "line": 730
+        "line": 717
       },
       {
         "file": "src/components/settings/settings-page-client.tsx",
@@ -2658,7 +2712,7 @@
     "locations": [
       {
         "file": "src/components/app-header.tsx",
-        "line": 200
+        "line": 198
       },
       {
         "file": "src/components/settings/user-management-form.tsx",
@@ -2689,7 +2743,7 @@
     "locations": [
       {
         "file": "src/components/app-header.tsx",
-        "line": 209
+        "line": 207
       },
       {
         "file": "src/components/change-password-modal.tsx",
@@ -2701,15 +2755,15 @@
       },
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 747
+        "line": 798
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1053
+        "line": 1056
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1217
+        "line": 1220
       }
     ]
   },
@@ -2736,7 +2790,7 @@
     "locations": [
       {
         "file": "src/components/app-header.tsx",
-        "line": 216
+        "line": 214
       },
       {
         "file": "src/components/settings/settings-page-client.tsx",
@@ -2771,7 +2825,7 @@
     "locations": [
       {
         "file": "src/components/app-header.tsx",
-        "line": 223
+        "line": 221
       },
       {
         "file": "src/components/settings/settings-page-client.tsx",
@@ -2806,7 +2860,7 @@
     "locations": [
       {
         "file": "src/components/app-header.tsx",
-        "line": 229
+        "line": 227
       }
     ]
   },
@@ -2833,7 +2887,7 @@
     "locations": [
       {
         "file": "src/components/app-header.tsx",
-        "line": 244
+        "line": 242
       }
     ]
   },
@@ -2976,35 +3030,35 @@
       },
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 582
+        "line": 581
       },
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 625
+        "line": 624
       },
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 668
+        "line": 667
       },
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 723
+        "line": 722
       },
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 746
+        "line": 745
       },
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 777
+        "line": 776
       },
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 807
+        "line": 806
       },
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 945
+        "line": 944
       },
       {
         "file": "src/components/settings/duplicati-version-settings-form.tsx",
@@ -3020,27 +3074,27 @@
       },
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 494
+        "line": 544
       },
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 505
+        "line": 555
       },
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 550
+        "line": 601
       },
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 558
+        "line": 609
       },
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 610
+        "line": 662
       },
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 618
+        "line": 670
       },
       {
         "file": "src/components/settings/ip-allowlist-form.tsx",
@@ -3052,59 +3106,79 @@
       },
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 607
+        "line": 610
       },
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 697
+        "line": 700
       },
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 734
+        "line": 737
       },
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 797
+        "line": 800
       },
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 850
+        "line": 853
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 289
+        "line": 290
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 299
+        "line": 300
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 449
+        "line": 450
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 521
+        "line": 522
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 577
+        "line": 578
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 589
+        "line": 590
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 600
+        "line": 601
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 685
+        "line": 686
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 693
+        "line": 694
+      },
+      {
+        "file": "src/components/settings/setup-server-modal.tsx",
+        "line": 163
+      },
+      {
+        "file": "src/components/settings/setup-server-modal.tsx",
+        "line": 286
+      },
+      {
+        "file": "src/components/settings/setup-server-modal.tsx",
+        "line": 295
+      },
+      {
+        "file": "src/components/settings/setup-server-modal.tsx",
+        "line": 304
+      },
+      {
+        "file": "src/components/settings/setup-server-modal.tsx",
+        "line": 313
       },
       {
         "file": "src/components/settings/user-management-form.tsx",
@@ -3172,6 +3246,10 @@
       {
         "file": "src/components/open-server-config-button.tsx",
         "line": 80
+      },
+      {
+        "file": "src/components/settings/setup-server-modal.tsx",
+        "line": 164
       }
     ]
   },
@@ -3206,7 +3284,11 @@
       },
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 362
+        "line": 406
+      },
+      {
+        "file": "src/components/settings/setup-server-modal.tsx",
+        "line": 218
       }
     ]
   },
@@ -3241,7 +3323,11 @@
       },
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 363
+        "line": 407
+      },
+      {
+        "file": "src/components/settings/setup-server-modal.tsx",
+        "line": 219
       }
     ]
   },
@@ -3272,7 +3358,11 @@
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 335
+        "line": 336
+      },
+      {
+        "file": "src/components/settings/setup-server-modal.tsx",
+        "line": 224
       }
     ]
   },
@@ -3300,6 +3390,10 @@
       {
         "file": "src/components/backup-collect-menu.tsx",
         "line": 328
+      },
+      {
+        "file": "src/components/settings/setup-server-modal.tsx",
+        "line": 225
       }
     ]
   },
@@ -3327,6 +3421,10 @@
       {
         "file": "src/components/backup-collect-menu.tsx",
         "line": 337
+      },
+      {
+        "file": "src/components/settings/setup-server-modal.tsx",
+        "line": 233
       }
     ]
   },
@@ -3354,6 +3452,10 @@
       {
         "file": "src/components/backup-collect-menu.tsx",
         "line": 338
+      },
+      {
+        "file": "src/components/settings/setup-server-modal.tsx",
+        "line": 234
       }
     ]
   },
@@ -3381,6 +3483,10 @@
       {
         "file": "src/components/backup-collect-menu.tsx",
         "line": 347
+      },
+      {
+        "file": "src/components/settings/setup-server-modal.tsx",
+        "line": 242
       }
     ]
   },
@@ -3408,6 +3514,10 @@
       {
         "file": "src/components/backup-collect-menu.tsx",
         "line": 348
+      },
+      {
+        "file": "src/components/settings/setup-server-modal.tsx",
+        "line": 243
       }
     ]
   },
@@ -3435,6 +3545,10 @@
       {
         "file": "src/components/backup-collect-menu.tsx",
         "line": 357
+      },
+      {
+        "file": "src/components/settings/setup-server-modal.tsx",
+        "line": 251
       }
     ]
   },
@@ -3462,6 +3576,10 @@
       {
         "file": "src/components/backup-collect-menu.tsx",
         "line": 358
+      },
+      {
+        "file": "src/components/settings/setup-server-modal.tsx",
+        "line": 252
       }
     ]
   },
@@ -3489,6 +3607,10 @@
       {
         "file": "src/components/backup-collect-menu.tsx",
         "line": 367
+      },
+      {
+        "file": "src/components/settings/setup-server-modal.tsx",
+        "line": 260
       }
     ]
   },
@@ -3516,6 +3638,10 @@
       {
         "file": "src/components/backup-collect-menu.tsx",
         "line": 368
+      },
+      {
+        "file": "src/components/settings/setup-server-modal.tsx",
+        "line": 261
       }
     ]
   },
@@ -3543,6 +3669,10 @@
       {
         "file": "src/components/backup-collect-menu.tsx",
         "line": 377
+      },
+      {
+        "file": "src/components/settings/setup-server-modal.tsx",
+        "line": 269
       }
     ]
   },
@@ -3570,6 +3700,10 @@
       {
         "file": "src/components/backup-collect-menu.tsx",
         "line": 378
+      },
+      {
+        "file": "src/components/settings/setup-server-modal.tsx",
+        "line": 270
       }
     ]
   },
@@ -3744,6 +3878,10 @@
       {
         "file": "src/components/backup-collect-menu.tsx",
         "line": 777
+      },
+      {
+        "file": "src/components/settings/setup-server-modal.tsx",
+        "line": 381
       }
     ]
   },
@@ -3809,6 +3947,10 @@
       {
         "file": "src/components/backup-collect-menu.tsx",
         "line": 1248
+      },
+      {
+        "file": "src/components/settings/setup-server-modal.tsx",
+        "line": 382
       },
       {
         "file": "src/components/ui/collect-all-button.tsx",
@@ -3884,6 +4026,10 @@
         "line": 1251
       },
       {
+        "file": "src/components/settings/setup-server-modal.tsx",
+        "line": 382
+      },
+      {
         "file": "src/components/ui/collect-all-button.tsx",
         "line": 35
       },
@@ -3933,6 +4079,10 @@
       {
         "file": "src/components/backup-collect-menu.tsx",
         "line": 1253
+      },
+      {
+        "file": "src/components/settings/setup-server-modal.tsx",
+        "line": 382
       },
       {
         "file": "src/components/ui/collect-all-button.tsx",
@@ -4107,6 +4257,10 @@
       {
         "file": "src/components/backup-collect-menu.tsx",
         "line": 682
+      },
+      {
+        "file": "src/components/settings/setup-server-modal.tsx",
+        "line": 305
       }
     ]
   },
@@ -4169,31 +4323,31 @@
       },
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 609
+        "line": 608
       },
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 617
+        "line": 616
       },
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 661
+        "line": 660
       },
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 743
+        "line": 742
       },
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 768
+        "line": 767
       },
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 797
+        "line": 796
       },
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 938
+        "line": 937
       },
       {
         "file": "src/components/settings/duplicati-version-settings-form.tsx",
@@ -4205,39 +4359,39 @@
       },
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 537
+        "line": 588
       },
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 597
+        "line": 649
       },
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 595
+        "line": 598
       },
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 689
+        "line": 692
       },
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 724
+        "line": 727
       },
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 865
+        "line": 868
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 514
+        "line": 515
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 623
+        "line": 624
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 671
+        "line": 672
       },
       {
         "file": "src/components/settings/user-management-form.tsx",
@@ -4288,15 +4442,15 @@
       },
       {
         "file": "src/components/settings/daily-summary-group-reports.tsx",
-        "line": 152
+        "line": 153
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1003
+        "line": 1006
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1182
+        "line": 1185
       }
     ]
   },
@@ -4331,11 +4485,11 @@
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1005
+        "line": 1008
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1184
+        "line": 1187
       },
       {
         "file": "src/components/ui/collect-all-button.tsx",
@@ -4370,7 +4524,7 @@
       },
       {
         "file": "src/components/settings/daily-summary-group-reports.tsx",
-        "line": 156
+        "line": 157
       }
     ]
   },
@@ -4644,6 +4798,10 @@
       {
         "file": "src/components/backup-collect-menu.tsx",
         "line": 1084
+      },
+      {
+        "file": "src/components/settings/setup-server-modal.tsx",
+        "line": 423
       }
     ]
   },
@@ -4675,6 +4833,14 @@
       {
         "file": "src/components/backup-collect-menu.tsx",
         "line": 1102
+      },
+      {
+        "file": "src/components/settings/setup-server-modal.tsx",
+        "line": 430
+      },
+      {
+        "file": "src/components/settings/setup-server-modal.tsx",
+        "line": 438
       }
     ]
   },
@@ -4702,6 +4868,10 @@
       {
         "file": "src/components/backup-collect-menu.tsx",
         "line": 1092
+      },
+      {
+        "file": "src/components/settings/setup-server-modal.tsx",
+        "line": 431
       }
     ]
   },
@@ -4729,6 +4899,10 @@
       {
         "file": "src/components/backup-collect-menu.tsx",
         "line": 1098
+      },
+      {
+        "file": "src/components/settings/setup-server-modal.tsx",
+        "line": 436
       }
     ]
   },
@@ -4787,6 +4961,10 @@
       {
         "file": "src/components/backup-collect-menu.tsx",
         "line": 1123
+      },
+      {
+        "file": "src/components/settings/setup-server-modal.tsx",
+        "line": 452
       }
     ]
   },
@@ -5029,6 +5207,10 @@
       {
         "file": "src/components/backup-collect-menu.tsx",
         "line": 1170
+      },
+      {
+        "file": "src/components/settings/setup-server-modal.tsx",
+        "line": 465
       }
     ]
   },
@@ -5056,6 +5238,10 @@
       {
         "file": "src/components/backup-collect-menu.tsx",
         "line": 1186
+      },
+      {
+        "file": "src/components/settings/setup-server-modal.tsx",
+        "line": 480
       }
     ]
   },
@@ -5083,6 +5269,10 @@
       {
         "file": "src/components/backup-collect-menu.tsx",
         "line": 1198
+      },
+      {
+        "file": "src/components/settings/setup-server-modal.tsx",
+        "line": 489
       }
     ]
   },
@@ -5110,6 +5300,10 @@
       {
         "file": "src/components/backup-collect-menu.tsx",
         "line": 1199
+      },
+      {
+        "file": "src/components/settings/setup-server-modal.tsx",
+        "line": 490
       }
     ]
   },
@@ -5137,6 +5331,10 @@
       {
         "file": "src/components/backup-collect-menu.tsx",
         "line": 1205
+      },
+      {
+        "file": "src/components/settings/setup-server-modal.tsx",
+        "line": 502
       }
     ]
   },
@@ -5476,11 +5674,11 @@
       },
       {
         "file": "src/components/settings/daily-summary-group-reports.tsx",
-        "line": 240
+        "line": 243
       },
       {
         "file": "src/components/settings/daily-summary-group-reports.tsx",
-        "line": 261
+        "line": 264
       },
       {
         "file": "src/components/settings/database-maintenance-form.tsx",
@@ -5504,19 +5702,19 @@
       },
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 935
+        "line": 986
       },
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 1019
+        "line": 1070
       },
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 1059
+        "line": 1062
       },
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 1079
+        "line": 1082
       },
       {
         "file": "src/components/settings/server-groups-settings.tsx",
@@ -5540,7 +5738,11 @@
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1395
+        "line": 1397
+      },
+      {
+        "file": "src/components/settings/setup-server-modal.tsx",
+        "line": 551
       },
       {
         "file": "src/components/settings/user-management-form.tsx",
@@ -5591,11 +5793,11 @@
       },
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 1548
+        "line": 1547
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1292
+        "line": 1294
       }
     ]
   },
@@ -5626,11 +5828,11 @@
       },
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 1549
+        "line": 1548
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1293
+        "line": 1295
       }
     ]
   },
@@ -5735,11 +5937,11 @@
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 894
+        "line": 897
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1173
+        "line": 1176
       },
       {
         "file": "src/components/settings/user-management-form.tsx",
@@ -6108,11 +6310,11 @@
       },
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 958
+        "line": 1009
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1334
+        "line": 1336
       }
     ]
   },
@@ -6143,11 +6345,11 @@
       },
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 965
+        "line": 1016
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1341
+        "line": 1343
       }
     ]
   },
@@ -6205,11 +6407,11 @@
       },
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 978
+        "line": 1029
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1354
+        "line": 1356
       }
     ]
   },
@@ -6590,15 +6792,15 @@
       },
       {
         "file": "src/components/dashboard/dashboard-table.tsx",
-        "line": 293
+        "line": 280
       },
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 534
+        "line": 533
       },
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 1038
+        "line": 1037
       },
       {
         "file": "src/components/settings/backup-notifications-form.tsx",
@@ -6630,107 +6832,7 @@
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 769
-      }
-    ]
-  },
-  "1d96754f": {
-    "source": "Totals and charts include {{groupName}}",
-    "translated": {
-      "pt-BR": "Totais e gráficos incluem {{groupName}}",
-      "de": "Summen und Diagramme enthalten {{groupName}}",
-      "fr": "Les totaux et graphiques incluent {{groupName}}",
-      "es": "Los totales y gráficos incluyen {{groupName}}",
-      "zh-Hans": "总计和图表包含 {{groupName}}",
-      "hi": "टोटल और चार्ट में {{groupName}} शामिल हैं"
-    },
-    "models": {
-      "pt-BR": "google/gemini-3.1-flash-lite-preview",
-      "de": "google/gemini-3.1-flash-lite-preview",
-      "fr": "google/gemini-3.1-flash-lite-preview",
-      "es": "google/gemini-3.1-flash-lite-preview",
-      "zh-Hans": "google/gemini-3.1-flash-lite-preview",
-      "hi": "google/gemini-3.1-flash-lite-preview"
-    },
-    "locations": [
-      {
-        "file": "src/components/dashboard/dashboard-auto-refresh.tsx",
-        "line": 194
-      }
-    ]
-  },
-  "b43d805b": {
-    "source": "this group",
-    "translated": {
-      "pt-BR": "este grupo",
-      "de": "diese Gruppe",
-      "fr": "ce groupe",
-      "es": "este grupo",
-      "zh-Hans": "此组",
-      "hi": "यह समूह"
-    },
-    "models": {
-      "pt-BR": "google/gemini-3.1-flash-lite-preview",
-      "de": "google/gemini-3.1-flash-lite-preview",
-      "fr": "google/gemini-3.1-flash-lite-preview",
-      "es": "google/gemini-3.1-flash-lite-preview",
-      "zh-Hans": "google/gemini-3.1-flash-lite-preview",
-      "hi": "google/gemini-3.1-flash-lite-preview"
-    },
-    "locations": [
-      {
-        "file": "src/components/dashboard/dashboard-auto-refresh.tsx",
-        "line": 194
-      }
-    ]
-  },
-  "86bff092": {
-    "source": "Totals and charts include ungrouped servers",
-    "translated": {
-      "pt-BR": "Totais e gráficos incluem servidores sem grupo",
-      "de": "Summen und Diagramme enthalten nicht gruppierte Server",
-      "fr": "Les totaux et graphiques incluent les serveurs non groupés",
-      "es": "Los totales y gráficos incluyen servidores sin agrupar",
-      "zh-Hans": "总计和图表包含未分组的服务器",
-      "hi": "टोटल और चार्ट में अनग्रुप किए गए सर्वर शामिल हैं"
-    },
-    "models": {
-      "pt-BR": "google/gemini-3.1-flash-lite-preview",
-      "de": "google/gemini-3.1-flash-lite-preview",
-      "fr": "google/gemini-3.1-flash-lite-preview",
-      "es": "google/gemini-3.1-flash-lite-preview",
-      "zh-Hans": "google/gemini-3.1-flash-lite-preview",
-      "hi": "google/gemini-3.1-flash-lite-preview"
-    },
-    "locations": [
-      {
-        "file": "src/components/dashboard/dashboard-auto-refresh.tsx",
-        "line": 196
-      }
-    ]
-  },
-  "dfda1c66": {
-    "source": "Showing {{groupName}}",
-    "translated": {
-      "pt-BR": "Exibindo {{groupName}}",
-      "de": "Zeige {{groupName}}",
-      "fr": "Affichage de {{groupName}}",
-      "es": "Mostrando {{groupName}}",
-      "zh-Hans": "正在显示 {{groupName}}",
-      "hi": "{{groupName}} दिखाया जा रहा है"
-    },
-    "models": {
-      "pt-BR": "google/gemini-3.1-flash-lite-preview",
-      "de": "google/gemini-3.1-flash-lite-preview",
-      "fr": "google/gemini-3.1-flash-lite-preview",
-      "es": "google/gemini-3.1-flash-lite-preview",
-      "zh-Hans": "google/gemini-3.1-flash-lite-preview",
-      "hi": "google/gemini-3.1-flash-lite-preview"
-    },
-    "locations": [
-      {
-        "file": "src/components/dashboard/dashboard-auto-refresh.tsx",
-        "line": 198
+        "line": 770
       }
     ]
   },
@@ -6755,7 +6857,7 @@
     "locations": [
       {
         "file": "src/components/dashboard/dashboard-auto-refresh.tsx",
-        "line": 205
+        "line": 197
       }
     ]
   },
@@ -6782,7 +6884,7 @@
     "locations": [
       {
         "file": "src/components/dashboard/dashboard-auto-refresh.tsx",
-        "line": 207
+        "line": 199
       },
       {
         "file": "src/components/settings/backup-notifications-form.tsx",
@@ -6893,7 +6995,7 @@
       },
       {
         "file": "src/components/settings/daily-summary-group-reports.tsx",
-        "line": 217
+        "line": 218
       },
       {
         "file": "src/components/settings/server-groups-settings.tsx",
@@ -6960,6 +7062,10 @@
       {
         "file": "src/components/dashboard/dashboard-group-filter.tsx",
         "line": 109
+      },
+      {
+        "file": "src/components/settings/daily-summary-group-reports.tsx",
+        "line": 226
       }
     ]
   },
@@ -6986,7 +7092,7 @@
     "locations": [
       {
         "file": "src/components/dashboard/dashboard-summary-cards.tsx",
-        "line": 39
+        "line": 38
       }
     ]
   },
@@ -7013,7 +7119,32 @@
     "locations": [
       {
         "file": "src/components/dashboard/dashboard-summary-cards.tsx",
-        "line": 40
+        "line": 39
+      }
+    ]
+  },
+  "c6cffa42": {
+    "source": "{{groupName}} Servers",
+    "translated": {
+      "es": "Servidores de {{groupName}}",
+      "fr": "Serveurs {{groupName}}",
+      "pt-BR": "Servidores {{groupName}}",
+      "de": "{{groupName}}-Server",
+      "zh-Hans": "{{groupName}} 服务器",
+      "hi": "{{groupName}} सर्वर"
+    },
+    "models": {
+      "es": "google/gemini-3.1-flash-lite-preview",
+      "fr": "google/gemini-3.1-flash-lite-preview",
+      "pt-BR": "google/gemini-3.1-flash-lite-preview",
+      "de": "google/gemini-3.1-flash-lite-preview",
+      "zh-Hans": "google/gemini-3.1-flash-lite-preview",
+      "hi": "google/gemini-3.1-flash-lite-preview"
+    },
+    "locations": [
+      {
+        "file": "src/components/dashboard/dashboard-summary-cards.tsx",
+        "line": 55
       }
     ]
   },
@@ -7040,7 +7171,32 @@
     "locations": [
       {
         "file": "src/components/dashboard/dashboard-summary-cards.tsx",
-        "line": 60
+        "line": 55
+      }
+    ]
+  },
+  "a6aecbe8": {
+    "source": "{{groupName}} Backup Jobs",
+    "translated": {
+      "es": "Tareas de copia de seguridad de {{groupName}}",
+      "fr": "Tâches de sauvegarde {{groupName}}",
+      "pt-BR": "Tarefas de backup {{groupName}}",
+      "de": "{{groupName}}-Backup-Jobs",
+      "zh-Hans": "{{groupName}} 备份任务",
+      "hi": "{{groupName}} बैकअप जॉब"
+    },
+    "models": {
+      "es": "google/gemini-3.1-flash-lite-preview",
+      "fr": "google/gemini-3.1-flash-lite-preview",
+      "pt-BR": "google/gemini-3.1-flash-lite-preview",
+      "de": "google/gemini-3.1-flash-lite-preview",
+      "zh-Hans": "google/gemini-3.1-flash-lite-preview",
+      "hi": "google/gemini-3.1-flash-lite-preview"
+    },
+    "locations": [
+      {
+        "file": "src/components/dashboard/dashboard-summary-cards.tsx",
+        "line": 62
       }
     ]
   },
@@ -7067,11 +7223,36 @@
     "locations": [
       {
         "file": "src/components/dashboard/dashboard-summary-cards.tsx",
-        "line": 67
+        "line": 62
       },
       {
         "file": "src/components/server-details/server-detail-summary-items.tsx",
         "line": 103
+      }
+    ]
+  },
+  "c4ed5fad": {
+    "source": "{{groupName}} Backup Runs",
+    "translated": {
+      "es": "Ejecuciones de copia de seguridad de {{groupName}}",
+      "fr": "Exécutions de sauvegarde {{groupName}}",
+      "pt-BR": "Execuções de backup {{groupName}}",
+      "de": "{{groupName}}-Backup-Läufe",
+      "zh-Hans": "{{groupName}} 备份运行",
+      "hi": "{{groupName}} बैकअप रन"
+    },
+    "models": {
+      "es": "google/gemini-3.1-flash-lite-preview",
+      "fr": "google/gemini-3.1-flash-lite-preview",
+      "pt-BR": "google/gemini-3.1-flash-lite-preview",
+      "de": "google/gemini-3.1-flash-lite-preview",
+      "zh-Hans": "google/gemini-3.1-flash-lite-preview",
+      "hi": "google/gemini-3.1-flash-lite-preview"
+    },
+    "locations": [
+      {
+        "file": "src/components/dashboard/dashboard-summary-cards.tsx",
+        "line": 69
       }
     ]
   },
@@ -7098,11 +7279,36 @@
     "locations": [
       {
         "file": "src/components/dashboard/dashboard-summary-cards.tsx",
-        "line": 74
+        "line": 69
       },
       {
         "file": "src/components/server-details/server-detail-summary-items.tsx",
         "line": 114
+      }
+    ]
+  },
+  "ab413dc8": {
+    "source": "{{groupName}} Backup Size",
+    "translated": {
+      "es": "Tam. de copia de seguridad de {{groupName}}",
+      "fr": "Taille de sauvegarde {{groupName}}",
+      "pt-BR": "Tam. do backup {{groupName}}",
+      "de": "{{groupName}}-Backup-Größe",
+      "zh-Hans": "{{groupName}} 备份大小",
+      "hi": "{{groupName}} बैकअप का आकार"
+    },
+    "models": {
+      "es": "google/gemini-3.1-flash-lite-preview",
+      "fr": "google/gemini-3.1-flash-lite-preview",
+      "pt-BR": "google/gemini-3.1-flash-lite-preview",
+      "de": "google/gemini-3.1-flash-lite-preview",
+      "zh-Hans": "google/gemini-3.1-flash-lite-preview",
+      "hi": "google/gemini-3.1-flash-lite-preview"
+    },
+    "locations": [
+      {
+        "file": "src/components/dashboard/dashboard-summary-cards.tsx",
+        "line": 76
       }
     ]
   },
@@ -7129,7 +7335,32 @@
     "locations": [
       {
         "file": "src/components/dashboard/dashboard-summary-cards.tsx",
-        "line": 81
+        "line": 76
+      }
+    ]
+  },
+  "a775f952": {
+    "source": "{{groupName}} Storage Used",
+    "translated": {
+      "es": "Alm. utilizado de {{groupName}}",
+      "fr": "Stockage utilisé {{groupName}}",
+      "pt-BR": "Arm. usado {{groupName}}",
+      "de": "{{groupName}}-Speicherbelegung",
+      "zh-Hans": "{{groupName}} 已用存储空间",
+      "hi": "{{groupName}} उपयोग किया गया स्टोरेज"
+    },
+    "models": {
+      "es": "google/gemini-3.1-flash-lite-preview",
+      "fr": "google/gemini-3.1-flash-lite-preview",
+      "pt-BR": "google/gemini-3.1-flash-lite-preview",
+      "de": "google/gemini-3.1-flash-lite-preview",
+      "zh-Hans": "google/gemini-3.1-flash-lite-preview",
+      "hi": "google/gemini-3.1-flash-lite-preview"
+    },
+    "locations": [
+      {
+        "file": "src/components/dashboard/dashboard-summary-cards.tsx",
+        "line": 83
       }
     ]
   },
@@ -7156,11 +7387,36 @@
     "locations": [
       {
         "file": "src/components/dashboard/dashboard-summary-cards.tsx",
-        "line": 88
+        "line": 83
       },
       {
         "file": "src/components/server-details/server-detail-summary-items.tsx",
         "line": 142
+      }
+    ]
+  },
+  "b46cca5b": {
+    "source": "{{groupName}} Uploaded Size",
+    "translated": {
+      "es": "Tam. subido de {{groupName}}",
+      "fr": "Taille téléchargée {{groupName}}",
+      "pt-BR": "Tam. enviado {{groupName}}",
+      "de": "{{groupName}}-Hochgeladene Größe",
+      "zh-Hans": "{{groupName}} 已上传大小",
+      "hi": "{{groupName}} अपलोड किया गया आकार"
+    },
+    "models": {
+      "es": "google/gemini-3.1-flash-lite-preview",
+      "fr": "google/gemini-3.1-flash-lite-preview",
+      "pt-BR": "google/gemini-3.1-flash-lite-preview",
+      "de": "google/gemini-3.1-flash-lite-preview",
+      "zh-Hans": "google/gemini-3.1-flash-lite-preview",
+      "hi": "google/gemini-3.1-flash-lite-preview"
+    },
+    "locations": [
+      {
+        "file": "src/components/dashboard/dashboard-summary-cards.tsx",
+        "line": 90
       }
     ]
   },
@@ -7187,7 +7443,7 @@
     "locations": [
       {
         "file": "src/components/dashboard/dashboard-summary-cards.tsx",
-        "line": 95
+        "line": 90
       }
     ]
   },
@@ -7214,7 +7470,7 @@
     "locations": [
       {
         "file": "src/components/dashboard/dashboard-summary-cards.tsx",
-        "line": 103
+        "line": 98
       },
       {
         "file": "src/components/dashboard/overview-status-cards.tsx",
@@ -7245,7 +7501,7 @@
     "locations": [
       {
         "file": "src/components/dashboard/dashboard-summary-cards.tsx",
-        "line": 155
+        "line": 150
       }
     ]
   },
@@ -7297,11 +7553,11 @@
       },
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 1137
+        "line": 1136
       },
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 1336
+        "line": 1335
       }
     ]
   },
@@ -7328,19 +7584,19 @@
     "locations": [
       {
         "file": "src/components/dashboard/dashboard-table.tsx",
-        "line": 364
+        "line": 351
       },
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 842
+        "line": 841
       },
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 1075
+        "line": 1074
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 854
+        "line": 857
       }
     ]
   },
@@ -7367,7 +7623,7 @@
     "locations": [
       {
         "file": "src/components/dashboard/dashboard-table.tsx",
-        "line": 367
+        "line": 354
       },
       {
         "file": "src/components/server-details/server-backup-table.tsx",
@@ -7375,11 +7631,11 @@
       },
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 844
+        "line": 843
       },
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 1083
+        "line": 1082
       }
     ]
   },
@@ -7406,7 +7662,7 @@
     "locations": [
       {
         "file": "src/components/dashboard/dashboard-table.tsx",
-        "line": 371
+        "line": 358
       }
     ]
   },
@@ -7433,7 +7689,7 @@
     "locations": [
       {
         "file": "src/components/dashboard/dashboard-table.tsx",
-        "line": 377
+        "line": 364
       }
     ]
   },
@@ -7460,19 +7716,19 @@
     "locations": [
       {
         "file": "src/components/dashboard/dashboard-table.tsx",
-        "line": 384
+        "line": 371
       },
       {
         "file": "src/components/dashboard/dashboard-table.tsx",
-        "line": 718
+        "line": 705
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 878
+        "line": 881
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1134
+        "line": 1137
       },
       {
         "file": "src/components/ui/available-backups-modal.tsx",
@@ -7503,11 +7759,11 @@
     "locations": [
       {
         "file": "src/components/dashboard/dashboard-table.tsx",
-        "line": 387
+        "line": 374
       },
       {
         "file": "src/components/dashboard/dashboard-table.tsx",
-        "line": 678
+        "line": 665
       },
       {
         "file": "src/components/metrics-charts-panel.tsx",
@@ -7550,11 +7806,11 @@
     "locations": [
       {
         "file": "src/components/dashboard/dashboard-table.tsx",
-        "line": 390
+        "line": 377
       },
       {
         "file": "src/components/dashboard/dashboard-table.tsx",
-        "line": 692
+        "line": 679
       }
     ]
   },
@@ -7581,7 +7837,7 @@
     "locations": [
       {
         "file": "src/components/dashboard/dashboard-table.tsx",
-        "line": 393
+        "line": 380
       }
     ]
   },
@@ -7608,7 +7864,7 @@
     "locations": [
       {
         "file": "src/components/dashboard/dashboard-table.tsx",
-        "line": 396
+        "line": 383
       }
     ]
   },
@@ -7635,11 +7891,11 @@
     "locations": [
       {
         "file": "src/components/dashboard/dashboard-table.tsx",
-        "line": 399
+        "line": 386
       },
       {
         "file": "src/components/dashboard/dashboard-table.tsx",
-        "line": 712
+        "line": 699
       },
       {
         "file": "src/components/metrics-charts-panel.tsx",
@@ -7655,7 +7911,7 @@
       },
       {
         "file": "src/lib/daily-summary.ts",
-        "line": 173
+        "line": 174
       }
     ]
   },
@@ -7680,11 +7936,11 @@
     "locations": [
       {
         "file": "src/components/dashboard/dashboard-table.tsx",
-        "line": 402
+        "line": 389
       },
       {
         "file": "src/components/dashboard/dashboard-table.tsx",
-        "line": 723
+        "line": 710
       }
     ]
   },
@@ -7711,7 +7967,7 @@
     "locations": [
       {
         "file": "src/components/dashboard/dashboard-table.tsx",
-        "line": 405
+        "line": 392
       }
     ]
   },
@@ -7738,19 +7994,23 @@
     "locations": [
       {
         "file": "src/components/dashboard/dashboard-table.tsx",
-        "line": 417
+        "line": 407
       },
       {
         "file": "src/components/dashboard/dashboard-table.tsx",
-        "line": 609
+        "line": 599
+      },
+      {
+        "file": "src/components/dashboard/no-servers-empty-state.tsx",
+        "line": 25
       },
       {
         "file": "src/components/dashboard/overview-cards.tsx",
-        "line": 450
+        "line": 454
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 802
+        "line": 803
       },
       {
         "file": "src/components/settings/user-management-form.tsx",
@@ -7758,104 +8018,32 @@
       }
     ]
   },
-  "d993c88b": {
-    "source": "Collect data for your first server by clicking on",
+  "173c1d7d": {
+    "source": "No servers match the current filter.",
     "translated": {
-      "pt-BR": "Colete dados do seu primeiro servidor clicando em",
-      "fr": "Collectez les données de votre premier serveur en cliquant sur",
-      "de": "Erfassen Sie Daten für Ihren ersten Server durch Klicken auf",
-      "es": "Recopile datos de su primer servidor haciendo clic en",
-      "zh-CN": "点击以下按钮为您的第一台服务器采集数据",
-      "zh-Hans": "点击此处以收集您的第一台服务器数据",
-      "hi": "अपने पहले सर्वर के लिए डेटा एकत्र करने हेतु यहाँ क्लिक करें"
+      "pt-BR": "Nenhum servidor corresponde ao filtro atual.",
+      "de": "Keine Server entsprechen dem aktuellen Filter.",
+      "es": "Ningún servidor coincide con el filtro actual.",
+      "fr": "Aucun serveur ne correspond au filtre actuel.",
+      "zh-Hans": "没有服务器符合当前筛选条件。",
+      "hi": "वर्तमान फ़िल्टर से कोई सर्वर मेल नहीं खाता।"
     },
     "models": {
       "pt-BR": "google/gemini-3.1-flash-lite-preview",
-      "fr": "google/gemini-3.1-flash-lite-preview",
       "de": "google/gemini-3.1-flash-lite-preview",
       "es": "google/gemini-3.1-flash-lite-preview",
-      "zh-CN": "manual",
+      "fr": "google/gemini-3.1-flash-lite-preview",
       "zh-Hans": "google/gemini-3.1-flash-lite-preview",
       "hi": "google/gemini-3.1-flash-lite-preview"
     },
     "locations": [
       {
         "file": "src/components/dashboard/dashboard-table.tsx",
-        "line": 419
+        "line": 409
       },
       {
         "file": "src/components/dashboard/dashboard-table.tsx",
-        "line": 611
-      },
-      {
-        "file": "src/components/dashboard/overview-cards.tsx",
-        "line": 452
-      }
-    ]
-  },
-  "801ab246": {
-    "source": "Download",
-    "translated": {
-      "pt-BR": "Download",
-      "fr": "Télécharger",
-      "de": "Download",
-      "es": "Descargar",
-      "zh-CN": "下载",
-      "zh-Hans": "下载",
-      "hi": "डाउनलोड"
-    },
-    "models": {
-      "pt-BR": "google/gemini-3.1-flash-lite-preview",
-      "fr": "google/gemini-3.1-flash-lite-preview",
-      "de": "google/gemini-3.1-flash-lite-preview",
-      "es": "google/gemini-3.1-flash-lite-preview",
-      "zh-CN": "manual",
-      "zh-Hans": "google/gemini-3.1-flash-lite-preview",
-      "hi": "google/gemini-3.1-flash-lite-preview"
-    },
-    "locations": [
-      {
-        "file": "src/components/dashboard/dashboard-table.tsx",
-        "line": 421
-      },
-      {
-        "file": "src/components/dashboard/dashboard-table.tsx",
-        "line": 613
-      },
-      {
-        "file": "src/components/settings/application-logs-viewer.tsx",
-        "line": 459
-      }
-    ]
-  },
-  "4c4f80aa": {
-    "source": "(Collect backups logs)",
-    "translated": {
-      "pt-BR": "(Coletar logs de backup)",
-      "fr": "(Collecter les journaux de sauvegarde)",
-      "de": "(Backup-Protokolle erfassen)",
-      "es": "(Recopilar registros de copias de seguridad)",
-      "zh-CN": "（采集备份日志）",
-      "zh-Hans": "（收集备份日志）",
-      "hi": "(बैकअप लॉग एकत्र करें)"
-    },
-    "models": {
-      "pt-BR": "google/gemini-3.1-flash-lite-preview",
-      "fr": "google/gemini-3.1-flash-lite-preview",
-      "de": "google/gemini-3.1-flash-lite-preview",
-      "es": "google/gemini-3.1-flash-lite-preview",
-      "zh-CN": "manual",
-      "zh-Hans": "google/gemini-3.1-flash-lite-preview",
-      "hi": "google/gemini-3.1-flash-lite-preview"
-    },
-    "locations": [
-      {
-        "file": "src/components/dashboard/dashboard-table.tsx",
-        "line": 423
-      },
-      {
-        "file": "src/components/dashboard/dashboard-table.tsx",
-        "line": 615
+        "line": 601
       },
       {
         "file": "src/components/dashboard/overview-cards.tsx",
@@ -7886,11 +8074,11 @@
     "locations": [
       {
         "file": "src/components/dashboard/dashboard-table.tsx",
-        "line": 474
+        "line": 461
       },
       {
         "file": "src/components/dashboard/dashboard-table.tsx",
-        "line": 662
+        "line": 649
       },
       {
         "file": "src/components/server-details/server-detail-summary-items.tsx",
@@ -7921,11 +8109,11 @@
     "locations": [
       {
         "file": "src/components/dashboard/dashboard-table.tsx",
-        "line": 478
+        "line": 465
       },
       {
         "file": "src/components/dashboard/dashboard-table.tsx",
-        "line": 769
+        "line": 756
       }
     ]
   },
@@ -7952,11 +8140,11 @@
     "locations": [
       {
         "file": "src/components/dashboard/dashboard-table.tsx",
-        "line": 479
+        "line": 466
       },
       {
         "file": "src/components/dashboard/dashboard-table.tsx",
-        "line": 770
+        "line": 757
       }
     ]
   },
@@ -7983,11 +8171,11 @@
     "locations": [
       {
         "file": "src/components/dashboard/dashboard-table.tsx",
-        "line": 480
+        "line": 467
       },
       {
         "file": "src/components/dashboard/dashboard-table.tsx",
-        "line": 771
+        "line": 758
       }
     ]
   },
@@ -8014,11 +8202,11 @@
     "locations": [
       {
         "file": "src/components/dashboard/dashboard-table.tsx",
-        "line": 481
+        "line": 468
       },
       {
         "file": "src/components/dashboard/dashboard-table.tsx",
-        "line": 772
+        "line": 759
       }
     ]
   },
@@ -8045,11 +8233,11 @@
     "locations": [
       {
         "file": "src/components/dashboard/dashboard-table.tsx",
-        "line": 492
+        "line": 479
       },
       {
         "file": "src/components/dashboard/dashboard-table.tsx",
-        "line": 785
+        "line": 772
       }
     ]
   },
@@ -8076,7 +8264,7 @@
     "locations": [
       {
         "file": "src/components/dashboard/dashboard-table.tsx",
-        "line": 698
+        "line": 685
       }
     ]
   },
@@ -8103,7 +8291,7 @@
     "locations": [
       {
         "file": "src/components/dashboard/dashboard-table.tsx",
-        "line": 741
+        "line": 728
       },
       {
         "file": "src/components/settings/backup-notifications-form.tsx",
@@ -8182,7 +8370,7 @@
     "locations": [
       {
         "file": "src/components/dashboard/dashboard-table.tsx",
-        "line": 767
+        "line": 754
       }
     ]
   },
@@ -8209,7 +8397,7 @@
     "locations": [
       {
         "file": "src/components/dashboard/dashboard-table.tsx",
-        "line": 799
+        "line": 786
       },
       {
         "file": "src/components/server-details/server-backup-table.tsx",
@@ -8364,11 +8552,11 @@
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 358
+        "line": 359
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1188
+        "line": 1191
       },
       {
         "file": "src/components/status-badge.tsx",
@@ -8480,6 +8668,164 @@
       }
     ]
   },
+  "61811f3d": {
+    "source": "Open Settings, go to Servers, and click Set up new server to configure Duplicati automatically.",
+    "translated": {
+      "de": "Öffnen Sie die Einstellungen, gehen Sie zu Server und klicken Sie auf Neuen Server einrichten, um duplicati automatisch zu konfigurieren.",
+      "fr": "Ouvrez les Paramètres, allez dans Serveurs, puis cliquez sur Configurer un nouveau serveur pour configurer duplicati automatiquement.",
+      "pt-BR": "Abra as Configurações, vá para Servidores e clique em Configurar novo servidor para configurar o duplicati automaticamente.",
+      "es": "Abra Configuración, vaya a Servidores y haga clic en Configurar nuevo servidor para configurar duplicati automáticamente.",
+      "hi": "सेटिंग्स खोलें, सर्वर्स पर जाएं, और duplicati को स्वचालित रूप से कॉन्फ़िगर करने के लिए 'नया सर्वर सेट अप करें' पर क्लिक करें।",
+      "zh-Hans": "打开设置，前往服务器，然后点击“设置新服务器”以自动配置 duplicati。"
+    },
+    "models": {
+      "de": "google/gemini-3.1-flash-lite-preview",
+      "fr": "google/gemini-3.1-flash-lite-preview",
+      "pt-BR": "google/gemini-3.1-flash-lite-preview",
+      "es": "google/gemini-3.1-flash-lite-preview",
+      "hi": "google/gemini-3.1-flash-lite-preview",
+      "zh-Hans": "google/gemini-3.1-flash-lite-preview"
+    },
+    "locations": [
+      {
+        "file": "src/components/dashboard/no-servers-empty-state.tsx",
+        "line": 27
+      }
+    ]
+  },
+  "9dcb57f7": {
+    "source": "You can also collect data for your first server by clicking on",
+    "translated": {
+      "pt-BR": "Você também pode coletar dados para seu primeiro servidor clicando em",
+      "de": "Sie können auch Daten für Ihren ersten Server sammeln, indem Sie auf",
+      "es": "También puede recopilar datos para su primer servidor haciendo clic en",
+      "fr": "Vous pouvez également collecter des données pour votre premier serveur en cliquant sur",
+      "zh-Hans": "您也可以通过点击以下位置来收集首台服务器的数据：",
+      "hi": "आप अपने पहले सर्वर के लिए डेटा एकत्र करने हेतु यहाँ क्लिक भी कर सकते हैं"
+    },
+    "models": {
+      "pt-BR": "google/gemini-3.1-flash-lite-preview",
+      "de": "google/gemini-3.1-flash-lite-preview",
+      "es": "google/gemini-3.1-flash-lite-preview",
+      "fr": "google/gemini-3.1-flash-lite-preview",
+      "zh-Hans": "google/gemini-3.1-flash-lite-preview",
+      "hi": "google/gemini-3.1-flash-lite-preview"
+    },
+    "locations": [
+      {
+        "file": "src/components/dashboard/no-servers-empty-state.tsx",
+        "line": 30
+      }
+    ]
+  },
+  "801ab246": {
+    "source": "Download",
+    "translated": {
+      "pt-BR": "Download",
+      "fr": "Télécharger",
+      "de": "Download",
+      "es": "Descargar",
+      "zh-CN": "下载",
+      "zh-Hans": "下载",
+      "hi": "डाउनलोड"
+    },
+    "models": {
+      "pt-BR": "google/gemini-3.1-flash-lite-preview",
+      "fr": "google/gemini-3.1-flash-lite-preview",
+      "de": "google/gemini-3.1-flash-lite-preview",
+      "es": "google/gemini-3.1-flash-lite-preview",
+      "zh-CN": "manual",
+      "zh-Hans": "google/gemini-3.1-flash-lite-preview",
+      "hi": "google/gemini-3.1-flash-lite-preview"
+    },
+    "locations": [
+      {
+        "file": "src/components/dashboard/no-servers-empty-state.tsx",
+        "line": 35
+      },
+      {
+        "file": "src/components/settings/application-logs-viewer.tsx",
+        "line": 459
+      }
+    ]
+  },
+  "4c4f80aa": {
+    "source": "(Collect backups logs)",
+    "translated": {
+      "pt-BR": "(Coletar logs de backup)",
+      "fr": "(Collecter les journaux de sauvegarde)",
+      "de": "(Backup-Protokolle erfassen)",
+      "es": "(Recopilar registros de copias de seguridad)",
+      "zh-CN": "（采集备份日志）",
+      "zh-Hans": "（收集备份日志）",
+      "hi": "(बैकअप लॉग एकत्र करें)"
+    },
+    "models": {
+      "pt-BR": "google/gemini-3.1-flash-lite-preview",
+      "fr": "google/gemini-3.1-flash-lite-preview",
+      "de": "google/gemini-3.1-flash-lite-preview",
+      "es": "google/gemini-3.1-flash-lite-preview",
+      "zh-CN": "manual",
+      "zh-Hans": "google/gemini-3.1-flash-lite-preview",
+      "hi": "google/gemini-3.1-flash-lite-preview"
+    },
+    "locations": [
+      {
+        "file": "src/components/dashboard/no-servers-empty-state.tsx",
+        "line": 38
+      }
+    ]
+  },
+  "def3835c": {
+    "source": "in the toolbar.",
+    "translated": {
+      "pt-BR": "na barra de ferramentas.",
+      "de": "in der Symbolleiste klicken.",
+      "es": "en la barra de herramientas.",
+      "fr": "dans la barre d'outils.",
+      "zh-Hans": "位于工具栏中。",
+      "hi": "टूलबार में।"
+    },
+    "models": {
+      "pt-BR": "google/gemini-3.1-flash-lite-preview",
+      "de": "google/gemini-3.1-flash-lite-preview",
+      "es": "google/gemini-3.1-flash-lite-preview",
+      "fr": "google/gemini-3.1-flash-lite-preview",
+      "zh-Hans": "google/gemini-3.1-flash-lite-preview",
+      "hi": "google/gemini-3.1-flash-lite-preview"
+    },
+    "locations": [
+      {
+        "file": "src/components/dashboard/no-servers-empty-state.tsx",
+        "line": 38
+      }
+    ]
+  },
+  "5589d3c4": {
+    "source": "Open server settings",
+    "translated": {
+      "pt-BR": "Abrir configurações do servidor",
+      "de": "Servereinstellungen öffnen",
+      "es": "Abrir configuración del servidor",
+      "fr": "Ouvrir les paramètres du serveur",
+      "zh-Hans": "打开服务器设置",
+      "hi": "सर्वर सेटिंग्स खोलें"
+    },
+    "models": {
+      "pt-BR": "google/gemini-3.1-flash-lite-preview",
+      "de": "google/gemini-3.1-flash-lite-preview",
+      "es": "google/gemini-3.1-flash-lite-preview",
+      "fr": "google/gemini-3.1-flash-lite-preview",
+      "zh-Hans": "google/gemini-3.1-flash-lite-preview",
+      "hi": "google/gemini-3.1-flash-lite-preview"
+    },
+    "locations": [
+      {
+        "file": "src/components/dashboard/no-servers-empty-state.tsx",
+        "line": 44
+      }
+    ]
+  },
   "91f3a2c0": {
     "source": "Files",
     "translated": {
@@ -8503,7 +8849,7 @@
     "locations": [
       {
         "file": "src/components/dashboard/overview-cards.tsx",
-        "line": 247
+        "line": 248
       }
     ]
   },
@@ -8530,7 +8876,7 @@
     "locations": [
       {
         "file": "src/components/dashboard/overview-cards.tsx",
-        "line": 256
+        "line": 257
       }
     ]
   },
@@ -8557,7 +8903,7 @@
     "locations": [
       {
         "file": "src/components/dashboard/overview-cards.tsx",
-        "line": 265
+        "line": 266
       }
     ]
   },
@@ -8584,7 +8930,7 @@
     "locations": [
       {
         "file": "src/components/dashboard/overview-cards.tsx",
-        "line": 274
+        "line": 275
       }
     ]
   },
@@ -8611,7 +8957,7 @@
     "locations": [
       {
         "file": "src/components/dashboard/overview-cards.tsx",
-        "line": 297
+        "line": 298
       }
     ]
   },
@@ -8638,7 +8984,7 @@
     "locations": [
       {
         "file": "src/components/dashboard/overview-cards.tsx",
-        "line": 381
+        "line": 382
       }
     ]
   },
@@ -10429,7 +10775,7 @@
       },
       {
         "file": "src/components/settings/email-preview-dialog.tsx",
-        "line": 102
+        "line": 104
       },
       {
         "file": "src/components/settings/settings-page-client.tsx",
@@ -11907,23 +12253,23 @@
       },
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 211
+        "line": 233
       },
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 222
+        "line": 244
       },
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 230
+        "line": 252
       },
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 479
+        "line": 529
       },
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 870
+        "line": 873
       },
       {
         "file": "src/components/status-badge.tsx",
@@ -12041,11 +12387,15 @@
       },
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 1255
+        "line": 1254
+      },
+      {
+        "file": "src/components/settings/backup-monitoring-form.tsx",
+        "line": 1442
       },
       {
         "file": "src/components/settings/daily-summary-group-reports.tsx",
-        "line": 236
+        "line": 239
       }
     ]
   },
@@ -12080,7 +12430,11 @@
       },
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 1255
+        "line": 1254
+      },
+      {
+        "file": "src/components/settings/backup-monitoring-form.tsx",
+        "line": 1442
       },
       {
         "file": "src/components/settings/backup-notifications-form.tsx",
@@ -12172,6 +12526,10 @@
       {
         "file": "src/components/settings/settings-page-client.tsx",
         "line": 538
+      },
+      {
+        "file": "src/components/settings/setup-server-modal.tsx",
+        "line": 517
       }
     ]
   },
@@ -12494,11 +12852,11 @@
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 897
+        "line": 900
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1196
+        "line": 1199
       },
       {
         "file": "src/components/settings/user-management-form.tsx",
@@ -13298,7 +13656,7 @@
       },
       {
         "file": "src/components/settings/daily-summary-group-reports.tsx",
-        "line": 203
+        "line": 204
       },
       {
         "file": "src/components/settings/server-groups-settings.tsx",
@@ -14171,15 +14529,15 @@
       },
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 1520
+        "line": 1519
       },
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 894
+        "line": 945
       },
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 1030
+        "line": 1081
       },
       {
         "file": "src/components/settings/ip-allowlist-form.tsx",
@@ -14187,7 +14545,7 @@
       },
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 957
+        "line": 960
       },
       {
         "file": "src/components/settings/ntfy-form.tsx",
@@ -14195,11 +14553,11 @@
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1258
+        "line": 1260
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1406
+        "line": 1408
       },
       {
         "file": "src/components/settings/user-management-form.tsx",
@@ -14242,7 +14600,7 @@
       },
       {
         "file": "src/components/settings/daily-summary-group-reports.tsx",
-        "line": 241
+        "line": 244
       },
       {
         "file": "src/components/settings/server-groups-settings.tsx",
@@ -14578,7 +14936,7 @@
       },
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 987
+        "line": 990
       }
     ]
   },
@@ -14609,7 +14967,7 @@
       },
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 1568
+        "line": 1567
       }
     ]
   },
@@ -16036,11 +16394,11 @@
     "locations": [
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 335
+        "line": 334
       },
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 396
+        "line": 395
       }
     ]
   },
@@ -16067,7 +16425,7 @@
     "locations": [
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 375
+        "line": 374
       }
     ]
   },
@@ -16094,11 +16452,11 @@
     "locations": [
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 567
+        "line": 566
       },
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 708
+        "line": 707
       }
     ]
   },
@@ -16125,15 +16483,19 @@
     "locations": [
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
+        "line": 568
+      },
+      {
+        "file": "src/components/settings/backup-monitoring-form.tsx",
         "line": 569
       },
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 570
+        "line": 582
       },
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 583
+        "line": 709
       },
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
@@ -16141,11 +16503,7 @@
       },
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 711
-      },
-      {
-        "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 724
+        "line": 723
       }
     ]
   },
@@ -16172,11 +16530,11 @@
     "locations": [
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 575
+        "line": 574
       },
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 716
+        "line": 715
       }
     ]
   },
@@ -16224,11 +16582,11 @@
     "locations": [
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 576
+        "line": 575
       },
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 717
+        "line": 716
       }
     ]
   },
@@ -16276,11 +16634,11 @@
     "locations": [
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 576
+        "line": 575
       },
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 717
+        "line": 716
       }
     ]
   },
@@ -16328,11 +16686,11 @@
     "locations": [
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 576
+        "line": 575
       },
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 717
+        "line": 716
       }
     ]
   },
@@ -16359,7 +16717,7 @@
     "locations": [
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 610
+        "line": 609
       }
     ]
   },
@@ -16386,7 +16744,7 @@
     "locations": [
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 626
+        "line": 625
       }
     ]
   },
@@ -16413,7 +16771,7 @@
     "locations": [
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 648
+        "line": 647
       },
       {
         "file": "src/components/settings/backup-notifications-form.tsx",
@@ -16464,19 +16822,19 @@
     "locations": [
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
+        "line": 649
+      },
+      {
+        "file": "src/components/settings/backup-monitoring-form.tsx",
         "line": 650
       },
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 651
+        "line": 668
       },
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 669
-      },
-      {
-        "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 692
+        "line": 691
       }
     ]
   },
@@ -16503,7 +16861,7 @@
     "locations": [
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 662
+        "line": 661
       }
     ]
   },
@@ -16530,7 +16888,7 @@
     "locations": [
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 743
+        "line": 742
       }
     ]
   },
@@ -16557,11 +16915,11 @@
     "locations": [
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 745
+        "line": 744
       },
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 746
+        "line": 745
       }
     ]
   },
@@ -16588,7 +16946,7 @@
     "locations": [
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 769
+        "line": 768
       }
     ]
   },
@@ -16615,7 +16973,7 @@
     "locations": [
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 778
+        "line": 777
       }
     ]
   },
@@ -16642,7 +17000,7 @@
     "locations": [
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 798
+        "line": 797
       }
     ]
   },
@@ -16669,7 +17027,7 @@
     "locations": [
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 808
+        "line": 807
       }
     ]
   },
@@ -16696,7 +17054,7 @@
     "locations": [
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 841
+        "line": 840
       }
     ]
   },
@@ -16723,7 +17081,7 @@
     "locations": [
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 843
+        "line": 842
       }
     ]
   },
@@ -16750,7 +17108,7 @@
     "locations": [
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 845
+        "line": 844
       }
     ]
   },
@@ -16777,7 +17135,7 @@
     "locations": [
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 846
+        "line": 845
       }
     ]
   },
@@ -16804,7 +17162,7 @@
     "locations": [
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 847
+        "line": 846
       }
     ]
   },
@@ -16831,15 +17189,15 @@
     "locations": [
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 848
+        "line": 847
       },
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 1091
+        "line": 1090
       },
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 1395
+        "line": 1394
       }
     ]
   },
@@ -16866,7 +17224,7 @@
     "locations": [
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 849
+        "line": 848
       }
     ]
   },
@@ -16893,7 +17251,7 @@
     "locations": [
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 850
+        "line": 849
       }
     ]
   },
@@ -16920,7 +17278,7 @@
     "locations": [
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 851
+        "line": 850
       }
     ]
   },
@@ -16947,7 +17305,7 @@
     "locations": [
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 852
+        "line": 851
       }
     ]
   },
@@ -16974,7 +17332,7 @@
     "locations": [
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 853
+        "line": 852
       }
     ]
   },
@@ -17001,7 +17359,7 @@
     "locations": [
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 939
+        "line": 938
       }
     ]
   },
@@ -17028,7 +17386,7 @@
     "locations": [
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 946
+        "line": 945
       }
     ]
   },
@@ -17055,7 +17413,7 @@
     "locations": [
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 1012
+        "line": 1011
       }
     ]
   },
@@ -17082,7 +17440,7 @@
     "locations": [
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 1014
+        "line": 1013
       }
     ]
   },
@@ -17107,7 +17465,7 @@
     "locations": [
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 1021
+        "line": 1020
       }
     ]
   },
@@ -17132,7 +17490,7 @@
     "locations": [
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 1037
+        "line": 1036
       },
       {
         "file": "src/components/settings/backup-notifications-form.tsx",
@@ -17163,7 +17521,7 @@
     "locations": [
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 1054
+        "line": 1053
       }
     ]
   },
@@ -17190,7 +17548,7 @@
     "locations": [
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 1099
+        "line": 1098
       },
       {
         "file": "src/components/settings/settings-page-client.tsx",
@@ -17225,7 +17583,7 @@
     "locations": [
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 1107
+        "line": 1106
       }
     ]
   },
@@ -17252,7 +17610,7 @@
     "locations": [
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 1115
+        "line": 1114
       }
     ]
   },
@@ -17279,11 +17637,11 @@
     "locations": [
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 1123
+        "line": 1122
       },
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 1487
+        "line": 1486
       }
     ]
   },
@@ -17310,7 +17668,7 @@
     "locations": [
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 1218
+        "line": 1217
       }
     ]
   },
@@ -17337,11 +17695,11 @@
     "locations": [
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 1224
+        "line": 1223
       },
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 1410
+        "line": 1409
       }
     ]
   },
@@ -17368,7 +17726,7 @@
     "locations": [
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 1267
+        "line": 1266
       }
     ]
   },
@@ -17395,11 +17753,11 @@
     "locations": [
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 1287
+        "line": 1286
       },
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 1470
+        "line": 1469
       }
     ]
   },
@@ -17447,11 +17805,11 @@
     "locations": [
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 1288
+        "line": 1287
       },
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 1471
+        "line": 1470
       }
     ]
   },
@@ -17499,11 +17857,11 @@
     "locations": [
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 1289
+        "line": 1288
       },
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 1472
+        "line": 1471
       }
     ]
   },
@@ -17551,11 +17909,11 @@
     "locations": [
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 1290
+        "line": 1289
       },
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 1473
+        "line": 1472
       }
     ]
   },
@@ -17603,11 +17961,11 @@
     "locations": [
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 1291
+        "line": 1290
       },
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 1474
+        "line": 1473
       }
     ]
   },
@@ -17656,11 +18014,11 @@
     "locations": [
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 1292
+        "line": 1291
       },
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 1475
+        "line": 1474
       }
     ]
   },
@@ -17708,11 +18066,11 @@
     "locations": [
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 1293
+        "line": 1292
       },
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 1476
+        "line": 1475
       }
     ]
   },
@@ -17739,7 +18097,7 @@
     "locations": [
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 1520
+        "line": 1519
       }
     ]
   },
@@ -17766,7 +18124,7 @@
     "locations": [
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 1564
+        "line": 1563
       }
     ]
   },
@@ -17793,7 +18151,7 @@
     "locations": [
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 1567
+        "line": 1566
       }
     ]
   },
@@ -17820,7 +18178,7 @@
     "locations": [
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 1577
+        "line": 1576
       }
     ]
   },
@@ -17847,7 +18205,7 @@
     "locations": [
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 1577
+        "line": 1576
       }
     ]
   },
@@ -17874,7 +18232,7 @@
     "locations": [
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 1578
+        "line": 1577
       }
     ]
   },
@@ -17901,7 +18259,7 @@
     "locations": [
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 1587
+        "line": 1586
       },
       {
         "file": "src/components/settings/user-management-form.tsx",
@@ -17932,11 +18290,11 @@
     "locations": [
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 1587
+        "line": 1586
       },
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 1588
+        "line": 1587
       }
     ]
   },
@@ -17963,7 +18321,7 @@
     "locations": [
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 1597
+        "line": 1596
       }
     ]
   },
@@ -17990,7 +18348,7 @@
     "locations": [
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 1598
+        "line": 1597
       }
     ]
   },
@@ -18017,7 +18375,7 @@
     "locations": [
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 1605
+        "line": 1604
       }
     ]
   },
@@ -18044,7 +18402,7 @@
     "locations": [
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 1619
+        "line": 1618
       }
     ]
   },
@@ -18071,7 +18429,7 @@
     "locations": [
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 1620
+        "line": 1619
       }
     ]
   },
@@ -18098,7 +18456,7 @@
     "locations": [
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 1621
+        "line": 1620
       }
     ]
   },
@@ -18125,7 +18483,7 @@
     "locations": [
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 1642
+        "line": 1641
       }
     ]
   },
@@ -18152,7 +18510,7 @@
     "locations": [
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 1643
+        "line": 1642
       }
     ]
   },
@@ -18179,7 +18537,7 @@
     "locations": [
       {
         "file": "src/components/settings/backup-monitoring-form.tsx",
-        "line": 1644
+        "line": 1643
       }
     ]
   },
@@ -18751,15 +19109,23 @@
       },
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 289
+        "line": 262
       },
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 301
+        "line": 322
       },
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 310
+        "line": 334
+      },
+      {
+        "file": "src/components/settings/email-configuration-form.tsx",
+        "line": 343
+      },
+      {
+        "file": "src/components/settings/email-configuration-form.tsx",
+        "line": 354
       },
       {
         "file": "src/components/settings/ntfy-form.tsx",
@@ -18771,7 +19137,7 @@
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 462
+        "line": 463
       }
     ]
   },
@@ -18876,7 +19242,7 @@
       },
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 382
+        "line": 426
       }
     ]
   },
@@ -18911,7 +19277,7 @@
       },
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 374
+        "line": 418
       }
     ]
   },
@@ -18998,7 +19364,7 @@
       },
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 381
+        "line": 425
       }
     ]
   },
@@ -19142,7 +19508,7 @@
       },
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 731
+        "line": 734
       },
       {
         "file": "src/components/settings/ntfy-form.tsx",
@@ -22733,15 +23099,15 @@
       },
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 658
+        "line": 661
       },
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 659
+        "line": 662
       },
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 675
+        "line": 678
       }
     ]
   },
@@ -22770,7 +23136,7 @@
       },
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 674
+        "line": 677
       }
     ]
   },
@@ -22982,7 +23348,7 @@
       },
       {
         "file": "src/components/settings/daily-summary-group-reports.tsx",
-        "line": 202
+        "line": 203
       }
     ]
   },
@@ -23011,7 +23377,7 @@
       },
       {
         "file": "src/components/settings/daily-summary-group-reports.tsx",
-        "line": 148
+        "line": 149
       }
     ]
   },
@@ -23119,15 +23485,15 @@
       },
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 399
+        "line": 402
       },
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 761
+        "line": 764
       },
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 879
+        "line": 882
       },
       {
         "file": "src/components/settings/settings-page-client.tsx",
@@ -23341,7 +23707,7 @@
       },
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 774
+        "line": 825
       }
     ]
   },
@@ -23420,7 +23786,7 @@
       },
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 966
+        "line": 969
       }
     ]
   },
@@ -23449,15 +23815,15 @@
       },
       {
         "file": "src/components/settings/daily-summary-group-reports.tsx",
-        "line": 200
+        "line": 201
       },
       {
         "file": "src/components/settings/email-preview-dialog.tsx",
-        "line": 88
+        "line": 90
       },
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 966
+        "line": 969
       }
     ]
   },
@@ -23563,15 +23929,15 @@
       },
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 906
+        "line": 957
       },
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 976
+        "line": 979
       },
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 977
+        "line": 980
       },
       {
         "file": "src/components/settings/ntfy-form.tsx",
@@ -23962,11 +24328,11 @@
       },
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 875
+        "line": 878
       },
       {
         "file": "src/lib/daily-summary.ts",
-        "line": 170
+        "line": 171
       }
     ]
   },
@@ -23995,11 +24361,11 @@
       },
       {
         "file": "src/lib/daily-summary.ts",
-        "line": 135
+        "line": 136
       },
       {
         "file": "src/lib/daily-summary.ts",
-        "line": 184
+        "line": 185
       }
     ]
   },
@@ -24178,11 +24544,11 @@
       },
       {
         "file": "src/components/settings/daily-summary-group-reports.tsx",
-        "line": 201
+        "line": 202
       },
       {
         "file": "src/components/settings/daily-summary-group-reports.tsx",
-        "line": 268
+        "line": 271
       }
     ]
   },
@@ -24207,7 +24573,7 @@
     "locations": [
       {
         "file": "src/components/settings/daily-summary-group-reports.tsx",
-        "line": 103
+        "line": 104
       }
     ]
   },
@@ -24232,7 +24598,7 @@
     "locations": [
       {
         "file": "src/components/settings/daily-summary-group-reports.tsx",
-        "line": 129
+        "line": 130
       }
     ]
   },
@@ -24280,7 +24646,7 @@
     "locations": [
       {
         "file": "src/components/settings/daily-summary-group-reports.tsx",
-        "line": 137
+        "line": 138
       }
     ]
   },
@@ -24305,7 +24671,7 @@
     "locations": [
       {
         "file": "src/components/settings/daily-summary-group-reports.tsx",
-        "line": 141
+        "line": 142
       }
     ]
   },
@@ -24330,7 +24696,7 @@
     "locations": [
       {
         "file": "src/components/settings/daily-summary-group-reports.tsx",
-        "line": 150
+        "line": 151
       }
     ]
   },
@@ -24355,7 +24721,7 @@
     "locations": [
       {
         "file": "src/components/settings/daily-summary-group-reports.tsx",
-        "line": 154
+        "line": 155
       }
     ]
   },
@@ -24380,7 +24746,7 @@
     "locations": [
       {
         "file": "src/components/settings/daily-summary-group-reports.tsx",
-        "line": 156
+        "line": 157
       }
     ]
   },
@@ -24405,7 +24771,7 @@
     "locations": [
       {
         "file": "src/components/settings/daily-summary-group-reports.tsx",
-        "line": 165
+        "line": 166
       }
     ]
   },
@@ -24430,7 +24796,7 @@
     "locations": [
       {
         "file": "src/components/settings/daily-summary-group-reports.tsx",
-        "line": 168
+        "line": 169
       }
     ]
   },
@@ -24455,11 +24821,11 @@
     "locations": [
       {
         "file": "src/components/settings/daily-summary-group-reports.tsx",
-        "line": 174
+        "line": 175
       },
       {
         "file": "src/components/settings/daily-summary-group-reports.tsx",
-        "line": 213
+        "line": 214
       }
     ]
   },
@@ -24484,7 +24850,7 @@
     "locations": [
       {
         "file": "src/components/settings/daily-summary-group-reports.tsx",
-        "line": 177
+        "line": 178
       }
     ]
   },
@@ -24532,7 +24898,7 @@
     "locations": [
       {
         "file": "src/components/settings/daily-summary-group-reports.tsx",
-        "line": 186
+        "line": 187
       }
     ]
   },
@@ -24580,7 +24946,7 @@
     "locations": [
       {
         "file": "src/components/settings/daily-summary-group-reports.tsx",
-        "line": 188
+        "line": 189
       },
       {
         "file": "src/components/settings/server-groups-settings.tsx",
@@ -24592,11 +24958,11 @@
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 911
+        "line": 914
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1075
+        "line": 1078
       }
     ]
   },
@@ -24621,7 +24987,7 @@
     "locations": [
       {
         "file": "src/components/settings/daily-summary-group-reports.tsx",
-        "line": 199
+        "line": 200
       }
     ]
   },
@@ -24646,7 +25012,7 @@
     "locations": [
       {
         "file": "src/components/settings/daily-summary-group-reports.tsx",
-        "line": 220
+        "line": 221
       },
       {
         "file": "src/components/settings/user-management-form.tsx",
@@ -24679,7 +25045,7 @@
     "locations": [
       {
         "file": "src/components/settings/daily-summary-group-reports.tsx",
-        "line": 230
+        "line": 233
       }
     ]
   },
@@ -24704,7 +25070,7 @@
     "locations": [
       {
         "file": "src/components/settings/daily-summary-group-reports.tsx",
-        "line": 231
+        "line": 234
       }
     ]
   },
@@ -24729,7 +25095,7 @@
     "locations": [
       {
         "file": "src/components/settings/daily-summary-group-reports.tsx",
-        "line": 232
+        "line": 235
       }
     ]
   },
@@ -24754,7 +25120,7 @@
     "locations": [
       {
         "file": "src/components/settings/daily-summary-group-reports.tsx",
-        "line": 248
+        "line": 251
       }
     ]
   },
@@ -24802,7 +25168,7 @@
     "locations": [
       {
         "file": "src/components/settings/daily-summary-group-reports.tsx",
-        "line": 251
+        "line": 254
       }
     ]
   },
@@ -26412,15 +26778,15 @@
       },
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 924
+        "line": 975
       },
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 1006
+        "line": 1057
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1382
+        "line": 1384
       },
       {
         "file": "src/components/settings/user-management-form.tsx",
@@ -29145,11 +29511,11 @@
     "locations": [
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 178
+        "line": 200
       },
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 688
+        "line": 740
       }
     ]
   },
@@ -29176,11 +29542,11 @@
     "locations": [
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 182
+        "line": 204
       },
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 702
+        "line": 754
       }
     ]
   },
@@ -29207,11 +29573,11 @@
     "locations": [
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 186
+        "line": 208
       },
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 766
+        "line": 817
       }
     ]
   },
@@ -29238,11 +29604,11 @@
     "locations": [
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 192
+        "line": 214
       },
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 720
+        "line": 771
       }
     ]
   },
@@ -29269,11 +29635,11 @@
     "locations": [
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 195
+        "line": 217
       },
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 735
+        "line": 786
       }
     ]
   },
@@ -29300,11 +29666,11 @@
     "locations": [
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 200
+        "line": 222
       },
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 855
+        "line": 906
       }
     ]
   },
@@ -29331,7 +29697,7 @@
     "locations": [
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 212
+        "line": 234
       }
     ]
   },
@@ -29358,11 +29724,40 @@
     "locations": [
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 223
+        "line": 245
       },
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 231
+        "line": 253
+      }
+    ]
+  },
+  "dc07cd34": {
+    "source": "SMTP Server Port must be a number",
+    "translated": {
+      "pt-BR": "A porta do servidor SMTP deve ser um número",
+      "fr": "Le port du serveur SMTP doit être un nombre",
+      "es": "El puerto del servidor SMTP debe ser un número",
+      "de": "Der SMTP-Server-Port muss eine Zahl sein",
+      "hi": "SMTP सर्वर पोर्ट एक संख्या होनी चाहिए",
+      "zh-Hans": "SMTP 服务器端口必须为数字"
+    },
+    "models": {
+      "pt-BR": "google/gemini-3.1-flash-lite-preview",
+      "fr": "google/gemini-3.1-flash-lite-preview",
+      "es": "google/gemini-3.1-flash-lite-preview",
+      "de": "google/gemini-3.1-flash-lite-preview",
+      "hi": "google/gemini-3.1-flash-lite-preview",
+      "zh-Hans": "google/gemini-3.1-flash-lite-preview"
+    },
+    "locations": [
+      {
+        "file": "src/components/settings/email-configuration-form.tsx",
+        "line": 263
+      },
+      {
+        "file": "src/components/settings/email-configuration-form.tsx",
+        "line": 355
       }
     ]
   },
@@ -29389,7 +29784,7 @@
     "locations": [
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 265
+        "line": 298
       }
     ]
   },
@@ -29416,7 +29811,7 @@
     "locations": [
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 266
+        "line": 299
       }
     ]
   },
@@ -29443,7 +29838,7 @@
     "locations": [
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 275
+        "line": 308
       }
     ]
   },
@@ -29470,7 +29865,7 @@
     "locations": [
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 276
+        "line": 309
       }
     ]
   },
@@ -29497,7 +29892,7 @@
     "locations": [
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 290
+        "line": 323
       }
     ]
   },
@@ -29524,7 +29919,7 @@
     "locations": [
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 302
+        "line": 335
       }
     ]
   },
@@ -29551,7 +29946,7 @@
     "locations": [
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 311
+        "line": 344
       }
     ]
   },
@@ -29578,7 +29973,7 @@
     "locations": [
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 375
+        "line": 419
       }
     ]
   },
@@ -29605,7 +30000,7 @@
     "locations": [
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 418
+        "line": 462
       }
     ]
   },
@@ -29632,7 +30027,7 @@
     "locations": [
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 419
+        "line": 463
       }
     ]
   },
@@ -29659,7 +30054,7 @@
     "locations": [
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 428
+        "line": 472
       }
     ]
   },
@@ -29686,7 +30081,7 @@
     "locations": [
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 429
+        "line": 473
       }
     ]
   },
@@ -29713,7 +30108,7 @@
     "locations": [
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 480
+        "line": 530
       }
     ]
   },
@@ -29740,11 +30135,11 @@
     "locations": [
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 495
+        "line": 545
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 590
+        "line": 591
       }
     ]
   },
@@ -29771,19 +30166,19 @@
     "locations": [
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 506
+        "line": 556
       },
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 989
+        "line": 1040
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 601
+        "line": 602
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1365
+        "line": 1367
       }
     ]
   },
@@ -29810,7 +30205,7 @@
     "locations": [
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 538
+        "line": 589
       }
     ]
   },
@@ -29837,11 +30232,11 @@
     "locations": [
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 551
+        "line": 602
       },
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 559
+        "line": 610
       }
     ]
   },
@@ -29868,7 +30263,7 @@
     "locations": [
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 598
+        "line": 650
       }
     ]
   },
@@ -29895,19 +30290,19 @@
     "locations": [
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 611
+        "line": 663
       },
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 619
+        "line": 671
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 686
+        "line": 687
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 694
+        "line": 695
       }
     ]
   },
@@ -29934,7 +30329,7 @@
     "locations": [
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 657
+        "line": 709
       }
     ]
   },
@@ -29961,7 +30356,7 @@
     "locations": [
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 660
+        "line": 712
       }
     ]
   },
@@ -29986,7 +30381,7 @@
     "locations": [
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 667
+        "line": 719
       }
     ]
   },
@@ -30013,7 +30408,7 @@
     "locations": [
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 676
+        "line": 728
       }
     ]
   },
@@ -30040,7 +30435,7 @@
     "locations": [
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 676
+        "line": 728
       }
     ]
   },
@@ -30067,7 +30462,7 @@
     "locations": [
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 678
+        "line": 730
       }
     ]
   },
@@ -30094,7 +30489,7 @@
     "locations": [
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 678
+        "line": 730
       }
     ]
   },
@@ -30121,27 +30516,27 @@
     "locations": [
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 689
+        "line": 741
       },
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 703
+        "line": 755
       },
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 721
+        "line": 772
       },
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 736
+        "line": 787
       },
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 767
+        "line": 818
       },
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 857
+        "line": 908
       }
     ]
   },
@@ -30168,34 +30563,7 @@
     "locations": [
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 696
-      }
-    ]
-  },
-  "766ebcd5": {
-    "source": "587",
-    "translated": {
-      "pt-BR": "587",
-      "de": "587",
-      "fr": "587",
-      "es": "587",
-      "zh-CN": "587",
-      "zh-Hans": "587",
-      "hi": "587"
-    },
-    "models": {
-      "pt-BR": "google/gemini-3.1-flash-lite-preview",
-      "de": "google/gemini-3.1-flash-lite-preview",
-      "fr": "google/gemini-3.1-flash-lite-preview",
-      "es": "google/gemini-3.1-flash-lite-preview",
-      "zh-CN": "manual",
-      "zh-Hans": "google/gemini-3.1-flash-lite-preview",
-      "hi": "google/gemini-3.1-flash-lite-preview"
-    },
-    "locations": [
-      {
-        "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 710
+        "line": 748
       }
     ]
   },
@@ -30222,7 +30590,7 @@
     "locations": [
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 728
+        "line": 779
       }
     ]
   },
@@ -30249,7 +30617,7 @@
     "locations": [
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 747
+        "line": 798
       }
     ]
   },
@@ -30276,7 +30644,7 @@
     "locations": [
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 756
+        "line": 807
       }
     ]
   },
@@ -30303,7 +30671,7 @@
     "locations": [
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 779
+        "line": 830
       }
     ]
   },
@@ -30330,7 +30698,7 @@
     "locations": [
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 794
+        "line": 845
       }
     ]
   },
@@ -30357,7 +30725,7 @@
     "locations": [
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 809
+        "line": 860
       }
     ]
   },
@@ -30384,7 +30752,7 @@
     "locations": [
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 824
+        "line": 875
       }
     ]
   },
@@ -30411,7 +30779,7 @@
     "locations": [
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 829
+        "line": 880
       }
     ]
   },
@@ -30438,7 +30806,7 @@
     "locations": [
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 831
+        "line": 882
       }
     ]
   },
@@ -30465,7 +30833,7 @@
     "locations": [
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 832
+        "line": 883
       }
     ]
   },
@@ -30492,7 +30860,7 @@
     "locations": [
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 840
+        "line": 891
       }
     ]
   },
@@ -30519,7 +30887,7 @@
     "locations": [
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 846
+        "line": 897
       }
     ]
   },
@@ -30546,7 +30914,7 @@
     "locations": [
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 849
+        "line": 900
       }
     ]
   },
@@ -30573,7 +30941,7 @@
     "locations": [
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 859
+        "line": 910
       }
     ]
   },
@@ -30600,7 +30968,7 @@
     "locations": [
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 867
+        "line": 918
       }
     ]
   },
@@ -30627,7 +30995,7 @@
     "locations": [
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 873
+        "line": 924
       }
     ]
   },
@@ -30654,7 +31022,7 @@
     "locations": [
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 877
+        "line": 928
       }
     ]
   },
@@ -30681,7 +31049,7 @@
     "locations": [
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 894
+        "line": 945
       },
       {
         "file": "src/components/settings/ntfy-form.tsx",
@@ -30712,7 +31080,7 @@
     "locations": [
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 911
+        "line": 962
       }
     ]
   },
@@ -30739,11 +31107,11 @@
     "locations": [
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 924
+        "line": 975
       },
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 929
+        "line": 980
       }
     ]
   },
@@ -30770,7 +31138,7 @@
     "locations": [
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 931
+        "line": 982
       }
     ]
   },
@@ -30797,7 +31165,7 @@
     "locations": [
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 940
+        "line": 991
       }
     ]
   },
@@ -30824,7 +31192,7 @@
     "locations": [
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 953
+        "line": 1004
       }
     ]
   },
@@ -30851,11 +31219,11 @@
     "locations": [
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 972
+        "line": 1023
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1348
+        "line": 1350
       }
     ]
   },
@@ -30882,11 +31250,11 @@
     "locations": [
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 1009
+        "line": 1060
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1385
+        "line": 1387
       }
     ]
   },
@@ -30913,11 +31281,11 @@
     "locations": [
       {
         "file": "src/components/settings/email-configuration-form.tsx",
-        "line": 1033
+        "line": 1084
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1409
+        "line": 1411
       }
     ]
   },
@@ -30946,7 +31314,7 @@
       },
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 345
+        "line": 348
       }
     ]
   },
@@ -30996,7 +31364,7 @@
     "locations": [
       {
         "file": "src/components/settings/email-preview-dialog.tsx",
-        "line": 95
+        "line": 97
       }
     ]
   },
@@ -31021,7 +31389,7 @@
     "locations": [
       {
         "file": "src/components/settings/email-preview-dialog.tsx",
-        "line": 98
+        "line": 100
       }
     ]
   },
@@ -31668,7 +32036,7 @@
       },
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 89
+        "line": 91
       }
     ]
   },
@@ -31699,7 +32067,7 @@
       },
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 90
+        "line": 92
       }
     ]
   },
@@ -31730,7 +32098,36 @@
       },
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 91
+        "line": 93
+      }
+    ]
+  },
+  "2681c270": {
+    "source": "Name of the server group (- when no group contains a server, or when the server is ungrouped)",
+    "translated": {
+      "pt-BR": "Nome do grupo de servidores (- quando nenhum grupo contém um servidor, ou quando o servidor não está agrupado)",
+      "fr": "Nom du groupe de serveurs (- lorsqu'aucun groupe ne contient de serveur, ou lorsque le serveur n'est pas groupé)",
+      "es": "Nombre del grupo de servidores (- cuando ningún grupo contiene un servidor, o cuando el servidor no está agrupado)",
+      "de": "Name der Servergruppe (- wenn keine Gruppe einen Server enthält oder der Server keiner Gruppe zugeordnet ist)",
+      "zh-Hans": "服务器组名称（- 当没有组包含服务器，或服务器未分组时）",
+      "hi": "सर्वर समूह का नाम (- जब किसी समूह में कोई सर्वर न हो, या जब सर्वर अनग्रुप किया गया हो)"
+    },
+    "models": {
+      "pt-BR": "google/gemini-3.1-flash-lite-preview",
+      "fr": "google/gemini-3.1-flash-lite-preview",
+      "es": "google/gemini-3.1-flash-lite-preview",
+      "de": "google/gemini-3.1-flash-lite-preview",
+      "zh-Hans": "google/gemini-3.1-flash-lite-preview",
+      "hi": "google/gemini-3.1-flash-lite-preview"
+    },
+    "locations": [
+      {
+        "file": "src/components/settings/notification-templates-form.tsx",
+        "line": 48
+      },
+      {
+        "file": "src/components/settings/notification-templates-form.tsx",
+        "line": 94
       }
     ]
   },
@@ -31757,11 +32154,11 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 48
+        "line": 49
       },
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 92
+        "line": 95
       }
     ]
   },
@@ -31788,7 +32185,7 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 50
+        "line": 51
       }
     ]
   },
@@ -31815,7 +32212,7 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 51
+        "line": 52
       }
     ]
   },
@@ -31842,7 +32239,7 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 52
+        "line": 53
       }
     ]
   },
@@ -31869,7 +32266,7 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 53
+        "line": 54
       }
     ]
   },
@@ -31896,7 +32293,7 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 54
+        "line": 55
       }
     ]
   },
@@ -31923,7 +32320,7 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 55
+        "line": 56
       }
     ]
   },
@@ -31950,7 +32347,7 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 56
+        "line": 57
       }
     ]
   },
@@ -31977,7 +32374,7 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 57
+        "line": 58
       }
     ]
   },
@@ -32004,7 +32401,7 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 58
+        "line": 59
       }
     ]
   },
@@ -32031,7 +32428,7 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 59
+        "line": 60
       }
     ]
   },
@@ -32058,7 +32455,7 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 60
+        "line": 61
       }
     ]
   },
@@ -32085,7 +32482,7 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 61
+        "line": 62
       }
     ]
   },
@@ -32110,7 +32507,7 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 65
+        "line": 66
       }
     ]
   },
@@ -32135,7 +32532,7 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 66
+        "line": 67
       }
     ]
   },
@@ -32160,7 +32557,32 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 67
+        "line": 68
+      }
+    ]
+  },
+  "e01a6c8b": {
+    "source": "Name of the server group (- unless every server in the snapshot belongs to the same named group)",
+    "translated": {
+      "pt-BR": "Nome do grupo de servidores (- a menos que todos os servidores no snapshot pertençam ao mesmo grupo nomeado)",
+      "fr": "Nom du groupe de serveurs (- sauf si chaque serveur de l'instantané appartient au même groupe nommé)",
+      "es": "Nombre del grupo de servidores (- a menos que todos los servidores de la instantánea pertenezcan al mismo grupo con nombre)",
+      "de": "Name der Servergruppe (- sofern nicht jeder Server im Snapshot zur selben benannten Gruppe gehört)",
+      "zh-Hans": "服务器组名称（- 除非快照中的每台服务器都属于同一个命名组）",
+      "hi": "सर्वर समूह का नाम (- जब तक स्नैपशॉट का प्रत्येक सर्वर एक ही नामित समूह से संबंधित न हो)"
+    },
+    "models": {
+      "pt-BR": "google/gemini-3.1-flash-lite-preview",
+      "fr": "google/gemini-3.1-flash-lite-preview",
+      "es": "google/gemini-3.1-flash-lite-preview",
+      "de": "google/gemini-3.1-flash-lite-preview",
+      "zh-Hans": "google/gemini-3.1-flash-lite-preview",
+      "hi": "google/gemini-3.1-flash-lite-preview"
+    },
+    "locations": [
+      {
+        "file": "src/components/settings/notification-templates-form.tsx",
+        "line": 69
       }
     ]
   },
@@ -32185,7 +32607,7 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 68
+        "line": 70
       }
     ]
   },
@@ -32210,7 +32632,7 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 69
+        "line": 71
       }
     ]
   },
@@ -32235,7 +32657,7 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 71
+        "line": 73
       }
     ]
   },
@@ -32260,7 +32682,7 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 72
+        "line": 74
       }
     ]
   },
@@ -32285,7 +32707,7 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 73
+        "line": 75
       }
     ]
   },
@@ -32310,7 +32732,7 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 74
+        "line": 76
       }
     ]
   },
@@ -32335,7 +32757,7 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 75
+        "line": 77
       }
     ]
   },
@@ -32360,7 +32782,7 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 76
+        "line": 78
       }
     ]
   },
@@ -32385,7 +32807,7 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 77
+        "line": 79
       }
     ]
   },
@@ -32410,7 +32832,7 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 78
+        "line": 80
       }
     ]
   },
@@ -32435,7 +32857,7 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 79
+        "line": 81
       }
     ]
   },
@@ -32460,7 +32882,7 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 80
+        "line": 82
       }
     ]
   },
@@ -32485,7 +32907,7 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 81
+        "line": 83
       }
     ]
   },
@@ -32510,7 +32932,7 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 82
+        "line": 84
       }
     ]
   },
@@ -32535,7 +32957,7 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 83
+        "line": 85
       }
     ]
   },
@@ -32560,7 +32982,7 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 84
+        "line": 86
       }
     ]
   },
@@ -32585,7 +33007,7 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 85
+        "line": 87
       }
     ]
   },
@@ -32610,7 +33032,7 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 86
+        "line": 88
       }
     ]
   },
@@ -32637,7 +33059,7 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 94
+        "line": 97
       }
     ]
   },
@@ -32664,7 +33086,7 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 95
+        "line": 98
       }
     ]
   },
@@ -32691,7 +33113,7 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 96
+        "line": 99
       }
     ]
   },
@@ -32718,7 +33140,7 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 97
+        "line": 100
       }
     ]
   },
@@ -32745,7 +33167,7 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 98
+        "line": 101
       }
     ]
   },
@@ -32772,7 +33194,7 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 99
+        "line": 102
       }
     ]
   },
@@ -32799,11 +33221,11 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 170
+        "line": 173
       },
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 315
+        "line": 318
       }
     ]
   },
@@ -32830,11 +33252,11 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 191
+        "line": 194
       },
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 336
+        "line": 339
       }
     ]
   },
@@ -32861,7 +33283,7 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 201
+        "line": 204
       }
     ]
   },
@@ -32888,7 +33310,7 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 207
+        "line": 210
       }
     ]
   },
@@ -32915,7 +33337,7 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 216
+        "line": 219
       }
     ]
   },
@@ -32942,7 +33364,7 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 226
+        "line": 229
       }
     ]
   },
@@ -32969,7 +33391,7 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 227
+        "line": 230
       }
     ]
   },
@@ -32996,7 +33418,7 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 228
+        "line": 231
       }
     ]
   },
@@ -33023,7 +33445,7 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 229
+        "line": 232
       }
     ]
   },
@@ -33050,7 +33472,7 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 230
+        "line": 233
       }
     ]
   },
@@ -33077,7 +33499,7 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 238
+        "line": 241
       }
     ]
   },
@@ -33104,7 +33526,7 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 254
+        "line": 257
       }
     ]
   },
@@ -33129,7 +33551,7 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 257
+        "line": 260
       }
     ]
   },
@@ -33156,7 +33578,7 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 264
+        "line": 267
       }
     ]
   },
@@ -33183,11 +33605,11 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 269
+        "line": 272
       },
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 375
+        "line": 378
       }
     ]
   },
@@ -33212,7 +33634,7 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 351
+        "line": 354
       }
     ]
   },
@@ -33237,7 +33659,7 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 360
+        "line": 363
       }
     ]
   },
@@ -33262,7 +33684,7 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 363
+        "line": 366
       }
     ]
   },
@@ -33287,7 +33709,7 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 370
+        "line": 373
       }
     ]
   },
@@ -33314,11 +33736,11 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 393
+        "line": 396
       },
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 887
+        "line": 890
       }
     ]
   },
@@ -33345,11 +33767,11 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 395
+        "line": 398
       },
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 905
+        "line": 908
       }
     ]
   },
@@ -33376,11 +33798,11 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 397
+        "line": 400
       },
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 923
+        "line": 926
       }
     ]
   },
@@ -33407,11 +33829,11 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 596
+        "line": 599
       },
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 690
+        "line": 693
       }
     ]
   },
@@ -33438,11 +33860,11 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 608
+        "line": 611
       },
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 694
+        "line": 697
       }
     ]
   },
@@ -33469,7 +33891,7 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 725
+        "line": 728
       }
     ]
   },
@@ -33494,7 +33916,7 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 759
+        "line": 762
       }
     ]
   },
@@ -33519,7 +33941,7 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 760
+        "line": 763
       }
     ]
   },
@@ -33546,19 +33968,19 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 788
+        "line": 791
       },
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 986
+        "line": 989
       },
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 1051
+        "line": 1054
       },
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 1061
+        "line": 1064
       }
     ]
   },
@@ -33585,7 +34007,7 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 789
+        "line": 792
       }
     ]
   },
@@ -33612,7 +34034,7 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 798
+        "line": 801
       }
     ]
   },
@@ -33639,19 +34061,19 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 843
+        "line": 846
       },
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 995
+        "line": 998
       },
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 1071
+        "line": 1074
       },
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 1081
+        "line": 1084
       }
     ]
   },
@@ -33678,7 +34100,7 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 844
+        "line": 847
       }
     ]
   },
@@ -33705,7 +34127,7 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 851
+        "line": 854
       }
     ]
   },
@@ -33732,7 +34154,7 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 869
+        "line": 872
       }
     ]
   },
@@ -33759,7 +34181,7 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 874
+        "line": 877
       }
     ]
   },
@@ -33786,7 +34208,7 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 906
+        "line": 909
       }
     ]
   },
@@ -33813,7 +34235,7 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 924
+        "line": 927
       }
     ]
   },
@@ -33838,7 +34260,7 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 940
+        "line": 943
       }
     ]
   },
@@ -33863,7 +34285,7 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 941
+        "line": 944
       }
     ]
   },
@@ -33890,7 +34312,7 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 957
+        "line": 960
       }
     ]
   },
@@ -33917,7 +34339,7 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 976
+        "line": 979
       }
     ]
   },
@@ -33944,7 +34366,7 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 977
+        "line": 980
       }
     ]
   },
@@ -33971,7 +34393,7 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 1002
+        "line": 1005
       }
     ]
   },
@@ -33998,7 +34420,7 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 1009
+        "line": 1012
       }
     ]
   },
@@ -34023,7 +34445,7 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 1038
+        "line": 1041
       }
     ]
   },
@@ -34048,7 +34470,7 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 1039
+        "line": 1042
       }
     ]
   },
@@ -34075,7 +34497,7 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 1053
+        "line": 1056
       }
     ]
   },
@@ -34102,7 +34524,7 @@
     "locations": [
       {
         "file": "src/components/settings/notification-templates-form.tsx",
-        "line": 1073
+        "line": 1076
       }
     ]
   },
@@ -36043,7 +36465,7 @@
     "locations": [
       {
         "file": "src/components/settings/server-groups-settings.tsx",
-        "line": 723
+        "line": 725
       }
     ]
   },
@@ -36070,7 +36492,7 @@
     "locations": [
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 290
+        "line": 291
       }
     ]
   },
@@ -36097,7 +36519,7 @@
     "locations": [
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 300
+        "line": 301
       }
     ]
   },
@@ -36124,7 +36546,7 @@
     "locations": [
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 342
+        "line": 343
       }
     ]
   },
@@ -36151,7 +36573,7 @@
     "locations": [
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 343
+        "line": 344
       }
     ]
   },
@@ -36178,7 +36600,7 @@
     "locations": [
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 357
+        "line": 358
       }
     ]
   },
@@ -36205,7 +36627,7 @@
     "locations": [
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 373
+        "line": 374
       }
     ]
   },
@@ -36232,7 +36654,7 @@
     "locations": [
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 374
+        "line": 375
       }
     ]
   },
@@ -36259,7 +36681,7 @@
     "locations": [
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 443
+        "line": 444
       }
     ]
   },
@@ -36307,7 +36729,7 @@
     "locations": [
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 444
+        "line": 445
       }
     ]
   },
@@ -36355,7 +36777,7 @@
     "locations": [
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 444
+        "line": 445
       }
     ]
   },
@@ -36403,7 +36825,7 @@
     "locations": [
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 444
+        "line": 445
       }
     ]
   },
@@ -36430,7 +36852,7 @@
     "locations": [
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 450
+        "line": 451
       }
     ]
   },
@@ -36457,7 +36879,7 @@
     "locations": [
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 463
+        "line": 464
       }
     ]
   },
@@ -36484,7 +36906,7 @@
     "locations": [
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 515
+        "line": 516
       }
     ]
   },
@@ -36511,7 +36933,7 @@
     "locations": [
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 522
+        "line": 523
       }
     ]
   },
@@ -36538,7 +36960,7 @@
     "locations": [
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 578
+        "line": 579
       }
     ]
   },
@@ -36565,7 +36987,7 @@
     "locations": [
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 624
+        "line": 625
       },
       {
         "file": "src/components/settings/user-management-form.tsx",
@@ -36596,7 +37018,7 @@
     "locations": [
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 672
+        "line": 673
       }
     ]
   },
@@ -36623,7 +37045,7 @@
     "locations": [
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 801
+        "line": 802
       }
     ]
   },
@@ -36650,7 +37072,32 @@
     "locations": [
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 808
+        "line": 809
+      }
+    ]
+  },
+  "62887fa5": {
+    "source": "Click Set up new server to connect to Duplicati and apply the HTTP reporting settings automatically.",
+    "translated": {
+      "de": "Klicken Sie auf Neuen Server einrichten, um eine Verbindung zu duplicati herzustellen und die HTTP-Berichtseinstellungen automatisch anzuwenden.",
+      "fr": "Cliquez sur Configurer un nouveau serveur pour vous connecter à duplicati et appliquer automatiquement les paramètres de rapport HTTP.",
+      "pt-BR": "Clique em Configurar novo servidor para conectar ao duplicati e aplicar as configurações de relatório HTTP automaticamente.",
+      "es": "Haga clic en Configurar nuevo servidor para conectarse a duplicati y aplicar la configuración de informes HTTP automáticamente.",
+      "hi": "duplicati से कनेक्ट करने और HTTP रिपोर्टिंग सेटिंग्स को स्वचालित रूप से लागू करने के लिए 'नया सर्वर सेट अप करें' पर क्लिक करें।",
+      "zh-Hans": "点击“设置新服务器”以连接到 duplicati 并自动应用 HTTP 报告设置。"
+    },
+    "models": {
+      "de": "google/gemini-3.1-flash-lite-preview",
+      "fr": "google/gemini-3.1-flash-lite-preview",
+      "pt-BR": "google/gemini-3.1-flash-lite-preview",
+      "es": "google/gemini-3.1-flash-lite-preview",
+      "hi": "google/gemini-3.1-flash-lite-preview",
+      "zh-Hans": "google/gemini-3.1-flash-lite-preview"
+    },
+    "locations": [
+      {
+        "file": "src/components/settings/server-settings-form.tsx",
+        "line": 810
       }
     ]
   },
@@ -36677,7 +37124,7 @@
     "locations": [
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 825
+        "line": 828
       }
     ]
   },
@@ -36704,7 +37151,7 @@
     "locations": [
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 827
+        "line": 830
       }
     ]
   },
@@ -36731,7 +37178,7 @@
     "locations": [
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 839
+        "line": 842
       }
     ]
   },
@@ -36758,11 +37205,11 @@
     "locations": [
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 862
+        "line": 865
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1106
+        "line": 1109
       }
     ]
   },
@@ -36789,11 +37236,11 @@
     "locations": [
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 870
+        "line": 873
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1121
+        "line": 1124
       }
     ]
   },
@@ -36820,11 +37267,11 @@
     "locations": [
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 886
+        "line": 889
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1142
+        "line": 1145
       }
     ]
   },
@@ -36851,11 +37298,11 @@
     "locations": [
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 930
+        "line": 933
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1094
+        "line": 1097
       }
     ]
   },
@@ -36882,11 +37329,11 @@
     "locations": [
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 944
+        "line": 947
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1112
+        "line": 1115
       }
     ]
   },
@@ -36913,7 +37360,7 @@
     "locations": [
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 956
+        "line": 959
       }
     ]
   },
@@ -36940,11 +37387,11 @@
     "locations": [
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 983
+        "line": 986
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1160
+        "line": 1163
       }
     ]
   },
@@ -36971,11 +37418,11 @@
     "locations": [
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 988
+        "line": 991
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1165
+        "line": 1168
       }
     ]
   },
@@ -37002,11 +37449,11 @@
     "locations": [
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1001
+        "line": 1004
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1180
+        "line": 1183
       }
     ]
   },
@@ -37033,11 +37480,11 @@
     "locations": [
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1002
+        "line": 1005
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1181
+        "line": 1184
       }
     ]
   },
@@ -37064,15 +37511,15 @@
     "locations": [
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1004
+        "line": 1007
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1183
+        "line": 1186
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1273
+        "line": 1275
       }
     ]
   },
@@ -37099,11 +37546,11 @@
     "locations": [
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1006
+        "line": 1009
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1185
+        "line": 1188
       }
     ]
   },
@@ -37130,11 +37577,11 @@
     "locations": [
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1007
+        "line": 1010
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1186
+        "line": 1189
       }
     ]
   },
@@ -37161,11 +37608,11 @@
     "locations": [
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1008
+        "line": 1011
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1187
+        "line": 1190
       }
     ]
   },
@@ -37192,11 +37639,11 @@
     "locations": [
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1026
+        "line": 1029
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1207
+        "line": 1210
       }
     ]
   },
@@ -37223,7 +37670,7 @@
     "locations": [
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1127
+        "line": 1130
       }
     ]
   },
@@ -37250,7 +37697,7 @@
     "locations": [
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1261
+        "line": 1263
       },
       {
         "file": "src/components/settings/user-management-form.tsx",
@@ -37285,7 +37732,7 @@
     "locations": [
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1272
+        "line": 1274
       }
     ]
   },
@@ -37312,11 +37759,11 @@
     "locations": [
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1278
+        "line": 1280
       },
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1279
+        "line": 1281
       }
     ]
   },
@@ -37343,7 +37790,7 @@
     "locations": [
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1324
+        "line": 1326
       }
     ]
   },
@@ -37370,7 +37817,7 @@
     "locations": [
       {
         "file": "src/components/settings/server-settings-form.tsx",
-        "line": 1329
+        "line": 1331
       }
     ]
   },
@@ -37815,6 +38262,460 @@
       }
     ]
   },
+  "49de9c35": {
+    "source": "Set up new server",
+    "translated": {
+      "de": "Neuen Server einrichten",
+      "fr": "Configurer un nouveau serveur",
+      "pt-BR": "Configurar novo servidor",
+      "es": "Configurar nuevo servidor",
+      "hi": "नया सर्वर सेट अप करें",
+      "zh-Hans": "设置新服务器"
+    },
+    "models": {
+      "de": "google/gemini-3.1-flash-lite-preview",
+      "fr": "google/gemini-3.1-flash-lite-preview",
+      "pt-BR": "google/gemini-3.1-flash-lite-preview",
+      "es": "google/gemini-3.1-flash-lite-preview",
+      "hi": "google/gemini-3.1-flash-lite-preview",
+      "zh-Hans": "google/gemini-3.1-flash-lite-preview"
+    },
+    "locations": [
+      {
+        "file": "src/components/settings/setup-server-modal.tsx",
+        "line": 82
+      },
+      {
+        "file": "src/components/settings/setup-server-modal.tsx",
+        "line": 414
+      }
+    ]
+  },
+  "67c052db": {
+    "source": "Setup failed",
+    "translated": {
+      "de": "Einrichtung fehlgeschlagen",
+      "fr": "Échec de la configuration",
+      "pt-BR": "Falha na configuração",
+      "es": "Error en la configuración",
+      "hi": "सेटअप विफल रहा",
+      "zh-Hans": "设置失败"
+    },
+    "models": {
+      "de": "google/gemini-3.1-flash-lite-preview",
+      "fr": "google/gemini-3.1-flash-lite-preview",
+      "pt-BR": "google/gemini-3.1-flash-lite-preview",
+      "es": "google/gemini-3.1-flash-lite-preview",
+      "hi": "google/gemini-3.1-flash-lite-preview",
+      "zh-Hans": "google/gemini-3.1-flash-lite-preview"
+    },
+    "locations": [
+      {
+        "file": "src/components/settings/setup-server-modal.tsx",
+        "line": 277
+      }
+    ]
+  },
+  "3a7a6d3b": {
+    "source": "Max log lines must be a non-negative integer",
+    "translated": {
+      "pt-BR": "O máximo de linhas de log deve ser um número inteiro não negativo",
+      "de": "Die maximale Anzahl der Protokollzeilen muss eine nicht-negative Ganzzahl sein",
+      "es": "El máximo de líneas de registro debe ser un número entero no negativo",
+      "fr": "Le nombre max. de lignes de journal doit être un entier positif ou nul",
+      "zh-Hans": "最大日志行数必须为非负整数",
+      "hi": "अधिकतम लॉग पंक्तियाँ एक गैर-ऋणात्मक पूर्णांक होनी चाहिए"
+    },
+    "models": {
+      "pt-BR": "google/gemini-3.1-flash-lite-preview",
+      "de": "google/gemini-3.1-flash-lite-preview",
+      "es": "google/gemini-3.1-flash-lite-preview",
+      "fr": "google/gemini-3.1-flash-lite-preview",
+      "zh-Hans": "google/gemini-3.1-flash-lite-preview",
+      "hi": "google/gemini-3.1-flash-lite-preview"
+    },
+    "locations": [
+      {
+        "file": "src/components/settings/setup-server-modal.tsx",
+        "line": 287
+      }
+    ]
+  },
+  "d4d61e27": {
+    "source": "Please enter a hostname and password",
+    "translated": {
+      "pt-BR": "Insira um nome de host e uma senha",
+      "de": "Bitte geben Sie einen Hostnamen und ein Passwort ein",
+      "es": "Por favor, introduzca un nombre de host y una contraseña",
+      "fr": "Veuillez saisir un nom d'hôte et un mot de passe",
+      "zh-Hans": "请输入主机名和密码",
+      "hi": "कृपया होस्टनेम और पासवर्ड दर्ज करें"
+    },
+    "models": {
+      "pt-BR": "google/gemini-3.1-flash-lite-preview",
+      "de": "google/gemini-3.1-flash-lite-preview",
+      "es": "google/gemini-3.1-flash-lite-preview",
+      "fr": "google/gemini-3.1-flash-lite-preview",
+      "zh-Hans": "google/gemini-3.1-flash-lite-preview",
+      "hi": "google/gemini-3.1-flash-lite-preview"
+    },
+    "locations": [
+      {
+        "file": "src/components/settings/setup-server-modal.tsx",
+        "line": 296
+      }
+    ]
+  },
+  "b821895a": {
+    "source": "Please enter the duplistatus URL",
+    "translated": {
+      "pt-BR": "Insira a URL do duplistatus",
+      "de": "Bitte geben Sie die duplistatus-URL ein",
+      "es": "Por favor, introduzca la URL de duplistatus",
+      "fr": "Veuillez saisir l'URL du duplistatus",
+      "zh-Hans": "请输入 duplistatus URL",
+      "hi": "कृपया duplistatus URL दर्ज करें"
+    },
+    "models": {
+      "pt-BR": "google/gemini-3.1-flash-lite-preview",
+      "de": "google/gemini-3.1-flash-lite-preview",
+      "es": "google/gemini-3.1-flash-lite-preview",
+      "fr": "google/gemini-3.1-flash-lite-preview",
+      "zh-Hans": "google/gemini-3.1-flash-lite-preview",
+      "hi": "google/gemini-3.1-flash-lite-preview"
+    },
+    "locations": [
+      {
+        "file": "src/components/settings/setup-server-modal.tsx",
+        "line": 314
+      }
+    ]
+  },
+  "cf1e8c14": {
+    "source": "server",
+    "translated": {
+      "pt-BR": "servidor",
+      "de": "Server",
+      "es": "servidor",
+      "fr": "serveur",
+      "zh-Hans": "服务器",
+      "hi": "सर्वर"
+    },
+    "models": {
+      "pt-BR": "google/gemini-3.1-flash-lite-preview",
+      "de": "google/gemini-3.1-flash-lite-preview",
+      "es": "google/gemini-3.1-flash-lite-preview",
+      "fr": "google/gemini-3.1-flash-lite-preview",
+      "zh-Hans": "google/gemini-3.1-flash-lite-preview",
+      "hi": "google/gemini-3.1-flash-lite-preview"
+    },
+    "locations": [
+      {
+        "file": "src/components/settings/setup-server-modal.tsx",
+        "line": 356
+      }
+    ]
+  },
+  "5cec6464": {
+    "source": "Server configured",
+    "translated": {
+      "de": "Server konfiguriert",
+      "fr": "Serveur configuré",
+      "pt-BR": "Servidor configurado",
+      "es": "Servidor configurado",
+      "hi": "सर्वर कॉन्फ़िगर किया गया",
+      "zh-Hans": "服务器已配置"
+    },
+    "models": {
+      "de": "google/gemini-3.1-flash-lite-preview",
+      "fr": "google/gemini-3.1-flash-lite-preview",
+      "pt-BR": "google/gemini-3.1-flash-lite-preview",
+      "es": "google/gemini-3.1-flash-lite-preview",
+      "hi": "google/gemini-3.1-flash-lite-preview",
+      "zh-Hans": "google/gemini-3.1-flash-lite-preview"
+    },
+    "locations": [
+      {
+        "file": "src/components/settings/setup-server-modal.tsx",
+        "line": 358
+      }
+    ]
+  },
+  "d96bbb51": {
+    "source": "Duplicati reporting settings were applied to {{serverName}}.",
+    "translated": {
+      "pt-BR": "As configurações de relatório do duplicati foram aplicadas a {{serverName}}.",
+      "de": "Die duplicati-Berichtseinstellungen wurden auf {{serverName}} angewendet.",
+      "es": "La configuración de informes de duplicati se aplicó a {{serverName}}.",
+      "fr": "Les paramètres de rapport de duplicati ont été appliqués à {{serverName}}.",
+      "zh-Hans": "duplicati 报告设置已应用于 {{serverName}}。",
+      "hi": "Duplicati रिपोर्टिंग सेटिंग्स {{serverName}} पर लागू कर दी गई हैं।"
+    },
+    "models": {
+      "pt-BR": "google/gemini-3.1-flash-lite-preview",
+      "de": "google/gemini-3.1-flash-lite-preview",
+      "es": "google/gemini-3.1-flash-lite-preview",
+      "fr": "google/gemini-3.1-flash-lite-preview",
+      "zh-Hans": "google/gemini-3.1-flash-lite-preview",
+      "hi": "google/gemini-3.1-flash-lite-preview"
+    },
+    "locations": [
+      {
+        "file": "src/components/settings/setup-server-modal.tsx",
+        "line": 359
+      }
+    ]
+  },
+  "d6485e8a": {
+    "source": "Server configured, but collection failed",
+    "translated": {
+      "de": "Server konfiguriert, aber Sammlung fehlgeschlagen",
+      "fr": "Serveur configuré, mais échec de la collecte",
+      "pt-BR": "Servidor configurado, mas a coleta falhou",
+      "es": "Servidor configurado, pero la recopilación falló",
+      "hi": "सर्वर कॉन्फ़िगर किया गया, लेकिन कलेक्शन विफल रहा",
+      "zh-Hans": "服务器已配置，但收集失败"
+    },
+    "models": {
+      "de": "google/gemini-3.1-flash-lite-preview",
+      "fr": "google/gemini-3.1-flash-lite-preview",
+      "pt-BR": "google/gemini-3.1-flash-lite-preview",
+      "es": "google/gemini-3.1-flash-lite-preview",
+      "hi": "google/gemini-3.1-flash-lite-preview",
+      "zh-Hans": "google/gemini-3.1-flash-lite-preview"
+    },
+    "locations": [
+      {
+        "file": "src/components/settings/setup-server-modal.tsx",
+        "line": 374
+      }
+    ]
+  },
+  "2ba34ef8": {
+    "source": "Failed to collect backups",
+    "translated": {
+      "pt-BR": "Falha ao coletar backups",
+      "de": "Sammeln der Backups fehlgeschlagen",
+      "es": "Error al recopilar copias de seguridad",
+      "fr": "Échec de la collecte des sauvegardes",
+      "zh-Hans": "无法收集备份",
+      "hi": "बैकअप एकत्र करने में विफल"
+    },
+    "models": {
+      "pt-BR": "google/gemini-3.1-flash-lite-preview",
+      "de": "google/gemini-3.1-flash-lite-preview",
+      "es": "google/gemini-3.1-flash-lite-preview",
+      "fr": "google/gemini-3.1-flash-lite-preview",
+      "zh-Hans": "google/gemini-3.1-flash-lite-preview",
+      "hi": "google/gemini-3.1-flash-lite-preview"
+    },
+    "locations": [
+      {
+        "file": "src/components/settings/setup-server-modal.tsx",
+        "line": 375
+      }
+    ]
+  },
+  "e7dbf21c": {
+    "source": "Connect to a Duplicati server to apply the required HTTP reporting settings for duplistatus, or use it to update the configuration on an existing server.",
+    "translated": {
+      "pt-BR": "Conecte-se a um servidor duplicati para aplicar as configurações de relatório HTTP necessárias para o duplistatus ou use-o para atualizar a configuração em um servidor existente.",
+      "de": "Verbinden Sie sich mit einem duplicati-Server, um die erforderlichen HTTP-Berichtseinstellungen für duplistatus anzuwenden, oder verwenden Sie ihn, um die Konfiguration auf einem bestehenden Server zu aktualisieren.",
+      "es": "Conéctese a un servidor duplicati para aplicar la configuración de informes HTTP necesaria para duplistatus, o utilícelo para actualizar la configuración en un servidor existente.",
+      "fr": "Connectez-vous à un serveur duplicati pour appliquer les paramètres de rapport HTTP requis pour duplistatus, ou utilisez-le pour mettre à jour la configuration sur un serveur existant.",
+      "zh-Hans": "连接到 duplicati 服务器以应用 duplistatus 所需的 HTTP 报告设置，或使用它来更新现有服务器上的配置。",
+      "hi": "duplistatus के लिए आवश्यक HTTP रिपोर्टिंग सेटिंग्स लागू करने हेतु Duplicati सर्वर से कनेक्ट करें, या किसी मौजूदा सर्वर पर कॉन्फ़िगरेशन अपडेट करने के लिए इसका उपयोग करें।"
+    },
+    "models": {
+      "pt-BR": "google/gemini-3.1-flash-lite-preview",
+      "de": "google/gemini-3.1-flash-lite-preview",
+      "es": "google/gemini-3.1-flash-lite-preview",
+      "fr": "google/gemini-3.1-flash-lite-preview",
+      "zh-Hans": "google/gemini-3.1-flash-lite-preview",
+      "hi": "google/gemini-3.1-flash-lite-preview"
+    },
+    "locations": [
+      {
+        "file": "src/components/settings/setup-server-modal.tsx",
+        "line": 418
+      }
+    ]
+  },
+  "e82c2c0e": {
+    "source": "name or IP",
+    "translated": {
+      "pt-BR": "nome ou IP",
+      "de": "Name oder IP",
+      "es": "nombre o IP",
+      "fr": "nom ou IP",
+      "zh-Hans": "名称或 IP",
+      "hi": "नाम या IP"
+    },
+    "models": {
+      "pt-BR": "google/gemini-3.1-flash-lite-preview",
+      "de": "google/gemini-3.1-flash-lite-preview",
+      "es": "google/gemini-3.1-flash-lite-preview",
+      "fr": "google/gemini-3.1-flash-lite-preview",
+      "zh-Hans": "google/gemini-3.1-flash-lite-preview",
+      "hi": "google/gemini-3.1-flash-lite-preview"
+    },
+    "locations": [
+      {
+        "file": "src/components/settings/setup-server-modal.tsx",
+        "line": 458
+      }
+    ]
+  },
+  "01678570": {
+    "source": "Duplistatus URL",
+    "translated": {
+      "pt-BR": "URL do duplistatus",
+      "de": "duplistatus-URL",
+      "es": "URL de duplistatus",
+      "fr": "URL du duplistatus",
+      "zh-Hans": "duplistatus URL",
+      "hi": "duplistatus URL"
+    },
+    "models": {
+      "pt-BR": "google/gemini-3.1-flash-lite-preview",
+      "de": "google/gemini-3.1-flash-lite-preview",
+      "es": "google/gemini-3.1-flash-lite-preview",
+      "fr": "google/gemini-3.1-flash-lite-preview",
+      "zh-Hans": "google/gemini-3.1-flash-lite-preview",
+      "hi": "google/gemini-3.1-flash-lite-preview"
+    },
+    "locations": [
+      {
+        "file": "src/components/settings/setup-server-modal.tsx",
+        "line": 506
+      }
+    ]
+  },
+  "924f032d": {
+    "source": "API keys are required for uploads. Append ?api_key= to this URL.",
+    "translated": {
+      "pt-BR": "Chaves de API são necessárias para uploads. Adicione ?api_key= a esta URL.",
+      "de": "API-Schlüssel sind für Uploads erforderlich. Hängen Sie ?api_key= an diese URL an.",
+      "es": "Se requieren claves API para las cargas. Añada ?api_key= a esta URL.",
+      "fr": "Les clés API sont requises pour les téléchargements. Ajoutez ?api_key= à cette URL.",
+      "zh-Hans": "上传需要 API 密钥。请在此 URL 后附加 ?api_key=。",
+      "hi": "अपलोड के लिए API कुंजियों की आवश्यकता है। इस URL में ?api_key= जोड़ें।"
+    },
+    "models": {
+      "pt-BR": "google/gemini-3.1-flash-lite-preview",
+      "de": "google/gemini-3.1-flash-lite-preview",
+      "es": "google/gemini-3.1-flash-lite-preview",
+      "fr": "google/gemini-3.1-flash-lite-preview",
+      "zh-Hans": "google/gemini-3.1-flash-lite-preview",
+      "hi": "google/gemini-3.1-flash-lite-preview"
+    },
+    "locations": [
+      {
+        "file": "src/components/settings/setup-server-modal.tsx",
+        "line": 515
+      }
+    ]
+  },
+  "3a2a65f7": {
+    "source": "duplistatus also sets --send-http-log-level=Information and --allow-paths-in-log-messages=True, and chooses --send-http-json-urls or --send-http-url with JSON output for this Duplicati version.",
+    "translated": {
+      "pt-BR": "O duplistatus também define --send-http-log-level=Information e --allow-paths-in-log-messages=True, e escolhe --send-http-json-urls ou --send-http-url com saída JSON para esta versão do duplicati.",
+      "de": "duplistatus setzt außerdem --send-http-log-level=Information und --allow-paths-in-log-messages=True und wählt für diese duplicati-Version --send-http-json-urls oder --send-http-url mit JSON-Ausgabe.",
+      "es": "duplistatus también establece --send-http-log-level=Information y --allow-paths-in-log-messages=True, y elige --send-http-json-urls o --send-http-url con salida JSON para esta versión de duplicati.",
+      "fr": "duplistatus définit également --send-http-log-level=Information et --allow-paths-in-log-messages=True, et choisit --send-http-json-urls ou --send-http-url avec une sortie JSON pour cette version de duplicati.",
+      "zh-Hans": "duplistatus 还会设置 --send-http-log-level=Information 和 --allow-paths-in-log-messages=True，并为此 duplicati 版本选择 --send-http-json-urls 或 --send-http-url（使用 JSON 输出）。",
+      "hi": "duplistatus --send-http-log-level=Information और --allow-paths-in-log-messages=True भी सेट करता है, और इस Duplicati संस्करण के लिए JSON आउटपुट के साथ --send-http-json-urls या --send-http-url चुनता है।"
+    },
+    "models": {
+      "pt-BR": "google/gemini-3.1-flash-lite-preview",
+      "de": "google/gemini-3.1-flash-lite-preview",
+      "es": "google/gemini-3.1-flash-lite-preview",
+      "fr": "google/gemini-3.1-flash-lite-preview",
+      "zh-Hans": "google/gemini-3.1-flash-lite-preview",
+      "hi": "google/gemini-3.1-flash-lite-preview"
+    },
+    "locations": [
+      {
+        "file": "src/components/settings/setup-server-modal.tsx",
+        "line": 535
+      }
+    ]
+  },
+  "b953fa7d": {
+    "source": "Collect backup logs now",
+    "translated": {
+      "pt-BR": "Coletar logs de backup agora",
+      "de": "Backup-Protokolle jetzt sammeln",
+      "es": "Recopilar registros de copia de seguridad ahora",
+      "fr": "Collecter les journaux de sauvegarde maintenant",
+      "zh-Hans": "立即收集备份日志",
+      "hi": "बैकअप लॉग अभी एकत्र करें"
+    },
+    "models": {
+      "pt-BR": "google/gemini-3.1-flash-lite-preview",
+      "de": "google/gemini-3.1-flash-lite-preview",
+      "es": "google/gemini-3.1-flash-lite-preview",
+      "fr": "google/gemini-3.1-flash-lite-preview",
+      "zh-Hans": "google/gemini-3.1-flash-lite-preview",
+      "hi": "google/gemini-3.1-flash-lite-preview"
+    },
+    "locations": [
+      {
+        "file": "src/components/settings/setup-server-modal.tsx",
+        "line": 545
+      }
+    ]
+  },
+  "7f1650ee": {
+    "source": "Setting up...",
+    "translated": {
+      "de": "Wird eingerichtet...",
+      "fr": "Configuration en cours...",
+      "pt-BR": "Configurando...",
+      "es": "Configurando...",
+      "hi": "सेट अप हो रहा है...",
+      "zh-Hans": "正在设置..."
+    },
+    "models": {
+      "de": "google/gemini-3.1-flash-lite-preview",
+      "fr": "google/gemini-3.1-flash-lite-preview",
+      "pt-BR": "google/gemini-3.1-flash-lite-preview",
+      "es": "google/gemini-3.1-flash-lite-preview",
+      "hi": "google/gemini-3.1-flash-lite-preview",
+      "zh-Hans": "google/gemini-3.1-flash-lite-preview"
+    },
+    "locations": [
+      {
+        "file": "src/components/settings/setup-server-modal.tsx",
+        "line": 557
+      }
+    ]
+  },
+  "3b075921": {
+    "source": "Set up server",
+    "translated": {
+      "de": "Server einrichten",
+      "fr": "Configurer le serveur",
+      "pt-BR": "Configurar servidor",
+      "es": "Configurar servidor",
+      "hi": "सर्वर सेट अप करें",
+      "zh-Hans": "设置服务器"
+    },
+    "models": {
+      "de": "google/gemini-3.1-flash-lite-preview",
+      "fr": "google/gemini-3.1-flash-lite-preview",
+      "pt-BR": "google/gemini-3.1-flash-lite-preview",
+      "es": "google/gemini-3.1-flash-lite-preview",
+      "hi": "google/gemini-3.1-flash-lite-preview",
+      "zh-Hans": "google/gemini-3.1-flash-lite-preview"
+    },
+    "locations": [
+      {
+        "file": "src/components/settings/setup-server-modal.tsx",
+        "line": 560
+      }
+    ]
+  },
   "9c6dffda": {
     "source": "Some servers selected - click to select all visible",
     "translated": {
@@ -37890,7 +38791,7 @@
       },
       {
         "file": "src/lib/daily-summary.ts",
-        "line": 168
+        "line": 169
       }
     ]
   },
@@ -40859,7 +41760,7 @@
     "locations": [
       {
         "file": "src/lib/daily-summary.ts",
-        "line": 150
+        "line": 151
       }
     ]
   },
@@ -40884,7 +41785,7 @@
     "locations": [
       {
         "file": "src/lib/daily-summary.ts",
-        "line": 169
+        "line": 170
       }
     ]
   },
@@ -40909,7 +41810,7 @@
     "locations": [
       {
         "file": "src/lib/daily-summary.ts",
-        "line": 171
+        "line": 172
       }
     ]
   },
@@ -40934,7 +41835,7 @@
     "locations": [
       {
         "file": "src/lib/daily-summary.ts",
-        "line": 172
+        "line": 173
       }
     ]
   },
@@ -40959,7 +41860,7 @@
     "locations": [
       {
         "file": "src/lib/daily-summary.ts",
-        "line": 176
+        "line": 177
       }
     ]
   },
@@ -40984,19 +41885,19 @@
     "locations": [
       {
         "file": "src/lib/daily-summary.ts",
-        "line": 203
-      },
-      {
-        "file": "src/lib/daily-summary.ts",
         "line": 204
       },
       {
         "file": "src/lib/daily-summary.ts",
-        "line": 232
+        "line": 205
       },
       {
         "file": "src/lib/daily-summary.ts",
-        "line": 236
+        "line": 234
+      },
+      {
+        "file": "src/lib/daily-summary.ts",
+        "line": 238
       }
     ]
   },
@@ -41021,11 +41922,11 @@
     "locations": [
       {
         "file": "src/lib/daily-summary.ts",
-        "line": 206
+        "line": 207
       },
       {
         "file": "src/lib/daily-summary.ts",
-        "line": 207
+        "line": 208
       }
     ]
   },
@@ -41050,7 +41951,7 @@
     "locations": [
       {
         "file": "src/lib/daily-summary.ts",
-        "line": 239
+        "line": 241
       }
     ]
   }

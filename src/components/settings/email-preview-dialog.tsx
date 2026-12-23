@@ -67,7 +67,9 @@ export function EmailPreviewDialog({
       break;
     case 'text':
       body = (
-        <pre className="whitespace-pre-wrap rounded-md border bg-muted/30 p-3 text-sm">{text}</pre>
+        <div className="shrink-0 overflow-x-auto rounded-md border bg-muted/30">
+          <pre className="whitespace-pre p-3 font-mono text-sm">{text}</pre>
+        </div>
       );
       break;
     case 'ntfy':

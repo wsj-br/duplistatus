@@ -100,7 +100,7 @@
 
 कंटेनर के अंदर DNS कॉन्फ़िगरेशन की भी जाँच करें ([DNS Configuration for Podman Containers](../installation/installation.md#configuring-dns-for-podman-containers) पर अधिक देखें)
 
-- **duplicati 2.4 और बाद के संस्करण** पर, `/api/v1/systeminfo` एक खाली डिफ़ॉल्ट के साथ `machine-id` को सूचीबद्ध करता है। **duplistatus** duplicati सर्वर सेटिंग्स से कॉन्फ़िगर की गई id को पढ़ता है। यदि संग्रह अभी भी सर्वर की पहचान नहीं कर पा रहा है, तो **Duplicati → Settings → Advanced Options → Machine-id** सेट करें और पुनः प्रयास करें।
+- **Duplicati 2.4 और बाद के संस्करणों** पर, `/api/v1/systeminfo` एक खाली डिफ़ॉल्ट के साथ `machine-id` को सूचीबद्ध करता है और `/api/v1/serversettings` केवल तभी `--machine-id` को उजागर करता है जब स्पष्ट रूप से ओवरराइड किया गया हो। **नया सर्वर सेट अप करें** और **बैकअप लॉग एकत्र करें** मौजूद होने पर सर्वर सेटिंग्स से `--machine-id` को पढ़ते हैं; अन्यथा वे सर्वर को उसके रिपोर्ट किए गए `MachineName` के अंतर्गत एक अनंतिम id (`pending-*`) के साथ पंजीकृत करते हैं और पहला बैकअप अपलोड आने पर इसे स्वचालित रूप से Duplicati के वास्तविक `machine-id` से बदल देते हैं।
 
 ### पुराने संस्करण (0.9.x से पहले) से अपग्रेड करें और लॉग इन नहीं कर पा रहे हैं {/* #upgrade-from-an-earlier-version-before-09x-and-cant-login */}
 

@@ -5,7 +5,10 @@
 ## Get Dashboard Data (Consolidated) - `/api/dashboard` {/* #get-dashboard-data-consolidated---apidashboard */}
 - **Endpoint**: `/api/dashboard`
 - **Method**: GET
-- **Description**: Retrieves all dashboard data in a single consolidated response, including server summaries, overall summary, and chart data.
+- **Description**: Returns the server summaries and totals visible to the signed-in user, plus the active group scope. Chart data is fetched separately.
+- **Authentication**: Requires an authenticated session. No CSRF token is needed for this GET.
+- **Query Parameters**:
+  - `group` (optional): A server group ID, `ungrouped`, or `all`. Omit it or use `all` to include all servers visible to the signed-in user. Selecting a group never expands that user's server access.
 - **Response**:
   ```json
   {
@@ -13,62 +16,97 @@
       {
         "id": "server-id",
         "name": "Server Name",
+        "server_url": "https://duplicati.example.com",
+        "alias": "",
+        "note": "",
+        "groupId": "group-id",
+        "groupName": "Office",
+        "hasPassword": false,
+        "backupInfo": [
+          {
+            "name": "Backup Name",
+            "lastBackupDate": "2024-03-20T10:00:00Z",
+            "lastBackupId": "backup-id",
+            "lastBackupStatus": "Success",
+            "lastBackupDuration": "00:38:31",
+            "lastBackupListCount": 1,
+            "backupCount": 15,
+            "statusHistory": ["Warning", "Success"],
+            "fileCount": 1500,
+            "fileSize": 126089687807,
+            "storageSize": 43346796938,
+            "uploadedSize": 2397229507,
+            "warnings": 0,
+            "errors": 0,
+            "isBackupOverdue": false,
+            "notificationEvent": "warnings",
+            "expectedBackupDate": "2024-03-21T10:00:00Z",
+            "expectedBackupElapsed": "22 hours",
+            "lastNotificationSent": "N/A",
+            "availableBackups": ["2024-03-20T10:00:00Z"],
+            "duplicatiVersion": {
+              "raw": "2.4.0.0",
+              "versionNumber": "2.4.0.0",
+              "channel": null,
+              "latestVersionNumber": null,
+              "comparison": "unavailable"
+            }
+          }
+        ],
+        "totalBackupCount": 15,
+        "totalStorageSize": 43346796938,
+        "totalFileCount": 1500,
+        "totalFileSize": 126089687807,
+        "totalUploadedSize": 2397229507,
+        "haveOverdueBackups": false,
         "lastBackupDate": "2024-03-20T10:00:00Z",
         "lastBackupStatus": "Success",
         "lastBackupDuration": "00:38:31",
-        "lastBackupListCount": 10,
+        "lastBackupListCount": 1,
         "lastBackupName": "Backup Name",
         "lastBackupId": "backup-id",
-        "backupCount": 15,
-        "totalWarnings": 5,
-        "totalErrors": 0,
-        "availableBackups": ["v1", "v2", "v3"],
-        "isBackupOverdue": false,
-        "notificationEvent": "all",
-        "expectedBackupDate": "2024-03-21T10:00:00Z",
-        "expectedBackupElapsed": "2 hours ago",
         "lastOverdueCheck": "2024-03-20T12:00:00Z",
-        "lastNotificationSent": "N/A"
+        "backupNames": ["Backup Name"],
+        "backendVersion": "2.4.0.0",
+        "duplicatiVersion": {
+          "raw": "2.4.0.0",
+          "versionNumber": "2.4.0.0",
+          "channel": null,
+          "latestVersionNumber": null,
+          "comparison": "unavailable"
+        }
       }
     ],
     "overallSummary": {
-      "totalServers": 3,
-      "totalBackups": 9,
+      "totalServers": 1,
+      "totalBackups": 1,
+      "totalBackupsRuns": 15,
       "totalUploadedSize": 2397229507,
       "totalStorageUsed": 43346796938,
       "totalBackupSize": 126089687807,
-      "overdueBackupsCount": 2,
+      "overdueBackupsCount": 0,
       "secondsSinceLastBackup": 7200
     },
-    "chartData": [
-      {
-        "date": "20/03/2024",
-        "isoDate": "2024-03-20T10:00:00Z",
-        "uploadedSize": 1024000,
-        "duration": 45,
-        "fileCount": 1500,
-        "fileSize": 2048000,
-        "storageSize": 3072000,
-        "backupVersions": 5
-      }
-    ]
+    "groupScope": {
+      "status": "group",
+      "groupId": "group-id",
+      "groupName": "Office"
+    }
   }
   ```
 - **Error Responses**:
+  - `401`: Missing or invalid authenticated session
   - `500`: Server error fetching dashboard data
 - **Notes**:
-  - This endpoint consolidates the previous `/api/servers-summary` endpoint (which has been removed)
-  - The `overallSummary` field contains the same data as `/api/summary` (which is maintained for external applications)
-  - The `chartData` field contains the same data as `/api/chart-data/aggregated` (which still exists for direct access)
-  - Provides better performance by reducing multiple API calls to a single request
-  - All data is fetched in parallel for optimal performance
-  - The `secondsSinceLastBackup` field shows the time in seconds since the last backup across all servers
+  - `groupScope.status` is `all`, `group`, `ungrouped`, or `unavailable`. A missing or inaccessible requested group returns `unavailable` with an empty server list and zero totals.
+  - `secondsSinceLastBackup` is measured within the current scope and is `null` when it contains no backup.
+  - Use [aggregated chart data](chart-data-apis.md#get-aggregated-chart-data---apichart-dataaggregated) for charts and [external summary](external-apis.md) for integrations.
 
 ## Get All Servers - `/api/servers` {/* #get-all-servers---apiservers */}
 - **Endpoint**: `/api/servers`
 - **Method**: GET
-- **Description**: Retrieves a list of all servers with their basic information. Optionally includes backup information.
-- **Authentication**: Requires valid session and CSRF token
+- **Description**: Lists the servers visible to the signed-in user. Optionally includes backup information.
+- **Authentication**: Requires an authenticated session. No CSRF token is needed for this GET.
 - **Query Parameters**:
   - `includeBackups` (optional): Set to `true` to include backup information for each server
 - **Response** (without parameters):
@@ -78,7 +116,9 @@
       "id": "server-id",
       "name": "Server Name",
       "alias": "Server Alias",
-      "note": "Additional notes about the server"
+      "note": "Additional notes about the server",
+      "groupId": "group-id",
+      "groupName": "Office"
     }
   ]
   ```
@@ -92,15 +132,17 @@
       "server_url": "http://localhost:8200",
       "alias": "Server Alias",
       "note": "Additional notes about the server",
+      "groupId": "group-id",
+      "groupName": "Office",
       "hasPassword": true
     }
   ]
   ```
 - **Error Responses**:
-  - `401`: Unauthorized - Invalid session or CSRF token
+  - `401`: Missing or invalid authenticated session
   - `500`: Server error fetching servers
 - **Notes**:
-  - Returns server information including alias and note fields
+  - `groupId` and `groupName` are `null` for ungrouped servers.
   - When `includeBackups=true`, returns server-backup combinations with URLs and password status
   - Consolidates the previous `/api/servers-with-backups` endpoint (which has been removed)
   - Used for server selection, display, and configuration purposes

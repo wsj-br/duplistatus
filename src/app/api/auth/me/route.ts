@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { withCSRF } from '@/lib/csrf-middleware';
 import { getAuthContext } from '@/lib/auth-middleware';
+import { getStoredUserPreferences } from '@/lib/user-preferences-store';
 
 export const GET = withCSRF(async (request: NextRequest) => {
   try {
@@ -25,6 +26,7 @@ export const GET = withCSRF(async (request: NextRequest) => {
         isAdmin: authContext.isAdmin,
         mustChangePassword: authContext.mustChangePassword,
       },
+      preferences: getStoredUserPreferences(authContext.userId),
     });
 
   } catch (error) {

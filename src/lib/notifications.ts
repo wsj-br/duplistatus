@@ -1,6 +1,6 @@
 import nodemailer, { type Transporter, type TransportOptions } from 'nodemailer';
 import { getConfigBackupSettings, getNtfyConfig, getServerInfoById, getSMTPConfig, getNotificationTemplates, isDailySummaryEnabled } from './db-utils';
-import { notificationRecipientsForServer } from './server-groups';
+import { notificationRecipientsForServer, templateServerGroupName } from './server-groups';
 import { NotificationTemplate, Backup, BackupStatus, BackupKey, SMTPConnectionType, SupportedTemplateLanguage, NotificationDeliveryOutcome } from './types';
 import { defaultNotificationTemplates } from './default-config';
 import { isDevelopmentMode } from './utils';
@@ -671,6 +671,7 @@ async function processTemplate(
     ? `${serverInfo.alias} (${context.server_name})`
     : context.server_name;
   formattedContext.server_note = serverInfo?.note || '';
+  formattedContext.server_group = templateServerGroupName(context.server_id);
 
   formattedContext.backup_interval_value = 'backup_interval' in context ? context.backup_interval : '';
   formattedContext.backup_interval_type = '';

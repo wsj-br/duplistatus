@@ -53,7 +53,8 @@
 - bcrypt
 - express (Cron 服务), node-cron
 - nodemailer, qrcode
-- ai-i18n-tools, i18next, react-i18next（UI + 文档翻译流水线）
+- `@css-inline/css-inline` (电子邮件 CSS 内联)
+- ai-i18n-tools, i18next, react-i18next (UI 和文档翻译流水线)
 
 ### 类型检查与 Linting {/* #type-checking--linting */}
 - TypeScript（严格模式）
@@ -61,9 +62,9 @@
 - ESLint（扁平配置 `eslint.config.mjs` + `eslint-config-next`；通过 `pnpm lint` → `eslint .` 运行）
 - webpack
 
-### 构建与部署 {/* #build--deployment */}
-- Next.js 独立输出（`output: 'standalone'`），容器入口点启动 `server.js`。文件追踪仍会运行于 Docker 运行时镜像；`next.config.ts` 中的 `outputFileTracingExcludes` 会剔除仅用于构建的包（webpack、SWC 编译器原生文件、esbuild、CSS 压缩器）以及非 Linux 的 `better-sqlite3` 预构建文件。请勿排除 `@swc/helpers`、`sharp` 或 Linux sqlite 预构建文件。
-- Docker (node:alpine 基础镜像)，支持多架构构建 (AMD64, ARM64)。该镜像仅构建 Next.js 应用（不包含 Docusaurus 站点）；pnpm 版本取自 `package.json` 中的 `packageManager`
+### 构建和部署 {/* #build--deployment */}
+- Next.js 独立输出 (`output: 'standalone'`)，容器入口点启动 `server.js`。文件追踪仍会在 Docker 运行时镜像中运行；`outputFileTracingExcludes` 在 `next.config.ts` 中会剔除仅用于构建的包（webpack、SWC 编译器原生库、esbuild、CSS 压缩工具）以及非 Linux `better-sqlite3` 预构建版本和 css-inline 二进制文件。请勿排除 `@swc/helpers`、`sharp`、Linux sqlite 预构建版本或 Linux css-inline 原生库。
+- Docker (node:alpine 基础镜像)，支持多架构构建 (AMD64, ARM64)。该镜像仅构建 Next.js 应用（不包含 Docusaurus 站点）；pnpm 版本取自 `packageManager` 中的 `package.json`
 - 用于 CI/CD 的 GitHub Actions 工作流
 - Inkscape 用于徽标和图片
 - Docusaurus 用于文档

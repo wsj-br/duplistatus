@@ -53,7 +53,8 @@ Para Versão exatas, consulte [`package.json`](https://github.com/wsj-br/duplist
 - bcrypt
 - express (serviço cron), node-cron
 - nodemailer, qrcode
-- ai-i18n-tools, i18next, react-i18next (pipeline de tradução de UI + docs)
+- `@css-inline/css-inline` (inlining de CSS de e-mail)
+- ai-i18n-tools, i18next, react-i18next (pipeline de tradução de UI + documentação)
 
 ### Verificação de tipos e Linting {/* #type-checking--linting */}
 - TypeScript (modo estrito)
@@ -61,10 +62,10 @@ Para Versão exatas, consulte [`package.json`](https://github.com/wsj-br/duplist
 - ESLint (configuração flat `eslint.config.mjs` + `eslint-config-next`; execute via `pnpm lint` → `eslint .`)
 - webpack
 
-### Build e implantação {/* #build--deployment */}
-- Saída standalone do Next.js (`output: 'standalone'`) com entrypoint de contêiner iniciando `server.js`. O rastreamento de arquivos ainda é executado para a imagem de runtime do Docker; `outputFileTracingExcludes` em `next.config.ts` descarta pacotes apenas de build (webpack, nativos do compilador SWC, esbuild, minificadores CSS) e pré-builds `better-sqlite3` que não sejam Linux. Não exclua `@swc/helpers`, `sharp` ou pré-builds sqlite do Linux.
-- Docker (base node:alpine) com builds multi-arquitetura (AMD64, ARM64). A imagem compila apenas o aplicativo Next.js (não o site Docusaurus); a Versão do pnpm é obtida de `packageManager` em `package.json`
-- Workflows do GitHub Actions para CI/CD
+### Build & Deployment {/* #build--deployment */}
+- Saída standalone do Next.js (`output: 'standalone'`) com ponto de entrada de contêiner iniciando `server.js`. O rastreamento de arquivos ainda é executado para a imagem de runtime do Docker; `outputFileTracingExcludes` em `next.config.ts` descarta pacotes exclusivos de build (webpack, nativos do compilador SWC, esbuild, minificadores de CSS) e pré-builds `better-sqlite3` que não sejam Linux e binários css-inline. Não exclua `@swc/helpers`, `sharp`, pré-builds de sqlite para Linux ou nativos css-inline para Linux.
+- Docker (base node:alpine) com builds de arquitetura múltipla (AMD64, ARM64). A imagem compila apenas o aplicativo Next.js (não o site Docusaurus); a versão do pnpm é obtida de `packageManager` em `package.json`
+- Workflows de GitHub Actions para CI/CD
 - Inkscape para logotipos e imagens
 - Docusaurus para documentação
 - Greenfish Icon Editor para ícones

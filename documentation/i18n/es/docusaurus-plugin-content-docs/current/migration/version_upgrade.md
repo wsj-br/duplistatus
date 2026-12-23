@@ -30,6 +30,8 @@ Utilice la función de copia de seguridad de base de datos integrada:
 
 Para obtener más Detalles, consulte la documentación de autenticación de NTFY. [Mantenimiento de base de datos](../user-guide/settings/database-maintenance.md#database-backup)
 
+Para una restauración completa en otra instancia, conserve también el archivo `/app/data/.duplistatus.key` correspondiente. La exportación de la base de datos no lo incluye. Mantenga la clave privada y conserve sus permisos `0400`. Sin esa clave, deberá volver a introducir la configuración cifrada, como las contraseñas de SMTP y del servidor duplicati.
+
 ### Si está ejecutando una versión anterior a la 1.2.1 {/* #if-youre-running-a-version-before-121 */}
 
 #### Copia de seguridad {/* #backup */}
@@ -156,6 +158,17 @@ Busque mensajes como:
 - `"All migrations completed successfully"`
 
 ## Notas de migración específicas de la Versión {/* #version-specific-migration-notes */}
+
+### Actualización a la Versión 1.6.0 (Esquema v4.5) {/* #upgrading-to-version-160-schema-v45 */}
+
+- Las migraciones 4.4 y 4.5 se ejecutan automáticamente al iniciar. Los servidores existentes se inician como Sin agrupar; el Historial de copias de seguridad, el acceso de Usuario y los ámbitos de las claves de API se conservan. No se requiere reagrupación ni reemplazo de claves.
+- Si utiliza [group-scoped upload keys](../user-guide/settings/api-keys-settings.md), mueva los servidores ya registrados al grupo correspondiente antes de cambiar a esas claves. Un servidor nuevo se une al grupo de la clave en su primera subida; un servidor ya registrado mediante **Recopilar registros de copia de seguridad** no se mueve mediante una subida.
+- El inicio en producción borra las sesiones existentes. Vuelva a Iniciar sesión después de actualizar. Las nuevas sesiones autenticadas caducan después de 90 días a menos que se invaliden antes.
+- Después del siguiente inicio de sesión, los valores existentes del navegador para el Idioma, el tema, el Formato regional y el resto de la Configuración de pantalla se importan una vez a la cuenta con la que se ha iniciado sesión.
+- Un intervalo de comprobación de copia de seguridad atrasada almacenado existente no cambia. Las nuevas instalaciones comprueban si hay Copias de seguridad atrasadas cada 10 minutos.
+- Las Plantillas de notificación almacenadas sin modificar se actualizan automáticamente para incluir `{server_group}`. Si personalizó una plantilla, añada `{server_group}` usted mismo, o Restablecer esa plantilla o Todos las plantillas a la Predeterminada en [Configuración → Plantillas](../user-guide/settings/notification-templates.md).
+
+Consulte las [release notes](../release-notes.md) para ver qué ha cambiado.
 
 ### Actualización a la Versión 0.9.x o posterior (Esquema v4.0) {/* #upgrading-to-version-09x-or-later-schema-v40 */}
 
@@ -290,13 +303,13 @@ Si necesita volver a una Versión Anterior:
 
 1. **Detenga el contenedor**: `docker stop <container-name>` (o `podman stop <container-name>`)
 2. **Busque su Copia de seguridad**: 
-   - Si creó una Copia de seguridad mediante la interfaz web (Versión 1.2.1+), utilice ese archivo de Copia de seguridad descargado
-   - Si creó una Copia de seguridad de volumen manual, extráigala primero
-   - Las copias de seguridad de migración automáticas se encuentran en el directorio de datos (archivos `.db` con marca de tiempo)
-3. **Restaure la Mantenimiento de base de datos**: 
-   - **Para copias de seguridad de la interfaz web (Versión 1.2.1+)**: Utilice la función de restauración en `Settings → Database Maintenance` (consulte [Mantenimiento de base de datos](../user-guide/settings/database-maintenance.md#database-restore))
-   - **Para copias de seguridad manuales**: Reemplace `backups.db` en su directorio/volumen de datos con el archivo de Copia de seguridad
-4. **Utilice la Versión anterior de la imagen**: Extraiga y ejecute la imagen de contenedor anterior
+   - Si creó una copia de seguridad mediante la interfaz web (Versión 1.2.1+), utilice ese archivo de copia de seguridad descargado
+   - Si creó una copia de seguridad de volumen manual, extráigala primero
+   - Las copias de seguridad de migración automática se encuentran en el directorio de datos (archivos `.db` con marca de tiempo)
+3. **Restaure la base de datos**: 
+   - **Para copias de seguridad de la interfaz web (Versión 1.2.1+)**: Utilice la función de restauración en **Configuración → Mantenimiento de base de datos** (consulte [Mantenimiento de base de datos](../user-guide/settings/database-maintenance.md#database-restore))
+   - **Para copias de seguridad manuales**: Reemplace `backups.db` en su directorio/volumen de datos con el archivo de copia de seguridad
+4. **Utilice la Versión de imagen anterior**: Extraiga y ejecute la imagen de contenedor anterior
 5. **Inicie el contenedor**: Inicie con la Versión anterior
 
 :::warning
@@ -355,13 +368,15 @@ docker inspect duplistatus --format '{{.Config.Image}}'
 | 0.6.x y anteriores | v1.0 | Esquema inicial |
 | 0.7.x | v2.0, v3.0 | Configuraciones añadidas, cambio de nombre de máquinas → Servidores |
 | 0.8.x | v3.1 | Campos de copia de seguridad mejorados, compatibilidad con cifrado |
-| 0.9.x, 1.0.x, 1.1.x, 1.2.x, 1.3.x | v4.0 | Control de acceso de Usuario, autenticación, registro de auditoría |
+| 0.9.x–1.4.x                | v4.0           | Control de acceso de usuario, autenticación, registro de auditoría |
+| 1.5.x                      | v4.1–v4.3      | Claves API, Resumen diario y acceso al servidor por usuario |
+| 1.6.0                      | v4.4, v4.5     | Grupos de servidores, Resumen diario de grupo y Destinatarios de correos de copia de seguridad, y Claves API con ámbito de grupo |
 
 ## Obtener Ayuda {/* #getting-help */}
 
-- **Documentación**: [Guía del Usuario](../user-guide/overview.md)
-- **Referencia de la API**: [Documentación de la API](../api-reference/overview.md)
-- **Cambios en la API**: [Cambios en la API incompatibles con versiones anteriores](api-changes.md)
-- **Notas de la versión**: Comprobar las notas de la versión específicas para ver cambios detallados
+- **Documentación**: [User Guide](../user-guide/overview.md)
+- **Referencia de API**: [API Documentation](../api-reference/overview.md)
+- **Cambios en la API**: [Backward-incompatible API changes](api-changes.md)
+- **Notas de la versión**: Comprobar las [release notes](../release-notes.md) para ver cambios detallados
 - **Comunidad**: [GitHub Discussions](https://github.com/wsj-br/duplistatus/discussions)
 - **Problemas**: [GitHub Issues](https://github.com/wsj-br/duplistatus/issues)

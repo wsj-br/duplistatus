@@ -1,9 +1,9 @@
 "use client";
 
-import React, { createContext, useContext, useState, useCallback, ReactNode, useEffect, useRef } from 'react';
+import React, { createContext, useContext, useState, useCallback, ReactNode, useEffect } from 'react';
 import type { ServerSummary } from '@/lib/types';
-import { getUserLocalStorageItem, setUserLocalStorageItem } from '@/lib/user-local-storage';
 import { useCurrentUser } from '@/hooks/use-current-user';
+import { useUserPreferences } from '@/contexts/user-preferences-context';
 
 interface ServerSelectionState {
   selectedServerId: string | null;
@@ -30,12 +30,7 @@ interface ServerSelectionProviderProps {
 
 export function ServerSelectionProvider({ children }: ServerSelectionProviderProps) {
   const currentUser = useCurrentUser();
-  // Use a ref to always access the latest currentUser value in callbacks
-  // This avoids closure staleness issues when callbacks are called after render
-  const currentUserRef = useRef(currentUser);
-  useEffect(() => {
-    currentUserRef.current = currentUser;
-  }, [currentUser]);
+  const { preferences, ready: preferencesReady, updatePreferences } = useUserPreferences();
   
   // Initialize view mode and overview side panel from localStorage (lazy initialization)
   const [state, setState] = useState<ServerSelectionState>(() => {
@@ -61,101 +56,60 @@ export function ServerSelectionProvider({ children }: ServerSelectionProviderPro
     };
   });
 
-  const hasLoadedUserConfigRef = useRef(false);
+  const [loadedUserId, setLoadedUserId] = useState<string | null>(null);
 
   // Load user-specific settings when user is available.
   // Also marks isInitialized=true once loading is done (whether user is
   // authenticated or not), so the dashboard doesn't stay stuck on the
   // loading screen when there is no session.
   useEffect(() => {
-    if (typeof window === 'undefined' || hasLoadedUserConfigRef.current) {
+    if (typeof window === 'undefined') {
       return;
     }
 
     // currentUser is undefined while the /api/auth/me fetch is in-flight; wait for it.
     // null means loading is done but no authenticated user (will be redirected to login).
-    if (currentUser === undefined) {
+    if (currentUser === undefined || !preferencesReady) {
       return;
     }
 
-    // If not authenticated, there are no user-specific settings to load.
-    // Mark as initialized so the UI is not stuck on the loading screen.
+    // If not authenticated, allow a later login to load that user's settings.
     if (currentUser === null) {
-      hasLoadedUserConfigRef.current = true;
+      setLoadedUserId(null);
       setState(prev => ({ ...prev, isInitialized: true }));
       return;
     }
 
-    try {
-      const savedViewMode = getUserLocalStorageItem('dashboard-view-mode', currentUser.id);
-      const savedOverviewSidePanel = getUserLocalStorageItem('overview-side-panel', currentUser.id);
-      
-      const viewMode = (savedViewMode === 'table' || savedViewMode === 'overview') 
-        ? savedViewMode 
-        : 'overview';
-      
-      const overviewSidePanel = (savedOverviewSidePanel === 'status' || savedOverviewSidePanel === 'chart')
-        ? savedOverviewSidePanel
-        : 'status';
-      
-      setState(prev => ({
-        ...prev,
-        viewMode: viewMode as 'table' | 'overview',
-        overviewSidePanel: overviewSidePanel as 'status' | 'chart',
-        isInitialized: true,
-      }));
-    } catch (error) {
-      console.error('Error loading settings from localStorage:', error);
-      // Mark as initialized even on error so the UI is not stuck
-      setState(prev => ({ ...prev, isInitialized: true }));
-    } finally {
-      hasLoadedUserConfigRef.current = true;
+    if (loadedUserId === currentUser.id) {
+      return;
     }
-  }, [currentUser]);
+
+    setState(prev => ({
+      ...prev,
+      viewMode: preferences.dashboardViewMode,
+      overviewSidePanel: preferences.overviewSidePanel,
+      isInitialized: true,
+    }));
+    setLoadedUserId(currentUser.id);
+  }, [currentUser, loadedUserId, preferences.dashboardViewMode, preferences.overviewSidePanel, preferencesReady]);
 
   const setSelectedServerId = useCallback((serverId: string | null) => {
     setState(prev => ({ ...prev, selectedServerId: serverId }));
   }, []);
 
   const setViewMode = useCallback((viewMode: 'table' | 'overview') => {
-    // Use ref to get latest currentUser value, avoiding closure staleness
-    const latestUser = currentUserRef.current;
-    setState(prev => {
-      if (typeof window !== 'undefined') {
-        const userId = latestUser?.id;
-        if (userId) {
-          try {
-            setUserLocalStorageItem('dashboard-view-mode', userId, viewMode);
-          } catch (error) {
-            console.error('Error saving view mode to localStorage:', error);
-          }
-        }
-      }
-      return { ...prev, viewMode };
-    });
-  }, []); // No dependencies - uses ref for latest value
+    setState(prev => ({ ...prev, viewMode }));
+    updatePreferences({ dashboardViewMode: viewMode });
+  }, [updatePreferences]);
 
   const setServers = useCallback((servers: ServerSummary[]) => {
     setState(prev => ({ ...prev, servers }));
   }, []);
 
   const setOverviewSidePanel = useCallback((panel: 'status' | 'chart') => {
-    // Use ref to get latest currentUser value, avoiding closure staleness
-    const latestUser = currentUserRef.current;
-    setState(prev => {
-      if (typeof window !== 'undefined') {
-        const userId = latestUser?.id;
-        if (userId) {
-          try {
-            setUserLocalStorageItem('overview-side-panel', userId, panel);
-          } catch (error) {
-            console.error('Error saving overview side panel to localStorage:', error);
-          }
-        }
-      }
-      return { ...prev, overviewSidePanel: panel };
-    });
-  }, []); // No dependencies - uses ref for latest value
+    setState(prev => ({ ...prev, overviewSidePanel: panel }));
+    updatePreferences({ overviewSidePanel: panel });
+  }, [updatePreferences]);
 
   const getSelectedServer = useCallback(() => {
     if (!state.selectedServerId) return null;

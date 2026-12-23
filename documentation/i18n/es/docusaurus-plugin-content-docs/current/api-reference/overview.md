@@ -52,7 +52,7 @@ Las respuestas de Error incluyen:
 Los campos `messages_array`, `warnings_array` y `errors_array` se almacenan como cadenas JSON en la base de datos y se devuelven como matrices en las respuestas de la API. Estos contienen los mensajes de registro, Advertencias y Errores reales de las operaciones de copia de seguridad de duplicati.
 
 ### Copias de seguridad disponibles {/* #available-backups */}
-El campo `available_backups` contiene una matriz de marcas de tiempo de la Versión de copia de seguridad (en formato ISO) que están disponibles para la restauración. Esto se extrae de los mensajes de registro de la copia de seguridad.
+El campo `available_backups` contiene las marcas de Hora de la Versión de la Copia de seguridad (en formato ISO) extraídas del registro para esa ejecución. Refleja lo que duplicati informó en ese momento y no verifica que esas versiones aún se puedan restaurar. Si el informe no incluyó las líneas de registro pertinentes, la lista detallada está No disponible.
 
 ### Campos de Duración {/* #duration-fields */}
 - `duration`: Formato legible por humanos (p. ej., "00:38:31")

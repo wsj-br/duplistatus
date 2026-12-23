@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getSessionIdFromRequest, validateSession, generateCSRFToken, createSession } from '@/lib/session-csrf';
+import { getSessionIdFromRequest, validateSession, generateCSRFToken, createSession, SESSION_MAX_AGE_SECONDS } from '@/lib/session-csrf';
 import { getClientIpAddress } from '@/lib/ip-utils';
 
 // Get CSRF token for the current session (creates session if needed)
@@ -27,7 +27,7 @@ export async function GET(request: NextRequest) {
       secure: process.env.NODE_ENV === 'production',
       sameSite: 'lax',
       path: '/',
-      maxAge: 60 * 60 * 24 * 7, // 1 week
+      maxAge: SESSION_MAX_AGE_SECONDS,
     });
     
     return response;

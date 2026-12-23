@@ -11,6 +11,8 @@ The database is stored in the application data directory:
 - **Docker Volume**: `duplistatus_data:/app/data`
 - **File Name**: `backups.db`
 
+The data directory also holds `.duplistatus.key`, which is needed to restore encrypted settings. See [Database Backup](../user-guide/settings/database-maintenance.md#database-backup).
+
 ## Database Migration System {/* #database-migration-system */}
 
 duplistatus uses an automated migration system to handle database schema changes between versions.
@@ -27,10 +29,10 @@ The following are historical migration versions that brought the database to its
 - **Schema v4.1** (Application v1.5.x): Added `api_keys` and default configuration keys for optional API-key authentication, IP allowlists, and upload limits
 - **Schema v4.2** (Application v1.5.x): Added `daily_summary_deliveries` ledger and default `daily_summary` configuration for optional daily summary notifications
 - **Schema v4.3** (Application v1.5.x): Added `users.access_all_servers` and `user_servers` for per-user server access
-- **Schema v4.4** (Application v1.5.x): Added `server_groups`, `servers.group_id`, `users.access_group_id`, group Daily Summary reports, and per-recipient delivery rows
-- **Schema v4.5** (Application v1.5.x): Added `server_groups.notification_recipients_json` for backup email recipients and `api_keys.group_id` for an optional group on a read or upload key
+- **Schema v4.4** (Application v1.6.0): Added `server_groups`, `servers.group_id`, `users.access_group_id`, group Daily Summary reports, and per-recipient delivery rows
+- **Schema v4.5** (Application v1.6.0): Added `server_groups.notification_recipients_json` for backup email recipients and `api_keys.group_id` for an optional group on a read or upload key
 
-Current application version (v1.5.x) uses **Schema v4.5** as the latest database schema version.
+Version 1.6.0 uses **Schema v4.5**.
 
 ### Migration Process {/* #migration-process */}
 
@@ -172,6 +174,7 @@ Stores application configuration settings.
 - `daily_summary`: Daily Summary mode, schedule, timezone, optional public dashboard URL, and optional SMTP recipient override (`smtpRecipient`; empty uses Email settings; a comma-separated list replaces that recipient and each address receives the same summary)
 - `cron_service`: Cron task schedules, including `daily-summary-dispatch` (`minute hour * * *` from `daily_summary.utcTime`)
 - `audit_retention_days`: Audit log retention period (default: 90 days)
+- `user.<userId>`: Per-user display and language preferences (JSON). Created when the user first saves or imports preferences. Deleted with the user account.
 
 ### Database Version Table {/* #database-version-table */}
 
@@ -316,7 +319,7 @@ Sessions are stored in the database with in-memory fallback:
 - **Primary Storage**: Database-backed sessions table
 - **Fallback**: In-memory storage (legacy support or error cases)
 - **Session ID**: Cryptographically secure random string
-- **Expiration**: Configurable session timeout
+- **Expiration**: 90 days from session creation; login starts a new session. Production startup and database restore clear existing sessions.
 - **CSRF Protection**: Cross-site request forgery protection
 - **Automatic Cleanup**: Expired sessions are automatically removed
 

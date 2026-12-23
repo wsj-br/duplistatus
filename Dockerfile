@@ -21,6 +21,7 @@ WORKDIR /app
 # Copy workspace configuration files (docs package.json keeps the workspace valid)
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml .pnpmfile.cjs ./
 COPY documentation/package.json ./documentation/package.json
+COPY packages/domutils-compat ./packages/domutils-compat
 
 # Install pnpm matching packageManager (build-only; not copied to runner)
 RUN npm install -g --allow-scripts=pnpm "pnpm@$(node -e "console.log(require('./package.json').packageManager.split('@')[1])")"

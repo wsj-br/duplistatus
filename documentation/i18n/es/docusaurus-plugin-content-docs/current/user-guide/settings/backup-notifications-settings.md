@@ -22,7 +22,7 @@ Cuando **Resumen diario** está habilitado, los correos electrónicos al destina
 
 Utilice el campo **Filtrar por nombre de servidor** para encontrar copias de seguridad por Nombre del servidor o Alias.
 
-Los administradores pueden abrir **Gestionar destinatarios del grupo** para editar las direcciones almacenadas en [Grupos de servidores](server-groups-settings.md#group-actions). Esas direcciones se añaden a los correos electrónicos de copia de seguridad y de atrasada elegibles. Los Destinatarios en esta Página permanecen en su lugar, y la misma dirección recibe una copia.
+Los administradores pueden abrir **Gestionar destinatarios del grupo** para editar las direcciones almacenadas en [Grupos de servidores](server-groups-settings.md#group-actions). Esas direcciones se añaden a los correos electrónicos de copia de seguridad y de tareas atrasada que cumplan los requisitos, sin añadir otra copia para las direcciones que ya reciben la alerta. Los destinatarios en esta Página permanecen en su lugar.
 
 <br/>
 
@@ -49,11 +49,11 @@ Los Destinos adicionales de notificación le permiten enviar notificaciones a Di
 
 La configuración de Destinos adicionales se indica mediante iconos contextuales junto a los nombres de Servidor y copia de seguridad:
 
-- **Icono de servidor** <IconButton icon="lucide:settings-2" style={{border: 'none', padding: 0, color: 'inherit', background: 'transparent'}} />: Aparece junto a los nombres de servidor cuando se configuran Destinos adicionales predeterminados a nivel de servidor.
+- **Icono de servidor** <IconButton icon="lucide:settings-2" style={{border: 'none', padding: 0, color: 'inherit', background: 'transparent'}} />: Aparece junto a los nombres de los servidores cuando se han configurado destinos adicionales predeterminados a nivel de servidor.
 
-- **Icono de copia de seguridad** <IconButton icon="lucide:external-link" style={{border: 'none', padding: 0, color: '#60a5fa', background: 'transparent'}} /> (azul): Aparece junto a los nombres de copia de seguridad cuando se configuran Destinos adicionales personalizados (anulando los valores predeterminados del servidor).
+- **Icono de copia de seguridad** <IconButton icon="lucide:external-link" style={{border: 'none', padding: 0, color: '#60a5fa', background: 'transparent'}} /> (azul): Aparece junto a los nombres de las copias de seguridad cuando se han configurado destinos adicionales personalizados (que anulan los valores predeterminados del servidor).
 
-- **Icono de copia de seguridad** <IconButton icon="lucide:external-link" style={{border: 'none', padding: 0, color: '#64748b', background: 'transparent'}} /> (gris): aparece junto a los nombres de las copias de seguridad cuando la copia de seguridad hereda destinos adicionales de los valores predeterminados del servidor.
+- **Icono de copia de seguridad** <IconButton icon="lucide:external-link" style={{border: 'none', padding: 0, color: '#64748b', background: 'transparent'}} /> (gris): Aparece junto a los nombres de las copias de seguridad cuando la copia de seguridad hereda los destinos adicionales de los valores predeterminados del servidor.
 
 Si no se muestra ningún icono, el servidor o la copia de seguridad no tienen destinos adicionales configurados.
 
@@ -64,13 +64,13 @@ Si no se muestra ningún icono, el servidor o la copia de seguridad no tienen de
 Puede configurar destinos adicionales predeterminados a nivel de servidor que todas las copias de seguridad en ese servidor heredarán automáticamente.
 
 1. Vaya a [Configuración → Notificaciones de copia de seguridad](backup-notifications-settings.md).
-2. La tabla está agrupada por servidor, con filas de encabezado de servidor distintas que muestran el Nombre del servidor, el Alias y el N.º de copias de seguridad.
-   - **Nota**: Para los servidores con una sola copia de seguridad, se muestra una fila combinada en lugar de un encabezado de servidor independiente. Los valores predeterminados a nivel de servidor no se pueden configurar directamente desde filas combinadas. Si necesita configurar los valores predeterminados del servidor para un servidor con una sola copia de seguridad, puede hacerlo añadiendo temporalmente otra copia de seguridad a ese servidor, o los Destinos adicionales de la copia de seguridad heredarán automáticamente de cualquier valor predeterminado del servidor existente.
-3. Haga clic en cualquier lugar de una fila de servidor para expandir la sección **Destinos adicionales predeterminados para este servidor**.
+2. La tabla está agrupada por servidor, con filas de encabezado de servidor distintas que muestran el Nombre del servidor, Alias y N.º de copias de seguridad.
+   - **Nota**: Para los servidores con una sola copia de seguridad, se muestra una fila combinada en lugar de un encabezado de servidor independiente. Los valores predeterminados a nivel de servidor no se pueden configurar directamente desde las filas combinadas. Si necesita configurar los valores predeterminados del servidor para un servidor con una sola copia de seguridad, puede hacerlo añadiendo temporalmente otra copia de seguridad a ese servidor, o los Destinos adicionales de la copia de seguridad heredarán automáticamente cualquier valor predeterminado del servidor existente.
+3. Haga clic en cualquier parte de una fila de servidor para expandir la sección **Destinos adicionales predeterminados para este servidor**.
 4. Configure los siguientes ajustes predeterminados:
-   - **Evento de notificación**: elija qué eventos activan notificaciones a los destinos adicionales (**Todos**, **Advertencias**, **Errores** o **Desactivado**).
-   - **Correos electrónicos adicionales**: introduzca una o varias direcciones de correo electrónico (separadas por comas) que recibirán notificaciones para todas las copias de seguridad en este servidor. Haga clic en el botón del icono <IconButton icon="lucide:send-horizontal" style={{border: 'none', padding: 0, color: 'inherit', background: 'transparent'}} /> para enviar un correo electrónico de prueba a las direcciones en el campo.
-   - **Tema NTFY adicional**: introduzca un nombre de tema de NTFY personalizado donde se publicarán las notificaciones para todas las copias de seguridad en este servidor. Haga clic en el botón del icono <IconButton icon="lucide:send-horizontal" style={{border: 'none', padding: 0, color: 'inherit', background: 'transparent'}} /> para enviar una notificación de prueba al tema, o haga clic en el botón del icono <IconButton icon="lucide:qr-code" style={{border: 'none', padding: 0, color: 'inherit', background: 'transparent'}} /> para mostrar un código QR para el tema y así Configure su dispositivo para recibir notificaciones.
+   - **Evento de notificación**: Elija qué eventos activan las notificaciones a los destinos adicionales (**Todos**, **Advertencias**, **Errores** o **Desactivado**).
+   - **Correos electrónicos adicionales**: Introduzca una o varias direcciones de correo electrónico (separadas por comas) que recibirán notificaciones para todas las copias de seguridad en este servidor. Haga clic en el botón del icono <IconButton icon="lucide:send-horizontal" style={{border: 'none', padding: 0, color: 'inherit', background: 'transparent'}} /> para enviar un correo electrónico de prueba a las direcciones del campo.
+   - **Tema NTFY adicional**: Introduzca un nombre de tema de NTFY personalizado donde se publicarán las notificaciones para todas las copias de seguridad en este servidor. Haga clic en el botón del icono <IconButton icon="lucide:send-horizontal" style={{border: 'none', padding: 0, color: 'inherit', background: 'transparent'}} /> para enviar una notificación de prueba al tema, o haga clic en el botón del icono <IconButton icon="lucide:qr-code" style={{border: 'none', padding: 0, color: 'inherit', background: 'transparent'}} /> para mostrar un código QR del tema y Configure su dispositivo para recibir notificaciones.
 
 **Gestión de valores predeterminados del servidor:**
 
@@ -81,16 +81,16 @@ Puede configurar destinos adicionales predeterminados a nivel de servidor que to
 
 Las copias de seguridad individuales heredan automáticamente los valores predeterminados del servidor, pero puede anularlos para tareas de copia de seguridad específicas.
 
-1. Haga clic en cualquier lugar de una fila de copia de seguridad para expandir su sección **Destinos adicionales**.
+1. Haga clic en cualquier parte de una fila de copia de seguridad para expandir su sección **Destinos adicionales**.
 2. Configure los siguientes ajustes:
-   - **Evento de notificación**: elija qué eventos activan notificaciones a los destinos adicionales (**Todos**, **Advertencias**, **Errores** o **Desactivado**).
-   - **Correos electrónicos adicionales**: introduzca una o varias direcciones de correo electrónico (separadas por comas) que recibirán notificaciones además del destinatario global. Haga clic en el botón del icono <IconButton icon="lucide:send-horizontal" style={{border: 'none', padding: 0, color: 'inherit', background: 'transparent'}} /> para enviar un correo electrónico de prueba a las direcciones en el campo.
-   - **Tema NTFY adicional**: introduzca un nombre de tema de NTFY personalizado donde se publicarán las notificaciones además del tema predeterminado. Haga clic en el botón del icono <IconButton icon="lucide:send-horizontal" style={{border: 'none', padding: 0, color: 'inherit', background: 'transparent'}} /> para enviar una notificación de prueba al tema, o haga clic en el botón del icono <IconButton icon="lucide:qr-code" style={{border: 'none', padding: 0, color: 'inherit', background: 'transparent'}} /> para mostrar un código QR para el tema y así Configure su dispositivo para recibir notificaciones.
+   - **Evento de notificación**: Elija qué eventos activan las notificaciones a los destinos adicionales (**Todos**, **Advertencias**, **Errores** o **Desactivado**).
+   - **Correos electrónicos adicionales**: Introduzca una o varias direcciones de correo electrónico (separadas por comas) que recibirán notificaciones además del destinatario global. Haga clic en el botón del icono <IconButton icon="lucide:send-horizontal" style={{border: 'none', padding: 0, color: 'inherit', background: 'transparent'}} /> para enviar un correo electrónico de prueba a las direcciones del campo.
+   - **Tema NTFY adicional**: Introduzca un nombre de tema de NTFY personalizado donde se publicarán las notificaciones además del tema predeterminado. Haga clic en el botón del icono <IconButton icon="lucide:send-horizontal" style={{border: 'none', padding: 0, color: 'inherit', background: 'transparent'}} /> para enviar una notificación de prueba al tema, o haga clic en el botón del icono <IconButton icon="lucide:qr-code" style={{border: 'none', padding: 0, color: 'inherit', background: 'transparent'}} /> para mostrar un código QR del tema y Configure su dispositivo para recibir notificaciones.
 
 **Indicadores de herencia:**
 
-- **Icono de enlace** <IconButton icon="lucide:link" style={{border: 'none', padding: 0, color: '#3b82f6', background: 'transparent'}} /> en azul: indica que el valor se hereda de los valores predeterminados del servidor. Al hacer clic en el campo se creará una anulación para su edición.
-- **Icono de enlace roto** <IconButton icon="lucide:link-2-off" style={{border: 'none', padding: 0, color: '#3b82f6', background: 'transparent'}} /> en azul: indica que el valor se ha anulado. Haga clic en el icono para revertir a la herencia.
+- **Icono de enlace** <IconButton icon="lucide:link" style={{border: 'none', padding: 0, color: '#3b82f6', background: 'transparent'}} /> en azul: Indica que el valor se hereda de los valores predeterminados del servidor. Al hacer clic en el campo se creará una anulación para su edición.
+- **Icono de enlace roto** <IconButton icon="lucide:link-2-off" style={{border: 'none', padding: 0, color: '#3b82f6', background: 'transparent'}} /> en azul: Indica que el valor ha sido anulado. Haga clic en el icono para volver a la herencia.
 
 **Comportamiento de los destinos adicionales:**
 

@@ -9,7 +9,7 @@
 
   ```json
   {
-    "cronExpression": "*/20 * * * *",
+    "cronExpression": "*/10 * * * *",
     "enabled": true
   }
   ```
@@ -30,7 +30,7 @@
 
   ```json
   {
-    "interval": "20min"
+    "interval": "10min"
   }
   ```
 
@@ -68,11 +68,11 @@
   }
   ```
 
-- **说明**:
-  - 代理请求至 `127.0.0.1` 上的 Cron 服务
-  - 设置时将 `CRON_SERVICE_SECRET` 转发为 `X-Cron-Service-Secret`
-  - 若 Cron 服务不可用则返回 503
+- **注意**：
+  - 将请求代理至 `127.0.0.1` 上的 cron 服务
+  - 设置后将 `CRON_SERVICE_SECRET` 转发为 `X-Cron-Service-Secret`
+  - 如果 cron 服务不可用，则返回 503
   - 同时支持 GET 和 POST 方法
-  - 用于通过 Web 界面进行 Cron 服务管理
-  - `POST /trigger/daily-summary-dispatch` 会被 Cron 服务拒绝；请改用 `/api/configuration/daily-summary/send`
-  - `POST /trigger/database-compact` 会立即运行每周压缩（孤立备份/服务器和通知设置，以及 SQLite `VACUUM`）
+  - 用于从 Web 界面管理 cron 服务
+  - `POST /trigger/daily-summary-dispatch` 会被 cron 服务拒绝；请改用 `/api/configuration/daily-summary/send`
+  - `POST /trigger/database-compact` 会立即运行每周压缩（孤立备份/服务器、通知设置和残留的用户偏好设置行，以及 SQLite `VACUUM`）

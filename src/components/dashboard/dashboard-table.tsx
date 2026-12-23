@@ -22,7 +22,7 @@ import { formatDateTime, formatDate } from "@/lib/date-format"; // Import locale
 import { SortableTableHead } from "@/components/ui/sortable-table-head";
 import { createSortedArray, type SortConfig } from "@/lib/sort-utils";
 import { useAvailableBackupsModal, AvailableBackupsIcon } from "@/components/ui/available-backups-modal";
-import { ChevronDown, ChevronRight, MessageSquareMore, MessageSquareOff, Settings, HardDrive, Download } from "lucide-react";
+import { ChevronDown, ChevronRight, MessageSquareMore, MessageSquareOff, Settings, HardDrive } from "lucide-react";
 import {
   Tooltip,
   TooltipContent,
@@ -34,17 +34,17 @@ import { ServerFilterInput } from "@/components/ui/server-filter-input";
 import { BackupCollectMenu } from "@/components/backup-collect-menu";
 import { getUserLocalStorageItem, setUserLocalStorageItem } from "@/lib/user-local-storage";
 import { useCurrentUser } from "@/hooks/use-current-user";
-import { useRef } from "react";
+import { useUserPreferences } from "@/contexts/user-preferences-context";
 import { useEffectiveFormatLocale, useRelativeTimeLocale } from "@/contexts/config-context";
 import { backupRowMatchesDashboardFilter } from "@/lib/dashboard-server-filter-match";
 import { DuplicatiVersionBadge } from "@/components/dashboard/duplicati-version-badge";
+import { NoServersEmptyState } from "@/components/dashboard/no-servers-empty-state";
 import { groupedListEntries, serversUseGroups } from "@/lib/group-visibility";
 interface DashboardTableProps {
   servers: ServerSummary[];
   serverFilter?: string;
 }
 
-const DASHBOARD_SORT_KEY = 'dashboard-table-sort';
 const DASHBOARD_COLLAPSED_GROUPS_KEY = 'dashboard-table-collapsed-groups';
 
 function DashboardGroupHeader({
@@ -122,14 +122,14 @@ export function DashboardTable({ servers, serverFilter = '' }: DashboardTablePro
   const relativeTimeLocale = useRelativeTimeLocale();
   const { handleAvailableBackupsClick } = useAvailableBackupsModal();
   const currentUser = useCurrentUser();
+  const { preferences, ready: preferencesReady, updatePreferences } = useUserPreferences();
   const { t } = useTranslation();
-  // Initialize with persisted sort config from localStorage
-  // We'll load user-specific config after user is available
+  // Load persisted sort config after user preferences are available
   const [sortConfig, setSortConfig] = useState<SortConfig>({ column: '', direction: 'asc' });
   const [collapsedGroups, setCollapsedGroups] = useState<Set<string>>(new Set());
   const [isLoaded, setIsLoaded] = useState(false);
   const searchParams = useSearchParams();
-  const hasLoadedUserConfigRef = useRef(false);
+  const [loadedUserId, setLoadedUserId] = useState<string | null>(null);
 
   // Load user-specific sort config when user is available
   useEffect(() => {
@@ -139,41 +139,26 @@ export function DashboardTable({ servers, serverFilter = '' }: DashboardTablePro
       return;
     }
 
-    if (currentUser === undefined || hasLoadedUserConfigRef.current) {
-      // undefined = still loading; wait for user to resolve.
-      if (currentUser === undefined) {
-        return;
-      }
-      // Already loaded, mark as loaded
+    if (currentUser === undefined || !preferencesReady) {
+      return;
+    }
+
+    // null = unauthenticated (will redirect to login); allow a later login to load.
+    if (currentUser === null) {
+      setLoadedUserId(null);
+      setIsLoaded(true);
+      return;
+    }
+
+    if (loadedUserId === currentUser.id) {
       if (!isLoaded) {
         setIsLoaded(true);
       }
       return;
     }
 
-    // null = unauthenticated (will redirect to login); nothing to load.
-    if (currentUser === null) {
-      hasLoadedUserConfigRef.current = true;
-      setIsLoaded(true);
-      return;
-    }
-
-    // User is available and we haven't loaded config yet
-    hasLoadedUserConfigRef.current = true;
-    try {
-      const stored = getUserLocalStorageItem(DASHBOARD_SORT_KEY, currentUser.id);
-      if (stored && stored.trim() !== '') {
-        const parsed = JSON.parse(stored);
-        // Validate the stored data
-        if (parsed && typeof parsed.column === 'string' && 
-            (parsed.direction === 'asc' || parsed.direction === 'desc')) {
-          // Load user-specific config - this is necessary for per-user settings
-          setSortConfig(parsed);
-        }
-      }
-    } catch (error) {
-      console.warn('Failed to load dashboard sort config:', error);
-    }
+    setSortConfig(preferences.dashboardTableSort ?? { column: '', direction: 'asc' });
+    setCollapsedGroups(new Set());
     try {
       const storedGroups = getUserLocalStorageItem(DASHBOARD_COLLAPSED_GROUPS_KEY, currentUser.id);
       if (storedGroups && storedGroups.trim() !== '') {
@@ -185,8 +170,9 @@ export function DashboardTable({ servers, serverFilter = '' }: DashboardTablePro
     } catch (error) {
       console.warn('Failed to load dashboard group collapse:', error);
     }
+    setLoadedUserId(currentUser.id);
     setIsLoaded(true);
-  }, [currentUser, isLoaded]);
+  }, [currentUser, isLoaded, loadedUserId, preferences.dashboardTableSort, preferencesReady]);
 
   // Convert ServerSummary to table-compatible format
   const tableData = useMemo(() => {
@@ -249,19 +235,20 @@ export function DashboardTable({ servers, serverFilter = '' }: DashboardTablePro
     server_url: { type: 'serverUrl' as const, path: 'server_url' }
   }), []);
 
-  // Persist sort configuration to localStorage whenever it changes (only after initial load)
+  // Persist sort configuration whenever it changes (only after initial load)
   useEffect(() => {
-    if (isLoaded && typeof window !== 'undefined' && sortConfig.column && currentUser) {
-      try {
-        setUserLocalStorageItem(DASHBOARD_SORT_KEY, currentUser.id, JSON.stringify(sortConfig));
-      } catch (error) {
-        console.warn('Failed to save dashboard sort config:', error);
-      }
+    if (isLoaded && typeof window !== 'undefined' && sortConfig.column && currentUser && loadedUserId === currentUser.id) {
+      updatePreferences({
+        dashboardTableSort: {
+          column: sortConfig.column,
+          direction: sortConfig.direction,
+        },
+      });
     }
-  }, [sortConfig, isLoaded, currentUser]);
+  }, [sortConfig, isLoaded, currentUser, loadedUserId, updatePreferences]);
 
   useEffect(() => {
-    if (isLoaded && typeof window !== 'undefined' && currentUser) {
+    if (isLoaded && typeof window !== 'undefined' && currentUser && loadedUserId === currentUser.id) {
       try {
         setUserLocalStorageItem(
           DASHBOARD_COLLAPSED_GROUPS_KEY,
@@ -272,7 +259,7 @@ export function DashboardTable({ servers, serverFilter = '' }: DashboardTablePro
         console.warn('Failed to save dashboard group collapse:', error);
       }
     }
-  }, [collapsedGroups, isLoaded, currentUser]);
+  }, [collapsedGroups, isLoaded, currentUser, loadedUserId]);
 
   // Sort servers based on current sort configuration
   const sortedServers = useMemo(() => {
@@ -410,21 +397,21 @@ export function DashboardTable({ servers, serverFilter = '' }: DashboardTablePro
               {sortedServers.length === 0 && (
                 <TableRow>
                   <TableCell colSpan={11} className="text-center h-24">
-                    <div className="flex items-center justify-center p-8">
-                      <div className="text-center space-y-3">
-                        <HardDrive className="h-12 w-12 text-muted-foreground mx-auto" />
-                        <div className="space-y-1">
-                          <h3 className="text-lg font-semibold text-muted-foreground">{t("No servers found")}</h3>
-                          <p className="text-sm text-muted-foreground">
-                            {t("Collect data for your first server by clicking on")}{" "}
-                            <span className="inline-flex items-center">
-                              <Download className="inline w-4 h-4 mx-1" aria-label={t("Download")} />
-                            </span>{" "}
-                            {t("(Collect backups logs)")} in the toolbar.
-                          </p>
+                    {servers.length === 0 ? (
+                      <NoServersEmptyState />
+                    ) : (
+                      <div className="flex items-center justify-center p-8">
+                        <div className="text-center space-y-3">
+                          <HardDrive className="h-12 w-12 text-muted-foreground mx-auto" />
+                          <div className="space-y-1">
+                            <h3 className="text-lg font-semibold text-muted-foreground">{t("No servers found")}</h3>
+                            <p className="text-sm text-muted-foreground">
+                              {t("No servers match the current filter.")}
+                            </p>
+                          </div>
                         </div>
                       </div>
-                    </div>
+                    )}
                   </TableCell>
                 </TableRow>
               )}
@@ -602,21 +589,21 @@ export function DashboardTable({ servers, serverFilter = '' }: DashboardTablePro
         {/* Mobile Card View */}
         <div className="md:hidden space-y-3 p-4">
           {sortedServers.length === 0 && (
-            <div className="flex items-center justify-center p-8">
-              <div className="text-center space-y-3">
-                <HardDrive className="h-12 w-12 text-muted-foreground mx-auto" />
-                <div className="space-y-1">
-                  <h3 className="text-lg font-semibold text-muted-foreground">{t("No servers found")}</h3>
-                  <p className="text-sm text-muted-foreground">
-                    {t("Collect data for your first server by clicking on")}{" "}
-                    <span className="inline-flex items-center">
-                      <Download className="inline w-4 h-4 mx-1" aria-label={t("Download")} />
-                    </span>{" "}
-                    {t("(Collect backups logs)")} in the toolbar.
-                  </p>
+            servers.length === 0 ? (
+              <NoServersEmptyState />
+            ) : (
+              <div className="flex items-center justify-center p-8">
+                <div className="text-center space-y-3">
+                  <HardDrive className="h-12 w-12 text-muted-foreground mx-auto" />
+                  <div className="space-y-1">
+                    <h3 className="text-lg font-semibold text-muted-foreground">{t("No servers found")}</h3>
+                    <p className="text-sm text-muted-foreground">
+                      {t("No servers match the current filter.")}
+                    </p>
+                  </div>
                 </div>
               </div>
-            </div>
+            )
           )}
           {tableRows.map((entry) => {
             if (entry.kind === 'group') {

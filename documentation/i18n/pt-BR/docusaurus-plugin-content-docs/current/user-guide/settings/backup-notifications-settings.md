@@ -22,7 +22,7 @@ Quando o **Resumo diário** está ativado, os e-mails para o destinatário de E-
 
 Use o campo **Filtrar por nome do servidor** para encontrar backups por Nome do servidor ou Alias.
 
-Administradores podem abrir **Gerenciar destinatários do grupo** para Editar os Endereços de e-mail armazenados em [Grupos de servidores](server-groups-settings.md#group-actions). Esses endereços são adicionados aos e-mails de backup elegíveis e de backup atrasado. Os Destinatários nesta Página permanecem no lugar, e o mesmo endereço recebe uma cópia.
+Os administradores podem abrir **Gerenciar destinatários do grupo** para editar os endereços armazenados em [Grupos de servidores](server-groups-settings.md#group-actions). Esses endereços são adicionados a e-mails de backup e atrasados elegíveis sem adicionar outra Copiar para endereços que já recebem o alerta. Os Destinatários nesta Página permanecem no local.
 
 <br/>
 
@@ -49,11 +49,11 @@ Destinos adicionais de notificação permitem que você envie notificações par
 
 A configuração de Destinos adicionais é indicada por ícones contextuais ao lado dos nomes de Servidor e Backup:
 
-- **Ícone de servidor** <IconButton icon="lucide:settings-2" style={{border: 'none', padding: 0, color: 'inherit', background: 'transparent'}} />: Aparece ao lado dos nomes de Servidor quando Destinos adicionais padrão estão configurados no nível do Servidor.
+- **Ícone de servidor** <IconButton icon="lucide:settings-2" style={{border: 'none', padding: 0, color: 'inherit', background: 'transparent'}} />: Aparece ao lado dos nomes dos servidores quando destinos adicionais padrão estão configurados no nível do servidor.
 
-- **Ícone de backup** <IconButton icon="lucide:external-link" style={{border: 'none', padding: 0, color: '#60a5fa', background: 'transparent'}} /> (azul): Aparece ao lado dos nomes de Backup quando Destinos adicionais Personalizado estão configurados (substituindo os padrões do Servidor).
+- **Ícone de backup** <IconButton icon="lucide:external-link" style={{border: 'none', padding: 0, color: '#60a5fa', background: 'transparent'}} /> (azul): Aparece ao lado dos nomes dos backups quando destinos adicionais personalizados estão configurados (substituindo os padrões do servidor).
 
-- **Ícone de Backup** <IconButton icon="lucide:external-link" style={{border: 'none', padding: 0, color: '#64748b', background: 'transparent'}} /> (cinza): aparece ao lado dos nomes dos backups quando o backup está herdando destinos adicionais dos padrões do servidor.
+- **Ícone de backup** <IconButton icon="lucide:external-link" style={{border: 'none', padding: 0, color: '#64748b', background: 'transparent'}} /> (cinza): Aparece ao lado dos nomes dos backups quando o backup está herdando destinos adicionais dos padrões do servidor.
 
 Se nenhum ícone for exibido, o servidor ou o backup não possui destinos adicionais configurados.
 
@@ -65,12 +65,12 @@ Você pode configurar destinos adicionais padrão no nível do servidor, os quai
 
 1. Navegue até [Configurações → Notificações de backup](backup-notifications-settings.md).
 2. A tabela é agrupada por servidor, com linhas de cabeçalho de servidor distintas mostrando o Nome do servidor, Alias e Contagem de backups.
-   - **Nota**: Para servidores com apenas um backup, uma linha mesclada é exibida em vez de um cabeçalho de servidor separado. Os padrões em nível de servidor não podem ser configurados diretamente a partir de linhas mescladas. Se você precisar configurar padrões de servidor para um servidor com backup único, poderá fazê-lo adicionando temporariamente outro backup a esse servidor, ou os Destinos adicionais do backup herdarão automaticamente de quaisquer padrões de servidor existentes.
+   - **Nota**: Para servidores com apenas um backup, uma linha mesclada é exibida em vez de um cabeçalho de servidor separado. Os padrões de nível de servidor não podem ser configurados diretamente a partir de linhas mescladas. Se você precisar configurar os padrões de servidor para um servidor com backup único, você pode fazer isso adicionando temporariamente outro backup a esse servidor, ou os Destinos adicionais do backup herdarão automaticamente de quaisquer padrões de servidor existentes.
 3. Clique em qualquer lugar em uma linha de servidor para expandir a seção **Destinos Adicionais Padrão para este Servidor**.
-4. Configure as seguintes configurações padrão:
+4. Configure as seguintes definições padrão:
    - **Evento de notificação**: Escolha quais eventos acionam notificações para os destinos adicionais (**Todos**, **Avisos**, **Erros** ou **Desativado**).
-   - **E-mails Adicionais**: Insira um ou mais endereços de e-mail (separados por vírgula) que receberão notificações para todos os backups neste servidor. Clique no botão de ícone <IconButton icon="lucide:send-horizontal" style={{border: 'none', padding: 0, color: 'inherit', background: 'transparent'}} /> para enviar um e-mail de teste para os endereços no campo.
-   - **Tópico NTFY Adicional**: Insira um nome de tópico NTFY personalizado onde as notificações serão publicadas para todos os backups neste servidor. Clique no botão de ícone <IconButton icon="lucide:send-horizontal" style={{border: 'none', padding: 0, color: 'inherit', background: 'transparent'}} /> para enviar uma notificação de teste para o tópico, ou clique no botão de ícone <IconButton icon="lucide:qr-code" style={{border: 'none', padding: 0, color: 'inherit', background: 'transparent'}} /> para exibir um código QR para o tópico para Configure seu dispositivo para receber notificações.
+   - **E-mails Adicionais**: Insira um ou mais Endereços de e-mail (separados por vírgula) que receberão notificações para todos os backups neste servidor. Clique no botão de ícone <IconButton icon="lucide:send-horizontal" style={{border: 'none', padding: 0, color: 'inherit', background: 'transparent'}} /> para enviar um e-mail de teste para os endereços no campo.
+   - **Tópico NTFY Adicional**: Insira um nome de Tópico NTFY personalizado onde as notificações serão Publicado para todos os backups neste servidor. Clique no botão de ícone <IconButton icon="lucide:send-horizontal" style={{border: 'none', padding: 0, color: 'inherit', background: 'transparent'}} /> para enviar uma notificação de teste para o tópico, ou clique no botão de ícone <IconButton icon="lucide:qr-code" style={{border: 'none', padding: 0, color: 'inherit', background: 'transparent'}} /> para exibir um código QR para o tópico para Configure seu dispositivo para receber notificações.
 
 **Gerenciamento de Padrão do Servidor:**
 
@@ -82,10 +82,10 @@ Você pode configurar destinos adicionais padrão no nível do servidor, os quai
 Backups individuais herdam automaticamente os padrões do servidor, mas você pode substituí-los para tarefas de backup específicas.
 
 1. Clique em qualquer lugar em uma linha de backup para expandir sua seção **Destinos adicionais**.
-2. Configure as seguintes configurações:
+2. Configure as seguintes definições:
    - **Evento de notificação**: Escolha quais eventos acionam notificações para os destinos adicionais (**Todos**, **Avisos**, **Erros** ou **Desativado**).
-   - **E-mails Adicionais**: Insira um ou mais endereços de e-mail (separados por vírgula) que receberão notificações além do destinatário global. Clique no botão de ícone <IconButton icon="lucide:send-horizontal" style={{border: 'none', padding: 0, color: 'inherit', background: 'transparent'}} /> para enviar um e-mail de teste para os endereços no campo.
-   - **Tópico NTFY Adicional**: Insira um nome de tópico NTFY personalizado onde as notificações serão publicadas além do tópico padrão. Clique no botão de ícone <IconButton icon="lucide:send-horizontal" style={{border: 'none', padding: 0, color: 'inherit', background: 'transparent'}} /> para enviar uma notificação de teste para o tópico, ou clique no botão de ícone <IconButton icon="lucide:qr-code" style={{border: 'none', padding: 0, color: 'inherit', background: 'transparent'}} /> para exibir um código QR para o tópico para Configure seu dispositivo para receber notificações.
+   - **E-mails Adicionais**: Insira um ou mais Endereços de e-mail (separados por vírgula) que receberão notificações além do destinatário global. Clique no botão de ícone <IconButton icon="lucide:send-horizontal" style={{border: 'none', padding: 0, color: 'inherit', background: 'transparent'}} /> para enviar um e-mail de teste para os endereços no campo.
+   - **Tópico NTFY Adicional**: Insira um nome de Tópico NTFY personalizado onde as notificações serão Publicado além do tópico padrão. Clique no botão de ícone <IconButton icon="lucide:send-horizontal" style={{border: 'none', padding: 0, color: 'inherit', background: 'transparent'}} /> para enviar uma notificação de teste para o tópico, ou clique no botão de ícone <IconButton icon="lucide:qr-code" style={{border: 'none', padding: 0, color: 'inherit', background: 'transparent'}} /> para exibir um código QR para o tópico para Configure seu dispositivo para receber notificações.
 
 **Indicadores de Herança:**
 

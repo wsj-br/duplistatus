@@ -253,10 +253,10 @@ podman pod rm -f duplistatus-pod
 
 ## आवश्यक कॉन्फ़िगरेशन {/* #essential-configuration */}
 
-1. अपने [Duplicati servers](duplicati-server-configuration.md) को duplistatus पर बैकअप लॉग संदेश भेजने के लिए कॉन्फ़िगर करें (आवश्यक)। Duplicati 2.0.9.106 और बाद के संस्करणों पर, उस गाइड में बताए अनुसार `--send-http-json-urls` का उपयोग करें।
-2. duplistatus में लॉग इन करें – [User Guide](../user-guide/overview.md#accessing-the-dashboard) में दिए गए निर्देशों को देखें।
-3. प्रारंभिक बैकअप लॉग एकत्र करें – अपने सभी Duplicati सर्वर से ऐतिहासिक बैकअप डेटा के साथ डेटाबेस को पॉप्युलेट करने के लिए [Collect Backup Logs](../user-guide/collect-backup-logs.md) सुविधा का उपयोग करें। यह प्रत्येक सर्वर के कॉन्फ़िगरेशन के आधार पर बैकअप मॉनिटरिंग अंतराल को भी स्वचालित रूप से अपडेट करता है।
-4. सर्वर सेटिंग्स कॉन्फ़िगर करें – अपने डैशबोर्ड को अधिक जानकारीपूर्ण बनाने के लिए [Settings → Server](../user-guide/settings/server-settings.md) में सर्वर उपनाम और नोट्स सेट करें।
+1. अपने [Duplicati सर्वर](duplicati-server-configuration.md) को duplistatus पर बैकअप लॉग संदेश भेजने के लिए कॉन्फ़िगर करें (आवश्यक)। प्रशासक [**नया सर्वर सेट अप करें**](../user-guide/settings/server-settings.md#set-up-new-server) से सेटिंग्स लागू कर सकते हैं। Duplicati 2.0.9.106 और बाद के संस्करणों पर, मैन्युअल विकल्प `--send-http-json-urls` है जैसा कि उस गाइड में वर्णित है।
+2. duplistatus में लॉग इन करें – [उपयोगकर्ता गाइड](../user-guide/overview.md#accessing-the-dashboard) में दिए गए निर्देशों को देखें।
+3. प्रारंभिक बैकअप लॉग एकत्र करें – **नया सर्वर सेट अप करें** उन्हें तुरंत एकत्र कर सकता है। आप अपने सभी Duplicati सर्वर से ऐतिहासिक बैकअप डेटा के साथ डेटाबेस को पॉप्युलेट करने के लिए [बैकअप लॉग एकत्र करें](../user-guide/collect-backup-logs.md) का भी उपयोग कर सकते हैं। यह प्रत्येक सर्वर के कॉन्फ़िगरेशन के आधार पर बैकअप मॉनिटरिंग अंतराल को भी स्वचालित रूप से अपडेट करता है।
+4. सर्वर सेटिंग्स कॉन्फ़िगर करें – अपने डैशबोर्ड को अधिक जानकारीपूर्ण बनाने के लिए [सेटिंग्स → सर्वर](../user-guide/settings/server-settings.md) में सर्वर उपनाम और नोट्स सेट अप करें।
 5. NTFY सेटिंग्स कॉन्फ़िगर करें – [Settings → NTFY](../user-guide/settings/ntfy-settings.md) में NTFY के माध्यम से सूचनाएं सेट करें।
 6. ईमेल सेटिंग्स कॉन्फ़िगर करें – [Settings → Email](../user-guide/settings/email-settings.md) में ईमेल सूचनाएं सेट करें।
 7. बैकअप सूचनाएं कॉन्फ़िगर करें – [Settings → Backup Notifications](../user-guide/settings/backup-notifications-settings.md) में प्रति-बैकअप या प्रति-सर्वर सूचनाएं सेट करें।

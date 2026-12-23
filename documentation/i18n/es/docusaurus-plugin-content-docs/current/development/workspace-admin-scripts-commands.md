@@ -64,10 +64,11 @@ El script `upgrade-dependencies.sh` automatiza todo el proceso de actualización
 - Realiza actualizaciones **build-safe** para cada paquete: `npm-check-updates` resuelve las versiones más recientes, luego la instalación y `typecheck`/`lint` se ejecutan desde la raíz del área de trabajo. Las actualizaciones que fallan en la verificación se dividen editando `package.json` (no `pnpm add`, que pnpm rechaza en la raíz del área de trabajo). Las puertas de pares integradas fijan `eslint` y `typescript` Cuándo `eslint-plugin-react` / `typescript-eslint` aún no permiten la versión principal más reciente.
 - Actualiza el archivo de bloqueo de pnpm del área de trabajo e instala las dependencias
 - Actualiza la base de datos de browserslist
-- Comprobar vulnerabilidades (`pnpm audit`) y aplica correcciones que no rompen la compatibilidad (`pnpm audit --fix`)
-- **Prioriza la seguridad**: si una dependencia directa vulnerable solo puede corregirse mediante una actualización que rompe la compilación, se aplica a la fuerza la versión segura y se informan los Errores de compilación para que el código pueda actualizarse para mantener la compatibilidad
-- Imprime un resumen (paquetes actualizados frente a los que rompen la compilación y fueron Omitidos, vulnerabilidades corregidas/restantes y una ruta de instantánea de manifiesto para revertir manualmente)
-- Copia `package.json` y los archivos de bloqueo con `/usr/bin/cp` para que un Alias `cp` interactivo (por ejemplo, `cp -i`) no solicite sobrescribir esos archivos
+- Comprueba si existen vulnerabilidades (`pnpm audit`) y aplica correcciones que no rompen la compilación (`pnpm audit --fix`)
+- Ejecuta `pnpm check:domutils-compat` cuando dicho script está presente e indica si se puede eliminar el contenedor temporal `packages/domutils-compat`
+- **Prioritises security**: si una dependencia directa vulnerable solo puede corregirse mediante una actualización que rompe la compilación, se fuerza la aplicación de la versión segura y se notifican los Errores de compilación para que el código pueda actualizarse por motivos de compatibilidad
+- Imprime un resumen (paquetes actualizados frente a paquetes con cambios que rompen la compilación Omitido, vulnerabilidades corregidas/restantes y una ruta de instantánea del manifiesto para la reversión manual)
+- Copia `package.json` y los archivos de bloqueo con `/usr/bin/cp` para que un Alias interactivo de `cp` (por ejemplo, `cp -i`) no solicite sobrescribir esos Archivos
 
 Este script proporciona un flujo de trabajo completo para mantener las dependencias actualizadas y seguras.
 
@@ -171,7 +172,7 @@ pnpm i18n:tools --local
 pnpm i18n:tools --remote
 ```
 
-Apunta este repositorio a una copia local de [ai-i18n-tools](https://github.com/wsj-br/ai-i18n-tools) o de vuelta al paquete npm Publicado, luego imprime la Versión resuelta. `--local` escribe `link:../ai-i18n-tools` (sobrescriba la ruta con `--path` o `AI_I18N_TOOLS_PATH`) para que `pnpm i18n:*` y `ai-i18n-tools/runtime` utilicen ese árbol. `--remote` instala la última versión de npm como `^x.y.z`. No confirme el especificador `link:`.
+Apunta este repositorio a una copia local de [ai-i18n-tools](https://github.com/wsj-br/ai-i18n-tools) o de vuelta al paquete npm Publicado, y luego imprime la Versión resuelta. `--local` escribe `link:../ai-i18n-tools` (sobrescriba la ruta con `--path` o `AI_I18N_TOOLS_PATH`) para que `pnpm i18n:*` y `ai-i18n-tools/runtime` utilicen ambos ese árbol. El servidor de desarrollo de Next.js sigue esa copia local mientras el enlace esté presente; reinicie `pnpm dev` después de cambiar. `--remote` instala la última versión de npm como `^x.y.z`. No confirme el especificador `link:`.
 
 ## Comparar versiones entre el entorno de desarrollo y Docker {/* #compare-versions-between-development-and-docker */}
 

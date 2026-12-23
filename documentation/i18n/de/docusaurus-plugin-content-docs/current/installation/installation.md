@@ -253,9 +253,9 @@ podman pod rm -f duplistatus-pod
 
 ## Essential Configuration {/* #essential-configuration */}
 
-1. Konfigurieren Sie Ihre [Duplicati-Server](duplicati-server-configuration.md), um Backup-Protokollmeldungen an duplistatus zu senden (erforderlich). Verwenden Sie ab Duplicati 2.0.9.106 `--send-http-json-urls`, wie in dieser Anleitung beschrieben.
+1. Konfigurieren Sie Ihre [duplicati-Server](duplicati-server-configuration.md), um Backup-Protokollmeldungen an duplistatus zu senden (erforderlich). Administratoren können die Einstellungen unter [**Neuen Server einrichten**](../user-guide/settings/server-settings.md#set-up-new-server) vornehmen. Ab duplicati 2.0.9.106 ist die manuelle Alternative `--send-http-json-urls`, wie in dieser Anleitung beschrieben.
 2. Anmelden bei duplistatus – siehe Anweisungen im [Benutzerhandbuch](../user-guide/overview.md#accessing-the-dashboard).
-3. Backup-Protokolle sammeln – verwenden Sie die Funktion [Backup-Protokolle sammeln](../user-guide/collect-backup-logs.md), um die Datenbank mit historischen Sicherungsdaten von all Ihren duplicati-Servern zu füllen. Dies aktualisiert auch automatisch die Backup-Überwachung-Intervalle basierend auf der Konfiguration jedes Servers.
+3. Backup-Protokolle sammeln – **Neuen Server einrichten** kann diese sofort sammeln. Sie können auch [Backup-Protokolle sammeln](../user-guide/collect-backup-logs.md) verwenden, um die Datenbank mit historischen Sicherungsdaten von allen Ihren duplicati-Servern zu füllen. Dies aktualisiert auch automatisch die Intervalle der Backup-Überwachung basierend auf der Konfiguration jedes Servers.
 4. Servereinstellungen konfigurieren – richten Sie Server-Aliase und Notizen unter [Einstellungen → Server](../user-guide/settings/server-settings.md) ein, um Ihr Dashboard aussagekräftiger zu gestalten.
 5. NTFY-Einstellungen konfigurieren – richten Sie Benachrichtigungen über NTFY unter [Einstellungen → NTFY](../user-guide/settings/ntfy-settings.md) ein.
 6. E-Mail-Einstellungen konfigurieren – richten Sie E-Mail-Benachrichtigungen unter [Einstellungen → E-Mail](../user-guide/settings/email-settings.md) ein.

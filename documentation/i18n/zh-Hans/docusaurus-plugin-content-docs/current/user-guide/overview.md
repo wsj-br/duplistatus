@@ -35,6 +35,8 @@ duplistatus 是一款专为 duplicati 备份系统设计的强大监控仪表板
 
 在右上角 <IconButton icon="lucide:languages" label="语言" /> 选择用户界面语言，或在登录后的 <IconButton icon="lucide:user" label="用户名" /> 中选择（见下文）。
 
+成功登录后将开启一个有效期为 90 天的会话。重启生产实例或还原其数据库会清除会话，因此您需要重新登录。**记住我**仅在浏览器中存储用户名。
+
 4. 登录后，主仪表板将自动显示（首次使用时无数据）
 
 ## 用户界面概览 {/* #user-interface-overview */}
@@ -69,51 +71,55 @@ duplistatus 提供了一个直观的仪表板，用于监控整个基础架构�
   </thead>
   <tbody>
     <tr>
+      <td style={{whiteSpace: 'nowrap'}}><IconButton label="所有可见服务器" /></td>
+      <td>按服务器组筛选服务器。请参阅 [服务器组](settings/server-groups-settings.md)。 <br/> _如果未配置服务器组或所有组均为空，则此项不可见。_</td>
+    </tr>
+    <tr>
       <td style={{whiteSpace: 'nowrap'}}><IconButton icon="lucide:search" /> &nbsp; 筛选</td>
       <td>按 ID、URL 或备份作业名称搜索并筛选服务器。</td>
     </tr>
     <tr>
       <td style={{whiteSpace: 'nowrap'}}><IconButton icon="lucide:rotate-ccw" /> &nbsp; 刷新屏幕</td>
-      <td>立即手动执行屏幕数据刷新</td>
+      <td>立即手动执行所有数据的屏幕刷新</td>
     </tr>
     <tr>
       <td style={{whiteSpace: 'nowrap'}}><IconButton label="自动刷新" /></td>
-      <td>启用或禁用自动刷新功能。请在 [显示设置](settings/display-settings.md) 中配置。_右键点击_ 以打开显示设置页面<br/> </td>
+      <td>启用或禁用自动刷新功能。请在 [显示设置](settings/display-settings.md) 中进行配置。 <br/> _右键单击_ 以打开显示设置页面</td>
     </tr>
     <tr>
       <td style={{whiteSpace: 'nowrap'}}><SvgButton svgFilename="ntfy.svg" /> &nbsp; 打开 NTFY</td>
-      <td>打开已配置的 NTFY 服务器以获取通知主题。<br/> _右键点击_ 以显示二维码，从而配置您的设备以接收来自 duplistatus 的通知。</td>
+      <td>为您的通知主题打开已配置的 NTFY 服务器。 <br/> _右键单击_ 以显示二维码，从而配置您的设备以接收来自 duplistatus 的通知。</td>
     </tr>
     <tr>
       <td style={{whiteSpace: 'nowrap'}}><SvgButton svgFilename="duplicati_logo.svg" href="duplicati-configuration" /> &nbsp; [duplicati 配置](duplicati-configuration.md)</td>
-      <td>打开所选 duplicati 服务器的 Web 界面 <br/> _右键点击_ 以在新标签页中打开 duplicati 旧版 UI (`/ngax`)</td>
+      <td>打开所选 duplicati 服务器的 Web 界面 <br/> _右键单击_ 以在新标签页中打开 duplicati 旧版 UI (`/ngax`)</td>
     </tr>
     <tr>
       <td style={{whiteSpace: 'nowrap'}}><IconButton icon="lucide:download" href="collect-backup-logs" /> &nbsp; [收集日志](collect-backup-logs.md)</td>
-      <td>连接到 duplicati 服务器并检索备份日志 <br/> _右键点击_ 以收集所有已配置服务器的日志</td>
+      <td>连接到 duplicati 服务器并检索备份日志 <br/> _右键单击_ 以收集所有已配置服务器的日志</td>
     </tr>
     <tr>
       <td style={{whiteSpace: 'nowrap'}}><IconButton icon="lucide:siren" tone="alert" href="delivery-failures" /> &nbsp; [发送失败记录](delivery-failures.md)</td>
-      <td>当电子邮件或 NTFY 发送失败时向管理员显示。如果没有记录到失败，该按钮将隐藏。请参阅 [发送失败记录](delivery-failures.md)。</td>
+      <td>当电子邮件或 NTFY 发送失败时向管理员显示。如果没有记录到失败，该按钮将被隐藏。请参阅 [发送失败记录](delivery-failures.md)。</td>
     </tr>
     <tr>
       <td style={{whiteSpace: 'nowrap'}}><IconButton icon="lucide:settings" href="settings/backup-notifications-settings" /> &nbsp; [设置](settings/backup-notifications-settings.md)</td>
-      <td>配置通知、监控、SMTP 服务器和通知模板</td>
+      <td>配置通知、监控、SMTP 和通知模板</td>
     </tr>
     <tr>
       <td style={{whiteSpace: 'nowrap'}}><IconButton icon="lucide:user" label="用户名" /></td>
-      <td>显示已连接的用户、用户类型 (`Admin`, `User`)，点击可打开用户菜单（包含语言选择）。更多信息请参阅 [用户管理](settings/user-management-settings.md)</td>
+      <td>显示已连接的用户、用户类型（**管理员**，**用户**），单击可打开用户菜单（包含语言选择）。更多信息请参阅 [用户管理](settings/user-management-settings.md)</td>
     </tr>
     <tr>
       <td style={{whiteSpace: 'nowrap'}}><IconButton icon="lucide:book-open-text" href="overview" /> &nbsp; 用户指南</td>
-      <td>打开 [用户指南](overview.md) 中与您当前查看的页面相关的部分。工具提示会显示“Help for [Page Name]”以指示将打开哪份文档。</td>
+      <td>打开 [用户指南](overview.md) 中与您当前查看的页面相关的部分。工具提示会显示“Help for [Page Name]”以指示将打开哪篇文档。</td>
     </tr>
   </tbody>
 </table>
 
 ### 用户菜单 {/* #user-menu */}
 
-点击用户按钮会打开一个包含用户特定选项的下拉菜单。菜单选项会根据您是以管理员身份还是普通用户身份登录而有所不同。两种角色都可以通过 **语言** 子菜单更改界面语言。所选语言会按用户保存在此浏览器中（而非系统级设置），因此不同账户可以保留不同的语言。支持的语言：英语、法语、德语、西班牙语、巴西葡萄牙语、印地语和简体中文。
+点击用户按钮会打开一个包含用户特定选项的下拉菜单。菜单选项会根据您是以管理员身份还是普通用户身份登录而有所不同。两种角色都可以通过 **语言** 子菜单更改界面语言。所选语言会保存在已登录的账户中（而非作为系统级设置），因此不同的账户可以保留不同的语言，且该选择会跟随用户到其他浏览器。支持的语言包括：英语、法语、德语、西班牙语、巴西葡萄牙语、印地语和简体中文。
 
 <table>
   <tr>
@@ -128,9 +134,9 @@ duplistatus 提供了一个直观的仪表板，用于监控整个基础架构�
 
 ## 基本配置 {/* #essential-configuration */}
 
-1. 配置您的 [Duplicati 服务器](../installation/duplicati-server-configuration.md) 以将备份日志消息发送到 duplistatus（必需）。
-2. 收集初始备份日志 – 使用 [收集备份日志](collect-backup-logs.md) 功能，利用来自您所有 Duplicati 服务器的历史备份数据填充数据库。这还会根据每个服务器的 duplicati 配置自动更新备份监控间隔。
-3. 配置服务器设置 – 在 [设置 → 服务器](settings/server-settings.md) 中设置服务器别名和备注，使您的仪表板更具参考价值。
+1. 配置您的 [duplicati 服务器](../installation/duplicati-server-configuration.md) 以将备份日志消息发送至 duplistatus（必需）。管理员可以在 [设置 → 服务器](settings/server-settings.md) 中通过 [**设置新服务器**](settings/server-settings.md#set-up-new-server) 完成此操作。
+2. 收集初始备份日志 – **设置新服务器** 可以立即收集这些日志。您也可以使用 [收集备份日志](collect-backup-logs.md) 来填充数据库，以获取来自您全部 duplicati 服务器的历史备份数据。此操作还会根据每台服务器的配置自动更新备份监控间隔。
+3. 配置服务器设置 – 在 [设置 → 服务器](settings/server-settings.md) 中设置服务器别名和备注，以使您的仪表板信息更丰富。
 4. 配置 NTFY 设置 – 在 [设置 → NTFY](settings/ntfy-settings.md) 中设置通过 NTFY 发送的通知。
 5. 配置电子邮件设置 – 在 [设置 → 电子邮件](settings/email-settings.md) 中设置电子邮件通知。
 6. 配置备份通知 – 在 [设置 → 备份通知](settings/backup-notifications-settings.md) 中设置针对每个备份或每个服务器的通知。

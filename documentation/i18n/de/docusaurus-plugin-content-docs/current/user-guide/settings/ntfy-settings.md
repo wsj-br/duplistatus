@@ -13,7 +13,7 @@
 <br/>
 
 Ein <IIcon2 icon="lucide:message-square" color="green"/> grünes Symbol neben **NTFY** in der Seitenleiste bedeutet, dass Ihre Einstellungen gültig sind. Wenn das Symbol <IIcon2 icon="lucide:message-square" color="yellow"/> gelb ist, sind Ihre Einstellungen nicht gültig.
-Wann die Konfiguration nicht gültig ist, sind auch die NTFY-Kontrollkästchen im [`Backup Notifications`](backup-notifications-settings.md) Tab ausgegraut.
+Wann die Konfiguration nicht gültig ist, sind auch die NTFY-Kontrollkästchen im Tab [**Backup-Benachrichtigungen**](backup-notifications-settings.md) ausgegraut.
 
 ## Verfügbare Aktionen {/* #available-actions */}
 

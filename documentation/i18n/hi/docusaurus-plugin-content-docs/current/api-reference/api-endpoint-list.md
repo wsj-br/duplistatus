@@ -23,6 +23,7 @@
 | [`/api/auth/login`](authentication-security#login---apiauthlogin) | POST | लॉगिन | प्रमाणीकरण और सुरक्षा |
 | [`/api/auth/logout`](authentication-security#logout---apiauthlogout) | POST | लॉग आउट | प्रमाणीकरण और सुरक्षा |
 | [`/api/auth/me`](authentication-security#get-current-user---apiauthme)                                                                              | GET    | वर्तमान उपयोगकर्ता प्राप्त करें                  | प्रमाणीकरण और सुरक्षा |
+| [`/api/user/preferences`](authentication-security#update-user-preferences---apiuserpreferences)                                                     | PATCH  | उपयोगकर्ता प्राथमिकताएं अपडेट करें           | प्रमाणीकरण और सुरक्षा |
 | [`/api/auth/password-policy`](authentication-security#get-password-policy---apiauthpassword-policy)                                                 | GET    | पासवर्ड नीति प्राप्त करें               | प्रमाणीकरण और सुरक्षा |
 | [`/api/backups/cleanup`](administration-apis#cleanup-backups---apibackupscleanup)                                                                   | POST   | बैकअप क्लीनअप करें                   | प्रशासन            |
 | [`/api/backups/collect`](administration-apis#collect-backups---apibackupscollect)                                                                   | POST   | बैकअप एकत्र करें                   | प्रशासन            |
@@ -89,6 +90,7 @@
 | [`/api/servers/:serverId/server-url`](administration-apis#get-server-url---apiserversserveridserver-url)                                            | GET    | सर्वर URL प्राप्त करें                    | प्रशासन            |
 | [`/api/servers/:serverId/server-url`](administration-apis#update-server-url---apiserversserveridserver-url)                                         | PATCH  | सर्वर URL अपडेट करें                 | प्रशासन            |
 | [`/api/servers/:serverId/group`](administration-apis#server-groups---apiserver-groups)                                                               | PATCH  | सर्वर को समूह में ले जाएं            | प्रशासन            |
+| [`/api/servers/setup`](administration-apis#set-up-server---apiserverssetup)                                                                          | POST   | सर्वर सेट अप करें                     | प्रशासन            |
 | [`/api/servers/test-connection`](administration-apis#test-server-connection---apiserverstest-connection)                                            | POST   | सर्वर कनेक्शन का परीक्षण करें            | प्रशासन            |
 | [`/api/session`](session-management-apis#create-session---apisession)                                                                               | POST   | सत्र बनाएं                    | सत्र प्रबंधन        |
 | [`/api/session`](session-management-apis#delete-session---apisession)                                                                               | DELETE | सत्र हटाएं                    | सत्र प्रबंधन        |

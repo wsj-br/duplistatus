@@ -125,9 +125,10 @@
 - `pnpm build` - 构建生产环境应用程序（包含预检查）
 - `pnpm lint` - 运行 ESLint 以检查代码质量
 - `pnpm typecheck` - 运行 TypeScript 类型检查
-- `scripts/upgrade-dependencies.sh` — 对每个工作区包进行构建安全的升级（自动检测）。使用 `npm-check-updates` 解析最新版本，从工作区根目录安装，并仅保留通过每个包 `typecheck`/`lint` 的升级（当 lint 堆栈不允许最新主版本时，对等门控会固定 `eslint` / `typescript`）。然后运行 `pnpm audit` / `audit --fix` 并强制应用（并报告）任何需要代码更改的安全修复。刷新工作区锁文件和 browserslist。建议使用 `source ./scripts/upgrade-dependencies.sh`，以便 **nvm** 应用于您的 shell；在 CI 或自动化中，直接执行文件时请使用 `CI=1` 或 `UPGRADE_ALLOW_EXEC=1`。另请参阅仅用于 Node/pnpm 工具的 `scripts/upgrade-tools.sh`。
+- `scripts/upgrade-dependencies.sh` — 对每个工作区包进行构建安全的升级（自动检测）。使用 `npm-check-updates` 解析最新版本，从工作区根目录安装，并仅保留通过每个包 `typecheck`/`lint` 的升级（当 lint 堆栈不允许最新主版本时，对等门控会固定 `eslint` / `typescript`）。然后运行 `pnpm audit` / `audit --fix` 并强制应用（及报告）任何需要代码更改的安全修复。刷新工作区锁文件和 browserslist。当 `scripts/check-domutils-compat.js` 存在时，它还会报告是否可以移除 `packages/domutils-compat`。建议优先使用 `source ./scripts/upgrade-dependencies.sh`，以便 **nvm** 应用于您的 shell；在 CI 或自动化环境中直接执行文件时，请使用 `CI=1` 或 `UPGRADE_ALLOW_EXEC=1`。另请参阅仅适用于 Node/pnpm 工具的 `scripts/upgrade-tools.sh`。
+- `pnpm check:domutils-compat` — 报告是否仍需要 `packages/domutils-compat`。升级脚本会自动运行此检查。仅当检查结果显示没有已安装的包仍需要还原的 `domutils` 辅助程序时，才移除该临时包装器。
 - `scripts/clean-workspace.sh` - 清理工作区
-- `pnpm i18n:tools --local` / `--remote` — 链接同级 `ai-i18n-tools` 检出或恢复最新的 npm 包 (`scripts/link-ai-i18n-tools.sh`)。请勿提交 `link:` 说明符。
+- `pnpm i18n:tools --local` / `--remote` — 链接同级 `ai-i18n-tools` 检出或还原最新的 npm 包 (`scripts/link-ai-i18n-tools.sh`)。切换后重启 `pnpm dev`，以便 Next.js 服务器能够识别链接的检出。请勿提交 `link:` 说明符。
 
 **注意：** `preinstall` 脚本会自动强制使用 pnpm 作为包管理器。
 

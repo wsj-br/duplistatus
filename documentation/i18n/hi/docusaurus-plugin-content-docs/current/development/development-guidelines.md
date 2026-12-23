@@ -53,7 +53,8 @@
 - bcrypt
 - express (क्रॉन सर्विस), node-cron
 - nodemailer, qrcode
-- ai-i18n-tools, i18next, react-i18next (UI + डॉक्स अनुवाद पाइपलाइन)
+- `@css-inline/css-inline` (ईमेल CSS इनलाइनिंग)
+- ai-i18n-tools, i18next, react-i18next (UI + दस्तावेज़ अनुवाद पाइपलाइन)
 
 ### टाइप चेकिंग और लिंटिंग {/* #type-checking--linting */}
 - TypeScript (सख्त मोड)
@@ -61,10 +62,10 @@
 - ESLint (फ्लैट कॉन्फ़िगरेशन `eslint.config.mjs` + `eslint-config-next`; `pnpm lint` → `eslint .` के माध्यम से चलाएं)
 - webpack
 
-### बिल्ड और परिनियोजन {/* #build--deployment */}
-- Next.js स्टैंडअलोन आउटपुट (`output: 'standalone'`) कंटेनर एंट्रीपॉइंट के साथ जो `server.js` शुरू करता है। फ़ाइल ट्रेसिंग अभी भी Docker रनटाइम इमेज के लिए चलती है; `next.config.ts` में `outputFileTracingExcludes` बिल्ड-ओनली पैकेज (webpack, SWC कंपाइलर नेटिव्स, esbuild, CSS मिनिफ़ायर) और नॉन-Linux `better-sqlite3` प्रीबिल्ड को हटा देता है। `@swc/helpers`, `sharp`, या Linux sqlite प्रीबिल्ड को बाहर न करें।
-- Docker (node:alpine बेस) मल्टी-आर्किटेक्चर बिल्ड (AMD64, ARM64) के साथ। इमेज केवल Next.js ऐप बनाती है (Docusaurus साइट नहीं); pnpm संस्करण `package.json` में `packageManager` से लिया गया है
-- CI/CD के लिए GitHub Actions वर्कफ़्लो
+### बिल्ड और डिप्लॉयमेंट {/* #build--deployment */}
+- Next.js स्टैंडअलोन आउटपुट (`output: 'standalone'`) जिसमें कंटेनर एंट्रीपॉइंट `server.js` से शुरू होता है। Docker रनटाइम इमेज के लिए फ़ाइल ट्रेसिंग अभी भी चलती है; `next.config.ts` में `outputFileTracingExcludes` केवल-बिल्ड पैकेज (webpack, SWC कंपाइलर नेटिव्स, esbuild, CSS मिनिफ़ायर) और नॉन-Linux `better-sqlite3` प्रीबिल्ड और css-inline बाइनरी को हटा देता है। `@swc/helpers`, `sharp`, Linux sqlite प्रीबिल्ड, या Linux css-inline नेटिव्स को बाहर न करें।
+- मल्टी-आर्किटेक्चर बिल्ड (AMD64, ARM64) के साथ Docker (node:alpine बेस)। इमेज केवल Next.js ऐप को बिल्ड करती है (Docusaurus साइट को नहीं); pnpm संस्करण `package.json` में `packageManager` से लिया गया है
+- CI/CD के लिए GitHub क्रियाएं वर्कफ़्लो
 - लोगो और चित्रों के लिए Inkscape
 - दस्तावेज़ीकरण के लिए Docusaurus
 - आइकन के लिए Greenfish Icon Editor

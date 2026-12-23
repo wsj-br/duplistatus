@@ -36,6 +36,8 @@ After successful installation, access the duplistatus web interface by following
     - password: `Duplistatus09` 
      
    Select the user interface language in the top right corner <IconButton icon="lucide:languages" label="Language" />, or in <IconButton icon="lucide:user" label="username" /> after login (see below).
+
+   A successful login starts a session that expires after 90 days. Restarting a production instance or restoring its database clears sessions, so you will need to log in again. **Remember me** only stores the username in the browser.
    
 
 4. After login, the main dashboard will display automatically (with no data on first usage)
@@ -73,6 +75,10 @@ The application toolbar provides convenient access to key functions and settings
   </thead>
   <tbody>
     <tr>
+      <td style={{whiteSpace: 'nowrap'}}><IconButton label="All visible servers" /></td>
+      <td>Filter servers by server group. See [Server Groups](settings/server-groups-settings.md). <br/> _Not visible if no server groups are configured or all groups are empty._</td>
+    </tr>
+    <tr>
       <td style={{whiteSpace: 'nowrap'}}><IconButton icon="lucide:search" /> &nbsp; Filter</td>
       <td>Search and filter servers by ID, URL, or backup job name.</td>
     </tr>
@@ -106,7 +112,7 @@ The application toolbar provides convenient access to key functions and settings
     </tr>
     <tr>
       <td style={{whiteSpace: 'nowrap'}}><IconButton icon="lucide:user" label="username" /></td>
-      <td>Show the connected user, user type (`Admin`, `User`), click for user menu (includes language selection). See more in [User Management](settings/user-management-settings.md)</td>
+      <td>Show the connected user, user type (**Admin**, **User**), click for user menu (includes language selection). See more in [User Management](settings/user-management-settings.md)</td>
     </tr>
     <tr>
       <td style={{whiteSpace: 'nowrap'}}><IconButton icon="lucide:book-open-text" href="overview" /> &nbsp; User Guide</td>
@@ -117,7 +123,7 @@ The application toolbar provides convenient access to key functions and settings
 
 ### User Menu {/* #user-menu */}
 
-Clicking the user button opens a dropdown menu with user-specific options. The menu options differ based on whether you're logged in as an administrator or a regular user. Both roles can change the interface language via the **Language** submenu. The selected language is saved per user on this browser (not as a system-wide setting), so different accounts can keep different languages. Supported languages: English, French, German, Spanish, Brazilian Portuguese, Hindi and Simplified Chinese.
+Clicking the user button opens a dropdown menu with user-specific options. The menu options differ based on whether you're logged in as an administrator or a regular user. Both roles can change the interface language via the **Language** submenu. The selected language is saved on the signed-in account (not as a system-wide setting), so different accounts can keep different languages and the choice follows the user to another browser. Supported languages: English, French, German, Spanish, Brazilian Portuguese, Hindi and Simplified Chinese.
 
 <table>
   <tr>
@@ -132,8 +138,8 @@ Clicking the user button opens a dropdown menu with user-specific options. The m
 
 ## Essential Configuration {/* #essential-configuration */}
 
-1. Configure your [Duplicati servers](../installation/duplicati-server-configuration.md) to send backup log messages to duplistatus (required).
-2. Collect initial backup logs – use the [Collect Backup Logs](collect-backup-logs.md) feature to populate the database with historical backup data from all your Duplicati servers. This also automatically updates the backup monitoring intervals based on each server’s configuration.
+1. Configure your [Duplicati servers](../installation/duplicati-server-configuration.md) to send backup log messages to duplistatus (required). Administrators can do this from [Settings → Servers](settings/server-settings.md) with [**Set up new server**](settings/server-settings.md#set-up-new-server).
+2. Collect initial backup logs – **Set up new server** can collect them immediately. You can also use [Collect Backup Logs](collect-backup-logs.md) to populate the database with historical backup data from all your Duplicati servers. This also automatically updates the backup monitoring intervals based on each server’s configuration.
 3. Configure server settings – set up server aliases and notes in [Settings → Server](settings/server-settings.md) to make your dashboard more informative.
 4. Configure NTFY settings – set up notifications via NTFY in [Settings → NTFY](settings/ntfy-settings.md).
 5. Configure email settings – set up email notifications in [Settings → Email](settings/email-settings.md).

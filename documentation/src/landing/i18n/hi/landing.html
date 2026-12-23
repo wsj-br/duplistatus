@@ -124,13 +124,10 @@
           आपके सभी बैकअप। <span class="landing-hero-accent">एक&nbsp;डैशबोर्ड।</span>
         </h1>
         <p class="landing-section-lead">
-          प्रत्येक duplicati वेब इंटरफ़ेस में एक-एक करके लॉग इन करना बंद करें। duplistatus
-          हर सर्वर और जॉब को एक ही स्क्रीन से मॉनिटर करता है — ताकि डेटा हानि से पहले ही आपको पता चल जाए कि आपके
-          बैकअप ठीक हैं।
+          देखें कि कौन से duplicati बैकअप सफल रहे, किनमें समस्याएँ आईं, या कौन से अतिदेय हैं, बिना प्रत्येक सर्वर में साइन इन किए।
         </p>
         <p class="landing-hero-note">
-          duplistatus, duplicati की इन-बिल्ट HTTP रिपोर्टिंग का उपयोग करता है, इसलिए आपकी बैकअप मशीनों पर कुछ भी इंस्टॉल करने की आवश्यकता नहीं है।
-          <!-- TODO(author): add minimum supported Duplicati version -->
+          duplicati अपने इन-बिल्ट HTTP रिपोर्टिंग के माध्यम से परिणाम भेजता है, इसलिए आपकी बैकअप मशीनों पर इंस्टॉल करने के लिए कोई एजेंट नहीं है।
         </p>
         <div class="landing-cta-row">
           <a class="button button--primary button--lg landing-cta" href="#install">
@@ -153,7 +150,7 @@
           </span>
           <span class="landing-chip">
             <svg class="landing-icon landing-chip-success" aria-hidden="true"><use href="#icon-shield-check"></use></svg>
-            डिफ़ॉल्ट रूप से सुरक्षित, ज़रूरत पड़ने पर अतिरिक्त सुरक्षा
+            डैशबोर्ड लॉगिन और वैकल्पिक API सुरक्षा
           </span>
         </div>
       </div>
@@ -163,10 +160,9 @@
   <section class="landing-section">
     <div class="landing-inner">
       <div class="landing-centered">
-        <h2 id="dashboard" class="landing-section-title">केवल एक सवाल जो मायने रखता है</h2>
+        <h2 id="dashboard" class="landing-section-title">देखें कि किन बैकअप पर ध्यान देने की आवश्यकता है</h2>
         <p class="landing-section-lead">
-          क्या मेरे सभी बैकअप ठीक हैं? एक स्क्रीन इसका जवाब देती है, हर सर्वर, हर जॉब,
-          और हर रन के लिए।
+          प्रत्येक मॉनिटर की गई जॉब के लिए नवीनतम रिपोर्ट जाँचें, फिर विवरण के लिए उसका बैकअप इतिहास खोलें।
         </p>
       </div>
       <div class="landing-window">
@@ -202,7 +198,7 @@
           उन लोगों के लिए बनाया गया है जो एक से अधिक मशीन पर duplicati चलाते हैं
         </h2>
         <p class="landing-section-lead">
-          चाहे आप NAS, लैपटॉप, VPS, या दो होम सर्वर चलाते हों, duplistatus उन सभी को एक स्क्रीन पर लाता है।
+          चाहे आप NAS, लैपटॉप, VPS, या कुछ होम सर्वर का बैकअप लें, duplistatus उन सभी को एक स्क्रीन पर लाता है।
         </p>
       </div>
       <div class="landing-benefit-stack">
@@ -212,22 +208,22 @@
               <svg class="landing-icon" aria-hidden="true"><use href="#icon-layout-dashboard"></use></svg>
               <span>01</span>
             </div>
-            <h3 class="landing-benefit-title">हर बैकअप को एक नज़र में देखें</h3>
+            <h3 class="landing-benefit-title">एक नज़र में बैकअप स्थिति देखें</h3>
             <p class="landing-benefit-body">
-              प्रति सर्वर एक कार्ड प्रत्येक जॉब के अंतिम 10 रन दिखाता है। जब आपके पास कई सर्वर हों तो सॉर्ट करने योग्य टेबल पर स्विच करें, और किसी भी रन का पूरा लॉग पढ़ने के लिए उसे खोलें, जिसमें चेतावनी और त्रुटियाँ शामिल हैं।
+              प्रत्येक सर्वर में एक कार्ड होता है जो प्रति जॉब 10 हालिया रन की स्थिति दिखाता है। सॉर्ट करने योग्य टेबल पर स्विच करें, या डैशबोर्ड, कुल योग और चार्ट को फ़िल्टर करने के लिए <a href="/user-guide/settings/server-groups-settings">सर्वर समूह</a> का उपयोग करें।
             </p>
             <ul class="landing-point-list">
               <li class="landing-point-item">
                 <span class="landing-point-dot landing-dot-info"></span>
-                सर्वर, जॉब्स, रन, आकार और स्टोरेज का कुल योग
+                सर्वर, जॉब्स, रन, आकार और स्टोरेज के लिए कुल योग
               </li>
               <li class="landing-point-item">
                 <span class="landing-point-dot landing-dot-info"></span>
-                वीडियो वॉल अनुभव के लिए ऑटो-रिफ्रेशिंग डैशबोर्ड
+                वॉल डिस्प्ले और स्टेटस स्क्रीन के लिए ऑटो-रिफ्रेश
               </li>
               <li class="landing-point-item">
                 <span class="landing-point-dot landing-dot-info"></span>
-                नवीनतम GitHub रिलीज़ के विरुद्ध duplicati सर्वर संस्करण की जाँच
+                उन सर्वरों को हाइलाइट करता है जो उनके चैनल के लिए नवीनतम की तुलना में पुराना duplicati रिलीज़ चलाते हैं
               </li>
             </ul>
             <a class="landing-doc-link" href="/user-guide/dashboard">डैशबोर्ड गाइड पढ़ें</a>
@@ -253,22 +249,22 @@
               <svg class="landing-icon" aria-hidden="true"><use href="#icon-triangle-alert"></use></svg>
               <span>02</span>
             </div>
-            <h3 class="landing-benefit-title">डेटा हानि होने से पहले समस्याओं को पकड़ें</h3>
+            <h3 class="landing-benefit-title">बैकअप विफल होने या अतिदेय होने पर अलर्ट प्राप्त करें</h3>
             <p class="landing-benefit-body">
-              duplistatus स्वचालित रूप से अतिदेय (overdue), चेतावनी और विफल बैकअप का पता लगाता है और आपको NTFY पुश या SMTP ईमेल द्वारा सूचित करता है।
+              duplistatus अतिदेय जॉब्स की जाँच करता है और जब कोई जॉब अतिदेय हो या duplicati चेतावनी या त्रुटियाँ रिपोर्ट करता है, तो ntfy पुश सूचनाएं या ईमेल भेजता है।
             </p>
             <ul class="landing-point-list">
               <li class="landing-point-item">
                 <span class="landing-point-dot landing-dot-warning"></span>
-                अतिदेय (overdue) जाँच डिफ़ॉल्ट रूप से समय-समय पर चलती है
+                अतिदेय जाँच डिफ़ॉल्ट रूप से हर 10 मिनट में चलती है
               </li>
               <li class="landing-point-item">
                 <span class="landing-point-dot landing-dot-warning"></span>
-                प्रत्येक जॉब के लिए फ़िल्टर के साथ सूचनाएं प्राप्त करें: बंद, सभी, चेतावनी या त्रुटियाँ
+                चुनें कि कौन से परिणाम प्रत्येक जॉब के लिए अलर्ट ट्रिगर करते हैं: सभी, चेतावनी, त्रुटियाँ, या बंद
               </li>
               <li class="landing-point-item">
                 <span class="landing-point-dot landing-dot-warning"></span>
-                दैनिक सारांश ईमेल के साथ सूचना के शोर को कम करें।
+                प्रति सर्वर समूह ईमेल प्राप्तकर्ता जोड़ें, और सभी सर्वर या प्रत्येक समूह के लिए दैनिक सारांश का विकल्प चुनें
               </li>
             </ul>
             <a class="landing-doc-link" href="/user-guide/backup-monitoring">बैकअप मॉनिटरिंग के बारे में पढ़ें</a>
@@ -294,22 +290,22 @@
               <svg class="landing-icon" aria-hidden="true"><use href="#icon-stethoscope"></use></svg>
               <span>03</span>
             </div>
-            <h3 class="landing-benefit-title">आत्मविश्वास के साथ समस्या निवारण करें</h3>
+            <h3 class="landing-benefit-title">बैकअप रन की जाँच करें</h3>
             <p class="landing-benefit-body">
-              चेतावनी और त्रुटियों के साथ लॉग पढ़ने के लिए किसी भी रन को खोलें, और देखें कि कौन से रिकवरी पॉइंट उपलब्ध हैं। जब आप अधिक विवरण चाहते हैं तो अवधि, आकार और स्टोरेज के लिए चार्ट वहाँ मौजूद होते हैं।
+              duplicati द्वारा रिपोर्ट किए गए संदेश, चेतावनी और त्रुटियों को देखने के लिए कोई भी रिकॉर्ड किया गया रन खोलें। यदि रिपोर्ट में संस्करण तिथियां शामिल हैं, तो आप यह भी देख सकते हैं कि उस समय कौन से रिस्टोर पॉइंट मौजूद थे। यह सत्यापित नहीं करता है कि उन्हें अभी भी रिस्टोर किया जा सकता है।
             </p>
             <ul class="landing-point-list">
               <li class="landing-point-item">
                 <span class="landing-point-dot landing-dot-success"></span>
-                आपके duplicati सर्वर से स्वचालित लॉग संग्रह
+                नई रिपोर्ट स्वचालित रूप से आती हैं; मांग पर पुराने लॉग आयात करें
               </li>
               <li class="landing-point-item">
                 <span class="landing-point-dot landing-dot-success"></span>
-                प्रत्येक रन के लिए उपलब्ध संस्करण दिखाए गए हैं
+                लॉग का विवरण इस पर निर्भर करता है कि duplicati रिपोर्ट में क्या शामिल करता है
               </li>
               <li class="landing-point-item">
                 <span class="landing-point-dot landing-dot-success"></span>
-                अवधि, आकार और स्टोरेज के लिए चार्ट
+                समय के साथ अवधि, आकार और स्टोरेज के लिए चार्ट
               </li>
             </ul>
             <a class="landing-doc-link" href="/user-guide/server-details#backup-details">बैकअप विवरण के बारे में पढ़ें</a>
@@ -335,9 +331,9 @@
   <section class="landing-section">
     <div class="landing-inner">
       <div class="landing-centered">
-        <h2 id="workflow" class="landing-section-title">चार चरणों में शून्य से मॉनिटरिंग तक</h2>
+        <h2 id="workflow" class="landing-section-title">चार चरणों में मॉनिटरिंग शुरू करें</h2>
         <p class="landing-section-lead">
-          कंटेनरीकृत परिनियोजन का मतलब है कि आप मिनटों में तैयार और चालू हो जाते हैं — घंटों में नहीं।
+          कंटेनर को तैनात करें और मिनटों में अपने बैकअप की मॉनिटरिंग शुरू करें।
         </p>
       </div>
       <div class="landing-step-grid">
@@ -350,9 +346,9 @@
           </div>
           <h3 class="landing-step-title">कंटेनर को तैनात करें</h3>
           <p class="landing-step-body">
-            Docker Hub या GitHub से इमेज पुल करें, अपना टाइमज़ोन सेट करें, और एक डेटा वॉल्यूम माउंट करें। वेब UI पोर्ट 9666 पर सुनता है। स्टार्टअप पर स्कीमा माइग्रेशन स्वचालित रूप से लागू हो जाते हैं।
+            Docker Hub या GitHub Container Registry से इमेज पुल करें, अपना टाइमज़ोन सेट करें, और एक डेटा वॉल्यूम माउंट करें। वेब UI डिफ़ॉल्ट रूप से पोर्ट 9666 पर सुनता है, और डेटाबेस माइग्रेशन स्टार्टअप पर स्वचालित रूप से चलते हैं।
           </p>
-          <a class="button button--primary landing-get-started" href="#install">आरंभ करें</a> <br />
+          <a class="button button--primary landing-get-started" href="#install">शुरू करें</a> <br />
           <a class="landing-doc-link" href="/installation">इंस्टॉलेशन गाइड</a>
         </div>
         <div class="landing-card landing-card-hover landing-step-card">
@@ -362,14 +358,15 @@
             </div>
             <span class="landing-step-index">चरण 2</span>
           </div>
-          <h3 class="landing-step-title">Duplicati को duplistatus पर पॉइंट करें</h3>
+          <h3 class="landing-step-title">अपने duplicati सर्वर कनेक्ट करें</h3>
           <p class="landing-step-body">
-            प्रत्येक duplicati सर्वर को /api/upload पर JSON रिपोर्ट POST करने के लिए कॉन्फ़िगर करें। फिर ऐतिहासिक लॉग एकत्र करें ताकि मॉनिटरिंग अंतराल स्वचालित रूप से भर जाएं।
+            <strong>सेटिंग्स → सर्वर</strong> खोलें, <a href="/user-guide/settings/server-settings#set-up-new-server">नया सर्वर सेट अप करें</a> पर क्लिक करें, और duplicati होस्टनाम, पोर्ट, और पासवर्ड दर्ज करें।
+            duplistatus उस duplicati संस्करण के लिए सही रिपोर्टिंग विकल्प कॉन्फ़िगर करता है और एक ही समय में मौजूदा बैकअप इतिहास और शेड्यूल को आयात कर सकता है।
           </p>
-          <pre class="landing-step-code">--send-http-json-urls=http://host:9666/api/upload
---send-http-log-level=Information
---send-http-max-log-lines=500</pre>
-          <a class="landing-doc-link" href="/installation/duplicati-server-configuration">duplicati कॉन्फ़िगरेशन</a>
+          <p class="landing-step-body">
+            इसके बजाय duplicati को मैन्युअल रूप से कॉन्फ़िगर करने के लिए, नीचे दी गई गाइड का पालन करें।
+          </p>
+          <a class="landing-doc-link" href="/installation/duplicati-server-configuration">duplicati कॉन्फ़िगरेशन गाइड</a>
         </div>
         <div class="landing-card landing-card-hover landing-step-card">
           <div class="landing-step-header">
@@ -378,26 +375,16 @@
             </div>
             <span class="landing-step-index">चरण 3</span>
           </div>
-          <h3 class="landing-step-title">अलर्ट कॉन्फ़िगर करें</h3>
+          <h3 class="landing-step-title">अलर्ट और मॉनिटरिंग कॉन्फ़िगर करें</h3>
           <p class="landing-step-body">
-            NTFY पहले से ही कॉन्फ़िगर है। विषय (topic) को अपने स्वयं के विषय में बदलें, फिर इसे अपने फ़ोन पर सेट करने के लिए duplistatus द्वारा उत्पन्न QR कोड को स्कैन करें। <br />
-            duplistatus से ईमेल प्राप्त करना शुरू करने के लिए ईमेल सर्वर सेटिंग्स को कॉन्फ़िगर करें।
+            सेट करें कि प्रत्येक बैकअप कितनी बार चलना चाहिए, और किन दिनों में, ताकि duplistatus को पता चल सके कि बैकअप कब अतिदेय (overdue) है।
+            पुश अलर्ट के लिए, उस NTFY विषय का उपयोग करें जिसे duplistatus उत्पन्न करता है, या अपने स्वयं के विषय का उपयोग करें, और NTFY ऐप के साथ QR कोड स्कैन करें।
+            ईमेल के लिए, एक SMTP सर्वर जोड़ें और प्राप्तकर्ता चुनें।
           </p>
-          <figure class="landing-shot-figure">
-            <button type="button" class="landing-shot-button" data-landing-zoom aria-haspopup="dialog">
-              <img
-                class="landing-benefit-shot no-zoom"
-                data-nozoom
-                src="/assets/screen-settings-monitoring.png"
-                width="1462"
-                height="926"
-                loading="lazy"
-                alt="प्रत्येक बैकअप जॉब के लिए एक पंक्ति के साथ बैकअप मॉनिटरिंग सेटिंग्स, जो दिखाती है कि क्या मॉनिटरिंग चालू है, अपेक्षित अंतराल, और अनुमत दिन।"
-              />
-            </button>
-            <figcaption class="landing-shot-caption">सेट करें कि प्रत्येक बैकअप कितनी बार चलने की उम्मीद है, और किन दिनों में।</figcaption>
-          </figure>
-          <a class="landing-doc-link" href="/user-guide/settings/backup-notifications-settings">नोटिफिकेशन सेटिंग्स</a>
+          <p class="landing-step-body">
+            यदि आपने duplicati को मैन्युअल रूप से कॉन्फ़िगर किया है, या कोई रिपोर्ट नहीं आई है, तो पिछले रन को आयात करने के लिए <a href="/user-guide/collect-backup-logs">बैकअप लॉग एकत्र करें</a> का उपयोग करें।
+          </p>
+           <a class="landing-doc-link" href="/user-guide/settings/backup-notifications-settings">नोटिफिकेशन सेटिंग्स</a>
         </div>
         <div class="landing-card landing-card-hover landing-step-card">
           <div class="landing-step-header">
@@ -408,8 +395,8 @@
           </div>
           <h3 class="landing-step-title">duplistatus को अपने बैकअप पर नज़र रखने दें</h3>
           <p class="landing-step-body">
-            duplistatus निगरानी का काम करता है। यदि कोई बैकअप अतिदेय (overdue) है, या चेतावनी या त्रुटियों के साथ समाप्त होता है, तो आपको एक नोटिफिकेशन या ईमेल प्राप्त होता है। <br />
-            अतिरिक्त मानसिक शांति के लिए, वैकल्पिक दैनिक सारांश चालू करें: आप इसे हर दिन प्राप्त करते हैं, तब भी जब सब कुछ ठीक हो।
+            duplistatus आपको आपकी निगरानी और अधिसूचना सेटिंग्स के आधार पर सचेत करता है।
+            शेड्यूल किए गए ईमेल अवलोकन के लिए वैकल्पिक दैनिक सारांश चालू करें, उन दिनों में भी जब कुछ भी गलत नहीं होता है।
           </p>
           <figure class="landing-shot-figure">
             <button type="button" class="landing-shot-button" data-landing-zoom aria-haspopup="dialog">
@@ -420,10 +407,10 @@
                 width="1905"
                 height="1080"
                 loading="lazy"
-                alt="प्रत्येक बैकअप जॉब के लिए स्टेटस स्ट्रिप और अतिदेय (overdue) बैकअप, चेतावनी और त्रुटियों को सूचीबद्ध करने वाले पैनल के साथ डैशबोर्ड।"
+                alt="प्रत्येक बैकअप जॉब के लिए स्थिति पट्टी और अतिदेय (overdue) बैकअप, चेतावनी, और त्रुटियों को सूचीबद्ध करने वाले पैनल के साथ डैशबोर्ड।"
               />
             </button>
-            <figcaption class="landing-shot-caption">अतिदेय (overdue) और विफल बैकअप एक नज़र में अलग दिखते हैं।</figcaption>
+            <figcaption class="landing-shot-caption">डैशबोर्ड अतिदेय (overdue) और विफल बैकअप को हाइलाइट करता है।</figcaption>
           </figure>
           <a class="landing-doc-link" href="/user-guide/overview">उपयोगकर्ता गाइड</a>
         </div>
@@ -434,9 +421,9 @@
   <section class="landing-section">
     <div class="landing-inner">
       <div class="landing-centered">
-        <h2 id="security" class="landing-section-title">डिफ़ॉल्ट रूप से सुरक्षित। जब आपको आवश्यकता हो तो अधिक सुरक्षा जोड़ें।</h2>
+        <h2 id="security" class="landing-section-title">वैकल्पिक API और नेटवर्क नियंत्रण के साथ डैशबोर्ड लॉगिन</h2>
         <p class="landing-section-lead">
-          लॉगिन पहली शुरुआत से ही चालू रहता है, इसलिए एक निजी होमलैब बॉक्स के बाहर से ही सुरक्षित रहता है। जब आप इसे इंटरनेट पर एक्सपोज़ करते हैं तो API कुंजियाँ और IP अनुमति सूचियाँ जोड़ें।
+          डैशबोर्ड को पहली शुरुआत से ही लॉगिन की आवश्यकता होती है। बाहरी अपलोड और रीड APIs को डिफ़ॉल्ट रूप से API कुंजी की आवश्यकता नहीं होती है, इसलिए duplicati अतिरिक्त सेटअप के बिना रिपोर्ट भेज सकता है। आप सेटिंग्स में API कुंजियों की आवश्यकता रख सकते हैं और IP अनुमति सूचियों को सक्षम कर सकते हैं।
         </p>
       </div>
       <div class="landing-feature-grid">
@@ -448,7 +435,7 @@
             <a href="/user-guide/settings/user-management-settings">भूमिकाओं (roles) के साथ लॉगिन</a>
           </h3>
           <p class="landing-feature-body">
-            एडमिन या उपयोगकर्ता के रूप में साइन इन करें। सीमित करें कि प्रत्येक उपयोगकर्ता कौन से सर्वर देख सकता है।
+            प्रशासक प्रत्येक सर्वर देखते हैं। नियमित उपयोगकर्ताओं को चयनित सर्वर या एक एकल सर्वर समूह तक सीमित किया जा सकता है।
           </p>
         </article>
         <article class="landing-card landing-card-hover landing-feature-card">
@@ -459,7 +446,7 @@
             <a href="/user-guide/settings/api-keys-settings">API कुंजियाँ</a>
           </h3>
           <p class="landing-feature-body">
-            duplicati अपलोड और केवल-पढ़ने योग्य डैशबोर्ड या विजेट के लिए अलग कुंजियाँ, अपलोड आकार और दर सीमाओं के साथ।
+            duplicati के लिए अपलोड कुंजियाँ और डैशबोर्ड और विजेट के लिए केवल-पढ़ने योग्य (read-only) कुंजियाँ बनाएँ। एक नई कुंजी को एक सर्वर समूह तक सीमित करें, और अपलोड आकार और दर सीमाएँ सेट करें।
           </p>
         </article>
         <article class="landing-card landing-card-hover landing-feature-card">
@@ -470,7 +457,7 @@
             <a href="/user-guide/settings/ip-allowlist-settings">IP allowlists</a>
           </h3>
           <p class="landing-feature-body">
-            दो स्वतंत्र allowlists: एक एडमिन इंटरफ़ेस के लिए, एक बाहरी APIs के लिए। जब duplistatus किसी रिवर्स प्रॉक्सी के पीछे चलता है, तो वे स्पूफ किए गए क्लाइंट IP से सुरक्षा करते हैं।
+            डैशबोर्ड और बाहरी APIs के लिए अलग-अलग अनुमति सूचियाँ सेट करें। रिवर्स प्रॉक्सी के पीछे, duplistatus केवल उन प्रॉक्सी से अग्रेषित क्लाइंट पते स्वीकार करता है जिन्हें आप विश्वसनीय के रूप में चिह्नित करते हैं।
           </p>
         </article>
         <article class="landing-card landing-card-hover landing-feature-card">
@@ -481,7 +468,7 @@
             <a href="/installation/security-configuration">CSRF सुरक्षा</a>
           </h3>
           <p class="landing-feature-body">
-            सत्र-आधारित रूट क्रॉस-साइट रिक्वेस्ट फोर्जरी से सुरक्षित हैं।
+            डैशबोर्ड से सेटिंग्स में बदलाव और अन्य राइट अनुरोधों के लिए CSRF टोकन की आवश्यकता होती है।
           </p>
         </article>
         <article class="landing-card landing-card-hover landing-feature-card">
@@ -492,7 +479,7 @@
             <a href="/user-guide/settings/audit-logs-viewer">ऑडिट लॉगिंग</a>
           </h3>
           <p class="landing-feature-body">
-            प्रत्येक कॉन्फ़िगरेशन परिवर्तन और उपयोगकर्ता क्रिया रिकॉर्ड की जाती है। फ़िल्टर करें, निर्यात करें और सेट करें कि रिकॉर्ड कितने समय तक रखे जाते हैं।
+            साइन-इन, सर्वर समूह परिवर्तन, और सारांश वितरण जैसी घटनाओं की समीक्षा करें। रिकॉर्ड को फ़िल्टर और निर्यात करें, और चुनें कि उन्हें कितने समय तक रखना है।
           </p>
         </article>
         <article class="landing-card landing-card-hover landing-feature-card">
@@ -503,12 +490,12 @@
             <a href="/user-guide/settings/application-logs-settings">एप्लिकेशन लॉग</a>
           </h3>
           <p class="landing-feature-body">
-            एक केवल-एडमिन व्यूअर आपको एप्लिकेशन लॉग खोजने, फ़िल्टर करने और निर्यात करने देता है, लाइव अपडेट के साथ।
+            प्रशासक लाइव-अपडेटिंग व्यूअर में एप्लिकेशन लॉग खोज सकते हैं, फ़िल्टर कर सकते हैं, और निर्यात कर सकते हैं।
           </p>
         </article>
       </div>
       <p class="landing-security-note">
-        इसे इंटरनेट पर एक्सपोज़ कर रहे हैं? इसे HTTPS के साथ एक रिवर्स प्रॉक्सी के पीछे चलाएं।
+        यदि duplistatus इंटरनेट से पहुँच योग्य है, तो इसे HTTPS के साथ रिवर्स प्रॉक्सी के पीछे चलाएँ।
         <a href="/installation/security-configuration#https-with-a-reverse-proxy">गाइड पढ़ें</a>
       </p>
     </div>
@@ -520,8 +507,8 @@
         <div>
           <h2 class="landing-section-title">सेल्फ-होस्टिंग समुदाय के लिए निर्मित</h2>
           <p class="landing-section-lead">
-            duplistatus ओपन सोर्स है, सेल्फ-होस्टेड है, और इसे इस तरह डिज़ाइन किया गया है कि
-            होमलैब मालिक और छोटी टीम के sysadmins वास्तव में काम कर सकें।
+            duplistatus ओपन सोर्स है, स्वयं-होस्ट किया गया है, और होमलैब मालिकों और
+            छोटी टीम के सिस्टम एडमिन के लिए डिज़ाइन किया गया है।
           </p>
           <div class="landing-trust-list">
             <div class="landing-trust-item">
@@ -531,8 +518,7 @@
               <div>
                 <h3 class="landing-trust-title">GitHub पर ओपन सोर्स</h3>
                 <p class="landing-trust-body">
-                  पूर्ण सोर्स कोड, समस्याएँ, और रिलीज़। योगदान दें, फोर्क करें, या बिना किसी वेंडर लॉक-इन के
-                  सेल्फ-होस्ट करें।
+                  सोर्स कोड ब्राउज़ करें, समस्याओं की रिपोर्ट करें, और रिलीज़ डाउनलोड करें। योगदान दें या इसे फोर्क करें, बिना किसी वेंडर लॉक-इन के।
                 </p>
                 <a
                   class="landing-doc-link"
@@ -552,7 +538,7 @@
               <div>
                 <h3 class="landing-trust-title">व्यापक दस्तावेज़ीकरण</h3>
                 <p class="landing-trust-body">
-                  सेटअप गाइड, कॉन्फ़िगरेशन संदर्भ और सुरक्षा सेटिंग्स, सात भाषाओं में उपलब्ध।
+                  इंस्टॉलेशन और सुरक्षा गाइड, एक उपयोगकर्ता गाइड, और एक API संदर्भ, सात भाषाओं में उपलब्ध हैं।
                 </p>
                 <a class="landing-doc-link" href="/intro">दस्तावेज़ पढ़ें</a>
               </div>
@@ -564,7 +550,7 @@
               <div>
                 <h3 class="landing-trust-title">Docker, Portainer, और Podman</h3>
                 <p class="landing-trust-body">
-                  इमेज Docker Hub और GitHub पर प्रकाशित की जाती हैं। अपने पसंदीदा कंटेनर रनटाइम के साथ डिप्लॉय करें — एक सिंगल डेटा वॉल्यूम के अलावा कोई निर्भरता नहीं।
+                  इमेज Docker Hub और GitHub Container Registry पर प्रकाशित की जाती हैं। अपने पसंदीदा कंटेनर रनटाइम और एक पर्सिस्टेंट डेटा वॉल्यूम के साथ डिप्लॉय करें।
                 </p>
                 <a class="landing-doc-link" href="/installation">इंस्टॉलेशन विकल्प देखें</a>
               </div>
@@ -576,7 +562,7 @@
               <div>
                 <h3 class="landing-trust-title">SQLite + स्वचालित माइग्रेशन</h3>
                 <p class="landing-trust-body">
-                  स्टेट एक सिंगल SQLite फ़ाइल में रहती है, जिसमें स्टार्टअप पर स्कीमा माइग्रेशन लागू होते हैं। फ़ाइल का बैकअप लें, और आपका काम हो गया।
+                  स्कीमा माइग्रेशन स्टार्टअप पर स्वचालित रूप से चलते हैं। <a href="/user-guide/settings/database-maintenance#database-backup">डेटाबेस बैकअप</a> का उपयोग करें, और मेल खाने वाली <code>.duplistatus.key</code> फ़ाइल को सुरक्षित रखें: एन्क्रिप्टेड सेटिंग्स को रिस्टोर करने के लिए इसकी आवश्यकता होती है।
                 </p>
               </div>
             </div>
@@ -592,7 +578,7 @@
             <div class="landing-card landing-stat-card">
               <div class="landing-stat-value">SQLite</div>
               <div class="landing-stat-label">डेटाबेस</div>
-              <div class="landing-stat-sub">सिंगल फ़ाइल, ऑटो-माइग्रेटेड</div>
+              <div class="landing-stat-sub">स्वचालित रूप से माइग्रेट किया गया</div>
             </div>
             <div class="landing-card landing-stat-card">
               <div class="landing-stat-value">7</div>
@@ -609,20 +595,20 @@
             <h3 class="landing-arch-title">आर्किटेक्चर एक नज़र में</h3>
             <div>
               <div class="landing-arch-row">
-                <span class="landing-arch-label">फ्रंटएंड</span>
+                <span class="landing-arch-label">वेब ऐप</span>
                 <span class="landing-arch-value">Next.js App Router (स्टैंडअलोन आउटपुट)</span>
               </div>
               <div class="landing-arch-row">
                 <span class="landing-arch-label">बैकग्राउंड</span>
-                <span class="landing-arch-value">अलग क्रॉन सेवा (केवल आंतरिक)</span>
+                <span class="landing-arch-value">अलग क्रॉन सेवा, डिफ़ॉल्ट रूप से केवल स्थानीय</span>
               </div>
               <div class="landing-arch-row">
                 <span class="landing-arch-label">डेटाबेस</span>
                 <span class="landing-arch-value">better-sqlite3 के माध्यम से SQLite</span>
               </div>
               <div class="landing-arch-row">
-                <span class="landing-arch-label">एन्क्रिप्शन</span>
-                <span class="landing-arch-value">bcrypt (लॉगिन) <br />AES-256-GCM/PBKDF2-SHA256 (सीक्रेट्स)</span>
+                <span class="landing-arch-label">पासवर्ड और सीक्रेट्स</span>
+                <span class="landing-arch-value">bcrypt पासवर्ड हैशिंग <br />संग्रहीत रहस्यों के लिए AES-256-GCM एन्क्रिप्शन</span>
               </div>
               <div class="landing-arch-row">
                 <span class="landing-arch-label">डिप्लॉय</span>
@@ -641,7 +627,7 @@
               <span class="landing-pill">संस्करण रिफ्रेश करें</span>
               <span class="landing-pill">दैनिक सारांश प्रेषण</span>
               <span class="landing-pill">ऑडिट-लॉग क्लीनअप</span>
-              <span class="landing-pill">साप्ताहिक DB कॉम्पैक्ट</span>
+              <span class="landing-pill">साप्ताहिक डेटाबेस कॉम्पैक्शन</span>
             </div>
           </div>
           <p class="landing-note">
@@ -657,7 +643,7 @@
       <div class="landing-centered">
         <h2 id="install" class="landing-section-title">मिनटों में शुरुआत करें</h2>
         <p class="landing-section-lead">
-          इमेज को पुल करें, डेटा वॉल्यूम माउंट करें, और 9666 पोर्ट खोलें। 
+          इमेज को पुल करें, एक डेटा वॉल्यूम माउंट करें, और पोर्ट 9666 पर वेब UI खोलें।
         </p>
       </div>
       <div class="landing-card landing-install-card">
@@ -736,19 +722,19 @@ podman run -d \
             <ol class="landing-post-list">
               <li class="landing-post-item">
                 <span class="landing-post-index">1</span>
-                <span>अपने ब्राउज़र में http://localhost:9666 खोलें</span>
+                <span>अपने ब्राउज़र में http://localhost:9666 खोलें।</span>
               </li>
               <li class="landing-post-item">
                 <span class="landing-post-index">2</span>
-                <span>डिफ़ॉल्ट एडमिन खाते के साथ लॉग इन करें। पहली बार लॉग इन करने पर आपसे डिफ़ॉल्ट एडमिन पासवर्ड बदलने के लिए कहा जाएगा।</span>
+                <span><code>admin</code> के रूप में <code>Duplistatus09</code> पासवर्ड के साथ लॉग इन करें। पहली बार लॉग इन करने पर आपसे इसे बदलने के लिए कहा जाएगा।</span>
               </li>
               <li class="landing-post-item">
                 <span class="landing-post-index">3</span>
-                <span>अपने duplicati सर्वर को <a href="/installation/duplicati-server-configuration">इन निर्देशों का पालन करके</a> कनेक्ट करें, फिर इतिहास आयात करने के लिए <a href="/user-guide/collect-backup-logs">बैकअप लॉग एकत्र करें</a> का उपयोग करें</span>
+                <span><strong>सेटिंग्स → सर्वर</strong> खोलें और <a href="/user-guide/settings/server-settings#set-up-new-server"><strong>नया सर्वर सेट अप करें</strong></a> पर क्लिक करें, या <a href="/installation/duplicati-server-configuration">duplicati को मैन्युअल रूप से कॉन्फ़िगर करें</a>। यदि आपने duplicati को मैन्युअल रूप से कॉन्फ़िगर किया है, तो पिछले रन को आयात करने के लिए <a href="/user-guide/collect-backup-logs">बैकअप लॉग एकत्र करें</a> का उपयोग करें।</span>
               </li>
               <li class="landing-post-item">
                 <span class="landing-post-index">4</span>
-                <span>क्या इसे इंटरनेट पर एक्सपोज़ कर रहे हैं? API कुंजियाँ और IP अलावलिस्ट को चालू करके <a href="/installation/security-configuration">अधिक सुरक्षा जोड़ें</a>, और इसे HTTPS के साथ रिवर्स प्रॉक्सी के पीछे रखें।</span>
+                <span>यदि duplistatus इंटरनेट से एक्सेस करने योग्य है, तो इसे HTTPS के साथ एक रिवर्स प्रॉक्सी के पीछे चलाएं और <a href="/installation/security-configuration">API कुंजियाँ और IP अनुमति सूचियाँ सक्षम करें</a>।</span>
               </li>
             </ol>
           </div>

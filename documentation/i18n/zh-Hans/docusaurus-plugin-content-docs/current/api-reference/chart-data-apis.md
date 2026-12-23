@@ -3,10 +3,12 @@
 ## 获取聚合图表数据 - `/api/chart-data/aggregated` {/* #get-aggregated-chart-data---apichart-dataaggregated */}
 - **端点**: `/api/chart-data/aggregated`
 - **方法**: GET
-- **描述**: 获取带有可选时间范围过滤的聚合图表数据。
+- **描述**: 获取已登录用户可见服务器的聚合图表数据。
+- **身份验证**: 需要已验证的会话。此 GET 请求无需 CSRF 令牌。
 - **查询参数**:
   - `startDate` (可选): 过滤的开始日期 (ISO 格式)
   - `endDate` (可选): 过滤的结束日期 (ISO 格式)
+  - `group` (可选): 服务器组 ID、`ungrouped` 或 `all`。省略此参数或使用 `all` 以包含所有可见服务器。如果请求的组缺失或不可访问，则返回空数组。
 - **响应**:
 
   ```json
@@ -26,12 +28,11 @@
 
 - **错误响应**:
   - `400`: 无效日期参数
-  - `500`: 获取图表数据时服务器出错
-- **注意**:
-  - 支持使用 startDate 和 endDate 参数进行时间范围过滤
-  - 当省略 startDate 和 endDate 时，返回最近 3 个月的数据（仪表板图表的最宽范围）
-  - 在处理前验证日期格式
-  - 返回所有服务器的聚合数据
+  - `401`: 缺少或无效的已验证会话
+  - `500`: 获取图表数据时发生服务器错误
+- **备注**:
+  - 默认开始日期为 90 天前；默认结束日期为当前时间。
+  - `group` 参数使用与 [仪表板数据](core-operations.md#get-dashboard-data-consolidated---apidashboard) 相同的可见性规则。
 
 ## 获取服务器图表数据 - `/api/chart-data/server/:serverId` {/* #get-server-chart-data---apichart-dataserverserverid */}
 - **端点**: `/api/chart-data/server/:serverId`

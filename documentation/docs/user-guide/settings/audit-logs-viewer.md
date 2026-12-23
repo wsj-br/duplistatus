@@ -1,7 +1,7 @@
 
 # Audit Logs {/* #audit-logs */}
 
-The audit log provides a comprehensive record of all system changes and user actions in **duplistatus**. This helps track configuration changes, user activities, and system operations for security and troubleshooting purposes.
+The audit log records events such as sign-ins, server group changes, configuration updates, and Daily Summary deliveries. Use it to investigate changes and troubleshoot system operations. It does not record every interaction with the interface.
 
 ![Audit Log](../../assets/screen-settings-audit.png)
 

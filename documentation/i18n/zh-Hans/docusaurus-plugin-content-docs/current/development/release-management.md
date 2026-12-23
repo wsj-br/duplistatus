@@ -16,9 +16,9 @@
 - [ ] 版本号已在 `package.json` 中更新（使用 `scripts/update-version.sh` 在各文件间同步）。
 - [ ] 全部测试通过（在开发模式、本地、docker 和 podman 中）。
 - [ ] 启动一个带有 `pnpm docker:up` 的 Docker 容器，并运行 `scripts/compare-versions.sh` 以验证开发环境和 Docker 容器之间的版本一致性（需要 Docker 容器正在运行）。此脚本仅按主版本号比较 SQLite 版本（例如，3.45.1 和 3.51.1 被视为兼容），并精确比较 Node、npm 和 duplistatus 版本。
-- [ ] 文档已更新，更新截图（使用 `pnpm take-screenshots`）
-- [ ] 发布说明已在 `documentation/docs/release-notes/VERSION.md` 中准备好。
-- [ ] 运行 `pnpm release:github:dry` 以从 `documentation/docs/intro.md` 刷新 `README.md`、`README_dockerhub.md` 和 `RELEASE_NOTES_github_VERSION.md`。如果 `README.md` 发生更改，请提交它，然后再次运行试运行，直到工作树保持干净。
+- [ ] 文档已更新，请更新截图（使用 `pnpm take-screenshots`）
+- [ ] 发行说明已在 `release-notes/VERSION.md` 中准备就绪。
+- [ ] 运行 `pnpm release:github:dry` 以从 `documentation/docs/intro.md` 刷新 `README.md`、`README_dockerhub.md` 和 `RELEASE_NOTES_github_VERSION.md`。如果发生更改，请提交 `README.md`，然后再次运行试运行，直到工作树保持干净。
 
 ## 发布流程概览 {/* #release-process-overview */}
 
@@ -56,11 +56,11 @@
 3. 点击 **"Draft a new release."**。
 4. 在 **"Choose a tag"** 字段中，输入格式为 `vMAJOR.MINOR.PATCH` 的新版本号（例如 `v1.2.0`）。这将创建一个新标签。
 5. 选择 `master` 作为目标分支。
-6. 添加一个 **release title**（例如 "Release v1.2.0"）。
-7. 添加一个 **description** 以记录此版本的更改。您可以：
-   - 复制 `RELEASE_NOTES_github_VERSION.md` 中的内容（由 `scripts/generate-readme-from-intro.sh` 生成）
-   - 或引用 `documentation/docs/release-notes/` 中的发行说明（但请注意，相对链接在 GitHub 发行版中无法使用）
-8. 点击 **"Publish release."**
+6. 添加一个 **发布标题**（例如，“Release v1.2.0”）。
+7. 添加一个 **描述**，记录此版本中的更改。您可以：
+   - 从 `RELEASE_NOTES_github_VERSION.md` 复制内容（由 `scripts/generate-readme-from-intro.sh` 生成）
+   - 或者引用来自 `release-notes/` 的发布说明（但请注意，相对链接在 GitHub 发布中无法使用）
+8. 点击 **“发布版本”**。
 
 **What happens automatically:**
 - 创建一个新的 Git 标签
@@ -72,7 +72,7 @@
 
 ## 方法 2：命令行（替代方案） {/* #method-2-command-line-alternative */}
 
-从应发布的提交（通常是 `master`，已推送）开始，确保工作树干净且 `documentation/docs/release-notes/VERSION.md` 已就位：
+从应发布的提交（通常为 `master`，已推送）开始，确保工作树干净且 `release-notes/VERSION.md` 已就位：
 
 ```bash
 pnpm release:github:dry   # regenerate README.md and GitHub notes; stop if tracked files changed
@@ -194,7 +194,7 @@ pnpm run deploy
 
 ### 为 GitHub 准备发布说明 {/* #preparing-release-notes-for-github */}
 
-`generate-readme-from-intro.sh` 脚本在运行时会自动生成 GitHub 发行说明。它会从 `documentation/docs/release-notes/VERSION.md` 读取发行说明（其中 VERSION 从 `package.json` 中提取），并在项目根目录中创建 `RELEASE_NOTES_github_VERSION.md`。
+`generate-readme-from-intro.sh` 脚本在运行时会自动生成 GitHub 发行说明。它会从 `release-notes/VERSION.md`（其中 VERSION 从 `package.json` 中提取）读取发行说明，并在项目根目录中创建 `RELEASE_NOTES_github_VERSION.md`。
 
 **示例：**
 
@@ -221,7 +221,7 @@ pnpm release:github:dry
 - 从 `package.json` 中提取版本
 - 从 `documentation/docs/intro.md` 生成 `README.md`（将 Docusaurus 提示转换为 GitHub 风格的提醒，转换链接和图像）
 - 为 Docker Hub 创建 `README_dockerhub.md`（使用 Docker Hub 兼容的格式）
-- 从 `documentation/docs/release-notes/VERSION.md` 生成 `RELEASE_NOTES_github_VERSION.md`（将链接和图像转换为绝对 URL）
+- 从 `release-notes/VERSION.md` 生成 `RELEASE_NOTES_github_VERSION.md`（将链接和图像转换为绝对 URL）
 - 使用 `doctoc` 更新目录
 
 提交并推送更新后的 `README.md` 以及您的发行版。

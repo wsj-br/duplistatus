@@ -3,10 +3,12 @@
 ## Aggregierte Diagrammdaten abrufen - `/api/chart-data/aggregated` {/* #get-aggregated-chart-data---apichart-dataaggregated */}
 - **Endpoint**: `/api/chart-data/aggregated`
 - **Method**: GET
-- **Description**: Ruft aggregierte Diagrammdaten mit optionaler Zeitbereichsfilterung ab.
+- **Beschreibung**: Ruft Diagrammdaten ab, die über die für den angemeldeten Benutzer sichtbaren Server aggregiert wurden.
+- **Authentication**: Erfordert eine authentifizierte Sitzung. Für diesen GET-Aufruf ist kein CSRF-Token erforderlich.
 - **Query Parameters**:
-  - `startDate` (optional): Startdatum für die Filterung (ISO-Format)
-  - `endDate` (optional): Enddatum für die Filterung (ISO-Format)
+  - `startDate` (optional): Start-Datum für die Filterung (ISO-Format)
+  - `endDate` (optional): End-Datum für die Filterung (ISO-Format)
+  - `group` (optional): Eine Servergruppe-ID, `ungrouped` oder `all`. Lassen Sie dies weg oder verwenden Sie `all`, um Alle sichtbaren Server einzubeziehen. Eine fehlende oder nicht zugängliche angeforderte Gruppe gibt ein leeres Array zurück.
 - **Response**:
 
   ```json
@@ -26,12 +28,11 @@
 
 - **Error Responses**:
   - `400`: Ungültiges Datum bei Parametern
-  - `500`: Server-Fehler beim Abrufen der Diagrammdaten
+  - `401`: Fehlende oder ungültige authentifizierte Sitzung
+  - `500`: Server Fehler beim Abrufen der Diagrammdaten
 - **Notes**:
-  - Unterstützt Zeitbereichsfilterung mit den Parametern startDate und endDate
-  - Wenn startDate und endDate weggelassen werden, werden die letzten 3 Monate zurückgegeben (der größte Dashboard-Diagrammbereich)
-  - Validiert das Datumsformat vor der Verarbeitung
-  - Gibt aggregierte Daten über Alle Server hinweg zurück
+  - Das Standard Start-Datum liegt 90 Tage zurück; das Standard End-Datum ist jetzt.
+  - Der `group`-Parameter verwendet dieselben Sichtbarkeitsregeln wie [Dashboard-Daten](core-operations.md#get-dashboard-data-consolidated---apidashboard).
 
 ## Server-Diagrammdaten abrufen - `/api/chart-data/server/:serverId` {/* #get-server-chart-data---apichart-dataserverserverid */}
 - **Endpoint**: `/api/chart-data/server/:serverId`

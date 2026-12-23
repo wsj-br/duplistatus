@@ -6,6 +6,7 @@ import { withCSRF } from '@/lib/csrf-middleware';
 import { requireAdmin } from '@/lib/auth-middleware';
 import { getClientIpAddress } from '@/lib/ip-utils';
 import { parseServerGrantInput, readUserServerGrant, saveUserServerGrant } from '@/lib/user-server-grants';
+import { deleteUserPreferences } from '@/lib/user-preferences-store';
 
 // PATCH /api/users/[id] - Update user
 export const PATCH = withCSRF(requireAdmin(async (request: NextRequest, authContext) => {
@@ -336,6 +337,7 @@ export const DELETE = withCSRF(requireAdmin(async (request: NextRequest, authCon
 
     // Delete user (cascade will delete sessions)
     dbOps.deleteUser.run(userId);
+    deleteUserPreferences(userId);
 
     return NextResponse.json({
       success: true,

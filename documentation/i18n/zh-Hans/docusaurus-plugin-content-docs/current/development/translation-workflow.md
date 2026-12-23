@@ -8,7 +8,7 @@
 
 **AI 翻译** 用于应用 UI、Docusaurus markdown/JSON、SVG 资源以及 **默认通知模板**，由 **repository root** 中的 [**ai-i18n-tools**](https://www.npmjs.com/package/ai-i18n-tools) 处理，并在 `ai-i18n-tools.config.json` 中配置（而非 `documentation/` 内部）。运行翻译命令时请设置 `OPENROUTER_API_KEY`。
 
-若要在同一台机器上尝试未发布的检出版本（默认 `../ai-i18n-tools`），请使用 `pnpm i18n:tools --local` 或 `./scripts/link-ai-i18n-tools.sh --local` 切换依赖项。这会链接 CLI (`pnpm i18n:*`) 和 `ai-i18n-tools/runtime` 导入。在源文件更改后重新构建工具包（在该检出版本中执行 `pnpm build`）。使用 `--remote` 恢复最新的 npm 包。请勿提交 `link:` 说明符。
+若要在同一台机器上尝试未发布的检出版本（默认 `../ai-i18n-tools`），请使用 `pnpm i18n:tools --local` 或 `./scripts/link-ai-i18n-tools.sh --local` 切换依赖项。这会同时链接 CLI (`pnpm i18n:*`) 和 `ai-i18n-tools/runtime` 导入。Next.js 开发服务器会自动跟踪该同级检出；切换后请重启 `pnpm dev`。在源文件更改后，请重新构建 tools 软件包（在该检出中使用 `pnpm build`）。使用 `--remote` 恢复最新的 npm 软件包。请勿提交 `link:` 说明符。
 
 ## 当英语文档发生变更时 {/* #when-english-documentation-changes */}
 
@@ -46,18 +46,29 @@ t("{{count}} backups selected", { plurals: true, count: selectedBackups.size })
   `${t("{{count}} failed", { plurals: true, count: failureCount })}`
 ```
 
-- 非数字插值（名称、标签等）可以在与 `{{count}}` 相同的复数字符串中使用。
-- `pnpm i18n:extract` 标记目录行 `"plural": true`。`pnpm i18n:translate:ui` 填充 CLDR 格式并写入 `src/locales/en-GB.json`（仅限复数键值）。
+- 非数字插值（名称、标签等）可以与 `{{count}}` 位于同一个复数字符串中。
+- `pnpm i18n:extract` 标记目录行 `"plural": true`。`pnpm i18n:translate:ui` 填充 CLDR 格式并写入 `src/locales/en-GB.json`（仅限复数键）。
 - `src/i18n.ts` 和 `src/lib/i18n-server.ts` 将该文件加载为 `sourcePluralFlatBundle`，以便在运行时解析英语单数/复数形式。
 
 ## 默认通知模板 {/* #default-notification-templates */}
 
-设置 → 模板 → **重置** 从 `src/locales/templates/{locale}.json` 加载默认值（在 `src/lib/default-notification-templates.ts` 中连接）。
+设置 → 模板 → **重置** 从 `src/locales/templates/{locale}.json`（硬编码在 `src/lib/default-notification-templates.ts` 中）加载默认值。已存储的模板位于 `notification_templates` 配置键中。加载时，`getNotificationTemplates()` 在 `src/lib/db-utils.ts` 中仅当其文本仍与 `src/lib/previous-defaults.ts` 中的先前默认值匹配时，才会替换已存储的模板。自定义模板将被保留。
 
-1. 仅编辑 **`src/locales/templates/en-GB.json`**（英语源文件）。
-2. 从仓库根目录运行 **`pnpm i18n:translate:json`**（或 **`pnpm i18n:translate`**）。
-3. 检查差异 — 诸如 `{backup_name}` 和 `{problem_table}` 之类的占位符必须保持不变；`priority` 和 `tags` 会被 `ai-i18n-tools.config.json` 中的 `keyPolicy` 跳过。
-4. 运行 **`pnpm i18n:status`** 以查看 JSON 块覆盖范围。
+当您更改默认模板时，请先记录 **当前** 默认值，然后编辑英语源文件：
+
+1. 将 `src/locales/templates/` 中每个文件的当前成功、警告/错误 和 逾期 **消息** 正文复制到 `previousTemplatesMessages`。在该数组顶部为每个区域设置添加一个对象。使用 `version` 标签 `{package.json version}-{locale}`，例如 `1.6.0-en-GB`，并保持与现有 `1.5.0-*` 条目相同的区域设置顺序：`en-GB`、`de`、`es`、`fr`、`pt-BR`、`hi`、`zh-Hans`。请完整复制字符串，包括末尾的换行符。存储的字段名称为 `sucess`。
+2. 将每个区域设置文件中的当前 每日摘要 **消息** 复制到 `previousDailySummaryEmailMessages`。如果默认 每日摘要 **主题** 也发生了更改，请将当前主题复制到 `previousDailySummaryEmailTitles`。
+3. 仅编辑 **`src/locales/templates/en-GB.json`**（英语源文件）。
+4. 从仓库根目录运行 **`pnpm i18n:translate:json`**（或 **`pnpm i18n:translate`**）。
+5. 查看差异 — 诸如 `{backup_name}`、`{server_group}` 和 `{problem_table}` 之类的占位符必须保持不变；`priority` 和 `tags` 会被 `ai-i18n-tools.config.json` 中的 `keyPolicy` 跳过。
+6. 运行 **`pnpm i18n:status`** 以查看 JSON 块覆盖范围。
+
+升级匹配使用存储的文本，而非版本标签：
+
+- 成功、警告/错误 和 逾期 仅通过 **消息** 进行比较。匹配项将使用已保存 模板语言 的当前默认值替换整个模板，包括标题。
+- 每日摘要 首先通过 **消息** 进行比较。匹配项将替换整个 每日摘要 模板。如果仅存储的主题与先前的默认标题匹配，则仅替换主题。
+
+包含每个区域设置。已存储的德语默认值仅在 `previous-defaults.ts` 中列出该德语正文时才会升级。
 
 有关标志（`--locale`、`--force` 等），请参阅 [ai-i18n-tools JSON 指南](https://wsj-br.github.io/ai-i18n-tools/guide/json.html)。
 

@@ -71,5 +71,5 @@ Backup log collection requires the Duplicati server to be accessible from the **
 - Confirm that the hostname (or IP address) and port number are correct. You can test this by accessing the Duplicati server UI in your browser (e.g., `http://hostname:port`).
 - Check that **duplistatus** can connect to the Duplicati server. A common problem is DNS name resolution (the system cannot find the server by its hostname). See more in [troubleshooting section](troubleshooting.md#collect-backup-logs-not-working).
 - Ensure the password you provided is correct.
-- On Duplicati 2.4+, collection reads the machine-id from Duplicati server settings when the systeminfo option default is empty.
+- On Duplicati 2.4+, `/api/v1/systeminfo` leaves the `machine-id` option default empty and `/api/v1/serversettings` only includes `--machine-id` when explicitly overridden. When neither provides an id, **duplistatus** assigns a provisional server id (`pending-*`) using the server's `MachineName` and automatically merges it into Duplicati's real `machine-id` as soon as the first backup upload arrives.
 

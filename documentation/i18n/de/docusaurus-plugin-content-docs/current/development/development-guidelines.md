@@ -53,7 +53,8 @@ Für genaue Versionen siehe [`package.json`](https://github.com/wsj-br/duplistat
 - bcrypt
 - express (Cron-Dienst), node-cron
 - nodemailer, qrcode
-- ai-i18n-tools, i18next, react-i18next (UI + Dokumentations-Übersetzungspipeline)
+- `@css-inline/css-inline` (E-Mail-CSS-Inlining)
+- ai-i18n-tools, i18next, react-i18next (Übersetzungspipeline für UI + Dokumentation)
 
 ### Typüberprüfung & Linting {/* #type-checking--linting */}
 - TypeScript (Strict-Modus)
@@ -62,9 +63,9 @@ Für genaue Versionen siehe [`package.json`](https://github.com/wsj-br/duplistat
 - webpack
 
 ### Build & Deployment {/* #build--deployment */}
-- Next.js Standalone-Ausgabe (`output: 'standalone'`) mit Container-Einstiegspunkt, der `server.js` startet. Die Dateiverfolgung läuft weiterhin für das Docker-Laufzeit-Image; `outputFileTracingExcludes` in `next.config.ts` entfernt reine Build-Pakete (webpack, SWC-Compiler-Natives, esbuild, CSS-Minifizierer) und Nicht-Linux-`better-sqlite3`-Prebuilds. Schließen Sie nicht `@swc/helpers`, `sharp` oder Linux-sqlite-Prebuilds aus.
-- Docker (node:alpine-Basis) mit Multi-Architektur-Builds (AMD64, ARM64). Das Image baut nur die Next.js-App (nicht die Docusaurus-Seite); die pnpm-Version wird aus `packageManager` in `package.json` übernommen
-- GitHub Actions-Workflows für CI/CD
+- Next.js-Standalone-Ausgabe (`output: 'standalone'`) mit Container-Entrypoint, der `server.js` startet. Das File-Tracing läuft weiterhin für das Docker-Runtime-Image; `outputFileTracingExcludes` in `next.config.ts` entfernt reine Build-Pakete (webpack, SWC-Compiler-Natives, esbuild, CSS-Minifier) sowie nicht-Linux-`better-sqlite3`-Prebuilds und css-inline-Binärdateien. Schließen Sie nicht `@swc/helpers`, `sharp`, Linux-sqlite-Prebuilds oder Linux-css-inline-Natives aus.
+- Docker (node:alpine-Basis) mit Multi-Architektur-Builds (AMD64, ARM64). Das Image baut nur die Next.js-App (nicht die Docusaurus-Site); die pnpm-Version wird aus `packageManager` in `package.json` übernommen.
+- GitHub Aktionen-Workflows für CI/CD
 - Inkscape für Logos und Bilder
 - Docusaurus für Dokumentation
 - Greenfish Icon Editor für Symbole

@@ -279,7 +279,7 @@ pnpm test-entrypoint
 pnpm validate-daily-summary
 ```
 
-Runs deterministic checks for Daily Summary scheduling (including DST), snapshot aggregation (latest backup jobs only), leftover notification-settings pruning, orphaned backup/server rows, Markdown sanitization, delivery-ledger claims, and schema 4.1 → 4.2 migration with customized templates. Does not send email or NTFY.
+Runs deterministic checks for Daily Summary scheduling (including DST), snapshot aggregation (latest backup jobs only), leftover notification-settings pruning, orphaned backup/server rows, Markdown sanitization, plain-text table column alignment, delivery-ledger claims, and schema 4.1 → 4.2 migration with customized templates. Does not send email or NTFY.
 
 
 

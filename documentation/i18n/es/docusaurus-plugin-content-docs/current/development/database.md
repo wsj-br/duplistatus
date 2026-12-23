@@ -9,6 +9,8 @@ La base de datos se almacena en el directorio de datos de la aplicación:
 - **Volumen de Docker**: `duplistatus_data:/app/data`
 - **Nombre de archivo**: `backups.db`
 
+El directorio de datos también contiene `.duplistatus.key`, que es necesario para restaurar la configuración cifrada. Consulte [Database Backup](../user-guide/settings/database-maintenance.md#database-backup).
+
 ## Sistema de migración de base de datos {/* #database-migration-system */}
 
 duplistatus utiliza un sistema de migración automatizado para gestionar los cambios en el esquema de la base de datos entre versiones.
@@ -25,10 +27,10 @@ A continuación se muestran las versiones de migración históricas que llevaron
 - **Esquema v4.1** (Aplicación v1.5.x): Se añadieron `api_keys` y claves de configuración Predeterminada para la autenticación opcional mediante clave API, listas de permitidos de IP y límites de Subir
 - **Esquema v4.2** (Aplicación v1.5.x): Se añadió el registro `daily_summary_deliveries` y la configuración `daily_summary` Predeterminada para las Notificaciones de Resumen diario opcionales
 - **Esquema v4.3** (Aplicación v1.5.x): Se añadieron `users.access_all_servers` y `user_servers` para el Acceso al servidor por Usuario
-- **Esquema v4.4** (Aplicación v1.5.x): Se añadieron `server_groups`, `servers.group_id`, `users.access_group_id`, informes de Resumen diario de grupo y filas de entrega por destinatario
-- **Esquema v4.5** (Aplicación v1.5.x): Se añadió `server_groups.notification_recipients_json` para Destinatarios de correos de copia de seguridad y `api_keys.group_id` para un grupo opcional en una clave de Lectura o Subir
+- **Schema v4.4** (Versión 1.6.0 de la aplicación): Se añadió `server_groups`, `servers.group_id`, `users.access_group_id`, informes de Resumen diario de grupo y filas de entrega por destinatario
+- **Schema v4.5** (Versión 1.6.0 de la aplicación): Se añadió `server_groups.notification_recipients_json` para Destinatarios de correos de copia de seguridad y `api_keys.group_id` para un grupo opcional en una clave de Lectura o Subir
 
-La Versión Actual de la aplicación (v1.5.x) utiliza **Esquema v4.5** como la última versión del esquema de base de datos.
+Versión 1.6.0 Usos **Schema v4.5**.
 
 ### Proceso de migración {/* #migration-process */}
 
@@ -167,9 +169,10 @@ Almacena la configuración de la aplicación.
 - `ntfy_config`: Configuración de notificaciones NTFY
 - `overdue_tolerance`: Configuración de tolerancia para copia de seguridad atrasada
 - `notification_templates`: Plantillas de mensajes de notificación
-- `daily_summary`: Modo de Resumen diario, programación, zona horaria, URL del panel público opcional y anulación opcional del destinatario SMTP (`smtpRecipient`; si está vacío, utiliza la Configuración de correo electrónico; una lista separada por comas reemplaza a ese destinatario y cada dirección recibe el mismo resumen)
-- `cron_service`: Programaciones de tareas cron, incluyendo `daily-summary-dispatch` (`minute hour * * *` de `daily_summary.utcTime`)
-- `audit_retention_days`: Periodo de Retención del registro de auditoría (Predeterminada: 90 días)
+- `daily_summary`: modo de Resumen diario, programación, zona horaria, URL del panel público opcional y anulación de Destinatario SMTP opcional (`smtpRecipient`; si está vacío, se utilizan los valores de Configuración de correo electrónico; una lista separada por comas reemplaza a ese destinatario y cada dirección recibe el mismo resumen)
+- `cron_service`: programaciones de tareas cron, incluido `daily-summary-dispatch` (`minute hour * * *` de `daily_summary.utcTime`)
+- `audit_retention_days`: periodo de Retención del registro de auditoría (Predeterminada: 90 días)
+- `user.<userId>`: preferencias de visualización e Idioma por Usuario (JSON). Creado cuando el Usuario guarda o importa sus preferencias por primera vez. Se elimina junto con la cuenta de Usuario.
 
 ### Tabla de versión de base de datos {/* #database-version-table */}
 
@@ -314,9 +317,9 @@ Las sesiones se almacenan en la base de datos con una alternativa en memoria:
 - **Almacenamiento principal**: tabla de sesiones respaldada por base de datos
 - **Alternativa**: almacenamiento en memoria (soporte heredado o casos de Error)
 - **ID de sesión**: cadena aleatoria criptográficamente segura
-- **Expiration**: Tiempo de espera de sesión configurable
-- **CSRF Protection**: Protección contra falsificación de petición en sitios cruzados (CSRF)
-- **Automatic Cleanup**: Las sesiones caducadas se eliminan automáticamente
+- **Expiración**: 90 días desde la creación de la sesión; el inicio de sesión comienza una nueva sesión. El inicio de producción y Restaurar base de datos Borrar sesiones existentes.
+- **Protección CSRF**: Protección contra falsificación de petición en sitios cruzados
+- **Limpieza automática**: Las sesiones Caducado se eliminan automáticamente
 
 ### Session API Endpoints {/* #session-api-endpoints */}
 

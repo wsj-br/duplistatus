@@ -1,11 +1,12 @@
 "use client";
 
 import type { ReactNode } from 'react';
-import React, { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react';
-import { getUserLocalStorageItem, setUserLocalStorageItem } from '@/lib/user-local-storage';
+import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { useCurrentUser } from '@/hooks/use-current-user';
+import { useUserPreferences } from '@/contexts/user-preferences-context';
+import type { ThemePreference } from '@/lib/user-preferences';
 
-export type ThemePreference = "light" | "dark" | "system";
+export type { ThemePreference };
 
 /** Resolved light/dark appearance actually applied to the document */
 export type ResolvedTheme = "light" | "dark";
@@ -33,41 +34,20 @@ export function getResolvedSystemTheme(): ResolvedTheme {
   return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 }
 
-function parseStoredPreference(raw: string | null): ThemePreference | null {
-  if (raw === 'light' || raw === 'dark' || raw === 'system') {
-    return raw;
-  }
-  return null;
-}
-
 export const CustomThemeProvider = ({ children }: { children: ReactNode }) => {
   const currentUser = useCurrentUser();
+  const { preferences, ready, updatePreferences } = useUserPreferences();
   const [themePreference, setThemePreferenceState] = useState<ThemePreference>('system');
   const [osResolvedTheme, setOsResolvedTheme] = useState<ResolvedTheme>(getResolvedSystemTheme);
-  const lastAppliedUserIdRef = useRef<string | null>(null);
 
-  // Load user-specific theme preference when the authenticated user is known
   useEffect(() => {
-    if (typeof window === 'undefined') {
+    if (!ready) {
       return;
     }
-    // undefined = still loading; null = loaded but unauthenticated.
-    if (currentUser === undefined) {
-      return;
+    if (currentUser) {
+      setThemePreferenceState(preferences.theme);
     }
-    if (currentUser === null) {
-      lastAppliedUserIdRef.current = null;
-      return;
-    }
-    if (lastAppliedUserIdRef.current === currentUser.id) {
-      return;
-    }
-    lastAppliedUserIdRef.current = currentUser.id;
-    const stored = parseStoredPreference(getUserLocalStorageItem('theme', currentUser.id));
-    if (stored !== null) {
-      setThemePreferenceState(stored);
-    }
-  }, [currentUser]);
+  }, [currentUser, preferences.theme, ready]);
 
   // Subscribe to OS theme changes while using "system" preference
   useEffect(() => {
@@ -94,21 +74,24 @@ export const CustomThemeProvider = ({ children }: { children: ReactNode }) => {
     } else {
       document.documentElement.classList.remove('dark');
     }
-
-    if (currentUser) {
-      setUserLocalStorageItem('theme', currentUser.id, themePreference);
-    }
-  }, [resolvedTheme, themePreference, currentUser]);
+  }, [resolvedTheme]);
 
   const setThemePreference = (preference: ThemePreference): void => {
     setThemePreferenceState(preference);
+    if (currentUser) {
+      updatePreferences({ theme: preference });
+    }
   };
 
   const toggleTheme = (): void => {
     setThemePreferenceState((prev) => {
       const resolved =
         prev === 'system' ? getResolvedSystemTheme() : prev;
-      return resolved === 'light' ? 'dark' : 'light';
+      const next = resolved === 'light' ? 'dark' : 'light';
+      if (currentUser) {
+        updatePreferences({ theme: next });
+      }
+      return next;
     });
   };
 

@@ -251,8 +251,8 @@
 
 यदि आपको अपने एकीकरण को अपडेट करने के लिए सहायता की आवश्यकता है:
 
-- **API Reference**: वर्तमान एंडपॉइंट दस्तावेज़ीकरण के लिए [API Reference](../api-reference/overview.md) की जाँचें
-- **External APIs**: विस्तृत एंडपॉइंट दस्तावेज़ीकरण के लिए [External APIs](../api-reference/external-apis.md) देखें
+- **API Reference**: वर्तमान एंडपॉइंट दस्तावेज़ के लिए [API Reference](../api-reference/overview.md) जाँचें
+- **External APIs**: विस्तृत एंडपॉइंट दस्तावेज़ के लिए [बाहरी APIs](../api-reference/external-apis.md) देखें
 - **Migration Guide**: सामान्य माइग्रेशन जानकारी के लिए [Migration Guide](version_upgrade.md) की समीक्षा करें
-- **Release Notes**: अतिरिक्त संदर्भ के लिए संस्करण-विशिष्ट [Release Notes](../release-notes/0.8.x.md) की समीक्षा करें
+- **Release Notes**: अतिरिक्त संदर्भ के लिए [Release Notes](../release-notes.md) की समीक्षा करें
 - **Support**: सहायता के लिए [GitHub](https://github.com/wsj-br/duplistatus/issues) पर एक इश्यू खोलें

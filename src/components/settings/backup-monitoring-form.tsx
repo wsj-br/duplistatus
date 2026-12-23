@@ -17,7 +17,7 @@ import { useConfig, useEffectiveFormatLocale, useRelativeTimeLocale } from '@/co
 import { BackupNotificationConfig, BackupKey, CronInterval, NotificationFrequencyConfig, OverdueTolerance } from '@/lib/types';
 import { SortConfig, createSortedArray, sortFunctions } from '@/lib/sort-utils';
 import { cronClient } from '@/lib/cron-client';
-import { cronIntervalMap } from '@/lib/cron-interval-map';
+import { cronIntervalMap, findCronIntervalBySchedule } from '@/lib/cron-interval-map';
 import { defaultBackupNotificationConfig, defaultNotificationFrequencyConfig, defaultOverdueTolerance, defaultCronInterval } from '@/lib/default-config';
 import { RefreshCw, TimerReset, Download, ChevronDown, ChevronRight } from "lucide-react";
 import { ServerConfigurationButton } from '../ui/server-configuration-button';
@@ -161,10 +161,9 @@ export function BackupMonitoringForm({ backupSettings }: BackupMonitoringFormPro
       
       // Initialize cron interval from config
       if (config.cronConfig) {
-        const entry = Object.entries(cronIntervalMap).find(([, value]) => 
-          value.expression === config.cronConfig.cronExpression && value.enabled === config.cronConfig.enabled
+        setCronIntervalState(
+          findCronIntervalBySchedule(config.cronConfig.cronExpression, config.cronConfig.enabled) ?? defaultCronInterval
         );
-        setCronIntervalState(entry ? entry[0] as CronInterval : defaultCronInterval);
       }
     }
   }, [config, isSavingInProgress]);
@@ -1440,7 +1439,7 @@ export function BackupMonitoringForm({ backupSettings }: BackupMonitoringFormPro
                           }
                         />
                         <Label htmlFor={`backup-monitoring-mobile-${inputKey}`} className="text-xs">
-                          {backupSetting.overdueBackupCheckEnabled ? 'Enabled' : 'Disabled'}
+                          {backupSetting.overdueBackupCheckEnabled ? t("Enabled") : t("Disabled")}
                         </Label>
                       </div>
                     </div>

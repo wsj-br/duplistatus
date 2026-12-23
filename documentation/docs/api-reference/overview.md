@@ -54,7 +54,7 @@ Error responses include:
 The `messages_array`, `warnings_array`, and `errors_array` fields are stored as JSON strings in the database and returned as arrays in the API responses. These contain the actual log messages, warnings, and errors from Duplicati backup operations.
 
 ### Available Backups {/* #available-backups */}
-The `available_backups` field contains an array of backup version timestamps (in ISO format) that are available for restoration. This is extracted from the backup log messages.
+The `available_backups` field contains backup version timestamps (in ISO format) extracted from the log for that run. It reflects what Duplicati reported at the time and does not verify that those versions can still be restored. If the report did not include the relevant log lines, the detailed list is unavailable.
 
 ### Duration Fields {/* #duration-fields */}
 - `duration`: Human-readable format (e.g., "00:38:31")

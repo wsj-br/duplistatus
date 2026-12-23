@@ -195,6 +195,51 @@
   - Logs audit events for successful and failed sync operations
   - Uses default port 8200 if not specified
 
+## Set up server - `/api/servers/setup` {/* #set-up-server---apiserverssetup */}
+- **Endpoint**: `/api/servers/setup`
+- **Method**: POST
+- **Description**: Connects to a Duplicati server, applies the HTTP reporting settings duplistatus needs, and registers or updates the server in the local database.
+- **Authentication**: Requires an administrator session and CSRF token
+- **Request Body**:
+  ```json
+  {
+    "hostname": "duplicati-server.local",
+    "port": 8200,
+    "password": "your-password",
+    "duplistatusUrl": "http://duplistatus.local:9666/api/upload",
+    "maxLogLines": 500
+  }
+  ```
+  To update an existing server, send `serverId` and omit `password` to reuse the stored Duplicati password.
+- **Response**:
+  ```json
+  {
+    "success": true,
+    "serverId": "duplicati-machine-id",
+    "serverName": "Server Name",
+    "serverAlias": "",
+    "serverUrl": "http://duplicati-server.local:8200",
+    "requireApiKey": false,
+    "appliedSettings": {
+      "--send-http-json-urls": "http://duplistatus.local:9666/api/upload",
+      "--send-http-log-level": "Information",
+      "--send-http-max-log-lines": "500",
+      "--allow-paths-in-log-messages": "true"
+    }
+  }
+  ```
+- **Error Responses**:
+  - `400`: Invalid request parameters or missing password
+  - `401`: Authentication required or Duplicati login failed
+  - `403`: Administrator access required
+  - `404`: Server not found
+  - `500`: Connection, settings update, or verification failed
+- **Notes**:
+  - Duplicati 2.0.9.106 and later receive `--send-http-json-urls`. Older versions receive `--send-http-url` and `--send-http-result-output-format=Json`.
+  - `--send-http-log-level=Information` is always applied. `--allow-paths-in-log-messages=true` is applied on Duplicati 2.4.1.0 and later.
+  - Query-string API keys in the duplistatus URL are redacted in audit logs.
+  - The UI can collect backup logs after setup with `/api/backups/collect`.
+
 ## Test Server Connection - `/api/servers/test-connection` {/* #test-server-connection---apiserverstest-connection */}
 - **Endpoint**: `/api/servers/test-connection`
 - **Method**: POST
@@ -332,11 +377,11 @@
 - **Endpoint**: `/api/server-groups`
 - **Method**: GET, POST
 - **Description**: GET returns the groups visible to the signed-in user, including member counts. POST creates a group. The name is 1–80 characters and unique ignoring case. A server belongs to one group or none.
-- **Authentication**: GET requires a valid session and CSRF token. POST requires an administrator session and CSRF token
+- **Authentication**: Listing visible groups requires an authenticated session. POST and the related administration routes require an administrator; only state-changing requests require a CSRF token.
 - **Related routes**:
   - `GET`, `PATCH`, and `DELETE` `/api/server-groups/:id` read deletion impact, rename, or delete. Deleting ungroups the servers, clears user group access without restoring all-server access, and retires that group's summary. Servers, backups, and delivery history remain
   - `GET /api/server-groups/roster` returns every group with its backup email recipients and every server, including ungrouped servers. Requires an administrator session
-  - `PUT /api/server-groups/:id/recipients` with `{ "recipients" }` replaces that group's backup email addresses. The value may be empty. Addresses are comma, semicolon, or newline separated. These recipients are added to eligible backup and overdue emails and are separate from the Daily Summary
+  - `GET /api/server-groups/:id/recipients` reads the group's backup email addresses. `PUT` replaces them using a `recipients` string. Addresses are comma, semicolon, or newline separated; an empty string clears the list. These recipients are added to eligible backup and overdue emails and are separate from the Daily Summary
   - `POST /api/server-groups/moves/preview` with `{ "serverIds", "groupId" }` previews a bulk move. `groupId` may be null for Ungrouped. Servers already in the destination are omitted. The response includes a `revision` of the current membership
   - `POST /api/server-groups/moves` with `{ "serverIds", "groupId", "revision" }` commits that preview in one transaction. A stale `revision` returns `409` and writes nothing
   - `POST /api/server-groups/impact` with `{ "serverId", "groupId" }` previews who gains or loses access

@@ -22,6 +22,8 @@ Créez une sauvegarde de l'intégralité de votre base de données pour la conse
 - **Format .db** : Recommandé pour les sauvegardes régulières. Crée une copie exacte du fichier de base de données en utilisant l'API de sauvegarde de SQLite, garantissant la cohérence même lorsque la base de données est en cours d'utilisation.
 - **Format .sql** : Utile pour la migration, l'inspection ou lorsque vous devez modifier les données avant la restauration. Contient toutes les instructions SQL nécessaires pour recréer la base de données.
 
+Aucun des deux formats n'inclut `/app/data/.duplistatus.key`. Effectuez également une sauvegarde de ce fichier si vous devez restaurer des paramètres chiffrés sur une autre instance. Gardez la clé privée et conservez ses permissions `0400`.
+
 **Bonnes pratiques :**
 
 - Créez des sauvegardes régulières avant les opérations majeures (nettoyage, fusion, etc.)
@@ -64,7 +66,8 @@ Une sauvegarde de sécurité est créée automatiquement, mais il est recommand�
 **Dépannage :**
 
 - Si la restauration échoue, la base de données d'origine est automatiquement restaurée à partir de la sauvegarde de sécurité
-- Assurez-vous que le fichier de sauvegarde n'est pas corrompu et correspond au format attendu
+- Assurez-vous que le fichier de sauvegarde n'est pas corrompu et qu'il correspond au format attendu
+- Pour un déplacement vers une autre instance, restaurez le `.duplistatus.key` correspondant dans le répertoire de données avant de démarrer l'application avec la base de données restaurée. Sans la clé correspondante, vous devrez saisir à nouveau les paramètres chiffrés tels que les mots de passe SMTP et du serveur duplicati.
 - Pour les bases de données volumineuses, le processus de restauration peut prendre plusieurs minutes
 
 <br/>

@@ -52,7 +52,7 @@
 `messages_array`、`warnings_array` 和 `errors_array` 字段在数据库中存储为 JSON 字符串，并以数组形式在 API 响应中返回。这些字段包含来自 duplicati 备份操作的实际日志消息、警告和错误。
 
 ### 可用备份 {/* #available-backups */}
-`available_backups` 字段包含一个可用于恢复的备份版本时间戳数组（ISO 格式）。这是从备份日志消息中提取的。
+`available_backups` 字段包含从该次运行的日志中提取的备份版本时间戳（ISO 格式）。它反映了 duplicati 当时报告的内容，并不验证这些版本是否仍可恢复。如果报告未包含相关的日志行，则无法提供详细列表。
 
 ### 时长字段 {/* #duration-fields */}
 - `duration`: 人类可读格式（例如 "00:38:31"）

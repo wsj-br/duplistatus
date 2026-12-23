@@ -4,6 +4,8 @@
 
 Cette section affiche les statistiques agrégées pour les serveurs visibles par l'utilisateur connecté. L'utilisateur administrateur voit tous les serveurs. Un utilisateur non administrateur voit tous les serveurs, sauf si un administrateur limite ce compte dans [Utilisateurs](settings/user-management-settings.md#server-visibility). Un filtre de groupe limite davantage les totaux, les cartes, le tableau et les graphiques à ce groupe.
 
+Si aucun serveur n'est encore enregistré, le tableau de bord affiche **Aucun serveur trouvé** avec des instructions pour ouvrir **Paramètres → Serveurs** et cliquer sur [**Configurer un nouveau serveur**](settings/server-settings.md#set-up-new-server), ou pour utiliser **Collecter les journaux de sauvegarde** dans la barre d'outils. **Ouvrir les paramètres du serveur** redirige vers Paramètres → Serveurs.
+
 ![Aperçu du tableau de bord](../assets/screen-dashboard-summary.png)
 ![Tableau de bord - tableau](../assets/screen-dashboard-summary-table.png)
 
@@ -15,6 +17,8 @@ Cette section affiche les statistiques agrégées pour les serveurs visibles par
 - **Taille totale téléchargée** : La quantité totale de données téléversées depuis le serveur duplicati vers la destination (par exemple, stockage local, FTP, fournisseur cloud).
 - **Sauvegardes en retard** (tableau) : Le nombre de sauvegardes en retard. Voir [Paramètres des notifications de sauvegarde](settings/backup-notifications-settings.md).
 - **Basculement de mise en page** : Permet de basculer entre la disposition en cartes (par défaut) et la disposition en tableau.
+
+Ces titres conservent **Total** lorsque **Tous les serveurs visibles** est sélectionné, y compris quand le filtre de groupe est masqué parce qu'aucun groupe ne contient de serveur. Lorsqu'un groupe ou **Non groupé** est sélectionné, **Total** est remplacé par ce nom, par exemple **Office Servers** et **Office Backup Jobs**. Un compte limité à un seul groupe utilise le nom de ce groupe. **Sauvegardes en retard** reste inchangé.
 
 :::tip Vous voyez des serveurs en double ?
 Si le même serveur apparaît plusieurs fois sur le tableau de bord, utilisez [Paramètres → Maintenance de la base de données → Fusionner les serveurs en double](settings/database-maintenance.md#merge-duplicate-servers) pour les consolider. Des doublons peuvent survenir lors de la réinstallation ou de la mise à niveau de duplicati, car l'`machine_id` du serveur peut changer et **duplistatus** le traite alors comme un nouveau serveur.
@@ -62,7 +66,7 @@ La vue du panneau propose deux affichages d'informations, accessibles en cliquan
 
 ![panneau d'état](../assets/screen-overview-side-status.png)
 
-- Métriques : Affiche des graphiques avec la durée, la taille des fichiers et la taille du stockage au fil du temps pour le serveur agrégé ou sélectionné. Sans serveur sélectionné, la légende est **Tous les serveurs** pour chaque serveur visible, et **Tous les serveurs dans {group name\}** lorsqu'un groupe ou **Non groupé** est sélectionné. Un compte limité à un seul groupe voit **Tous les serveurs dans {group name\}**. La disposition en tableau utilise la même légende sous la liste des serveurs.
+- Métriques : Afficher des graphiques avec la durée, la taille du fichier et la taille du stockage au fil du temps. Si aucun serveur individuel n'est sélectionné, la légende est **Tous les serveurs** pour tous les serveurs visibles ou inclut le nom du groupe, par exemple **Tous les serveurs dans Office** ou **Tous les serveurs dans Non groupé**. Les utilisateurs limités à un groupe voient le nom de ce groupe. La disposition du tableau utilise la même légende sous la liste des serveurs.
 
 ![panneau des graphiques](../assets/screen-overview-side-charts.png)
 
@@ -114,12 +118,12 @@ Les graphiques de Métriques sous le tableau utilisent la même légende que le 
 
 ### Icônes de notifications {/* #notifications-icons */}
 
-| Icône                                                                                                                               | Option de notification | Description                                                                                         |
+| Icône                                                                                                                              | Option de notification | Description                                                                                         |
 |------------------------------------------------------------------------------------------------------------------------------------|---------------------|-----------------------------------------------------------------------------------------------------|
-| <IconButton icon="lucide:message-square-off" style={{border: 'none', padding: 0, color: '#9ca3af', background: 'transparent'}} />  | Désactivé                 | Aucune notification ne sera envoyée lorsqu'un nouveau journal de sauvegarde est reçu                                     |
-| <IconButton icon="lucide:message-square-more" style={{border: 'none', padding: 0, color: '#60a5fa', background: 'transparent'}} /> | Tout                 | Des notifications seront envoyées pour chaque nouveau journal de sauvegarde, quel que soit son état.                      |
-| <IconButton icon="lucide:message-square-more" style={{border: 'none', padding: 0, color: '#fbbf24', background: 'transparent'}} /> | Avertissements            | Des notifications seront envoyées uniquement pour les journaux de sauvegarde avec un état Avertissement, Inconnu, Erreur ou Fatal. |
-| <IconButton icon="lucide:message-square-more" style={{border: 'none', padding: 0, color: '#f87171', background: 'transparent'}} /> | Erreurs              | Des notifications seront envoyées uniquement pour les journaux de sauvegarde avec un état Erreur ou Fatal.                    |
+| <IconButton icon="lucide:message-square-off" style={{border: 'none', padding: 0, color: '#9ca3af', background: 'transparent'}} />  | Désactivé                 | Aucune notification ne sera envoyée quand un nouveau journal de sauvegarde est reçu.                                     |
+| <IconButton icon="lucide:message-square-more" style={{border: 'none', padding: 0, color: '#60a5fa', background: 'transparent'}} /> | Tout                 | Des notifications seront envoyées pour chaque nouveau journal de sauvegarde, quel que soit son statut.                      |
+| <IconButton icon="lucide:message-square-more" style={{border: 'none', padding: 0, color: '#fbbf24', background: 'transparent'}} /> | Avertissements            | Des notifications seront envoyées uniquement pour les journaux de sauvegarde ayant un statut Avertissement, Inconnu, Erreur ou Fatal. |
+| <IconButton icon="lucide:message-square-more" style={{border: 'none', padding: 0, color: '#f87171', background: 'transparent'}} /> | Erreurs              | Des notifications seront envoyées uniquement pour les journaux de sauvegarde ayant un statut Erreur ou Fatal.                    |
 
 :::note
 Ce paramètre de notification s'applique uniquement lorsque **duplistatus** reçoit un nouveau journal de sauvegarde d'un serveur duplicati. Les notifications de sauvegarde en retard sont configurées séparément et seront envoyées indépendamment de ce paramètre.

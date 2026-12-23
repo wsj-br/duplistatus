@@ -33,7 +33,7 @@ export const defaultCronConfig: CronServiceConfig = {
   })(),
   tasks: {
     'overdue-backup-check': {
-      cronExpression: '*/5 * * * *', // Every 5 minutes
+      cronExpression: '*/10 * * * *', // Every 10 minutes
       enabled: true
     },
     'audit-log-cleanup': {
@@ -68,7 +68,7 @@ export const defaultDailySummaryConfig = defaultDailySummaryScheduleConfig;
 export const defaultOverdueTolerance = '2h' as const;
 
 // Global cron interval configuration
-export const defaultCronInterval = '5min' as CronInterval;
+export const defaultCronInterval = '10min' as CronInterval;
 
 // Default notification frequency configuration
 export const defaultNotificationFrequencyConfig = 'every_day' as const;

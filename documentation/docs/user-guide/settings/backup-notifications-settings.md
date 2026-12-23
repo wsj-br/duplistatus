@@ -26,7 +26,7 @@ When **Daily Summary** is enabled, emails to the default Email recipient are sup
 
 Use the **Filter by Server Name** field to find backups by server name or alias.
 
-Administrators can open **Manage group recipients** to edit the addresses stored on [Server Groups](server-groups-settings.md#group-actions). Those addresses are added to eligible backup and overdue emails. Recipients on this page stay in place, and the same address receives one copy.
+Administrators can open **Manage group recipients** to edit the addresses stored on [Server Groups](server-groups-settings.md#group-actions). Those addresses are added to eligible backup and overdue emails without adding another copy for addresses already receiving the alert. Recipients on this page stay in place.
 
 <br/>
 

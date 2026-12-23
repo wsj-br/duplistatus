@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getConfigBackupSettings, getServerInfoById, setConfiguration } from '@/lib/db-utils';
+import { dbOps } from '@/lib/db';
+import { getConfigBackupSettings, getServerInfoById, promoteProvisionalServerId, setConfiguration } from '@/lib/db-utils';
 import { defaultAPIConfig } from '@/lib/default-config';
 import { getServerPassword } from '@/lib/secrets';
 import { withCSRF } from '@/lib/csrf-middleware';
@@ -9,11 +10,16 @@ import { getClientIpAddress } from '@/lib/ip-utils';
 import { AuditLogger } from '@/lib/audit-logger';
 import {
   DUPLICATI_SERVERSETTINGS_ENDPOINT,
-  getDuplicatiMachineNameFromSystemInfo,
+  isProvisionalServerId,
+  matchExistingServerId,
   resolveDuplicatiMachineId,
+  resolveDuplicatiServerNames,
+  type MatchableServerRecord,
 } from '@/lib/duplicati-identity';
-import https from 'https';
-import http from 'http';
+import {
+  detectProtocolAndConnect,
+  makeDuplicatiRequest,
+} from '@/lib/duplicati-client';
 
 // Type definitions for API responses
 interface SystemInfoOption {
@@ -52,147 +58,6 @@ interface BackupInfo {
     Rule: string;
     AllowedDays: string[];
   };
-}
-
-interface RequestOptions {
-  method?: string;
-  headers?: Record<string, string>;
-  body?: string;
-  timeout?: number;
-  agent?: https.Agent;
-}
-
-interface RequestResponse {
-  ok: boolean;
-  status: number;
-  statusText: string;
-  json: () => Promise<unknown>;
-}
-
-// Helper function to make HTTP/HTTPS requests
-async function makeRequest(url: string, options: RequestOptions): Promise<RequestResponse> {
-  const { timeout = defaultAPIConfig.requestTimeout, ...requestOptions } = options;
-
-  return new Promise((resolve, reject) => {
-    const protocol = url.startsWith('https') ? https : http;
-
-    // kick off the request
-    const req = protocol.request(url, requestOptions, (res) => {
-      let data = '';
-      res.on('data', (chunk) => data += chunk);
-      res.on('end', () => {
-        clearTimeout(connectTimer);
-        try {
-          const parsedData = JSON.parse(data);
-          const statusCode = res.statusCode ?? 500;
-          resolve({
-            ok: statusCode >= 200 && statusCode < 300,
-            status: statusCode,
-            statusText: res.statusMessage ?? 'Unknown status',
-            json: async () => parsedData
-          });
-        } catch (error) {
-          reject(error);
-        }
-      });
-    });
-
-    // 1) CONNECTION‐TIMEOUT: if socket never connects within `timeout`
-    const connectTimer = setTimeout(() => {
-      req.destroy(new Error(`Connection timed out after ${timeout}ms`));
-    }, timeout);
-
-    // once the socket is assigned, we can also clear the connect timer on "connect"
-    req.on('socket', (socket) => {
-      socket.once('connect', () => clearTimeout(connectTimer));
-    });
-
-    // 2) IDLE‐TIMEOUT (what you already had)
-    req.setTimeout(timeout, () => {
-      req.destroy(new Error(`Idle timeout after ${timeout}ms`));
-    });
-
-    req.on('error', reject);
-
-    if (options.body) {
-      req.write(options.body);
-    }
-    req.end();
-  });
-}
-
-// Helper function to automatically detect the best protocol and connection options
-async function detectProtocolAndConnect(
-  hostname: string,
-  port: number,
-  password: string
-): Promise<{
-  baseUrl: string;
-  requestOptions: RequestOptions;
-  protocol: string;
-}> {
-  const loginEndpoint = '/api/v1/auth/login';
-  const loginBody = JSON.stringify({
-    Password: password,
-    RememberMe: true
-  });
-
-  // Protocol attempts in order of preference
-  const attempts = [
-    {
-      protocol: 'https',
-      baseUrl: `https://${hostname}:${port}`,
-      requestOptions: {
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json'
-        },
-        agent: new https.Agent({
-          rejectUnauthorized: false // Allow self-signed certificates
-        })
-      }
-    },
-    {
-      protocol: 'http',
-      baseUrl: `http://${hostname}:${port}`,
-      requestOptions: {
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json'
-        }
-      }
-    }
-  ];
-
-  const errors: string[] = [];
-
-  for (const attempt of attempts) {
-    try {
-      const loginResponse = await makeRequest(`${attempt.baseUrl}${loginEndpoint}`, {
-        ...attempt.requestOptions,
-        method: 'POST',
-        body: loginBody,
-        timeout: defaultAPIConfig.requestTimeout
-      });
-
-      // If we get a response (success or authentication failure), the connection works
-      if (loginResponse.ok || loginResponse.status === 401) {
-        return {
-          baseUrl: attempt.baseUrl,
-          requestOptions: attempt.requestOptions,
-          protocol: attempt.protocol
-        };
-      }
-      
-      errors.push(`${attempt.protocol.toUpperCase()}: ${loginResponse.statusText}`);
-    } catch (error) {
-      const errorMessage = error instanceof Error ? error.message : String(error);
-      errors.push(`${attempt.protocol.toUpperCase()}: ${errorMessage}`);
-    }
-  }
-
-  // All attempts failed
-  throw new Error(`Could not establish connection with any protocol. Attempts failed:\n${errors.join('\n')}`);
 }
 
 // Helper function to extract AllowedWeekDays from Rule string
@@ -422,7 +287,7 @@ export const POST = withCSRF(requireAuth(async (request: NextRequest, authContex
     const loginEndpoint = '/api/v1/auth/login';
     let loginResponse;
     try {
-      loginResponse = await makeRequest(`${baseUrl}${loginEndpoint}`, {
+      loginResponse = await makeDuplicatiRequest(`${baseUrl}${loginEndpoint}`, {
         ...requestOptions,
         method: 'POST',
         body: JSON.stringify({
@@ -451,7 +316,7 @@ export const POST = withCSRF(requireAuth(async (request: NextRequest, authContex
     // Step 3: Get system info to detect server ID
     let systemInfoResponse;
     try {
-      systemInfoResponse = await makeRequest(`${baseUrl}${apiSysteminfoEndpoint}`, {
+      systemInfoResponse = await makeDuplicatiRequest(`${baseUrl}${apiSysteminfoEndpoint}`, {
         ...requestOptions,
         headers: {
           ...requestOptions.headers,
@@ -469,7 +334,27 @@ export const POST = withCSRF(requireAuth(async (request: NextRequest, authContex
 
     const systemInfo: SystemInfo = await systemInfoResponse.json() as SystemInfo;
 
-    const detectedServerName = getDuplicatiMachineNameFromSystemInfo(systemInfo);
+    let serverSettings: unknown;
+    try {
+      const settingsResponse = await makeDuplicatiRequest(`${baseUrl}${DUPLICATI_SERVERSETTINGS_ENDPOINT}`, {
+        ...requestOptions,
+        headers: {
+          ...requestOptions.headers,
+          'Authorization': `Bearer ${authToken}`
+        }
+      });
+      if (settingsResponse.ok) {
+        serverSettings = await settingsResponse.json();
+      }
+    } catch (error) {
+      console.error(
+        'Failed to read Duplicati server settings:',
+        error instanceof Error ? error.message : String(error)
+      );
+    }
+
+    const detectedServerNames = resolveDuplicatiServerNames(systemInfo, serverSettings);
+    const detectedServerName = detectedServerNames[0];
     
     // Store server name for error logging
     serverNameForError = detectedServerName;
@@ -482,22 +367,39 @@ export const POST = withCSRF(requireAuth(async (request: NextRequest, authContex
 
     // Duplicati 2.4+ lists machine-id in Options with an empty DefaultValue.
     // The configured id is on /api/v1/serversettings as --machine-id.
-    const detectedServerId = await resolveDuplicatiMachineId(systemInfo, async () => {
-      const settingsResponse = await makeRequest(`${baseUrl}${DUPLICATI_SERVERSETTINGS_ENDPOINT}`, {
-        ...requestOptions,
-        headers: {
-          ...requestOptions.headers,
-          'Authorization': `Bearer ${authToken}`
-        }
-      });
-      if (!settingsResponse.ok) {
-        throw new Error(`Failed to get server settings: ${settingsResponse.statusText}`);
-      }
-      return settingsResponse.json();
+    const detectedServerId = await resolveDuplicatiMachineId(systemInfo, async () => serverSettings);
+    const allServers = dbOps.getAllServers.all() as MatchableServerRecord[];
+    const matchedServerId = matchExistingServerId({
+      allServers,
+      detectedServerId,
+      detectedServerNames,
+      providedServerId,
+      baseUrl,
     });
-    
-    // Use detectedServerId for schedule updates
-    const serverIdForSchedule = providedServerId || detectedServerId;
+
+    if (matchedServerId && !serverAllowed(access, matchedServerId)) {
+      const existingServer = getServerInfoById(matchedServerId);
+      if (existingServer) {
+        return NextResponse.json({ error: 'Server not found' }, { status: 404 });
+      }
+    }
+
+    let serverIdForSchedule: string | undefined;
+    if (
+      matchedServerId &&
+      isProvisionalServerId(matchedServerId) &&
+      detectedServerId &&
+      !allServers.some((server) => server.id === detectedServerId)
+    ) {
+      promoteProvisionalServerId({
+        provisionalServerId: matchedServerId,
+        realServerId: detectedServerId,
+        reportedName: detectedServerName,
+      });
+      serverIdForSchedule = detectedServerId;
+    } else {
+      serverIdForSchedule = matchedServerId ?? providedServerId ?? detectedServerId;
+    }
 
     if (serverIdForSchedule && !serverAllowed(access, serverIdForSchedule)) {
       const existingServer = getServerInfoById(serverIdForSchedule);
@@ -518,7 +420,7 @@ export const POST = withCSRF(requireAuth(async (request: NextRequest, authContex
     // Step 4: Get list of backups
     let backupsResponse;
     try {
-      backupsResponse = await makeRequest(`${baseUrl}${apiBackupsEndpoint}`, {
+      backupsResponse = await makeDuplicatiRequest(`${baseUrl}${apiBackupsEndpoint}`, {
         ...requestOptions,
         headers: {
           ...requestOptions.headers,
@@ -621,7 +523,7 @@ export const POST = withCSRF(requireAuth(async (request: NextRequest, authContex
     // Log audit event
     const ipAddress = getClientIpAddress(request);
     const userAgent = request.headers.get('user-agent') || 'unknown';
-    const finalServerId = providedServerId || detectedServerId || detectedServerName;
+    const finalServerId = serverIdForSchedule || detectedServerName;
     const hasErrors = errorCount > 0;
     const status = hasErrors ? 'error' : 'success';
     

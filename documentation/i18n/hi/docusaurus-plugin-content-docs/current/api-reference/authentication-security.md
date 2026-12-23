@@ -1,30 +1,30 @@
 # प्रमाणीकरण और सुरक्षा {/* #authentication--security */}
 
-API अनधिकृत पहुँच और संभावित डेनियल-ऑफ़-सर्विस हमलों को रोकने के लिए सभी डेटाबेस राइट ऑपरेशन्स के लिए सेशन-आधारित प्रमाणीकरण और CSRF सुरक्षा के संयोजन का उपयोग करता है। duplicati और Homepage द्वारा उपयोग किए जाने वाले बाहरी APIs CSRF से मुक्त रहते हैं। वे वैकल्पिक रूप से एक स्कोप वाले API कुंजियाँ और/या एक IP अनुमति सूची (दोनों डिफ़ॉल्ट रूप से बंद) की आवश्यकता रख सकते हैं। `/api/upload` में एक कॉन्फ़िगर करने योग्य बॉडी-आकार सीमा और दर सीमा भी है।
+एप्लिकेशन APIs सत्र-आधारित प्रमाणीकरण का उपयोग करते हैं और प्रमाणित राइट्स को CSRF टोकन के साथ सुरक्षित करते हैं। duplicati और Homepage द्वारा उपयोग किए जाने वाले बाहरी APIs सत्रों या CSRF टोकन का उपयोग नहीं करते हैं। उन्हें एक स्कोप्ड API कुंजी, एक IP अनुमति सूची, या दोनों की आवश्यकता हो सकती है। डिफ़ॉल्ट रूप से किसी की भी आवश्यकता नहीं होती है। `/api/upload` में एक कॉन्फ़िगर करने योग्य बॉडी-आकार सीमा और दर सीमा भी होती है।
 
 ## सेशन-आधारित प्रमाणीकरण {/* #session-based-authentication */}
 
-सुरक्षित एंडपॉइंट्स के लिए एक वैध सेशन कुकी और CSRF टोकन की आवश्यकता होती है। सेशन सिस्टम सभी सुरक्षित ऑपरेशन्स के लिए सुरक्षित प्रमाणीकरण प्रदान करता है।
+सुरक्षित GET अनुरोधों के लिए एक प्रमाणित सत्र कुकी की आवश्यकता होती है, लेकिन CSRF टोकन की नहीं। सुरक्षित राइट्स के लिए एक CSRF टोकन की भी आवश्यकता होती है। एक प्रमाणित सत्र लॉग इन के 90 दिन बाद समाप्ति हो जाता है। गतिविधि और CSRF रिफ्रेश सर्वर-साइड समाप्ति को नहीं बढ़ाते हैं। प्रोडक्शन स्टार्टअप और डेटाबेस रिस्टोर मौजूदा सत्रों को साफ़ करें। **मुझे याद रखें** चेकबॉक्स केवल ब्राउज़र में उपयोगकर्ता नाम संग्रहीत करता है।
 
-### सेशन प्रबंधन {/* #session-management */}
-1. **Create Session**: एक नया सेशन बनाने के लिए `/api/session` पर POST करें
-2. **Get CSRF Token**: सेशन के लिए CSRF टोकन प्राप्त करने के लिए `/api/csrf` पर GET करें
-3. **Include in Requests**: सुरक्षित अनुरोधों के साथ सेशन कुकी और CSRF टोकन भेजें
-4. **Validate Session**: सेशन अभी भी वैध है या नहीं, यह जाँचने के लिए `/api/session` पर GET करें
-5. **Delete Session**: लॉग आउट करने और सेशन साफ़ करने के लिए `/api/session` पर DELETE करें
+### सत्र प्रबंधन {/* #session-management */}
+1. **सत्र शुरू करें**: टोकन और प्री-लॉग इन सत्र कुकी प्राप्त करने के लिए `/api/csrf` को GET करें।
+2. **लॉग इन करें**: कुकी और `X-CSRF-Token` हेडर के साथ `/api/auth/login` पर क्रेडेंशियल POST करें। लॉग इन द्वारा लौटाई गई नई `sessionId` कुकी को रखें।
+3. **सुरक्षित APIs का उपयोग करें**: नई कुकी भेजें। राइट्स के लिए, लॉग इन के बाद `/api/csrf` से एक टोकन प्राप्त करें और इसे `X-CSRF-Token` में शामिल करें।
+4. **सत्र की जाँच करें या समाप्त करें**: प्रमाणित उपयोगकर्ता के लिए `/api/auth/me` को GET करें, या लॉग आउट करने के लिए कुकी और टोकन के साथ `/api/auth/logout` पर POST करें।
 
 ### CSRF सुरक्षा {/* #csrf-protection */}
-सभी स्थिति-परिवर्तन ऑपरेशन्स के लिए एक वैध CSRF टोकन की आवश्यकता होती है जो वर्तमान सेशन से मेल खाता हो। CSRF टोकन को सुरक्षित एंडपॉइंट्स के लिए `X-CSRF-Token` हेडर में शामिल किया जाना चाहिए।
+सुरक्षित राइट्स के लिए, वर्तमान सत्र के लिए टोकन को `X-CSRF-Token` हेडर में पास करें। लॉग इन के बाद एक नया टोकन अनुरोध करें क्योंकि लॉग इन प्री-लॉग इन सत्र को बदल देता है।
 
 ### सुरक्षित एंडपॉइंट्स {/* #protected-endpoints */}
-डेटाबेस डेटा को संशोधित करने वाले सभी एंडपॉइंट्स के लिए सेशन प्रमाणीकरण और CSRF टोकन की आवश्यकता होती है:
+प्रमाणित एप्लिकेशन API रूट्स के उदाहरण:
 
 - **सर्वर प्रबंधन**: `/api/servers/:id` (PATCH, DELETE), `/api/servers/:id/server-url` (PATCH), `/api/servers/:id/password` (PATCH, GET)
+- **सर्वर समूह**: `/api/server-groups` (GET, POST), और [group administration routes](administration-apis.md#server-groups---apiserver-groups)
 - **कॉन्फ़िगरेशन प्रबंधन**: `/api/configuration/email` (GET, POST, DELETE), `/api/configuration/unified` (GET), `/api/configuration/ntfy` (GET), `/api/configuration/notifications` (GET, POST), `/api/configuration/backup-settings` (POST), `/api/configuration/templates` (POST), `/api/configuration/overdue-tolerance` (GET, POST), `/api/configuration/daily-summary` (GET, POST), `/api/configuration/daily-summary/send` (POST), `/api/configuration/daily-summary/retry` (POST), `/api/configuration/daily-summary/preview` (POST)
 - **नोटिफिकेशन सिस्टम**: `/api/notifications/test` (POST), `/api/notifications/preview` (POST), `/api/notification-channel-alerts` (GET, POST) - एडमिन आवश्यक; POST के लिए CSRF टोकन भी आवश्यक है
-- **Cron कॉन्फ़िगरेशन**: `/api/cron-config` (GET, POST)
-- **Cron प्रॉक्सी**: `/api/cron/*` (GET, POST) - cron सेवा के लिए अनुरोधों को प्रॉक्सी करता है। POST के लिए एक एडमिन की आवश्यकता होती है। cron प्रक्रिया डिफ़ॉल्ट रूप से `127.0.0.1` से बाइंड होती है; cron-service रूट को बदलने के लिए `X-Cron-Service-Secret` की आवश्यकता होती है जब `CRON_SERVICE_SECRET` सेट हो।
-- **सेशन प्रबंधन**: `/api/session` (POST, GET, DELETE), `/api/csrf` (GET)
+- **क्रॉन कॉन्फ़िगरेशन**: `/api/cron-config` (GET, POST)
+- **क्रॉन प्रॉक्सी**: `/api/cron/*` (GET, POST) - क्रॉन सर्विस के लिए अनुरोधों को प्रॉक्सी करता है। POST के लिए एक एडमिन की आवश्यकता होती है। क्रॉन प्रक्रिया डिफ़ॉल्ट रूप से `127.0.0.1` से बाइंड होती है; क्रॉन-सर्विस रूट्स को बदलने के लिए `X-Cron-Service-Secret` की आवश्यकता होती है जब `CRON_SERVICE_SECRET` सेट हो।
+- **समूह दैनिक सारांश**: `/api/configuration/daily-summary/group-reports` (GET, POST), और [group report administration routes](configuration-apis.md#group-summaries---apiconfigurationdaily-summarygroup-reports)
 - **चार्ट डेटा**: `/api/chart-data/*` (GET)
 - **डैशबोर्ड**: `/api/dashboard` (GET)
 - **सर्वर विवरण**: `/api/servers` (GET), `/api/servers/:id` (GET), `/api/detail/:serverId` (GET)
@@ -32,9 +32,10 @@ API अनधिकृत पहुँच और संभावित डेन
 - **उपयोगकर्ता प्रबंधन**: `/api/users` (GET, POST, PATCH, DELETE) - एडमिन आवश्यक
 - **डेटाबेस प्रबंधन**: `/api/database/backup` (GET), `/api/database/restore` (POST) - एडमिन आवश्यक
 - **एप्लिकेशन लॉग**: `/api/application-logs` (GET), `/api/application-logs/export` (GET) - एडमिन आवश्यक
-- **बैकअप संग्रह**: `/api/backups/collect` (POST) - सेशन और CSRF टोकन की आवश्यकता है
+- **बैकअप कलेक्शन**: `/api/backups/collect` (POST) - सेशन और CSRF टोकन की आवश्यकता है
+- **सर्वर सेटअप**: `/api/servers/setup` (POST) - एडमिनिस्ट्रेटर सेशन और CSRF टोकन की आवश्यकता है
 - **बैकअप शेड्यूल सिंक**: `/api/backups/sync-schedule` (POST) - सेशन और CSRF टोकन की आवश्यकता है
-- **अतिदेय जाँच**: `/api/notifications/check-overdue` (POST) - सेशन और CSRF टोकन की आवश्यकता है
+- **अतिदेय जाँचें**: `/api/notifications/check-overdue` (POST) - सेशन और CSRF टोकन की आवश्यकता है
 - **अतिदेय टाइमस्टैम्प साफ़ करें**: `/api/notifications/clear-overdue-timestamps` (POST) - सेशन और CSRF टोकन की आवश्यकता है
 
 ### बाहरी एंडपॉइंट्स {/* #external-endpoints */}
@@ -49,32 +50,23 @@ API अनधिकृत पहुँच और संभावित डेन
 
 जब **Require API keys** बंद होता है, तो पहले चार रूट कुंजी के साथ या उसके बिना अनुरोध स्वीकार करते हैं: एक वैध मिलान-स्कोप कुंजी रिकॉर्ड की जाती है; एक खराब कुंजी को अनदेखा कर दिया जाता है। जब स्विच चालू होता है, तो वे वैध कुंजी के बिना `401` और कुंजी स्कोप मेल न खाने पर `403` लौटाते हैं। `/api/health` और `/api/ping` कभी भी कुंजियों का उपयोग नहीं करते हैं। [API कुंजियाँ](../user-guide/settings/api-keys-settings.md) और [IP अनुमति सूची](../user-guide/settings/ip-allowlist-settings.md) देखें।
 
-### उपयोग का उदाहरण (सेशन + CSRF) {/* #usage-example-session--csrf */}
+### उपयोग का उदाहरण (सत्र + CSRF) {/* #usage-example-session--csrf */}
+लॉग इन के बाद सेम-ऑरिजिन अनुरोध के लिए, ब्राउज़र स्वचालित रूप से सत्र कुकी भेजता है:
 
 ```typescript
-// 1. Create session
-const sessionResponse = await fetch('/api/session', { method: 'POST' });
-const { sessionId } = await sessionResponse.json();
+const csrfResponse = await fetch('/api/csrf');
+if (!csrfResponse.ok) throw new Error('Could not get a CSRF token');
+const { token } = await csrfResponse.json();
 
-// 2. Get CSRF token
-const csrfResponse = await fetch('/api/csrf', {
-  headers: { 'Cookie': `session=${sessionId}` }
-});
-const { csrfToken } = await csrfResponse.json();
-
-// 3. Make protected request
-const response = await fetch('/api/servers/server-id', {
-  method: 'PATCH',
+const response = await fetch('/api/server-groups', {
+  method: 'POST',
   headers: {
     'Content-Type': 'application/json',
-    'X-CSRF-Token': csrfToken,
-    'Cookie': `session=${sessionId}`
+    'X-CSRF-Token': token
   },
-  body: JSON.stringify({
-    alias: 'Updated Server Name',
-    note: 'Updated notes'
-  })
+  body: JSON.stringify({ name: 'Office' })
 });
+if (!response.ok) throw new Error('Could not create the group');
 ```
 
 ## प्रमाणीकरण एंडपॉइंट्स {/* #authentication-endpoints */}
@@ -83,8 +75,8 @@ const response = await fetch('/api/servers/server-id', {
 - **एंडपॉइंट**: `/api/auth/login`
 - **विधि**: POST
 - **विवरण**: उपयोगकर्ता को प्रमाणित करता है और एक सत्र बनाता है। विफल प्रयासों के बाद खाता लॉक करने और पासवर्ड बदलने की आवश्यकताओं का समर्थन करता है।
-- **प्रमाणीकरण**: वैध सत्र और CSRF टोकन की आवश्यकता है (लेकिन कोई लॉग-इन उपयोगकर्ता नहीं)
-- **अनुरोध निकाय**:
+- **प्रमाणीकरण**: `/api/csrf` से प्री-लॉग इन सत्र कुकी और CSRF टोकन भेजें। किसी लॉग इन उपयोगकर्ता की आवश्यकता नहीं है।
+- **अनुरोध बॉडी**:
 
   ```json
   {
@@ -108,17 +100,17 @@ const response = await fetch('/api/servers/server-id', {
   }
   ```
 
-- **त्रुटि प्रतिक्रियाएँ**: सभी त्रुटि प्रतिक्रियाओं में `error` (अंग्रेजी संदेश) और `errorCode` (क्लाइंट-साइड अनुवाद के लिए स्थिर (Stable) कोड) शामिल हैं।
+- **त्रुटि प्रतिक्रियाएं**: सभी त्रुटि प्रतिक्रियाओं में `error` (अंग्रेज़ी संदेश) और `errorCode` (क्लाइंट-साइड अनुवाद के लिए स्थिर (Stable) कोड) शामिल हैं।
   - `400`: उपयोगकर्ता नाम या पासवर्ड गायब है — `errorCode: "REQUIRED_CREDENTIALS"`
   - `401`: अमान्य उपयोगकर्ता नाम या पासवर्ड — `errorCode: "INVALID_CREDENTIALS"`
-  - `403`: बहुत अधिक विफल लॉगिन प्रयासों के कारण खाता लॉक हो गया — `errorCode: "ACCOUNT_LOCKED"` (इसमें `lockedUntil`, `minutesRemaining` शामिल हैं)
+  - `403`: बहुत अधिक विफल लॉगिन प्रयासों के कारण खाता लॉक किया गया — `errorCode: "ACCOUNT_LOCKED"` (इसमें `lockedUntil`, `minutesRemaining` शामिल हैं)
   - `500`: आंतरिक सर्वर त्रुटि — `errorCode: "INTERNAL_ERROR"`
   - `503`: डेटाबेस तैयार नहीं है — `errorCode: "DATABASE_NOT_READY"`
 - **नोट्स**:
-  - 5 विफल लॉगिन प्रयासों के बाद खाता 15 मिनट के लिए लॉक हो जाता है
+  - 5 विफल लॉगिन प्रयासों के बाद खाता 15 मिनट के लिए लॉक किया गया है
   - विफल लॉगिन प्रयासों को ट्रैक और लॉग किया जाता है
-  - सत्र कुकी स्वचालित रूप से प्रतिक्रिया में सेट हो जाती है
-  - यदि उपयोगकर्ता के पास `mustChangePassword` फ्लैग सेट है, तो उन्हें पासवर्ड बदलने वाले पृष्ठ पर रीडायरेक्ट किया जाना चाहिए
+  - लॉगिन, प्री-लॉगिन सत्र को बदल देता है और 90-दिन की अधिकतम आयु (Age) के साथ एक नया `sessionId` कुकी सेट करता है
+  - यदि उपयोगकर्ता के पास `mustChangePassword` फ़्लैग सेट है, तो उन्हें पासवर्ड बदलें पृष्ठ पर रीडायरेक्ट किया जाना चाहिए
   - सभी लॉगिन प्रयासों (सफल और विफल) को ऑडिट लॉग में लॉग किया जाता है
 
 ### लॉग आउट - `/api/auth/logout` {/* #logout---apiauthlogout */}
@@ -159,6 +151,10 @@ const response = await fetch('/api/servers/server-id', {
       "username": "admin",
       "isAdmin": true,
       "mustChangePassword": false
+    },
+    "preferences": {
+      "uiLocale": "en-GB",
+      "theme": "system"
     }
   }
   ```
@@ -172,11 +168,47 @@ const response = await fetch('/api/servers/server-id', {
   }
   ```
 
-- **त्रुटि प्रतिक्रियाएँ**: क्लाइंट-साइड अनुवाद के लिए `error` और `errorCode` शामिल करें।
+- **त्रुटि** प्रतिक्रियाएं: क्लाइंट-साइड अनुवाद के लिए `error` और `errorCode` शामिल करें।
   - `500`: आंतरिक सर्वर त्रुटि — `errorCode: "INTERNAL_ERROR"`
 - **नोट्स**:
-  - लॉग-इन उपयोगकर्ता के बिना कॉल किया जा सकता है (`authenticated: false` लौटाता है)
-  - पृष्ठ लोड होने पर प्रमाणीकरण स्थिति की जाँच करने के लिए उपयोगी
+  - इसे बिना लॉग-इन किए हुए उपयोगकर्ता के कॉल किया जा सकता है (`authenticated: false` लौटाता है)
+  - पृष्ठ लोड होने पर प्रमाणीकरण स्थिति की जांच करने के लिए उपयोगी
+  - साइन इन होने पर, `preferences` संग्रहीत प्रदर्शन और भाषा ऑब्जेक्ट है, या यदि उस उपयोगकर्ता ने अभी तक प्राथमिकताएं नहीं सहेजी हैं तो `null` है
+
+### उपयोगकर्ता प्राथमिकताएं अपडेट करें - `/api/user/preferences` {/* #update-user-preferences---apiuserpreferences */}
+- **एंडपॉइंट**: `/api/user/preferences`
+- **विधि**: PATCH
+- **विवरण**: साइन-इन किए गए उपयोगकर्ता के लिए प्रदर्शन और भाषा प्राथमिकताएं अपडेट करता है। अज्ञात फ़ील्ड को अनदेखा कर दिया जाता है। अमान्य ज्ञात फ़ील्ड को अस्वीकार कर दिया जाता है।
+- **प्रमाणीकरण**: साइन-इन सत्र और CSRF टोकन की आवश्यकता है
+- **अनुरोध बॉडी** (आंशिक):
+
+  ```json
+  {
+    "uiLocale": "de",
+    "theme": "dark",
+    "formatLocale": "en-GB"
+  }
+  ```
+
+- **प्रतिक्रिया** (सफलता):
+
+  ```json
+  {
+    "preferences": {
+      "uiLocale": "de",
+      "theme": "dark",
+      "formatLocale": "en-GB"
+    }
+  }
+  ```
+
+- **त्रुटि** प्रतिक्रियाएं: क्लाइंट-साइड अनुवाद के लिए `error` और `errorCode` शामिल करें।
+  - `400`: अमान्य प्राथमिकताएं — `errorCode: "PREFERENCES_INVALID"`
+  - `401`: प्रमाणीकरण आवश्यक
+  - `500`: आंतरिक सर्वर त्रुटि — `errorCode: "INTERNAL_ERROR"`
+- **नोट्स**:
+  - केवल वर्तमान उपयोगकर्ता की `user.<userId>` कॉन्फ़िगरेशन पंक्ति को पढ़ता और लिखता है
+  - एक अनुपस्थित पंक्ति को डिफ़ॉल्ट और प्रदान किए गए फ़ील्ड से बनाया गया है
 
 ### पासवर्ड बदलें - `/api/auth/change-password` {/* #change-password---apiauthchange-password */}
 - **एंडपॉइंट**: `/api/auth/change-password`
@@ -271,6 +303,7 @@ Auth एंडपॉइंट्स मानव-पठनीय `error` या 
 | `/api/auth/login` | — | `REQUIRED_CREDENTIALS`, `INVALID_CREDENTIALS`, `ACCOUNT_LOCKED`, `DATABASE_NOT_READY`, `INTERNAL_ERROR` |
 | `/api/auth/logout` | `LOGGED_OUT` | `NO_ACTIVE_SESSION`, `INTERNAL_ERROR` |
 | `/api/auth/me` | — | `INTERNAL_ERROR` |
+| `/api/user/preferences` | — | `PREFERENCES_INVALID`, `INTERNAL_ERROR` |
 | `/api/auth/change-password` | `PASSWORD_CHANGED` | `NEW_PASSWORD_REQUIRED`, `POLICY_NOT_MET`, `USER_NOT_FOUND`, `CURRENT_PASSWORD_INCORRECT`, `NEW_PASSWORD_SAME_AS_CURRENT`, `INTERNAL_ERROR` |
 | `/api/auth/password-policy` | — | `POLICY_RETRIEVE_FAILED` |
 

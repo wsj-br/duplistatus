@@ -8,7 +8,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/comp
 import { formatRelativeTime, formatShortTimeAgo } from "@/lib/utils";
 import { formatDateTime } from "@/lib/date-format";
 import { formatInteger, formatBytes } from "@/lib/number-format";
-import { HardDrive, AlertTriangle, Download, Server, Database, Calendar } from "lucide-react";
+import { HardDrive, AlertTriangle, Server, Database, Calendar } from "lucide-react";
 import { ColoredIcon } from "@/components/ui/colored-icon";
 import { useRouter } from "next/navigation";
 import { useConfig, useEffectiveFormatLocale, useRelativeTimeLocale, type DashboardCardsSortOrder } from "@/contexts/config-context";
@@ -18,6 +18,7 @@ import { ServerConfigurationButton } from "@/components/ui/server-configuration-
 import { BackupTooltipContent } from "@/components/ui/backup-tooltip-content";
 import { serverMatchesDashboardFilter } from "@/lib/dashboard-server-filter-match";
 import { DuplicatiVersionBadge } from "@/components/dashboard/duplicati-version-badge";
+import { NoServersEmptyState } from "@/components/dashboard/no-servers-empty-state";
 // Default card size constants
 const DEFAULT_MIN_CARD_WIDTH = 270;  // Minimum width of a card in pixels
 const DEFAULT_MAX_CARD_WIDTH = 330;  // Maximum width of a card in pixels
@@ -441,6 +442,9 @@ export const OverviewCards = memo(function OverviewCards({
 
   // Show message if no servers
   if (uniqueServers.length === 0) {
+    if (servers.length === 0) {
+      return <NoServersEmptyState variant="card" />;
+    }
     return (
       <div className="flex items-center justify-center p-8">
         <Card variant="modern" className="max-w-md">
@@ -449,11 +453,7 @@ export const OverviewCards = memo(function OverviewCards({
             <div className="space-y-2">
               <h3 className="text-lg font-semibold text-muted-foreground">{t("No servers found")}</h3>
               <p className="text-sm text-muted-foreground">
-                {t("Collect data for your first server by clicking on")}{" "}
-                <span className="inline-flex items-center">
-                  <ColoredIcon icon={Download} color="blue" size="sm" className="mx-1" />
-                </span>{" "}
-                {t("(Collect backups logs)")} in the toolbar.
+                {t("No servers match the current filter.")}
               </p>
             </div>
           </CardContent>

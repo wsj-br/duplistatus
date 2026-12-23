@@ -251,8 +251,8 @@ Les points de terminaison d'API externes suivants sont maintenus pour la compati
 
 Si vous avez besoin d'assistance pour mettre à jour votre intégration :
 
-- **Référence de l'API** : Vérifier la [Référence de l'API](../api-reference/overview.md) pour la documentation actuelle des points de terminaison
-- **API externes** : Voir [API externes](../api-reference/external-apis.md) pour une documentation détaillée des points de terminaison
-- **Guide de migration** : Consulter le [Guide de migration](version_upgrade.md) pour des informations générales sur la migration
-- **Notes de version** : Consulter les [Notes de version](../release-notes/0.8.x.md) spécifiques à la version pour un contexte supplémentaire
+- **API Reference** : Vérifier la [API Reference](../api-reference/overview.md) pour la documentation de l'endpoint Actuel
+- **External APIs** : Voir [API externes](../api-reference/external-apis.md) pour une documentation détaillée des endpoints
+- **Migration Guide** : Consulter le [Migration Guide](version_upgrade.md) pour des informations générales sur la migration
+- **Release Notes** : Consulter les [Release Notes](../release-notes.md) pour obtenir un contexte supplémentaire
 - **Support** : Ouvrir un ticket sur [GitHub](https://github.com/wsj-br/duplistatus/issues) pour obtenir de l'aide

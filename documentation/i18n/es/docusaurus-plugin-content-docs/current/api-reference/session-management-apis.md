@@ -3,7 +3,7 @@
 ## Crear sesión - `/api/session` {/* #create-session---apisession */}
 - **Endpoint**: `/api/session`
 - **Método**: POST
-- **Descripción**: Crea una nueva sesión para el Usuario.
+- **Descripción**: Crea una sesión no autenticada. Utilice [el flujo de inicio de sesión](authentication-security.md#session-management) para autenticar a un usuario.
 - **Respuesta**:
 
   ```json
@@ -16,14 +16,13 @@
 - **Respuestas de Error**:
   - `500`: Error al crear la sesión
 - **Notas**:
-  - Crea una nueva sesión con una caducidad de 24 horas
-  - Establece una cookie de sesión HTTP-only
-  - Requerido para acceder a endpoints protegidos
+  - Establece la cookie `session` heredada de tipo HTTP-only con una antigüedad máxima de 90 días
+  - No otorga acceso a puntos de conexión que requieran un usuario que haya iniciado sesión
 
 ## Validar sesión - `/api/session` {/* #validate-session---apisession */}
 - **Endpoint**: `/api/session`
-- **Método**: GET
-- **Descripción**: Valida una sesión existente.
+- **Method**: GET
+- **Description**: Valida una sesión existente. No comprueba si un usuario ha iniciado sesión; utilice `GET /api/auth/me` para ello.
 - **Respuesta** (válida):
 
   ```json
@@ -51,8 +50,8 @@
 
 ## Eliminar sesión - `/api/session` {/* #delete-session---apisession */}
 - **Endpoint**: `/api/session`
-- **Método**: DELETE
-- **Descripción**: Elimina la sesión Actual (Cerrar sesión).
+- **Method**: DELETE
+- **Description**: Invalida la sesión actual. Para cerrar sesión en una cuenta normal, utilice [`POST /api/auth/logout`](authentication-security.md#logout---apiauthlogout).
 - **Respuesta**:
 
   ```json
@@ -64,26 +63,25 @@
 - **Respuestas de Error**:
   - `500`: Error al eliminar la sesión
 - **Notas**:
-  - Borra la sesión del Servidor y del cliente
-  - Elimina la cookie de sesión
+  - Borra la sesión del servidor y del cliente
+  - Borra la cookie `session` heredada
 
 ## Obtener token CSRF - `/api/csrf` {/* #get-csrf-token---apicsrf */}
 - **Endpoint**: `/api/csrf`
-- **Método**: GET
-- **Descripción**: Genera un token CSRF para la sesión Actual.
+- **Method**: GET
+- **Descripción**: Obtiene un token CSRF para la sesión actual. Si no hay ninguna cookie de sesión presente, este endpoint crea una sesión previa al inicio de sesión.
 - **Respuesta**:
 
   ```json
   {
-    "csrfToken": "csrf-token-string",
+    "token": "csrf-token-string",
     "message": "CSRF token generated successfully"
   }
   ```
 
-- **Respuestas de Error**:
-  - `401`: No se encontró sesión o la sesión no es válida/está Caducado
+- **Respuestas de error**:
   - `500`: Error al generar el token CSRF
 - **Notas**:
-  - Requiere una sesión válida
-  - El token CSRF es necesario para Todos las operaciones que cambian de estado
-  - El token está vinculado a la sesión Actual
+  - No requiere un usuario con sesión iniciada
+  - El token está vinculado a la sesión actual. Solicitar otro después de iniciar sesión crea una nueva sesión.
+  - La respuesta establece `sessionId`; actualizar la cookie no extiende la caducidad del lado del servidor de una sesión existente.

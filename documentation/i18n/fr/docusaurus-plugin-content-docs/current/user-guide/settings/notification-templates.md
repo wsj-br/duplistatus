@@ -36,7 +36,7 @@ Un sélecteur de **Langue du modèle** en haut de la page vous permet de choisir
 
 Les corps des e-mails sont au format Markdown. Les titres, listes, liens et tableaux sont pris en charge. Les valeurs des espaces réservés sont insérées sous forme de texte échappé et ne peuvent pas introduire de Markdown ou de HTML. Le HTML brut précédemment intégré dans les modèles personnalisés est désormais échappé. NTFY reçoit le même Markdown, à l'exception des tableaux GFM : la ligne d'en-tête est omise et les lignes du corps sont envoyées sous forme de Texte brut, pour toute disposition de colonne.
 
-Les corps par défaut Succès, Avertissement/Erreur et Sauvegarde en retard utilisent le même style Markdown que Résumé quotidien : un titre, des valeurs en gras et un tableau d'aperçu. Les valeurs par défaut stockées non modifiées sont mises à niveau lors du chargement ; les modèles personnalisés sont conservés.
+Les titres par défaut Succès, Avertissement/Erreur et en retard se terminent par `{server_group}`, et leurs corps utilisent le même style Markdown que le Résumé quotidien : un en-tête, des valeurs en gras et un tableau d'aperçu qui inclut une ligne Groupe. Les paramètres par défaut stockés non modifiés sont mis à niveau au chargement ; les Modèles personnalisés sont conservés.
 
 Tous les modèles Succès, Avertissement/Erreur et Sauvegarde en retard prennent en charge des variables qui seront remplacées par des valeurs réelles. Le tableau suivant montre les variables disponibles :
 
@@ -45,6 +45,7 @@ Tous les modèles Succès, Avertissement/Erreur et Sauvegarde en retard prennent
 | `{server_name}`        | Nom du serveur.                             | Succès, Avertissement, En retard |
 | `{server_alias}`       | Alias du serveur.                            | Succès, Avertissement, En retard |
 | `{server_note}`        | Note pour le serveur.                            | Succès, Avertissement, en retard |
+| `{server_group}`       | Nom du groupe de serveurs. `-` quand aucun groupe ne contient de serveur, ou quand le serveur est non groupé. | Succès, Avertissement, en retard |
 | `{server_url}`         | URL du serveur duplicati de configuration web   | Succès, Avertissement, en retard |
 | `{backup_name}`        | Nom de la sauvegarde.                             | Succès, Avertissement, en retard |
 | `{status}`             | État de la sauvegarde (Succès, Avertissement, Erreur, Fatal). | Succès, Avertissement |
@@ -73,6 +74,7 @@ Les modèles de Résumé quotidien utilisent un ensemble différent de variables
 | `{summary_date}` | Date du calendrier local de l'instantané |
 | `{generated_at}` | Heure à laquelle l'instantané a été généré |
 | `{time_zone}` | Fuseau horaire IANA enregistré |
+| `{server_group}` | Nom du groupe de serveurs. `-` sauf si chaque serveur dans l'instantané appartient au même groupe nommé. |
 | `{server_count}` / `{job_count}` | Serveurs et tâches connues |
 | `{success_count}` / `{warning_count}` / `{error_count}` / `{fatal_count}` / `{unknown_count}` / `{no_report_count}` | Catégories d'état mutuellement exclusives |
 | `{overdue_count}` | Tâches en retard (indépendant de l'état ; peut chevaucher les catégories ci-dessus) |
@@ -89,4 +91,6 @@ Daily Backup Summary — {summary_date} — ✅ {success_count} Success, ⚠️ 
 
 Les objets par défaut stockés non modifiés sont mis à niveau vers ce format. Les objets personnalisés restent inchangés. `{unknown_count}` et `{no_report_count}` restent dans le corps de l'e-mail, pas dans l'objet par défaut.
 
-Utilisez **Aperçu** pour générer l'Objet, le HTML de l'e-mail et le Texte brut sans envoi. Les aperçus de Succès, Avertissement/Erreur et En retard incluent également la charge utile Markdown NTFY. L'aperçu s'ouvre dans une boîte de dialogue. Les boutons HTML de l'e-mail / Texte brut / NTFY se trouvent au-dessus de l'objet. Le HTML de l'e-mail suit le Thème clair ou Sombre actuel.
+L'en-tête du corps et le tableau d'aperçu par défaut du Résumé quotidien incluent `{server_group}`. Les corps par défaut stockés non modifiés sont mis à niveau vers ce format ; les corps personnalisés sont conservés.
+
+Utilisez **Aperçu** pour restituer l'objet, le HTML et le texte brut de l'e-mail sans l'envoyer. Les aperçus de Succès, Avertissement/Erreur et en retard incluent également la charge utile Markdown de NTFY. L'aperçu s'ouvre dans une boîte de dialogue. Les boutons HTML de l'e-mail / Texte brut / NTFY se situent au-dessus de l'objet. Le HTML de l'e-mail suit le thème clair ou sombre actuel. Dans les tableaux en texte brut, chaque colonne est espacée selon la largeur d'affichage, afin que les emojis et autres caractères larges restent alignés dans une vue à police monospace.

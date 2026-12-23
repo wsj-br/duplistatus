@@ -282,4 +282,4 @@ pnpm test-entrypoint
 pnpm validate-daily-summary
 ```
 
-Führt deterministische Prüfungen für die Zeitplanung der Tägliche Zusammenfassung (einschließlich Sommerzeit), Snapshot-Aggregation (nur die neuesten Sicherung-Aufträge), Bereinigung verbleibender Benachrichtigungseinstellungen, verwaiste Sicherung/Server-Zeilen, Markdown-Bereinigung, Ansprüche im Zustellungs-Ledger und die Migration von Schema 4.1 → 4.2 mit angepassten Vorlagen durch. Sendet keine E-Mail oder NTFY.
+Führt deterministische Prüfungen für die Zeitplanung der Tägliche Zusammenfassung (einschließlich Sommerzeit), Snapshot-Aggregation (nur die neuesten Sicherung-Aufträge), das Bereinigen veralteter Einstellungen für Benachrichtigungen, verwaiste Sicherung-/Server-Einträge, Markdown-Bereinigung, die Ausrichtung von Spalten in Klartexttabellen, Ansprüche im Zustellungs-Ledger sowie die Migration von Schema 4.1 auf 4.2 mit angepassten Vorlagen durch. Sendet keine E-Mail oder NTFY.

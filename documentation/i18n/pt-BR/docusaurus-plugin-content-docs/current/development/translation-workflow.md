@@ -8,7 +8,7 @@ A documentação usa o i18n do Docusaurus com o inglês como localidade Padrão.
 
 A **tradução por IA** para a interface do aplicativo, markdown/JSON do Docusaurus, ativos SVG e **Modelos de notificação padrão** é gerenciada pelo [**ai-i18n-tools**](https://www.npmjs.com/package/ai-i18n-tools) a partir da **raiz do repositório**, configurado em `ai-i18n-tools.config.json` (não dentro de `documentation/`). Defina `OPENROUTER_API_KEY` ao executar comandos de tradução.
 
-Para testar um checkout não publicado na mesma máquina (`../ai-i18n-tools` padrão), alterne a dependência com `pnpm i18n:tools --local` ou `./scripts/link-ai-i18n-tools.sh --local`. Isso vincula tanto a CLI (`pnpm i18n:*`) quanto a importação `ai-i18n-tools/runtime`. Recompile o pacote de ferramentas após alterações na origem (`pnpm build` nesse checkout). Restaure o pacote npm mais recente com `--remote`. Não faça commit do especificador `link:`.
+Para testar um checkout não publicado na mesma máquina (`../ai-i18n-tools` Padrão), alterne a dependência com `pnpm i18n:tools --local` ou `./scripts/link-ai-i18n-tools.sh --local`. Isso vincula tanto a CLI (`pnpm i18n:*`) quanto a importação `ai-i18n-tools/runtime`. O servidor de desenvolvimento do Next.js segue esse checkout irmão automaticamente; reinicie o `pnpm dev` após a alternância. Recompile o pacote de ferramentas após alterações no código-fonte (`pnpm build` nesse checkout). Restaure o pacote npm mais recente com `--remote`. Não confirme o especificador `link:`.
 
 ## Quando a documentação em inglês muda {/* #when-english-documentation-changes */}
 
@@ -46,18 +46,29 @@ Regras:
   `${t("{{count}} failed", { plurals: true, count: failureCount })}`
 ```
 
-- Interpolações não numéricas (nomes, rótulos, etc.) são permitidas na mesma string plural que `{{count}}`.
-- `pnpm i18n:extract` marca a linha do catálogo `"plural": true`. `pnpm i18n:translate:ui` preenche formulários CLDR e escreve `src/locales/en-GB.json` (apenas chaves plurais).
+- Interpolações não numéricas (nomes, rótulos, etc.) funcionam bem na mesma string plural que `{{count}}`.
+- `pnpm i18n:extract` marca a linha do catálogo `"plural": true`. `pnpm i18n:translate:ui` preenche formulários CLDR e grava `src/locales/en-GB.json` (apenas chaves plurais).
 - `src/i18n.ts` e `src/lib/i18n-server.ts` carregam esse arquivo como `sourcePluralFlatBundle` para que o singular/plural em inglês seja resolvido em tempo de execução.
 
 ## Modelos de notificação padrão {/* #default-notification-templates */}
 
-Configurações → Modelos → **Redefinir** carrega os padrões de `src/locales/templates/{locale}.json` (conectados em `src/lib/default-notification-templates.ts`).
+Configurações → Modelos → **Redefinir** carrega os padrões de `src/locales/templates/{locale}.json` (vinculado em `src/lib/default-notification-templates.ts`). Os modelos armazenados residem na chave de configuração `notification_templates`. Ao carregar, `getNotificationTemplates()` em `src/lib/db-utils.ts` substitui um modelo armazenado apenas quando seu texto ainda corresponde a um padrão anterior em `src/lib/previous-defaults.ts`. Modelos personalizados são mantidos.
 
-1. Edite apenas **`src/locales/templates/en-GB.json`** (origem em inglês).
-2. Execute **`pnpm i18n:translate:json`** (ou **`pnpm i18n:translate`**) a partir da raiz do repositório.
-3. Revise os diffs — espaços reservados como `{backup_name}` e `{problem_table}` devem permanecer inalterados; `priority` e `tags` são Ignorado pelo `keyPolicy` em `ai-i18n-tools.config.json`.
-4. Execute **`pnpm i18n:status`** para ver a cobertura do bloco JSON.
+Quando você altera um modelo padrão, registre os padrões **atuais** primeiro e, em seguida, edite a fonte em inglês:
+
+1. Copie os corpos das **mensagens** de Sucesso, Aviso/Erro e atrasado de cada arquivo em `src/locales/templates/` para `previousTemplatesMessages`. Adicione um objeto por localidade no topo dessa matriz. Use o rótulo `version` `{package.json version}-{locale}`, por exemplo `1.6.0-en-GB`, e mantenha a mesma ordem de localidade das entradas `1.5.0-*` existentes: `en-GB`, `de`, `es`, `fr`, `pt-BR`, `hi`, `zh-Hans`. Copie as strings exatamente, incluindo a nova linha final. O nome do campo armazenado é `sucess`.
+2. Copie a **mensagem** de Resumo diário atual de cada arquivo de localidade para `previousDailySummaryEmailMessages`. Se o **assunto** padrão do Resumo diário também mudar, copie os assuntos atuais para `previousDailySummaryEmailTitles`.
+3. Edite apenas **`src/locales/templates/en-GB.json`** (fonte em inglês).
+4. Execute **`pnpm i18n:translate:json`** (ou **`pnpm i18n:translate`**) a partir da raiz do repositório.
+5. Revise os diffs — espaços reservados como `{backup_name}`, `{server_group}` e `{problem_table}` devem permanecer inalterados; `priority` e `tags` são Ignorado por `keyPolicy` em `ai-i18n-tools.config.json`.
+6. Execute **`pnpm i18n:status`** para ver a cobertura do bloco JSON.
+
+A atualização de usos correspondentes utiliza o texto armazenado, não o rótulo de Versão:
+
+- Sucesso, Aviso/Erro e atrasado são comparados apenas pela **mensagem**. Uma correspondência substitui todo o modelo, incluindo o Título, pelo padrão atual para o Idioma do modelo salvo.
+- O Resumo diário é comparado primeiro pela **mensagem**. Uma correspondência substitui todo o modelo de Resumo diário. Se apenas o assunto armazenado corresponder a um Título padrão anterior, apenas o assunto será substituído.
+
+Inclua todas as localidades. Um padrão alemão armazenado é atualizado apenas quando esse corpo em alemão está listado em `previous-defaults.ts`.
 
 Consulte o [guia JSON do ai-i18n-tools](https://wsj-br.github.io/ai-i18n-tools/guide/json.html) para sinalizadores (`--locale`, `--force`, etc.).
 

@@ -3,7 +3,7 @@
 ## Sitzung erstellen - `/api/session` {/* #create-session---apisession */}
 - **Endpoint**: `/api/session`
 - **Method**: POST
-- **Beschreibung**: Erstellt eine neue Sitzung für den Benutzer.
+- **Beschreibung**: Erstellt eine nicht authentifizierte Sitzung. Verwenden Sie [den Anmeldevorgang](authentication-security.md#session-management), um einen Benutzer zu authentifizieren.
 - **Antwort**:
 
   ```json
@@ -13,17 +13,16 @@
   }
   ```
 
-- **Fehler**-Antworten:
-  - `500`: Sitzungserstellung fehlgeschlagen
-- **Hinweise**:
-  - Erstellt eine neue Sitzung mit 24-stündiger Gültigkeitsdauer
-  - Setzt ein HTTP-only-Sitzungscookie
-  - Erforderlich für den Zugriff auf geschützte Endpunkte
+- **Error Responses**:
+  - `500`: Sitzungserstellung Fehlgeschlagen
+- **Notes**:
+  - Setzt das veraltete HTTP-only `session` Cookie mit einem maximalen Alter von 90 Tagen
+  - Gewährt keinen Zugriff auf Endpunkte, die einen angemeldeten Benutzer erfordern
 
 ## Sitzung validieren - `/api/session` {/* #validate-session---apisession */}
 - **Endpoint**: `/api/session`
 - **Method**: GET
-- **Beschreibung**: Validiert eine bestehende Sitzung.
+- **Beschreibung**: Validiert eine bestehende Sitzung. Es wird nicht geprüft, ob ein Benutzer angemeldet ist; verwenden Sie dafür `GET /api/auth/me`.
 - **Antwort** (gültig):
 
   ```json
@@ -52,7 +51,7 @@
 ## Sitzung löschen - `/api/session` {/* #delete-session---apisession */}
 - **Endpoint**: `/api/session`
 - **Method**: DELETE
-- **Beschreibung**: Löscht die Aktuell Sitzung (Abmelden).
+- **Beschreibung**: Macht die Aktuell Sitzung ungültig. Für ein normales Benutzer-Abmelden verwenden Sie [`POST /api/auth/logout`](authentication-security.md#logout---apiauthlogout).
 - **Antwort**:
 
   ```json
@@ -61,29 +60,28 @@
   }
   ```
 
-- **Fehler**-Antworten:
-  - `500`: Sitzungslöschung fehlgeschlagen
-- **Hinweise**:
-  - Löscht die Sitzung auf Server und Client
-  - Entfernt das Sitzungscookie
+- **Error Responses**:
+  - `500`: Sitzungslöschung Fehlgeschlagen
+- **Notes**:
+  - Löscht die Sitzung vom Server und Client
+  - Löscht das veraltete `session` Cookie
 
 ## CSRF-Token abrufen - `/api/csrf` {/* #get-csrf-token---apicsrf */}
 - **Endpoint**: `/api/csrf`
 - **Method**: GET
-- **Beschreibung**: Generiert ein CSRF-Token für die Aktuell Sitzung.
+- **Beschreibung**: Ruft ein CSRF-Token für die Aktuell Sitzung ab. Wenn kein Sitzungs-Cookie vorhanden ist, erstellt dieser Endpunkt eine Vor-Anmelde-Sitzung.
 - **Antwort**:
 
   ```json
   {
-    "csrfToken": "csrf-token-string",
+    "token": "csrf-token-string",
     "message": "CSRF token generated successfully"
   }
   ```
 
-- **Fehler**-Antworten:
-  - `401`: Keine Sitzung gefunden oder Sitzung ungültig/Abgelaufen
-  - `500`: CSRF-Token-Generierung fehlgeschlagen
-- **Hinweise**:
-  - Erfordert eine gültige Sitzung
-  - CSRF-Token ist für Alle zustandsändernden Operationen erforderlich
-  - Token ist an die Aktuell Sitzung gebunden
+- **Error Responses**:
+  - `500`: CSRF-Token-Generierung Fehlgeschlagen
+- **Notes**:
+  - Erfordert keinen angemeldeten Benutzer
+  - Das Token ist an die Aktuell Sitzung gebunden. Fordern Sie nach der Anmeldung ein weiteres an, da dies eine neue Sitzung erstellt.
+  - Die Antwort setzt `sessionId`; das Aktualisieren des Cookies verlängert nicht die serverseitige Ablaufzeit einer bestehenden Sitzung.

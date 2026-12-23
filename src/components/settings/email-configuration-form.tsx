@@ -35,7 +35,7 @@ type ConnectionType = 'plain' | 'starttls' | 'ssl';
 
 interface EmailConfig {
   host: string;
-  port: number;
+  port: string;
   connectionType: ConnectionType;
   username: string;
   password?: string;
@@ -53,7 +53,7 @@ export function EmailConfigurationForm() {
   const { config, refreshConfigSilently } = useConfiguration();
   const [emailConfig, setEmailConfig] = useState<EmailConfig>({
     host: '',
-    port: 587,
+    port: '',
     connectionType: 'ssl',
     username: '',
     mailto: '',
@@ -91,6 +91,7 @@ export function EmailConfigurationForm() {
       // Ensure connectionType is set (default to STARTTLS if missing for backward compatibility)
       setEmailConfig({
         ...emailConfig,
+        port: emailConfig.port != null ? String(emailConfig.port) : '',
         connectionType: emailConfig.connectionType || 'starttls',
       });
     }
@@ -138,6 +139,25 @@ export function EmailConfigurationForm() {
     }));
   };
 
+  const handlePortChange = (value: string) => {
+    if (value === '' || /^\d+$/.test(value)) {
+      handleInputChange('port', value);
+    }
+  };
+
+  const parseSmtpPort = (port: string): number | null => {
+    if (!/^\d+$/.test(port)) {
+      return null;
+    }
+    const portNumber = parseInt(port, 10);
+    return Number.isNaN(portNumber) ? null : portNumber;
+  };
+
+  const isSmtpPortMissing = (port: string): boolean => {
+    const portNumber = parseSmtpPort(port);
+    return portNumber === null || portNumber <= 0;
+  };
+
   // Helper function to validate email format (must contain '@')
   const isValidEmail = (email: string): boolean => {
     return email.trim() !== '' && email.includes('@');
@@ -145,9 +165,11 @@ export function EmailConfigurationForm() {
 
   // Check if all required fields are filled (excluding password)
   const isFormValid = () => {
+    const portNumber = parseSmtpPort(emailConfig.port);
     const baseValid = emailConfig.host.trim() !== '' &&
                       isValidEmail(emailConfig.mailto) &&
-                      emailConfig.port > 0;
+                      portNumber !== null &&
+                      portNumber > 0;
     
     // Validate fromAddress if provided (must contain '@')
     if (emailConfig.fromAddress && emailConfig.fromAddress.trim() !== '') {
@@ -178,7 +200,7 @@ export function EmailConfigurationForm() {
       missing.push(t("SMTP Server Hostname"));
     }
     
-    if (emailConfig.port <= 0) {
+    if (isSmtpPortMissing(emailConfig.port)) {
       missing.push(t("SMTP Server Port"));
     }
     
@@ -234,6 +256,17 @@ export function EmailConfigurationForm() {
       });
     }
 
+    const portNumber = parseSmtpPort(emailConfig.port);
+    if (portNumber === null) {
+      toast({
+        title: t("Validation Error"),
+        description: t("SMTP Server Port must be a number"),
+        variant: "destructive",
+        duration: 3000,
+      });
+      return;
+    }
+
     setIsSaving(true);
     try {
       // Create config with username to allow clearing it
@@ -241,7 +274,7 @@ export function EmailConfigurationForm() {
       const connectionType = emailConfig.connectionType || 'starttls';
       const configToSave = {
         host: emailConfig.host,
-        port: emailConfig.port,
+        port: portNumber,
         connectionType,
         username: emailConfig.username || '', // Send empty string to allow clearing
         // password is intentionally omitted - it's managed separately via /api/configuration/email/password
@@ -315,6 +348,17 @@ export function EmailConfigurationForm() {
       return;
     }
 
+    const portNumber = parseSmtpPort(emailConfig.port);
+    if (portNumber === null) {
+      toast({
+        title: t("Validation Error"),
+        description: t("SMTP Server Port must be a number"),
+        variant: "destructive",
+        duration: 3000,
+      });
+      return;
+    }
+
     setIsTesting(true);
     try {
       // First save the current configuration
@@ -322,7 +366,7 @@ export function EmailConfigurationForm() {
       const connectionType = emailConfig.connectionType || 'starttls';
       const configToSave = {
         host: emailConfig.host,
-        port: emailConfig.port,
+        port: portNumber,
         connectionType,
         username: emailConfig.username,
         // password is intentionally omitted - it's managed separately via /api/configuration/email/password
@@ -403,7 +447,7 @@ export function EmailConfigurationForm() {
       // Reset form to default values
       setEmailConfig({
         host: '',
-        port: 587,
+        port: '',
         connectionType: 'ssl',
         username: '',
         mailto: '',
@@ -438,10 +482,16 @@ export function EmailConfigurationForm() {
   // Helper function to save current configuration silently
   const saveCurrentConfigSilently = async (): Promise<boolean> => {
     try {
+      const portNumber = parseSmtpPort(emailConfig.port);
+      if (portNumber === null) {
+        console.error('Error saving configuration: SMTP Server Port must be a number');
+        return false;
+      }
+
       const connectionType = emailConfig.connectionType || 'starttls';
       const configToSave = {
         host: emailConfig.host,
-        port: emailConfig.port,
+        port: portNumber,
         connectionType,
         username: emailConfig.username,
         // password is intentionally omitted - it's managed separately via /api/configuration/email/password
@@ -510,6 +560,7 @@ export function EmailConfigurationForm() {
       return;
     }
 
+    const passwordPortNumber = parseSmtpPort(emailConfig.port);
     setIsSavingPassword(true);
     isPasswordOperationRef.current = true;
     try {
@@ -519,7 +570,7 @@ export function EmailConfigurationForm() {
           password: newPassword,
           config: {
             host: emailConfig.host,
-            port: emailConfig.port,
+            port: passwordPortNumber ?? emailConfig.port,
             connectionType: emailConfig.connectionType || 'starttls',
             username: emailConfig.username,
             mailto: emailConfig.mailto,
@@ -570,6 +621,7 @@ export function EmailConfigurationForm() {
   };
 
   const handlePasswordDelete = async () => {
+    const passwordPortNumber = parseSmtpPort(emailConfig.port);
     setIsDeletingPassword(true);
     isPasswordOperationRef.current = true;
     try {
@@ -579,7 +631,7 @@ export function EmailConfigurationForm() {
           password: '',
           config: {
             host: emailConfig.host,
-            port: emailConfig.port,
+            port: passwordPortNumber ?? emailConfig.port,
             connectionType: emailConfig.connectionType || 'starttls',
             username: emailConfig.username,
             mailto: emailConfig.mailto,
@@ -700,16 +752,15 @@ export function EmailConfigurationForm() {
               <div className="space-y-2">
                 <Label htmlFor="smtp-port">
                   {t("SMTP Server Port")}
-                  {emailConfig.port <= 0 && <span className="text-red-500 ml-1">{t("(required)")}</span>}
+                  {isSmtpPortMissing(emailConfig.port) && <span className="text-red-500 ml-1">{t("(required)")}</span>}
                 </Label>
                 <Input
                   id="smtp-port"
-                  type="number"
+                  type="text"
+                  inputMode="numeric"
+                  autoComplete="off"
                   value={emailConfig.port}
-                  onChange={(e) => handleInputChange('port', parseInt(e.target.value) || 587)}
-                  placeholder={t("587")}
-                  min="1"
-                  max="65535"
+                  onChange={(e) => handlePortChange(e.target.value)}
                 />
               </div>
             </div>

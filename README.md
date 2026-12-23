@@ -3,7 +3,7 @@
 
 # duplistatus -  Monitor Multiple [Duplicati's](https://github.com/duplicati/duplicati) Servers
 
-![version](https://img.shields.io/badge/version-1.5.3-blue) 
+![version](https://img.shields.io/badge/version-1.6.0-blue)
 [![GitHub](https://img.shields.io/badge/GitHub-Repository-181717?logo=github)](https://github.com/wsj-br/duplistatus)
 
 <br/>
@@ -59,12 +59,13 @@ Easy to deploy with Docker, Podman, or Portainer and available in 7 languages (E
 
 - **Quick Setup**: Simple containerised deployment, with images available on Docker Hub and GitHub.
 - **Unified Dashboard**: View backup status, history, Duplicati version, and details for all servers in one place.
+- **Server Groups**: Put each server in one named group or leave it ungrouped. Filter the dashboard, give a user account or a new API key access to one group, and set separate recipients for group backup alerts and Daily Summaries.
 - **Backup Monitoring**: Automated checking and alerting for overdue scheduled backups.
-- **Data Visualisation & Logs**: Interactive charts and automatic log collection from Duplicati servers.
+- **Data Visualisation & Logs**: Charts and logs from incoming Duplicati reports, with on-demand collection of historical logs.
 - **Notifications & Alerts**: Integrated NTFY and SMTP email support for backup alerts, including overdue backup notifications.
 - **User Management**: Login with Admin and User roles, configurable password policies, account lockout, and user administration.
 - **Security Configuration**: Optional extra protection, API keys for Duplicati uploads and Homepage widgets (with upload size and rate limits), independent IP allowlists for the admin interface and the external APIs, anti-spoofing protection, and HTTPS reverse-proxy guidance.
-- **Audit Logging**: Complete audit trail of all system changes and user actions with advanced filtering, export capabilities, and configurable retention periods.
+- **Audit Logging**: Review recorded events such as sign-ins, configuration changes, and notification deliveries, with filtering, export, and configurable retention.
 - **Application Logs Viewer**: Admin-only interface to view, search, and export application logs directly from the web interface with real-time monitoring capabilities.
 - **Multi-language Support**: Interface and documentation available in English, French, German, Spanish, Brazilian Portuguese, Hindi and Simplified Chinese.
 
@@ -84,9 +85,7 @@ specify DNS servers and search domains. See the installation guide for further d
 
 ## Duplicati Servers Configuration (Required)
 
-Once your **duplistatus** server is up and running, you need to configure your **Duplicati** servers to 
-send backup logs to **duplistatus**, as outlined in the [Duplicati Configuration](https://wsj-br.github.io/duplistatus/installation/duplicati-server-configuration) 
-section of the Installation Guide. Without this configuration, the dashboard will not receive backup data from your Duplicati servers.
+Once your **duplistatus** server is up and running, administrators can connect each Duplicati server from [Set up new server](https://wsj-br.github.io/duplistatus/user-guide/settings/server-settings). You can also configure Duplicati yourself, as outlined in the [Duplicati Configuration](https://wsj-br.github.io/duplistatus/installation/duplicati-server-configuration) section of the Installation Guide. Without this configuration, the dashboard will not receive backup data from your Duplicati servers.
 
 ## User Guide
 

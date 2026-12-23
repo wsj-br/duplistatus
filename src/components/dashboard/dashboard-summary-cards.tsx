@@ -16,22 +16,21 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { useServerSelection } from "@/contexts/server-selection-context";
-import { useCurrentUser } from "@/hooks/use-current-user";
-import { setUserLocalStorageItem } from "@/lib/user-local-storage";
 interface DashboardSummaryCardsProps {
   summary: OverallSummary;
   onViewModeChange?: (viewMode: 'table' | 'overview') => void;
+  groupName?: string | null;
 }
 
 const availableViewModes = ['overview', 'table'];
 
 export function DashboardSummaryCards({ 
   summary, 
-  onViewModeChange
+  onViewModeChange,
+  groupName = null,
 }: DashboardSummaryCardsProps) {
   const { state: serverSelectionState, setViewMode } = useServerSelection();
   const { viewMode } = serverSelectionState;
-  const currentUser = useCurrentUser();
   const { t } = useTranslation();
   const effectiveLocale = useEffectiveFormatLocale();
   
@@ -47,52 +46,48 @@ export function DashboardSummaryCards({
     const newViewMode = availableViewModes[nextIndex] as 'table' | 'overview';
     
     setViewMode(newViewMode);
-    // Note: setViewMode already saves to user-specific localStorage, but we keep this for compatibility
-    if (currentUser) {
-      setUserLocalStorageItem('dashboard-view-mode', currentUser.id, newViewMode);
-    }
     onViewModeChange?.(newViewMode);
   };
 
   const summaryItems = [
     {
       id: 'totalServers',
-      title: t("Total Servers"),
+      title: groupName ? t("{{groupName}} Servers", { groupName }) : t("Total Servers"),
       value: formatInteger(summary.totalServers, effectiveLocale),
       icon: <ColoredIcon icon={HardDrive} color="blue" size="lg" />,
       "data-ai-hint": "server computer",
     },
     {
       id: 'totalBackupJobs',
-      title: t("Total Backup Jobs"),
+      title: groupName ? t("{{groupName}} Backup Jobs", { groupName }) : t("Total Backup Jobs"),
       value: formatInteger(summary.totalBackups, effectiveLocale),
       icon: <ColoredIcon icon={Archive} color="green" size="lg" />,
       "data-ai-hint": "archive box",
     },
     {
       id: 'totalBackupRuns',
-      title: t("Total Backup Runs"),
+      title: groupName ? t("{{groupName}} Backup Runs", { groupName }) : t("Total Backup Runs"),
       value: formatInteger(summary.totalBackupsRuns, effectiveLocale),
       icon: <ColoredIcon icon={Archive} color="purple" size="lg" />,
       "data-ai-hint": "archive box",
     },
     {
       id: 'totalBackupSize',
-      title: t("Total Backup Size"),
+      title: groupName ? t("{{groupName}} Backup Size", { groupName }) : t("Total Backup Size"),
       value: formatBytes(summary.totalBackupSize, effectiveLocale),
       icon: <ColoredIcon icon={FileSearch} color="yellow" size="lg" />,
       "data-ai-hint": "file search",
     },
     {
       id: 'totalStorageUsed',
-      title: t("Total Storage Used"),
+      title: groupName ? t("{{groupName}} Storage Used", { groupName }) : t("Total Storage Used"),
       value: formatBytes(summary.totalStorageUsed, effectiveLocale),
       icon: <ColoredIcon icon={Database} color="blue" size="lg" />,
       "data-ai-hint": "database storage",
     },
     {
       id: 'totalUploadedSize',
-      title: t("Total Uploaded Size"),
+      title: groupName ? t("{{groupName}} Uploaded Size", { groupName }) : t("Total Uploaded Size"),
       value: formatBytes(summary.totalUploadedSize, effectiveLocale),
       icon: <ColoredIcon icon={UploadCloud} color="blue" size="lg" />,
       "data-ai-hint": "cloud upload",
@@ -117,7 +112,7 @@ export function DashboardSummaryCards({
         {summaryItems.map((item) => (
           <Card key={item.id} variant="modern" hover={true} data-ai-hint={item['data-ai-hint']}>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2 px-3 pt-3">
-              <CardTitle className="text-sm font-medium">
+              <CardTitle className="min-w-0 flex-1 pr-2 text-sm font-medium leading-tight">
                 {item.title}
               </CardTitle>
               {item.icon}

@@ -13,7 +13,7 @@
 <br/>
 
 साइडबार में **NTFY** के बगल में एक <IIcon2 icon="lucide:message-square" color="green"/> हरा आइकन का मतलब है कि आपकी सेटिंग्स मान्य हैं। यदि आइकन <IIcon2 icon="lucide:message-square" color="yellow"/> पीला है, तो आपकी सेटिंग्स मान्य नहीं हैं।
-जब कॉन्फ़िगरेशन मान्य नहीं होता है, तो [`Backup Notifications`](backup-notifications-settings.md) टैब में NTFY चेकबॉक्स भी ग्रे (धूसर) हो जाएंगे।
+जब कॉन्फ़िगरेशन मान्य नहीं होता है, तो [**बैकअप सूचनाएं**](backup-notifications-settings.md) टैब में NTFY चेकबॉक्स भी ग्रे (greyed out) हो जाएंगे।
 
 ## उपलब्ध क्रियाएं {/* #available-actions */}
 

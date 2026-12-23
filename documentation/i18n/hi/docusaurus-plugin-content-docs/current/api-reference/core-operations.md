@@ -1,9 +1,12 @@
 # मुख्य संचालन {/* #core-operations */}
 
 ## डैशबोर्ड डेटा प्राप्त करें (समेकित) - `/api/dashboard` {/* #get-dashboard-data-consolidated---apidashboard */}
-- **Endpoint**: `/api/dashboard`
-- **Method**: GET
-- **Description**: डैशबोर्ड का सारा डेटा एक ही समेकित रिस्पॉन्स में प्राप्त करता है, जिसमें सर्वर सारांश, समग्र सारांश और चार्ट डेटा शामिल हैं।
+- **एंडपॉइंट**: `/api/dashboard`
+- **विधि**: GET
+- **विवरण**: साइन-इन किए हुए उपयोगकर्ता को दिखने वाले सर्वर सारांश और कुल योग, साथ ही सक्रिय ग्रुप स्कोप लौटाता है। चार्ट डेटा अलग से प्राप्त किया जाता है।
+- **Authentication**: एक प्रमाणित सत्र की आवश्यकता है। इस GET के लिए किसी CSRF टोकन की आवश्यकता नहीं है।
+- **Query Parameters**:
+  - `group` (वैकल्पिक): एक सर्वर समूह ID, `ungrouped`, या `all`। इसे छोड़ दें या साइन-इन किए गए उपयोगकर्ता को दिखाई देने वाले सभी सर्वर को शामिल करने के लिए `all` का उपयोग करें। किसी समूह का चयन करने से उस उपयोगकर्ता का सर्वर एक्सेस कभी नहीं बढ़ता है।
 - **Response**:
 
   ```json
@@ -12,66 +15,101 @@
       {
         "id": "server-id",
         "name": "Server Name",
+        "server_url": "https://duplicati.example.com",
+        "alias": "",
+        "note": "",
+        "groupId": "group-id",
+        "groupName": "Office",
+        "hasPassword": false,
+        "backupInfo": [
+          {
+            "name": "Backup Name",
+            "lastBackupDate": "2024-03-20T10:00:00Z",
+            "lastBackupId": "backup-id",
+            "lastBackupStatus": "Success",
+            "lastBackupDuration": "00:38:31",
+            "lastBackupListCount": 1,
+            "backupCount": 15,
+            "statusHistory": ["Warning", "Success"],
+            "fileCount": 1500,
+            "fileSize": 126089687807,
+            "storageSize": 43346796938,
+            "uploadedSize": 2397229507,
+            "warnings": 0,
+            "errors": 0,
+            "isBackupOverdue": false,
+            "notificationEvent": "warnings",
+            "expectedBackupDate": "2024-03-21T10:00:00Z",
+            "expectedBackupElapsed": "22 hours",
+            "lastNotificationSent": "N/A",
+            "availableBackups": ["2024-03-20T10:00:00Z"],
+            "duplicatiVersion": {
+              "raw": "2.4.0.0",
+              "versionNumber": "2.4.0.0",
+              "channel": null,
+              "latestVersionNumber": null,
+              "comparison": "unavailable"
+            }
+          }
+        ],
+        "totalBackupCount": 15,
+        "totalStorageSize": 43346796938,
+        "totalFileCount": 1500,
+        "totalFileSize": 126089687807,
+        "totalUploadedSize": 2397229507,
+        "haveOverdueBackups": false,
         "lastBackupDate": "2024-03-20T10:00:00Z",
         "lastBackupStatus": "Success",
         "lastBackupDuration": "00:38:31",
-        "lastBackupListCount": 10,
+        "lastBackupListCount": 1,
         "lastBackupName": "Backup Name",
         "lastBackupId": "backup-id",
-        "backupCount": 15,
-        "totalWarnings": 5,
-        "totalErrors": 0,
-        "availableBackups": ["v1", "v2", "v3"],
-        "isBackupOverdue": false,
-        "notificationEvent": "all",
-        "expectedBackupDate": "2024-03-21T10:00:00Z",
-        "expectedBackupElapsed": "2 hours ago",
         "lastOverdueCheck": "2024-03-20T12:00:00Z",
-        "lastNotificationSent": "N/A"
+        "backupNames": ["Backup Name"],
+        "backendVersion": "2.4.0.0",
+        "duplicatiVersion": {
+          "raw": "2.4.0.0",
+          "versionNumber": "2.4.0.0",
+          "channel": null,
+          "latestVersionNumber": null,
+          "comparison": "unavailable"
+        }
       }
     ],
     "overallSummary": {
-      "totalServers": 3,
-      "totalBackups": 9,
+      "totalServers": 1,
+      "totalBackups": 1,
+      "totalBackupsRuns": 15,
       "totalUploadedSize": 2397229507,
       "totalStorageUsed": 43346796938,
       "totalBackupSize": 126089687807,
-      "overdueBackupsCount": 2,
+      "overdueBackupsCount": 0,
       "secondsSinceLastBackup": 7200
     },
-    "chartData": [
-      {
-        "date": "20/03/2024",
-        "isoDate": "2024-03-20T10:00:00Z",
-        "uploadedSize": 1024000,
-        "duration": 45,
-        "fileCount": 1500,
-        "fileSize": 2048000,
-        "storageSize": 3072000,
-        "backupVersions": 5
-      }
-    ]
+    "groupScope": {
+      "status": "group",
+      "groupId": "group-id",
+      "groupName": "Office"
+    }
   }
   ```
 
-- **Error Responses**:
-  - `500`: डैशबोर्ड डेटा प्राप्त करने में सर्वर त्रुटि
-- **Notes**:
-  - यह एंडपॉइंट पिछले `/api/servers-summary` एंडपॉइंट को समेकित करता है (जिसे हटा दिया गया है)
-  - `overallSummary` फ़ील्ड में वही डेटा होता है जो `/api/summary` में है (जिसे बाहरी अनुप्रयोगों के लिए बनाए रखा गया है)
-  - `chartData` फ़ील्ड में वही डेटा होता है जो `/api/chart-data/aggregated` में है (जो सीधे एक्सेस के लिए अभी भी मौजूद है)
-  - कई API कॉल को एक ही अनुरोध में कम करके बेहतर प्रदर्शन प्रदान करता है
-  - इष्टतम प्रदर्शन के लिए सभी डेटा समानांतर में प्राप्त किया जाता है
-  - `secondsSinceLastBackup` फ़ील्ड सभी सर्वर पर अंतिम बैकअप के बाद से सेकंड में समय दिखाता है
+- **त्रुटि रिस्पॉन्स**:
+  - `401`: अनुपस्थित या अमान्य ऑथेंटिकेटेड सेशन
+  - `500`: डैशबोर्ड डेटा फ़ेच करते समय सर्वर त्रुटि
+- **नोट्स**:
+  - `groupScope.status`, `all`, `group`, `ungrouped`, या `unavailable` है। एक अनुपस्थित या दुर्गम अनुरोधित समूह खाली सर्वर सूची और शून्य टोटल के साथ `unavailable` लौटाता है।
+  - `secondsSinceLastBackup` को वर्तमान स्कोप के भीतर मापा जाता है और जब इसमें कोई बैकअप नहीं होता है तो यह `null` होता है।
+  - चार्ट के लिए [aggregated chart data](chart-data-apis.md#get-aggregated-chart-data---apichart-dataaggregated) और इंटीग्रेशन के लिए [external summary](external-apis.md) का उपयोग करें।
 
 ## सभी सर्वर प्राप्त करें - `/api/servers` {/* #get-all-servers---apiservers */}
-- **Endpoint**: `/api/servers`
-- **Method**: GET
-- **Description**: सभी सर्वर की सूची उनकी बुनियादी जानकारी के साथ प्राप्त करता है। वैकल्पिक रूप से बैकअप जानकारी शामिल करता है।
-- **Authentication**: वैध सत्र और CSRF टोकन की आवश्यकता है
-- **Query Parameters**:
-  - `includeBackups` (वैकल्पिक): प्रत्येक सर्वर के लिए बैकअप जानकारी शामिल करने के लिए `true` पर सेट करें
-- **Response** (पैरामीटर के बिना):
+- **एंडपॉइंट**: `/api/servers`
+- **मेथड**: GET
+- **विवरण**: साइन-इन किए हुए उपयोगकर्ता को दिखने वाले सर्वर की सूची देता है। वैकल्पिक रूप से इसमें बैकअप जानकारी शामिल होती है।
+- **प्रमाणीकरण**: एक प्रमाणित सत्र की आवश्यकता है। इस GET के लिए किसी CSRF टोकन की आवश्यकता नहीं है।
+- **क्वेरी पैरामीटर**:
+  - `includeBackups` (वैकल्पिक): प्रत्येक सर्वर के लिए बैकअप जानकारी शामिल करने हेतु `true` पर सेट करें
+- **प्रतिक्रिया** (पैरामीटर के बिना):
 
   ```json
   [
@@ -79,7 +117,9 @@
       "id": "server-id",
       "name": "Server Name",
       "alias": "Server Alias",
-      "note": "Additional notes about the server"
+      "note": "Additional notes about the server",
+      "groupId": "group-id",
+      "groupName": "Office"
     }
   ]
   ```
@@ -95,20 +135,22 @@
       "server_url": "http://localhost:8200",
       "alias": "Server Alias",
       "note": "Additional notes about the server",
+      "groupId": "group-id",
+      "groupName": "Office",
       "hasPassword": true
     }
   ]
   ```
 
-- **Error Responses**:
-  - `401`: अनधिकृत - अमान्य सत्र या CSRF टोकन
+- **त्रुटि प्रतिक्रियाएं**:
+  - `401`: अनुपस्थित या अमान्य प्रमाणित सत्र
   - `500`: सर्वर प्राप्त करने में सर्वर त्रुटि
-- **Notes**:
-  - सर्वर उपनाम और नोट फ़ील्ड सहित सर्वर जानकारी लौटाता है
-  - जब `includeBackups=true` होता है, तो URL और पासवर्ड स्थिति के साथ सर्वर-बैकअप संयोजन लौटाता है
+- **नोट्स**:
+  - `groupId` और `groupName` अनग्रुप किया गया सर्वर के लिए `null` हैं।
+  - जब `includeBackups=true`, तब URL और पासवर्ड स्थिति के साथ सर्वर-बैकअप संयोजन लौटाता है
   - पिछले `/api/servers-with-backups` एंडपॉइंट को समेकित करता है (जिसे हटा दिया गया है)
-  - सर्वर चयन, प्रदर्शन और सेटिंग्स उद्देश्यों के लिए उपयोग किया जाता है
-  - यह इंगित करने के लिए `hasPassword` फ़ील्ड शामिल करता है कि क्या सर्वर में पासवर्ड संग्रहीत है
+  - सर्वर चयन, प्रदर्शन और कॉन्फ़िगरेशन उद्देश्यों के लिए उपयोग किया जाता है
+  - यह इंगित करने के लिए कि क्या सर्वर में पासवर्ड संग्रहीत है, `hasPassword` फ़ील्ड शामिल है
 
 ## सर्वर विवरण प्राप्त करें - `/api/servers/:id` {/* #get-server-details---apiserversid */}
 - **Endpoint**: `/api/servers/:id`

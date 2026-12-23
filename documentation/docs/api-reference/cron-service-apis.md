@@ -10,7 +10,7 @@
 - **Response**:
   ```json
   {
-    "cronExpression": "*/20 * * * *",
+    "cronExpression": "*/10 * * * *",
     "enabled": true
   }
   ```
@@ -29,7 +29,7 @@
 - **Request Body**:
   ```json
   {
-    "interval": "20min"
+    "interval": "10min"
   }
   ```
 - **Response**:
@@ -69,4 +69,4 @@
   - Supports both GET and POST methods
   - Used for cron service management from the web interface
   - `POST /trigger/daily-summary-dispatch` is rejected by the cron service; use `/api/configuration/daily-summary/send` instead
-  - `POST /trigger/database-compact` runs the weekly compact immediately (orphan backups/servers and notification settings, plus SQLite `VACUUM`)
+  - `POST /trigger/database-compact` runs the weekly compact immediately (orphan backups/servers, notification settings, and leftover user preference rows, plus SQLite `VACUUM`)

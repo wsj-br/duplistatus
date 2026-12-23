@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { dbOps, ensureDatabaseInitialized } from '@/lib/db';
 import { verifyPassword } from '@/lib/auth';
-import { createSession, validateSession } from '@/lib/session-csrf';
+import { createSession, deleteSession, SESSION_MAX_AGE_SECONDS } from '@/lib/session-csrf';
 import { AuditLogger } from '@/lib/audit-logger';
 import { withCSRF } from '@/lib/csrf-middleware';
 import { getClientIpAddress } from '@/lib/ip-utils';
@@ -208,23 +208,12 @@ export const POST = withCSRF(async (request: NextRequest) => {
       user.id
     );
 
-    // Get existing session ID or create new one
+    // Always start a fresh authenticated session so login gets a full 90-day expiry
     const existingSessionId = request.cookies.get('sessionId')?.value;
-    let sessionId: string;
-
-    if (existingSessionId && await validateSession(existingSessionId)) {
-      // Update existing session with user ID
-      sessionId = existingSessionId;
-      dbOperations.updateSessionUser.run(
-        user.id,
-        ipAddress,
-        userAgent,
-        sessionId
-      );
-    } else {
-      // Create new session with user ID
-      sessionId = createSession(user.id, ipAddress, userAgent);
+    if (existingSessionId) {
+      deleteSession(existingSessionId);
     }
+    const sessionId = createSession(user.id, ipAddress, userAgent);
 
     // Log successful login
     await AuditLogger.logAuth(
@@ -302,7 +291,7 @@ export const POST = withCSRF(async (request: NextRequest) => {
       httpOnly: true,
       secure: useSecureCookies,
       sameSite: 'lax',
-      maxAge: 24 * 60 * 60, // 24 hours
+      maxAge: SESSION_MAX_AGE_SECONDS,
       path: '/',
     });
 

@@ -1,41 +1,42 @@
 # 身份验证和安全性 {/* #authentication--security */}
 
-该 API 结合了基于会话的身份验证和 CSRF 保护，用于所有数据库写入操作，以防止未经授权的访问和潜在的拒绝服务攻击。由 duplicati 和 Homepage 使用的 外部 API 不受 CSRF 限制。它们可以选择性地要求使用范围限定的 API 密钥和/或 IP 白名单（默认均为 关闭）。`/api/upload` 还具有可配置的正文大小上限和速率限制。
+应用程序 API 使用基于会话的身份验证，并使用 CSRF 令牌保护已验证的写入操作。由 duplicati 和 Homepage 使用的外部 API 不使用会话或 CSRF 令牌。它们可能需要作用域 API 密钥、IP 白名单，或两者兼有。默认情况下，两者均不需要。`/api/upload` 还具有可配置的正文大小上限和速率限制。
 
 ## 基于会话的身份验证 {/* #session-based-authentication */}
 
-受保护的端点需要有效的会话 cookie 和 CSRF 令牌。会话系统为所有受保护的操作提供安全的身份验证。
+受保护的 GET 请求需要已验证的会话 Cookie，但不需要 CSRF 令牌。受保护的写入操作还需要 CSRF 令牌。已验证的会话在登录 90 天后过期。活动和 CSRF 刷新不会延长服务器端的过期时间。生产环境启动和数据库还原会清除现有会话。**记住我** 复选框仅在浏览器中存储用户名。
 
 ### 会话管理 {/* #session-management */}
-1. **创建会话**：POST 到 `/api/session` 以创建新会话
-2. **获取 CSRF 令牌**：GET `/api/csrf` 以获取会话的 CSRF 令牌
-3. **包含在请求中**：在受保护的请求中发送会话 cookie 和 CSRF 令牌
-4. **验证会话**：GET `/api/session` 以检查会话是否仍然有效
-5. **删除会话**：DELETE `/api/session` 以注销并清除会话
+1. **开始会话**：GET `/api/csrf` 以获取令牌和登录前会话 Cookie。
+2. **登录**：使用 Cookie 和 `X-CSRF-Token` 标头将凭据 POST 到 `/api/auth/login`。保留登录返回的新 `sessionId` Cookie。
+3. **使用受保护的 API**：发送新 Cookie。对于写入操作，请在登录后从 `/api/csrf` 获取令牌并将其包含在 `X-CSRF-Token` 中。
+4. **检查或结束会话**：GET `/api/auth/me` 以获取已验证的用户，或使用 Cookie 和令牌 POST 到 `/api/auth/logout` 以注销。
 
 ### CSRF 保护 {/* #csrf-protection */}
-所有状态更改操作都需要与当前会话匹配的有效 CSRF 令牌。CSRF 令牌必须包含在受保护端点的 `X-CSRF-Token` 标头中。
+对于受保护的写入操作，请在 `X-CSRF-Token` 标头中传递当前会话的令牌。登录后请请求新令牌，因为登录会替换登录前的会话。
 
 ### 受保护的端点 {/* #protected-endpoints */}
-所有修改数据库数据的端点都需要会话身份验证和 CSRF 令牌：
+已验证的应用程序 API 路由示例：
 
 - **服务器管理**：`/api/servers/:id` (PATCH, DELETE), `/api/servers/:id/server-url` (PATCH), `/api/servers/:id/password` (PATCH, GET)
+- **服务器组**：`/api/server-groups` (GET, POST)，以及 [组管理路由](administration-apis.md#server-groups---apiserver-groups)
 - **配置管理**：`/api/configuration/email` (GET, POST, DELETE), `/api/configuration/unified` (GET), `/api/configuration/ntfy` (GET), `/api/configuration/notifications` (GET, POST), `/api/configuration/backup-settings` (POST), `/api/configuration/templates` (POST), `/api/configuration/overdue-tolerance` (GET, POST), `/api/configuration/daily-summary` (GET, POST), `/api/configuration/daily-summary/send` (POST), `/api/configuration/daily-summary/retry` (POST), `/api/configuration/daily-summary/preview` (POST)
-- **通知系统**：`/api/notifications/test` (POST), `/api/notifications/preview` (POST), `/api/notification-channel-alerts` (GET, POST) - 需要管理员权限；POST 也需要 CSRF 令牌
+- **通知系统**：`/api/notifications/test` (POST), `/api/notifications/preview` (POST), `/api/notification-channel-alerts` (GET, POST) - 需要管理员权限；POST 操作还需要 CSRF 令牌
 - **Cron 配置**：`/api/cron-config` (GET, POST)
-- **Cron 代理**：`/api/cron/*` (GET, POST) - 将请求代理到 cron 服务。POST 需要管理员权限。Cron 进程默认绑定到 `127.0.0.1`；当设置了 `CRON_SERVICE_SECRET` 时，更改 cron 服务路由需要 `X-Cron-Service-Secret`。
-- **会话管理**：`/api/session` (POST, GET, DELETE), `/api/csrf` (GET)
+- **Cron 代理**：`/api/cron/*` (GET, POST) - 将请求代理到 cron 服务。POST 操作需要管理员权限。Cron 进程默认绑定到 `127.0.0.1`；当设置了 `CRON_SERVICE_SECRET` 时，修改 cron 服务路由需要 `X-Cron-Service-Secret`。
+- **组每日摘要**：`/api/configuration/daily-summary/group-reports` (GET, POST)，以及 [组报告管理路由](configuration-apis.md#group-summaries---apiconfigurationdaily-summarygroup-reports)
 - **图表数据**：`/api/chart-data/*` (GET)
 - **仪表板**：`/api/dashboard` (GET)
 - **服务器详情**：`/api/servers` (GET), `/api/servers/:id` (GET), `/api/detail/:serverId` (GET)
 - **审计日志**：`/api/audit-log` (GET), `/api/audit-log/download` (GET), `/api/audit-log/filters` (GET), `/api/audit-log/retention` (PATCH), `/api/audit-log/cleanup` (POST) - 写入操作需要管理员权限
 - **用户管理**：`/api/users` (GET, POST, PATCH, DELETE) - 需要管理员权限
-- **数据库管理**：`/api/database/backup` (GET), `/api/database/restore` (POST) - 需要管理员权限
-- **应用程序日志**：`/api/application-logs` (GET), `/api/application-logs/export` (GET) - 需要管理员权限
-- **备份集合**：`/api/backups/collect` (POST) - 需要会话和 CSRF 令牌
-- **备份计划同步**：`/api/backups/sync-schedule` (POST) - 需要会话和 CSRF 令牌
-- **逾期检查**：`/api/notifications/check-overdue` (POST) - 需要会话和 CSRF 令牌
-- **清除逾期时间戳**：`/api/notifications/clear-overdue-timestamps` (POST) - 需要会话和 CSRF 令牌
+- **数据库管理**: `/api/database/backup` (GET), `/api/database/restore` (POST) - 需要管理员权限
+- **应用程序日志**: `/api/application-logs` (GET), `/api/application-logs/export` (GET) - 需要管理员权限
+- **备份集合**: `/api/backups/collect` (POST) - 需要会话和 CSRF 令牌
+- **服务器设置**: `/api/servers/setup` (POST) - 需要管理员会话和 CSRF 令牌
+- **备份计划同步**: `/api/backups/sync-schedule` (POST) - 需要会话和 CSRF 令牌
+- **逾期检查**: `/api/notifications/check-overdue` (POST) - 需要会话和 CSRF 令牌
+- **清除逾期时间戳**: `/api/notifications/clear-overdue-timestamps` (POST) - 需要会话和 CSRF 令牌
 
 ### 外部端点 {/* #external-endpoints */}
 这些路由不使用会话 cookie 或 CSRF。身份验证是可选的，并在“设置”中进行配置：
@@ -50,31 +51,22 @@
 当 **Require API keys** 为 关闭 时，前四个路由接受带或不带密钥的请求：记录有效的匹配范围密钥；忽略错误的密钥。当开关为 开启 时，如果没有有效的密钥，它们将返回 `401`，如果密钥范围不匹配，则返回 `403`。`/api/health` 和 `/api/ping` 从不使用密钥。请参阅 [API 密钥](../user-guide/settings/api-keys-settings.md) 和 [IP 白名单](../user-guide/settings/ip-allowlist-settings.md)。
 
 ### 使用示例（会话 + CSRF） {/* #usage-example-session--csrf */}
+对于登录后的同源请求，浏览器会自动发送会话 Cookie：
 
 ```typescript
-// 1. Create session
-const sessionResponse = await fetch('/api/session', { method: 'POST' });
-const { sessionId } = await sessionResponse.json();
+const csrfResponse = await fetch('/api/csrf');
+if (!csrfResponse.ok) throw new Error('Could not get a CSRF token');
+const { token } = await csrfResponse.json();
 
-// 2. Get CSRF token
-const csrfResponse = await fetch('/api/csrf', {
-  headers: { 'Cookie': `session=${sessionId}` }
-});
-const { csrfToken } = await csrfResponse.json();
-
-// 3. Make protected request
-const response = await fetch('/api/servers/server-id', {
-  method: 'PATCH',
+const response = await fetch('/api/server-groups', {
+  method: 'POST',
   headers: {
     'Content-Type': 'application/json',
-    'X-CSRF-Token': csrfToken,
-    'Cookie': `session=${sessionId}`
+    'X-CSRF-Token': token
   },
-  body: JSON.stringify({
-    alias: 'Updated Server Name',
-    note: 'Updated notes'
-  })
+  body: JSON.stringify({ name: 'Office' })
 });
+if (!response.ok) throw new Error('Could not create the group');
 ```
 
 ## 身份验证端点 {/* #authentication-endpoints */}
@@ -83,8 +75,8 @@ const response = await fetch('/api/servers/server-id', {
 - **端点**: `/api/auth/login`
 - **方法**: POST
 - **描述**: 对用户进行身份验证并创建会话。支持在失败尝试后锁定账户以及密码更改要求。
-- **身份验证**: 需要有效的会话和 CSRF 令牌（但无需已登录用户）
-- **请求主体**:
+- **身份验证**：发送来自 `/api/csrf` 的登录前会话 Cookie 和 CSRF 令牌。不需要已登录用户。
+- **请求正文**：
 
   ```json
   {
@@ -108,18 +100,18 @@ const response = await fetch('/api/servers/server-id', {
   }
   ```
 
-- **错误响应**: 所有错误响应均包含 `error`（英文消息）和 `errorCode`（用于客户端翻译的稳定代码）。
-  - `400`: 缺少用户名或密码 — `errorCode: "REQUIRED_CREDENTIALS"`
-  - `401`: 用户名或密码无效 — `errorCode: "INVALID_CREDENTIALS"`
-  - `403`: 由于登录失败次数过多，账户已锁定 — `errorCode: "ACCOUNT_LOCKED"`（包含 `lockedUntil`，`minutesRemaining`）
-  - `500`: 内部服务器错误 — `errorCode: "INTERNAL_ERROR"`
-  - `503`: 数据库未就绪 — `errorCode: "DATABASE_NOT_READY"`
-- **备注**:
+- **错误响应**：所有错误响应均包含 `error`（英文消息）和 `errorCode`（用于客户端翻译的稳定代码）。
+  - `400`：缺少用户名或密码 — `errorCode: "REQUIRED_CREDENTIALS"`
+  - `401`：用户名或密码无效 — `errorCode: "INVALID_CREDENTIALS"`
+  - `403`：由于登录失败次数过多，账户已被锁定 — `errorCode: "ACCOUNT_LOCKED"`（包含 `lockedUntil` 和 `minutesRemaining`）
+  - `500`：内部服务器错误 — `errorCode: "INTERNAL_ERROR"`
+  - `503`：数据库未就绪 — `errorCode: "DATABASE_NOT_READY"`
+- **注意事项**：
   - 登录失败 5 次后，账户将被锁定 15 分钟
   - 登录失败尝试会被跟踪并记录
-  - 会话 Cookie 会在响应中自动设置
-  - 如果用户设置了 `mustChangePassword` 标志，则应将其重定向到更改密码页面
-  - 所有登录尝试（成功和失败）都会记录到审计日志
+  - 登录操作会替换登录前的会话，并设置一个新的 `sessionId` Cookie，其最大时长为 90 天
+  - 如果用户设置了 `mustChangePassword` 标志，则应将其重定向至更改密码页面
+  - 所有登录尝试（成功和失败）都会记录到审计日志中
 
 ### 注销 - `/api/auth/logout` {/* #logout---apiauthlogout */}
 - **端点**: `/api/auth/logout`
@@ -159,6 +151,10 @@ const response = await fetch('/api/servers/server-id', {
       "username": "admin",
       "isAdmin": true,
       "mustChangePassword": false
+    },
+    "preferences": {
+      "uiLocale": "en-GB",
+      "theme": "system"
     }
   }
   ```
@@ -172,11 +168,47 @@ const response = await fetch('/api/servers/server-id', {
   }
   ```
 
-- **错误响应**: 包含 `error` 和 `errorCode` 以供客户端翻译。
-  - `500`: 内部服务器错误 — `errorCode: "INTERNAL_ERROR"`
-- **备注**:
-  - 可以在没有登录用户的情况下调用（返回 `authenticated: false`）
+- **错误响应**：包含 `error` 和 `errorCode` 以进行客户端翻译。
+  - `500`：内部服务器错误 — `errorCode: "INTERNAL_ERROR"`
+- **说明**：
+  - 可以在未登录用户的情况下调用（返回 `authenticated: false`）
   - 可用于在页面加载时检查身份验证状态
+  - 登录后，`preferences` 为存储的显示和语言对象，如果该用户尚未保存首选项，则为 `null`
+
+### 更新用户首选项 - `/api/user/preferences` {/* #update-user-preferences---apiuserpreferences */}
+- **端点**: `/api/user/preferences`
+- **方法**: PATCH
+- **描述**: 更新已登录用户的显示和语言首选项。未知字段将被忽略。无效的已知字段将被拒绝。
+- **身份验证**：需要已登录的会话和 CSRF 令牌
+- **请求正文**（部分）：
+
+  ```json
+  {
+    "uiLocale": "de",
+    "theme": "dark",
+    "formatLocale": "en-GB"
+  }
+  ```
+
+- **响应**（成功）:
+
+  ```json
+  {
+    "preferences": {
+      "uiLocale": "de",
+      "theme": "dark",
+      "formatLocale": "en-GB"
+    }
+  }
+  ```
+
+- **错误响应**：包含 `error` 和 `errorCode` 以进行客户端翻译。
+  - `400`：无效的首选项 — `errorCode: "PREFERENCES_INVALID"`
+  - `401`：需要身份验证
+  - `500`：内部服务器错误 — `errorCode: "INTERNAL_ERROR"`
+- **注意**：
+  - 仅读取和写入当前用户的 `user.<userId>` 配置行
+  - 缺失的行将根据默认值及提供的字段进行创建
 
 ### 更改密码 - `/api/auth/change-password` {/* #change-password---apiauthchange-password */}
 - **端点**: `/api/auth/change-password`
@@ -271,6 +303,7 @@ const response = await fetch('/api/servers/server-id', {
 | `/api/auth/login` | — | `REQUIRED_CREDENTIALS`, `INVALID_CREDENTIALS`, `ACCOUNT_LOCKED`, `DATABASE_NOT_READY`, `INTERNAL_ERROR` |
 | `/api/auth/logout` | `LOGGED_OUT` | `NO_ACTIVE_SESSION`, `INTERNAL_ERROR` |
 | `/api/auth/me` | — | `INTERNAL_ERROR` |
+| `/api/user/preferences` | — | `PREFERENCES_INVALID`, `INTERNAL_ERROR` |
 | `/api/auth/change-password` | `PASSWORD_CHANGED` | `NEW_PASSWORD_REQUIRED`, `POLICY_NOT_MET`, `USER_NOT_FOUND`, `CURRENT_PASSWORD_INCORRECT`, `NEW_PASSWORD_SAME_AS_CURRENT`, `INTERNAL_ERROR` |
 | `/api/auth/password-policy` | — | `POLICY_RETRIEVE_FAILED` |
 

@@ -7,13 +7,13 @@
 | Einstellung                 | Beschreibung                                                      |
 |:------------------------|:-----------------------------------------------------------------|
 | **SMTP-Server-Hostname**    | Der SMTP-Server Ihres E-Mail-Anbieters (z. B. `smtp.gmail.com`).      |
-| **SMTP-Server-Port**    | Portnummer (typischerweise `25` für Einfaches SMTP, `587` für STARTTLS oder `465` für Direktes SSL/TLS). |
+| **SMTP-Server-Port**    | Port-Nummer (typischerweise `25` für Einfaches SMTP, `587` für STARTTLS oder `465` für Direktes SSL/TLS). Das Feld behält die eingegebenen Ziffern bei und bleibt leer, bis ein Wert Gespeichert wird. |
 | **Verbindungstyp**     | Wählen Sie zwischen Einfaches SMTP, STARTTLS oder Direktes SSL/TLS. Standardmäßig ist für neue Konfigurationen Direktes SSL/TLS eingestellt. |
 | **SMTP-Authentifizierung** | Umschalter zum Aktivieren oder Deaktivieren der SMTP-Authentifizierung. Wenn diese deaktiviert ist, sind Benutzername und Passwort nicht erforderlich. |
 | **SMTP-Benutzername**       | Ihre E-Mail-Adresse oder Ihr Benutzername (erforderlich, wenn die Authentifizierung aktiviert ist). |
 | **SMTP-Passwort**       | Ihr E-Mail-Passwort oder ein anwendungsspezifisches Passwort (erforderlich, wenn die Authentifizierung aktiviert ist). |
 | **Absendername**         | Anzeigename, der als Absender in E-Mail-Benachrichtigungen erscheint (optional, standardmäßig "duplistatus"). |
-| **Absenderadresse**        | E-Mail-Adresse, die als Absender angezeigt wird. Erforderlich für Einfaches SMTP-Verbindungen oder wenn die Authentifizierung Deaktiviert ist. Standardmäßig wird der SMTP-Benutzername verwendet, wenn die Authentifizierung Aktiviert ist. Notiz: Einige E-Mail-Anbieter überschreiben die `From Address` mit der `SMTP Server Username`. |
+| **Absenderadresse**        | E-Mail-Adresse, die als Absender angezeigt wird. Erforderlich für Einfaches SMTP-Verbindungen oder wenn die Authentifizierung Deaktiviert ist. Standardmäßig wird der SMTP-Server-Benutzername verwendet, wenn die Authentifizierung Aktiviert ist. Notiz: Einige E-Mail-Anbieter überschreiben die **Absenderadresse** mit dem **SMTP-Server-Benutzername**. |
 | **Empfänger-E-Mail**     | Die E-Mail-Adresse, die Benachrichtigungen empfangen soll. Muss ein gültiges E-Mail-Format haben.
 
 Ein <IIcon2 icon="lucide:mail" color="green"/> grünes Symbol neben **E-Mail** in der Seitenleiste bedeutet, dass Ihre Einstellungen gültig sind. Wenn das Symbol <IIcon2 icon="lucide:mail" color="yellow"/> gelb ist, sind Ihre Einstellungen ungültig oder nicht konfiguriert.

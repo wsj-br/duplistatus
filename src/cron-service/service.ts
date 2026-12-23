@@ -210,6 +210,7 @@ class CronService {
         const message =
           `Compacted database (removed settings:${compactResult.backupSettingsRemoved}, ` +
           `overdue:${compactResult.overdueNotificationsRemoved}, ` +
+          `user preferences:${compactResult.userPreferencesRemoved}, ` +
           `backups:${compactResult.orphanedBackupsRemoved}, ` +
           `servers:${compactResult.orphanedServersRemoved}, ` +
           `summary deliveries:${compactResult.dailySummaryDeliveriesRemoved}; ` +

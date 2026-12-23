@@ -1,8 +1,9 @@
 /**
  * Utility functions for user-specific localStorage
  * 
- * All display and UI preferences should be stored per-user to allow
- * different users to have their own settings on the same browser.
+ * Browser-only UI state is stored per user so different accounts on the same
+ * browser keep separate last-used tabs, collapsed groups, and similar choices.
+ * Durable display and language preferences live in the database.
  */
 
 /**

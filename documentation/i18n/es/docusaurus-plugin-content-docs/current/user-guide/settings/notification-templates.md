@@ -36,7 +36,7 @@ Un selector de **Idioma de la plantilla** en la parte superior de la Página le 
 
 Los cuerpos de los correos electrónicos están en Markdown. Se admiten encabezados, listas, enlaces y tablas. Los valores de los marcadores de posición se insertan como texto con escape y no pueden introducir Markdown o HTML. El HTML sin procesar incrustado anteriormente en plantillas personalizadas ahora tiene escape. NTFY recibe el mismo Markdown, excepto las tablas GFM: la fila de encabezado se omite y las filas del cuerpo se envían como Texto sin formato, para cualquier diseño de columna.
 
-Los cuerpos predeterminados de Correcto, Advertencia/Error y Atrasada utilizan el mismo estilo de Markdown que Resumen diario: un encabezado, valores en negrita y una tabla de resumen. Los valores predeterminados almacenados sin modificar se actualizan al cargar; las plantillas personalizadas se conservan.
+Los títulos predeterminados Correcto, Advertencia/Error y Atrasada terminan con `{server_group}`, y sus cuerpos usan el mismo estilo Markdown que el Resumen diario: un encabezado, valores en negrita y una tabla de resumen que incluye una fila de Grupo. Los valores predeterminados almacenados sin modificar se actualizan al cargar; las plantillas personalizadas se conservan.
 
 Todas las plantillas de Correcto, Advertencia/Error y Atrasada admiten variables que se reemplazarán con valores reales. La siguiente tabla muestra las variables disponibles:
 
@@ -45,6 +45,7 @@ Todas las plantillas de Correcto, Advertencia/Error y Atrasada admiten variables
 | `{server_name}`        | Nombre del servidor.                             | Correcto, Advertencia, Atrasada |
 | `{server_alias}`       | Alias del servidor.                            | Correcto, Advertencia, Atrasada |
 | `{server_note}`        | Nota para el servidor.                            | Correcto, Advertencia, Atrasada |
+| `{server_group}`       | Nombre del grupo de servidores. `-` cuándo ningún grupo contiene un servidor, o cuándo el servidor está sin agrupar. | Correcto, Advertencia, Atrasada |
 | `{server_url}`         | URL del servidor duplicati de configuración web   | Correcto, Advertencia, Atrasada |
 | `{backup_name}`        | Nombre de la copia de seguridad.                             | Correcto, Advertencia, Atrasada |
 | `{status}`             | Estado de la Copia de seguridad (Correcto, Advertencia, Error, Fatal). | Correcto, Advertencia |
@@ -73,6 +74,7 @@ Las plantillas de Resumen diario utilizan un conjunto diferente de variables par
 | `{summary_date}` | Fecha de calendario local de la instantánea |
 | `{generated_at}` | Hora en que se generó la instantánea |
 | `{time_zone}` | Zona horaria IANA guardada |
+| `{server_group}` | Nombre del grupo de servidores. `-` a menos que cada servidor en la instantánea pertenezca al mismo grupo con nombre. |
 | `{server_count}` / `{job_count}` | Servidores y tareas conocidas |
 | `{success_count}` / `{warning_count}` / `{error_count}` / `{fatal_count}` / `{unknown_count}` / `{no_report_count}` | Cubetas de estado mutuamente excluyentes |
 | `{overdue_count}` | Tareas atrasadas (ortogonal al estado; puede solaparse con las cubetas anteriores) |
@@ -89,4 +91,6 @@ Daily Backup Summary — {summary_date} — ✅ {success_count} Success, ⚠️ 
 
 Los asuntos predeterminados almacenados sin modificar se actualizan a este formato. Los asuntos personalizados se dejan sin cambios. `{unknown_count}` y `{no_report_count}` permanecen en el cuerpo del correo electrónico, no en el asunto predeterminado.
 
-Utilice **Vista previa** para renderizar el Asunto, HTML del correo y Texto sin formato del correo electrónico sin enviarlo. Las vistas previas de Correcto, Advertencia/Error y Atrasada también incluyen la carga útil Markdown de NTFY. La vista previa se abre en un cuadro de diálogo. Los botones de HTML del correo, Texto sin formato y NTFY se sitúan sobre el asunto. El HTML del correo sigue el tema actual Claro u Oscuro.
+El encabezado del cuerpo y la tabla de resumen del Resumen diario predeterminado incluyen `{server_group}`. Los cuerpos predeterminados almacenados sin modificar se actualizan a este formato; los cuerpos personalizados se conservan.
+
+Use **Vista previa** para renderizar el asunto, el HTML y el texto sin formato del correo electrónico sin enviarlo. Las vistas previas de Correcto, Advertencia/Error y Atrasada también incluyen la carga útil de Markdown de NTFY. La vista previa se abre en un diálogo. Los botones de HTML del correo / Texto sin formato / NTFY se sitúan encima del asunto. El HTML del correo sigue el tema actual Claro u Oscuro. Las tablas de texto sin formato rellenan cada columna según el ancho de visualización, de modo que los emojis y otros caracteres anchos se mantengan alineados en una vista monoespaciada.

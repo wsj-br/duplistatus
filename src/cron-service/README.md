@@ -72,7 +72,7 @@ interface CronServiceConfig {
 Default configuration:
 - Port: `CRON_PORT` or `PORT+1` or defaults to 9667 (see Environment Variables below)
 - Tasks:
-  - overdue-backup-check: Runs every 5 minutes (`*/5 * * * *`)
+  - overdue-backup-check: Runs every 10 minutes (`*/10 * * * *`)
   - audit-log-cleanup: Runs daily at 2 AM UTC (`0 2 * * *`)
   - duplicati-version-refresh: Updates cached Duplicati channel versions from GitHub. Default is daily at 3 AM UTC (`0 3 * * *`); the interval and start hour are configured in Settings → Duplicati Versions.
   - database-compact: Weekly Sunday 04:00 UTC (`0 4 * * 0`). Removes leftover notification settings, backup rows without a server, servers with no backups, and vacuums SQLite.

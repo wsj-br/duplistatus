@@ -1,12 +1,14 @@
 # Données du graphique {/* #chart-data */}
 
-## Obtenir les données agrégées du graphique - `/api/chart-data/aggregated` {/* #get-aggregated-chart-data---apichart-dataaggregated */}
+## Obtenir les données de graphique agrégées - `/api/chart-data/aggregated` {/* #get-aggregated-chart-data---apichart-dataaggregated */}
 - **Endpoint** : `/api/chart-data/aggregated`
 - **Méthode** : GET
-- **Description** : Récupère les données agrégées du graphique avec un filtrage par plage de dates (facultatif).
+- **Description** : Récupère les données de graphique agrégées sur l'ensemble des serveurs visibles par l'utilisateur connecté.
+- **Authentification** : Nécessite une session authentifiée. Aucun jeton CSRF n'est requis pour cette requête GET.
 - **Paramètres de requête** :
   - `startDate` (facultatif) : Date de début pour le filtrage (format ISO)
   - `endDate` (facultatif) : Date de fin pour le filtrage (format ISO)
+  - `group` (facultatif) : Un ID de groupe de serveurs, `ungrouped`, ou `all`. Omettez-le ou utilisez `all` pour inclure tous les serveurs visibles. Un groupe demandé manquant ou inaccessible renvoie un tableau vide.
 - **Réponse** :
 
   ```json
@@ -26,12 +28,11 @@
 
 - **Réponses d'erreur** :
   - `400` : Date invalide
-  - `500` : Erreur lors de la récupération des données du graphique sur le serveur
+  - `401` : Session authentifiée manquante ou invalide
+  - `500` : Erreur de serveur lors de la récupération des données de graphique
 - **Notes** :
-  - Prend en charge le filtrage par plage de dates avec les paramètres startDate et endDate
-  - Quand startDate et endDate sont omis, les 3 derniers mois sont renvoyés (la plage la plus large du graphique du tableau de bord)
-  - Valide le format de date avant le traitement
-  - Renvoie les données agrégées pour Tous les serveurs
+  - La date de début par défaut est il y a 90 jours ; la date de fin par défaut est maintenant.
+  - Le paramètre `group` utilise les mêmes règles de visibilité que les [données du tableau de bord](core-operations.md#get-dashboard-data-consolidated---apidashboard).
 
 ## Obtenir les données du graphique du serveur - `/api/chart-data/server/:serverId` {/* #get-server-chart-data---apichart-dataserverserverid */}
 - **Endpoint** : `/api/chart-data/server/:serverId`

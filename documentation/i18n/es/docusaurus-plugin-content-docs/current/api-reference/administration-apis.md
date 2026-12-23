@@ -216,6 +216,55 @@ Con Errores::
   - Registra eventos de auditoría para operaciones de sincronización correctas y con Error
   - Usa el Puerto Predeterminada 8200 si no se especifica
 
+## Configurar servidor - `/api/servers/setup` {/* #set-up-server---apiserverssetup */}
+- **Endpoint**: `/api/servers/setup`
+- **Method**: POST
+- **Descripción**: Se conecta a un servidor duplicati, aplica la configuración de informes HTTP que necesita duplistatus y registra o actualiza el servidor en la base de datos local.
+- **Authentication**: Requiere una sesión de administrador y un token CSRF
+- **Request Body**:
+
+  ```json
+  {
+    "hostname": "duplicati-server.local",
+    "port": 8200,
+    "password": "your-password",
+    "duplistatusUrl": "http://duplistatus.local:9666/api/upload",
+    "maxLogLines": 500
+  }
+  ```
+
+Para actualizar un servidor existente, envíe `serverId` y omita `password` para reutilizar la Contraseña de duplicati almacenada.
+- **Response**:
+
+  ```json
+  {
+    "success": true,
+    "serverId": "duplicati-machine-id",
+    "serverName": "Server Name",
+    "serverAlias": "",
+    "serverUrl": "http://duplicati-server.local:8200",
+    "requireApiKey": false,
+    "appliedSettings": {
+      "--send-http-json-urls": "http://duplistatus.local:9666/api/upload",
+      "--send-http-log-level": "Information",
+      "--send-http-max-log-lines": "500",
+      "--allow-paths-in-log-messages": "true"
+    }
+  }
+  ```
+
+- **Respuestas de Error**:
+  - `400`: Parámetros de solicitud no válidos o Falta la contraseña
+  - `401`: Se requiere autenticación o Error de inicio de sesión en duplicati
+  - `403`: Se requiere acceso de administrador
+  - `404`: Servidor no encontrado
+  - `500`: Error de conexión, actualización de Configuración o verificación
+- **Notas**:
+  - duplicati 2.0.9.106 y versiones posteriores reciben `--send-http-json-urls`. Las versiones anteriores reciben `--send-http-url` y `--send-http-result-output-format=Json`.
+  - `--send-http-log-level=Information` se aplica siempre. `--allow-paths-in-log-messages=true` se aplica en duplicati 2.4.1.0 y versiones posteriores.
+  - Las Claves API en la cadena de consulta de la URL de duplistatus se redactan en los registros de auditoría.
+  - La interfaz de usuario puede Recopilar registros de copia de seguridad después de la configuración con `/api/backups/collect`.
+
 ## Probar conexión del Servidor - `/api/servers/test-connection` {/* #test-server-connection---apiserverstest-connection */}
 - **Endpoint**: `/api/servers/test-connection`
 - **Método**: POST
@@ -369,16 +418,16 @@ Con Errores::
 - **Endpoint**: `/api/server-groups`
 - **Método**: GET, POST
 - **Descripción**: GET devuelve los grupos visibles para el usuario que ha iniciado sesión, incluyendo el recuento de miembros. POST crea un grupo. El Nombre tiene entre 1 y 80 caracteres y es único sin distinguir entre mayúsculas y minúsculas. Un servidor pertenece a Un grupo o a ninguno.
-- **Autenticación**: GET requiere una sesión válida y un token CSRF. POST requiere una sesión de Administración y un token CSRF
+- **Authentication**: Listar grupos visibles requiere una sesión autenticada. POST y las rutas de administración relacionadas requieren un administrador; solo las solicitudes que cambian el estado requieren un token CSRF.
 - **Rutas relacionadas**:
-  - `GET`, `PATCH` y `DELETE` `/api/server-groups/:id` leen el impacto de la eliminación, cambian el nombre o eliminan. La eliminación agrupa los servidores, borra el acceso al grupo de usuarios sin restaurar el acceso a todos los servidores y retira el resumen de ese grupo. Los servidores, las copias de seguridad y el historial de entrega permanecen
-  - `GET /api/server-groups/roster` devuelve cada grupo con sus Destinatarios de correos de copia de seguridad y cada servidor, incluyendo los servidores Sin agrupar. Requiere una sesión de Administración
-  - `PUT /api/server-groups/:id/recipients` con `{ "recipients" }` reemplaza las direcciones de correo electrónico de copia de seguridad de ese grupo. El valor puede estar vacío. Las direcciones se separan por comas, puntos y coma o saltos de línea. Estos destinatarios se añaden a los correos electrónicos de copia de seguridad y de atrasada elegibles y son independientes del Resumen diario
-  - `POST /api/server-groups/moves/preview` con `{ "serverIds", "groupId" }` muestra una Vista previa de un movimiento masivo. `groupId` puede ser nulo para Sin agrupar. Los servidores que ya están en el Destino se omiten. La respuesta incluye un `revision` de la pertenencia Actual
-  - `POST /api/server-groups/moves` con `{ "serverIds", "groupId", "revision" }` confirma esa vista previa en una transacción. Un `revision` obsoleto devuelve `409` y no escribe nada
-  - `POST /api/server-groups/impact` con `{ "serverId", "groupId" }` muestra una vista previa de quién obtiene o pierde el acceso
-  - `PATCH /api/servers/:serverId/group` con `{ "groupId" }` (o `null` para Sin agrupar) mueve un servidor. Esto es independiente de la actualización de metadatos del servidor, que sigue borrando los campos de URL, Alias y Nota omitidos
-  - La eliminación de un grupo también deshabilita las claves API de Lectura y Subir asociadas a él. Su id de grupo almacenado se mantiene, por lo que no pueden volver a habilitarse como claves sin restricciones
+  - `GET`, `PATCH` y `DELETE` `/api/server-groups/:id` leen el impacto de la eliminación, cambian el nombre o eliminan. Eliminar desagrupa los servidores, borra el acceso del grupo de usuario sin restaurar el acceso a todos los servidores y retira el resumen de ese grupo. Los servidores, las copias de seguridad y el historial de entrega permanecen
+  - `GET /api/server-groups/roster` devuelve todos los grupos con sus Destinatarios de correos de copia de seguridad y cada servidor, incluidos los servidores Sin agrupar. Requiere una sesión de administrador
+  - `GET /api/server-groups/:id/recipients` lee las Direcciones de correo electrónico de copia de seguridad del grupo. `PUT` las reemplaza usando una cadena `recipients`. Las direcciones están separadas por comas, puntos y coma o nuevas líneas; una cadena vacía borra la lista. Estos destinatarios se añaden a los correos electrónicos de copia de seguridad y de tareas atrasada elegibles y son independientes del Resumen diario
+  - `POST /api/server-groups/moves/preview` con `{ "serverIds", "groupId" }` muestra una Vista previa de un movimiento masivo. `groupId` puede ser nulo para Sin agrupar. Los servidores que ya están en el Destino se omiten. La respuesta incluye una `revision` de la pertenencia Actual
+  - `POST /api/server-groups/moves` con `{ "serverIds", "groupId", "revision" }` confirma esa Vista previa en una sola transacción. Un `revision` obsoleto devuelve `409` y no escribe nada
+  - `POST /api/server-groups/impact` con `{ "serverId", "groupId" }` muestra una Vista previa de quién obtiene o pierde el acceso
+  - `PATCH /api/servers/:serverId/group` con `{ "groupId" }` (o `null` para Sin agrupar) mueve un servidor. Esto es independiente de la actualización de metadatos del servidor, que sigue borrando los campos URL, Alias y Nota omitidos
+  - Eliminar un grupo también deshabilita las Claves API de Lectura y Subir vinculadas a él. Su ID de grupo almacenado se mantiene, por lo que no pueden volver a habilitarse como claves sin restricciones
   - La fusión de servidores falla cuando el Destino y las fuentes pertenecen a más de un grupo con nombre
 
 ### Listar usuarios - `/api/users` {/* #list-users---apiusers */}
@@ -755,13 +804,13 @@ Con Errores::
   ```
 
 - **Respuestas de error**:
-  - `400`: Días de retención no válidos (deben ser entre 30 y 365)
-  - `401`: No autorizado - Sesión o token CSRF no válido
-  - `403`: Prohibido - Se requieren privilegios de Administración
+  - `400`: Días de retención no válidos (deben estar entre 30 y 365)
+  - `401`: No autorizado: sesión o token CSRF no válido
+  - `403`: Prohibido: se requieren privilegios de Administración
   - `500`: Error interno del servidor
 - **Notas**:
   - Solo accesible para usuarios con privilegios de Administración
-  - La retención Predeterminada es de 90 días si {{not configured}}
+  - La retención Predeterminada es de 90 días si está no configurado
   - La operación de limpieza se registra en el Registro de auditoría
   - El modo de prueba (dry-run) es útil para previsualizar el impacto de la limpieza
 
@@ -781,7 +830,7 @@ Con Errores::
 - **Respuestas de error**:
   - `500`: Error interno del servidor
 - **Notas**:
-  - La retención Predeterminada es de 90 días si {{not configured}}
+  - La retención Predeterminada es de 90 días si está no configurado
   - Se puede acceder sin autenticación (solo Lectura)
 
 ### Actualizar Retención del registro de auditoría - `/api/audit-log/retention` {/* #update-audit-log-retention---apiaudit-logretention */}

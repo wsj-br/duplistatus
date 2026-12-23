@@ -4,7 +4,7 @@ import type { BackupStatus, NotificationEvent, BackupKey, OverdueTolerance, Back
 import { DAILY_SUMMARY_CONFIG_KEY, DAILY_SUMMARY_DISPATCH_TASK, DATABASE_COMPACT_TASK, DATABASE_COMPACT_CRON_EXPRESSION } from '@/lib/types';
 import { parseConfigurationBackupKey, pruneConfigurationRecord } from '@/lib/orphaned-configuration';
 import { CronServiceConfig, CronInterval } from './types';
-import { cronIntervalMap } from './cron-interval-map';
+import { cronIntervalMap, findCronIntervalBySchedule } from './cron-interval-map';
 import type { NotificationFrequencyConfig } from "@/lib/types";
 import { defaultCronConfig, defaultNotificationFrequencyConfig, defaultOverdueTolerance, defaultCronInterval, defaultNtfyConfig, defaultNotificationTemplates, generateDefaultNtfyTopic, getDefaultNotificationTemplate, getDefaultNotificationTemplates, getDefaultDailySummaryTemplates, defaultDailySummaryConfig } from './default-config';
 import { previousTemplatesMessages, previousDailySummaryEmailMessages, previousDailySummaryEmailTitles } from './previous-defaults';
@@ -22,6 +22,8 @@ import type { ServerAccess } from './server-access';
 import type { UserServerGrant } from './user-server-grants';
 import { resolveMergeGroup } from './server-groups';
 import { blockGroupReportRetries } from './daily-summary-ledger';
+import { isProvisionalServerId, PROVISIONAL_SERVER_ID_PREFIX } from './duplicati-identity';
+import { getUniqueServerName, stripCollisionSuffix } from './server-name';
 import {
   buildDuplicatiVersionCronExpression,
   compareServerVersionToCache,
@@ -590,12 +592,7 @@ export function getCurrentCronInterval(): CronInterval {
   const config = getCronConfig();
   const task = config.tasks['overdue-backup-check'];
   
-  // Find matching interval
-  const entry = Object.entries(cronIntervalMap).find(([, value]) => 
-    value.expression === task.cronExpression && value.enabled === task.enabled
-  );
-  
-  return entry ? entry[0] as CronInterval : defaultCronInterval; // Default to default if no match
+  return findCronIntervalBySchedule(task.cronExpression, task.enabled) ?? defaultCronInterval;
 }
 
 export function setCronInterval(interval: CronInterval) {
@@ -769,6 +766,18 @@ export function setConfiguration(key: string, value: string): void {
       clearRequestCache();
     } catch (error) {
       console.error(`Failed to set configuration for key '${key}':`, error instanceof Error ? error.message : String(error));
+      throw error;
+    }
+  });
+}
+
+export function deleteConfiguration(key: string): void {
+  withDb(() => {
+    try {
+      db.prepare('DELETE FROM configurations WHERE key = ?').run(key);
+      clearRequestCache();
+    } catch (error) {
+      console.error(`Failed to delete configuration for key '${key}':`, error instanceof Error ? error.message : String(error));
       throw error;
     }
   });
@@ -2051,6 +2060,189 @@ export async function mergeServers(
   }
 }
 
+export interface PromoteProvisionalServerOptions {
+  provisionalServerId: string;
+  realServerId: string;
+  reportedName?: string;
+  uploadGroupId?: string | null;
+}
+
+export interface PromoteProvisionalServerResult {
+  promoted: boolean;
+  groupMismatch?: boolean;
+}
+
+interface ProvisionalServerFullRow {
+  id: string;
+  name: string;
+  server_url: string;
+  alias: string;
+  note: string;
+  server_password: string;
+  group_id: string | null;
+  created_at: string;
+}
+
+interface ProvisionalCandidateRow {
+  id: string;
+  name: string;
+  group_id: string | null;
+  created_at: string;
+}
+
+/**
+ * Atomically promotes a provisional `pending-*` server row to Duplicati's real
+ * `machine-id`, preserving backups, credentials, metadata, group membership,
+ * user grants, and per-backup notification/schedule configuration.
+ */
+export function promoteProvisionalServerId(
+  options: PromoteProvisionalServerOptions
+): PromoteProvisionalServerResult {
+  const { provisionalServerId, realServerId, reportedName, uploadGroupId = null } = options;
+
+  if (
+    !isProvisionalServerId(provisionalServerId) ||
+    isProvisionalServerId(realServerId) ||
+    !realServerId.trim() ||
+    provisionalServerId === realServerId
+  ) {
+    return { promoted: false };
+  }
+
+  let groupAssignedTo: string | null = null;
+
+  const outcome = db.transaction((): PromoteProvisionalServerResult => {
+    const provisional = db.prepare(`
+      SELECT id, name, server_url, alias, note, server_password, group_id, created_at
+      FROM servers
+      WHERE id = ?
+    `).get(provisionalServerId) as ProvisionalServerFullRow | undefined;
+
+    if (!provisional) {
+      return { promoted: false };
+    }
+
+    const existingReal = dbOps.getServerById.get(realServerId) as { id: string } | undefined;
+    if (existingReal) {
+      return { promoted: false };
+    }
+
+    if (uploadGroupId && provisional.group_id && provisional.group_id !== uploadGroupId) {
+      return { promoted: false, groupMismatch: true };
+    }
+
+    const targetGroupId = provisional.group_id ?? uploadGroupId ?? null;
+    if (targetGroupId && provisional.group_id !== targetGroupId) {
+      groupAssignedTo = targetGroupId;
+    }
+
+    let targetName = provisional.name;
+    if (
+      reportedName &&
+      reportedName.trim() !== '' &&
+      stripCollisionSuffix(provisional.name) !== stripCollisionSuffix(reportedName)
+    ) {
+      const otherNames = (dbOps.getAllServers.all() as Array<{ id: string; name: string }>)
+        .filter((server) => server.id !== provisionalServerId)
+        .map((server) => server.name);
+      targetName = getUniqueServerName(reportedName, otherNames);
+    }
+
+    db.prepare(`
+      INSERT INTO servers (id, name, server_url, alias, note, server_password, group_id, created_at)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+    `).run(
+      realServerId,
+      targetName,
+      provisional.server_url ?? '',
+      provisional.alias ?? '',
+      provisional.note ?? '',
+      provisional.server_password ?? '',
+      targetGroupId,
+      provisional.created_at
+    );
+
+    dbOps.updateBackupServerId.run(realServerId, provisionalServerId);
+    dbOps.copyUserServersToTarget.run(realServerId, provisionalServerId);
+    dbOps.deleteUserServersByServer.run(provisionalServerId);
+    dbOps.deleteServer.run(provisionalServerId);
+
+    updateConfigurationServerId(provisionalServerId, realServerId);
+
+    return { promoted: true };
+  })();
+
+  if (outcome.promoted) {
+    if (groupAssignedTo) {
+      blockGroupReportRetries(db, groupAssignedTo, 'Server group membership changed');
+    }
+    invalidateDataCache();
+    clearRequestCache();
+  }
+
+  return outcome;
+}
+
+/**
+ * When a backup upload arrives for a `machine-id` not yet in `servers`, checks
+ * for a provisional `pending-*` server with the same reported `machine-name`
+ * (created during setup/collect on Duplicati 2.4+ when machine-id wasn't
+ * exposed over REST) and promotes it to the real `machine-id`.
+ */
+export function adoptProvisionalServerForUpload(
+  machineId: string,
+  machineName: string,
+  uploadGroupId: string | null
+): { adopted: boolean; provisionalServerId?: string } {
+  if (!machineId || !machineName || isProvisionalServerId(machineId)) {
+    return { adopted: false };
+  }
+
+  const existingReal = dbOps.getServerById.get(machineId) as { id: string } | undefined;
+  if (existingReal) {
+    return { adopted: false };
+  }
+
+  const provisionalServers = db.prepare(`
+    SELECT id, name, group_id, created_at
+    FROM servers
+    WHERE id LIKE ?
+    ORDER BY created_at DESC
+  `).all(`${PROVISIONAL_SERVER_ID_PREFIX}%`) as ProvisionalCandidateRow[];
+
+  const baseMachineName = stripCollisionSuffix(machineName);
+  const matching = provisionalServers.filter(
+    (server) => stripCollisionSuffix(server.name) === baseMachineName
+  );
+  if (matching.length === 0) {
+    return { adopted: false };
+  }
+
+  let candidate: ProvisionalCandidateRow | undefined;
+  if (uploadGroupId) {
+    const sameGroup = matching.find((server) => server.group_id === uploadGroupId);
+    const ungrouped = matching.find((server) => server.group_id === null);
+    candidate = sameGroup ?? ungrouped;
+  } else {
+    candidate = matching[0];
+  }
+
+  if (!candidate) {
+    return { adopted: false };
+  }
+
+  const result = promoteProvisionalServerId({
+    provisionalServerId: candidate.id,
+    realServerId: machineId,
+    reportedName: machineName,
+    uploadGroupId,
+  });
+
+  return result.promoted
+    ? { adopted: true, provisionalServerId: candidate.id }
+    : { adopted: false };
+}
+
 // Helper function to clean up configuration data for a server
 function cleanupServerConfiguration(serverId: string): void {
   try {
@@ -2710,7 +2902,6 @@ export function setConfigBackupSettings(backupSettings: Record<BackupKey, Backup
     throw error;
   }
 }
-
 
 // Helper function to get overdue backups for a specific server based on interval calculation
 export async function getOverdueBackupsForServer(serverIdentifier: string): Promise<Array<{

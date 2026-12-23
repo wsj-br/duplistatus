@@ -4,17 +4,17 @@
 
 ## Características {/* #features */}
 
-- **Configuración rápida**: Despliegue sencillo mediante contenedores, con imágenes disponibles en Docker Hub y GitHub.
-- **Panel unificado**: Vea el estado de la copia de seguridad, el historial, la versión de Duplicati y los detalles de todos los servidores en un solo lugar.
-- **Grupos de servidores**: Coloque cada servidor en un grupo con nombre o déjelo sin agrupar. Filtre el panel, limite una cuenta de usuario a un grupo, envíe el Resumen diario de ese grupo y asigne el ámbito de una nueva clave API al grupo.
-- **Supervisión de copia de seguridad**: Comprobación y alerta automatizadas para copias de seguridad programadas atrasadas.
-- **Visualización de datos y registros**: Gráficos interactivos y recopilación automática de registros de los servidores de Duplicati.
-- **Notificaciones y alertas**: Soporte integrado de NTFY y correo electrónico SMTP para alertas de copia de seguridad, incluidas las notificaciones de copias de seguridad atrasadas.
+- **Configuración rápida**: Despliegue sencillo en contenedores, con imágenes disponibles en Docker Hub y GitHub.
+- **Panel de control unificado**: Visualice el estado de la copia de seguridad, el historial, la versión de Duplicati y los detalles de todos los servidores en un solo lugar.
+- **Grupos de servidores**: Coloque cada servidor en un grupo con nombre o déjelo sin agrupar. Filtre el panel de control, otorgue acceso a un grupo a una cuenta de usuario o a una nueva clave de API, y configure destinatarios independientes para las alertas de copia de seguridad de grupo y los resúmenes diarios.
+- **Supervisión de copia de seguridad**: Comprobación y alertas automatizadas para las copias de seguridad programadas que estén atrasadas.
+- **Visualización de datos y registros**: Gráficos y registros de los informes entrantes de duplicati, con recopilación bajo demanda de registros históricos.
+- **Notificaciones y alertas**: Compatibilidad integrada con NTFY y correo electrónico SMTP para alertas de copia de seguridad, incluidas las notificaciones de copia de seguridad atrasada.
 - **Gestión de usuarios**: Inicio de sesión con roles de Administración y Usuario, políticas de contraseña configurables, bloqueo de cuentas y administración de usuarios.
-- **Configuración de seguridad**: Protección adicional opcional, claves API para subidas de Duplicati y widgets de Homepage (con límites de tamaño y tasa de subida), listas blancas de IP independientes para la interfaz de administración y las API externas, protección contra spoofing y guía de proxy inverso HTTPS.
-- **Registro de auditoría**: Rastro de auditoría completo de todos los cambios del sistema y acciones de usuario con filtrado avanzado, capacidades de exportación y periodos de retención configurables.
-- **Visor de registros de la aplicación**: Interfaz exclusiva para administradores para ver, buscar y exportar registros de la aplicación directamente desde la interfaz web con capacidades de supervisión en tiempo real.
-- **Soporte multiidioma**: Interfaz y documentación disponibles en inglés, francés, alemán, español, portugués brasileño, hindi y chino simplificado.
+- **Configuración de seguridad**: Protección adicional opcional, Claves API para subidas de duplicati y widgets de Homepage (con límites de tamaño y tasa de subida), listas de permitidos de IP independientes para la Interfaz de administración y las API externas, protección contra suplantación y guía para proxy inverso HTTPS.
+- **Registro de auditoría**: Revise los eventos registrados, como los inicios de sesión, los cambios de configuración y las entregas de notificaciones, con filtrado, exportación y retención configurable.
+- **Visor de registros de la aplicación**: Interfaz exclusiva para la Administración para ver, buscar y exportar los registros de la aplicación directamente desde la interfaz web con capacidades de monitoreo en tiempo real.
+- **Soporte multilingüe**: Interfaz y documentación disponibles en inglés, francés, alemán, español, portugués brasileño, hindi y chino simplificado.
 
 ## Instalación {/* #installation */}
 
@@ -30,9 +30,7 @@ los servidores DNS y los dominios de búsqueda. Consulte la guía de instalació
 
 ## Configuración de servidores Duplicati (obligatorio) {/* #duplicati-servers-configuration-required */}
 
-Una vez que su servidor **duplistatus** esté en funcionamiento, debe configurar sus servidores **Duplicati** para 
-enviar los registros de copia de seguridad a **duplistatus**, tal como se describe en la sección [Configuración de Duplicati](installation/duplicati-server-configuration.md) 
-de la Guía de instalación. Sin esta configuración, el panel de control no recibirá datos de copia de seguridad de sus servidores Duplicati.
+Una vez que su servidor **duplistatus** esté en funcionamiento, los administradores pueden conectar cada servidor duplicati desde [Configurar nuevo servidor](user-guide/settings/server-settings.md). También puede configurar duplicati usted mismo, tal como se describe en la sección [Configuración de duplicati](installation/duplicati-server-configuration.md) de la Guía de instalación. Sin esta configuración, el panel no recibirá datos de Copia de seguridad de sus servidores duplicati.
 
 ## Guía de usuario {/* #user-guide */}
 

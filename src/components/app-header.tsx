@@ -38,11 +38,8 @@ import {
   SOURCE_LOCALE,
   type LocaleCode,
 } from '@/lib/locales';
-import {
-  UI_LOCALE_STORAGE_KEY,
-  applyUiLocale,
-} from '@/lib/ui-locale-client';
-import { setUserLocalStorageItem } from '@/lib/user-local-storage';
+import { applyUiLocale } from '@/lib/ui-locale-client';
+import { useUserPreferences } from '@/contexts/user-preferences-context';
 //import the logo image
 import DupliLogo from '../../public/images/duplistatus_logo.png';
 
@@ -65,6 +62,7 @@ export function AppHeader() {
   const isHomeDashboard = pathname === '/';
   const isSettingsPage = /\/settings/.test(pathname ?? '');
   const currentUser = useCurrentUser();
+  const { updatePreferences } = useUserPreferences();
   const loading = currentUser === undefined;
   const user = currentUser ?? null;
   const [changePasswordOpen, setChangePasswordOpen] = useState(false);
@@ -80,7 +78,7 @@ export function AppHeader() {
     if (!isSupportedLocale(newLocale)) return;
     await applyUiLocale(newLocale);
     if (user) {
-      setUserLocalStorageItem(UI_LOCALE_STORAGE_KEY, user.id, newLocale);
+      updatePreferences({ uiLocale: newLocale });
     }
     router.refresh();
   };

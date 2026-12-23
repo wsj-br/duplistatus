@@ -39,7 +39,7 @@ Criei um novo projeto no [Firebase Studio](https://studio.firebase.google.com/) 
 "{ "Data": { "DeletedFiles": 0, "DeletedFolders": 0, "ModifiedFiles": 0, "ExaminedFiles": 15399, "OpenedFiles": 1861, "AddedFiles": 1861, "SizeOfModifiedFiles": 0, "SizeOfAddedFiles": 13450481, "SizeOfExaminedFiles": 11086692615, "SizeOfOpenedFiles": 13450481, "NotProcessedFiles": 0, "AddedFolders": 419, "TooLargeFiles": 0, "FilesWithError": 0, "ModifiedFolders": 0, "ModifiedSymlinks": 0, "AddedSymlinks": 0, "DeletedSymlinks": 0, "PartialBackup": false, "Dryrun": false, "MainOperation": "Backup", "ParsedResult": "Success", "Interrupted": false, "Version": "2.1.0.5 (2.1.0.5_stable_2025-03-04)", "EndTime": "2025-04-21T23:46:38.3568274Z", "BeginTime": "2025-04-21T23:45:46.9712217Z", "Duration": "00:00:51.3856057", "WarningsActualLength": 0, "ErrorsActualLength": 0, "BackendStatistics": { "BytesUploaded": 8290314, "BytesDownloaded": 53550393, "KnownFileSize": 9920312634, "LastBackupDate": "2025-04-22T00:45:46+01:00", "BackupListCount": 6, "ReportedQuotaError": false, "ReportedQuotaWarning": false, "MainOperation": "Backup", "ParsedResult": "Success", "Interrupted": false, "Version": "2.1.0.5 (2.1.0.5_stable_2025-03-04)", "BeginTime": "2025-04-21T23:45:46.9712252Z", "Duration": "00:00:00", "WarningsActualLength": 0, "ErrorsActualLength": 0 } }, "Extra": { "OperationName": "Backup", "machine-id": "66f5ffc7ff474a73a3c9cba4ac7bfb65", "machine-name": "WSJ-SER5", "backup-name": "WSJ-SER5 Local files", "backup-id": "DB-2" } } "
 ```
 
-isso gerou um App Blueprint, que modifiquei levemente (como abaixo) antes de clicar em `Prototype this App`:
+isso gerou um App Blueprint, que eu então modifiquei levemente (como abaixo) antes de clicar em **Prototype this App**:
 
 ![appblueprint](/img/app-blueprint.png)
 
@@ -93,7 +93,7 @@ Usei um prompt inicial para começar a implementação, focando em persistência
 
 ### Usando IA para gerar o prompt {/* #using-ai-to-generate-the-prompt */}
 
-Criei um prompt detalhado usando o Cursor Chat (modo `Manual`, modelo `Auto`):
+Eu criei um prompt detalhado usando o Cursor Chat (modo **Manual**, modelo **Auto**):
 
 > melhore este texto como um prompt para a ferramenta cursor ai para gerar a implementação de um protótipo de aplicação:
 > 
@@ -143,7 +143,7 @@ Copiei o prompt gerado para a área de transferência.
 
 ### Inicie a jornada de implementação {/* #start-the-implementation-journey */}
 
-Criei um novo chat clicando no botão `+`, mudei para o modo `Agent` e colei o prompt usando Ctrl+Shift+V (como texto).
+Eu criei um novo chat clicando no botão **+**, mudei para o modo **Agent** e colei o prompt usando Ctrl+Shift+V (como texto).
 
 Após o plano ser gerado, digitei `please, implement this plan` no chat para iniciar a implementação.
 

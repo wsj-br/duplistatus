@@ -124,13 +124,10 @@
           All your backups. <span class="landing-hero-accent">One&nbsp;dashboard.</span>
         </h1>
         <p class="landing-section-lead">
-          Stop logging into each Duplicati web interface one by one. duplistatus
-          monitors every server and job from a single screen — so you know your
-          backups are fine before data loss catches you off guard.
+          See which Duplicati backups succeeded, reported problems, or are overdue, without signing in to each server.
         </p>
         <p class="landing-hero-note">
-          duplistatus uses Duplicati's built-in HTTP reporting, so there is nothing to install on your backup machines.
-          <!-- TODO(author): add minimum supported Duplicati version -->
+          Duplicati sends results through its built-in HTTP reporting, so there is no agent to install on your backup machines.
         </p>
         <div class="landing-cta-row">
           <a class="button button--primary button--lg landing-cta" href="#install">
@@ -153,7 +150,7 @@
           </span>
           <span class="landing-chip">
             <svg class="landing-icon landing-chip-success" aria-hidden="true"><use href="#icon-shield-check"></use></svg>
-            Secure by default, extra protection when needed
+            Dashboard login and optional API protection
           </span>
         </div>
       </div>
@@ -163,10 +160,9 @@
   <section class="landing-section">
     <div class="landing-inner">
       <div class="landing-centered">
-        <h2 id="dashboard" class="landing-section-title">The only question that matters</h2>
+        <h2 id="dashboard" class="landing-section-title">See which backups need attention</h2>
         <p class="landing-section-lead">
-          Are all my backups fine? One screen answers it, across every server, every job,
-          and every run.
+          Check the latest report for every monitored job, then open its backup history for details.
         </p>
       </div>
       <div class="landing-window">
@@ -202,7 +198,7 @@
           Built for people who run Duplicati on more than one machine
         </h2>
         <p class="landing-section-lead">
-          Whether you run a NAS, a laptop, a VPS, or two home servers, duplistatus puts them all on one screen.
+          Whether you back up a NAS, a laptop, a VPS, or a few home servers, duplistatus puts them all on one screen.
         </p>
       </div>
       <div class="landing-benefit-stack">
@@ -212,22 +208,22 @@
               <svg class="landing-icon" aria-hidden="true"><use href="#icon-layout-dashboard"></use></svg>
               <span>01</span>
             </div>
-            <h3 class="landing-benefit-title">See every backup at a glance</h3>
+            <h3 class="landing-benefit-title">See backup status at a glance</h3>
             <p class="landing-benefit-body">
-              A card per server shows the last 10 runs of each job. Switch to a sortable table when you have many servers, and open any run to read its full log, including warnings and errors.
+              Each server has a card that shows the status of up to 10 recent runs per job. Switch to a sortable table, or use <a href="/user-guide/settings/server-groups-settings">server groups</a> to filter the dashboard, totals, and charts.
             </p>
             <ul class="landing-point-list">
               <li class="landing-point-item">
                 <span class="landing-point-dot landing-dot-info"></span>
-                Totals for servers, jobs, runs, size and storage
+                Totals for servers, jobs, runs, size, and storage
               </li>
               <li class="landing-point-item">
                 <span class="landing-point-dot landing-dot-info"></span>
-                Auto-refreshing dashboard for a video wall experience
+                Auto-refresh for wall displays and status screens
               </li>
               <li class="landing-point-item">
                 <span class="landing-point-dot landing-dot-info"></span>
-                Duplicati server version check against the latest GitHub release
+                Highlights servers that run an older Duplicati release than the latest one for their channel
               </li>
             </ul>
             <a class="landing-doc-link" href="/user-guide/dashboard">Read the dashboard guide</a>
@@ -253,22 +249,22 @@
               <svg class="landing-icon" aria-hidden="true"><use href="#icon-triangle-alert"></use></svg>
               <span>02</span>
             </div>
-            <h3 class="landing-benefit-title">Catch problems before they become data loss</h3>
+            <h3 class="landing-benefit-title">Get alerts when backups fail or are overdue</h3>
             <p class="landing-benefit-body">
-              duplistatus detects overdue, warning and failed backups automatically and alerts you by ntfy push or SMTP email.
+              duplistatus checks for overdue jobs and sends ntfy push notifications or emails when a job is overdue or Duplicati reports warnings or errors.
             </p>
             <ul class="landing-point-list">
               <li class="landing-point-item">
                 <span class="landing-point-dot landing-dot-warning"></span>
-                Overdue checks run periodically by default
+                Overdue checks run every 10 minutes by default
               </li>
               <li class="landing-point-item">
                 <span class="landing-point-dot landing-dot-warning"></span>
-                Get notifications for each job with per-job filters: off, all, warnings or errors
+                Choose which results trigger alerts for each job: all, warnings, errors, or off
               </li>
               <li class="landing-point-item">
                 <span class="landing-point-dot landing-dot-warning"></span>
-                Reduce the notification noise with the Daily Summary email.
+                Add email recipients per server group, and opt in to a Daily Summary for all servers or for each group
               </li>
             </ul>
             <a class="landing-doc-link" href="/user-guide/backup-monitoring">Read about backup monitoring</a>
@@ -294,22 +290,22 @@
               <svg class="landing-icon" aria-hidden="true"><use href="#icon-stethoscope"></use></svg>
               <span>03</span>
             </div>
-            <h3 class="landing-benefit-title">Troubleshoot with confidence</h3>
+            <h3 class="landing-benefit-title">Investigate a backup run</h3>
             <p class="landing-benefit-body">
-              Open any run to read its log, with warnings and errors, and see which recovery points are available. Charts for duration, size and storage are there when you want more detail.
+              Open any recorded run to see the messages, warnings, and errors Duplicati reported. If the report includes version dates, you can also see which restore points existed at the time. This does not verify that they can still be restored.
             </p>
             <ul class="landing-point-list">
               <li class="landing-point-item">
                 <span class="landing-point-dot landing-dot-success"></span>
-                Automatic log collection from your Duplicati servers
+                New reports arrive automatically; import older logs on demand
               </li>
               <li class="landing-point-item">
                 <span class="landing-point-dot landing-dot-success"></span>
-                Available versions shown for every run
+                Log detail depends on what Duplicati includes in the report
               </li>
               <li class="landing-point-item">
                 <span class="landing-point-dot landing-dot-success"></span>
-                Charts for duration, size and storage
+                Charts for duration, size, and storage over time
               </li>
             </ul>
             <a class="landing-doc-link" href="/user-guide/server-details#backup-details">Read about backup details</a>
@@ -335,9 +331,9 @@
   <section class="landing-section">
     <div class="landing-inner">
       <div class="landing-centered">
-        <h2 id="workflow" class="landing-section-title">From zero to monitored in four steps</h2>
+        <h2 id="workflow" class="landing-section-title">Start monitoring in four steps</h2>
         <p class="landing-section-lead">
-          Containerised deployment means you are up and running in minutes — not hours.
+          Deploy the container and start monitoring your backups in minutes.
         </p>
       </div>
       <div class="landing-step-grid">
@@ -350,11 +346,11 @@
           </div>
           <h3 class="landing-step-title">Deploy the container</h3>
           <p class="landing-step-body">
-            Pull the image from Docker Hub or GitHub, set your timezone, and mount a
-            data volume. The web UI listens on port 9666. Schema migrations apply
-            automatically on startup.
+            Pull the image from Docker Hub or GitHub Container Registry, set your timezone, and mount a
+            data volume. The web UI listens on port 9666 by default, and database migrations run
+            automatically at startup.
           </p>
-          <a class="button button--primary landing-get-started" href="#install">Get Started</a> <br />
+          <a class="button button--primary landing-get-started" href="#install">Get started</a> <br />
           <a class="landing-doc-link" href="/installation">Installation guide</a>
         </div>
         <div class="landing-card landing-card-hover landing-step-card">
@@ -364,15 +360,15 @@
             </div>
             <span class="landing-step-index">Step 2</span>
           </div>
-          <h3 class="landing-step-title">Point Duplicati at duplistatus</h3>
+          <h3 class="landing-step-title">Connect your Duplicati servers</h3>
           <p class="landing-step-body">
-            Configure each Duplicati server to POST JSON reports to /api/upload. Then
-            collect historical logs so monitoring intervals are filled in automatically.
+            Open <strong>Settings → Servers</strong>, click <a href="/user-guide/settings/server-settings#set-up-new-server">Set up new server</a>, and enter the Duplicati hostname, port, and password.
+            duplistatus configures the right reporting options for that Duplicati version and can import existing backup history and schedules at the same time.
           </p>
-          <pre class="landing-step-code">--send-http-json-urls=http://host:9666/api/upload
---send-http-log-level=Information
---send-http-max-log-lines=500</pre>
-          <a class="landing-doc-link" href="/installation/duplicati-server-configuration">Duplicati configuration</a>
+          <p class="landing-step-body">
+            To configure Duplicati manually instead, follow the guide below.
+          </p>
+          <a class="landing-doc-link" href="/installation/duplicati-server-configuration">Duplicati configuration guide</a>
         </div>
         <div class="landing-card landing-card-hover landing-step-card">
           <div class="landing-step-header">
@@ -381,27 +377,16 @@
             </div>
             <span class="landing-step-index">Step 3</span>
           </div>
-          <h3 class="landing-step-title">Configure alerts</h3>
+          <h3 class="landing-step-title">Configure alerts and monitoring</h3>
           <p class="landing-step-body">
-            ntfy is already configured. Change the topic to your own topic, then scan the QR code 
-            generated by duplistatus to set it up on your phone.  <br />
-            Configure the email server settings to start receiving emails from duplistatus.
+            Set how often each backup should run, and on which days, so duplistatus knows when a backup is overdue.
+            For push alerts, use the ntfy.sh topic that duplistatus generates, or your own topic, and scan the QR code with the ntfy app.
+            For email, add an SMTP server and choose the recipients.
           </p>
-          <figure class="landing-shot-figure">
-            <button type="button" class="landing-shot-button" data-landing-zoom aria-haspopup="dialog">
-              <img
-                class="landing-benefit-shot no-zoom"
-                data-nozoom
-                src="/assets/screen-settings-monitoring.png"
-                width="1462"
-                height="926"
-                loading="lazy"
-                alt="Backup monitoring settings with one row per backup job, showing whether monitoring is on, the expected interval, and the allowed days."
-              />
-            </button>
-            <figcaption class="landing-shot-caption">Set how often each backup is expected to run, and on which days.</figcaption>
-          </figure>
-          <a class="landing-doc-link" href="/user-guide/settings/backup-notifications-settings">Notification settings</a>
+          <p class="landing-step-body">
+            If you configured Duplicati manually, or a report did not arrive, use <a href="/user-guide/collect-backup-logs">Collect Backup Logs</a> to import past runs.
+          </p>
+           <a class="landing-doc-link" href="/user-guide/settings/backup-notifications-settings">Notification settings</a>
         </div>
         <div class="landing-card landing-card-hover landing-step-card">
           <div class="landing-step-header">
@@ -412,9 +397,8 @@
           </div>
           <h3 class="landing-step-title">Let duplistatus watch your backups</h3>
           <p class="landing-step-body">
-            duplistatus does the watching. If a backup is overdue, or finishes with warnings or errors, 
-            you get a notification or email. <br />
-            For extra peace of mind, turn on the optional Daily Summary: you receive it every day, even when everything is fine.
+            duplistatus alerts you based on your monitoring and notification settings.
+            Turn on the optional Daily Summary for a scheduled email overview, even on days when nothing goes wrong.
           </p>
           <figure class="landing-shot-figure">
             <button type="button" class="landing-shot-button" data-landing-zoom aria-haspopup="dialog">
@@ -425,10 +409,10 @@
                 width="1905"
                 height="1080"
                 loading="lazy"
-                alt="Dashboard with a status strip for each backup job and panels listing overdue backups, warnings and errors."
+                alt="Dashboard with a status strip for each backup job and panels listing overdue backups, warnings, and errors."
               />
             </button>
-            <figcaption class="landing-shot-caption">Overdue and failing backups stand out at a glance.</figcaption>
+            <figcaption class="landing-shot-caption">The dashboard highlights overdue and failed backups.</figcaption>
           </figure>
           <a class="landing-doc-link" href="/user-guide/overview">User guide</a>
         </div>
@@ -439,9 +423,9 @@
   <section class="landing-section">
     <div class="landing-inner">
       <div class="landing-centered">
-        <h2 id="security" class="landing-section-title">Secure by default. Add more protection when you need it.</h2>
+        <h2 id="security" class="landing-section-title">Dashboard login with optional API and network controls</h2>
         <p class="landing-section-lead">
-          Login is on from the first start, so a private homelab is protected out of the box. Add API keys and IP allowlists when you expose it to the internet.
+          The dashboard requires a login from the first start. The external upload and read APIs do not require an API key by default, so Duplicati can send reports without extra setup. You can require API keys and enable IP allowlists in Settings.
         </p>
       </div>
       <div class="landing-feature-grid">
@@ -453,7 +437,7 @@
             <a href="/user-guide/settings/user-management-settings">Login with roles</a>
           </h3>
           <p class="landing-feature-body">
-            Sign in as Admin or User. Limit which servers each user can see.
+            Administrators see every server. Regular users can be limited to selected servers or a single server group.
           </p>
         </article>
         <article class="landing-card landing-card-hover landing-feature-card">
@@ -464,7 +448,7 @@
             <a href="/user-guide/settings/api-keys-settings">API keys</a>
           </h3>
           <p class="landing-feature-body">
-            Separate keys for Duplicati uploads and for read-only dashboards or widgets, with upload size and rate limits.
+            Create upload keys for Duplicati and read-only keys for dashboards and widgets. Limit a new key to one server group, and set upload size and rate limits.
           </p>
         </article>
         <article class="landing-card landing-card-hover landing-feature-card">
@@ -475,7 +459,7 @@
             <a href="/user-guide/settings/ip-allowlist-settings">IP allowlists</a>
           </h3>
           <p class="landing-feature-body">
-            Two independent allowlists: one for the admin interface, one for external APIs. They protect against spoofed client IPs when duplistatus runs behind a reverse proxy.
+            Set separate allowlists for the dashboard and the external APIs. Behind a reverse proxy, duplistatus accepts forwarded client addresses only from proxies you mark as trusted.
           </p>
         </article>
         <article class="landing-card landing-card-hover landing-feature-card">
@@ -486,7 +470,7 @@
             <a href="/installation/security-configuration">CSRF protection</a>
           </h3>
           <p class="landing-feature-body">
-            Session-based routes are protected against cross-site request forgery.
+            Settings changes and other write requests from the dashboard require a CSRF token.
           </p>
         </article>
         <article class="landing-card landing-card-hover landing-feature-card">
@@ -497,7 +481,7 @@
             <a href="/user-guide/settings/audit-logs-viewer">Audit logging</a>
           </h3>
           <p class="landing-feature-body">
-            Every configuration change and user action is recorded. Filter, export and set how long records are kept.
+            Review events such as sign-ins, server group changes, and summary deliveries. Filter and export records, and choose how long to keep them.
           </p>
         </article>
         <article class="landing-card landing-card-hover landing-feature-card">
@@ -508,12 +492,12 @@
             <a href="/user-guide/settings/application-logs-settings">Application logs</a>
           </h3>
           <p class="landing-feature-body">
-            An admin-only viewer lets you search, filter, and export application logs, with live updates.
+            Administrators can search, filter, and export application logs in a live-updating viewer.
           </p>
         </article>
       </div>
       <p class="landing-security-note">
-        Exposing it to the internet? Run it behind a reverse proxy with HTTPS.
+        If duplistatus is reachable from the internet, run it behind a reverse proxy with HTTPS.
         <a href="/installation/security-configuration#https-with-a-reverse-proxy">Read the guide</a>
       </p>
     </div>
@@ -525,8 +509,8 @@
         <div>
           <h2 class="landing-section-title">Built for the self-hosting community</h2>
           <p class="landing-section-lead">
-            duplistatus is open source, self-hosted, and designed to fit the way
-            homelab owners and small-team sysadmins actually work.
+            duplistatus is open source, self-hosted, and designed for homelab owners and
+            small-team sysadmins.
           </p>
           <div class="landing-trust-list">
             <div class="landing-trust-item">
@@ -536,8 +520,8 @@
               <div>
                 <h3 class="landing-trust-title">Open source on GitHub</h3>
                 <p class="landing-trust-body">
-                  Full source code, issues, and releases. Contribute, fork, or self-host
-                  with no vendor lock-in.
+                  Browse the source code, report issues, and download releases. Contribute or fork
+                  it, with no vendor lock-in.
                 </p>
                 <a
                   class="landing-doc-link"
@@ -557,7 +541,7 @@
               <div>
                 <h3 class="landing-trust-title">Comprehensive documentation</h3>
                 <p class="landing-trust-body">
-                  Setup guides, configuration reference and security settings, available in seven languages.
+                  Installation and security guides, a user guide, and an API reference, available in seven languages.
                 </p>
                 <a class="landing-doc-link" href="/intro">Read the docs</a>
               </div>
@@ -569,8 +553,7 @@
               <div>
                 <h3 class="landing-trust-title">Docker, Portainer, and Podman</h3>
                 <p class="landing-trust-body">
-                  Images are published on Docker Hub and GitHub. Deploy with your preferred container
-                  runtime — no dependencies beyond a single data volume.
+                  Images are published to Docker Hub and GitHub Container Registry. Deploy with your preferred container runtime and a persistent data volume.
                 </p>
                 <a class="landing-doc-link" href="/installation">See installation options</a>
               </div>
@@ -582,8 +565,7 @@
               <div>
                 <h3 class="landing-trust-title">SQLite + automatic migrations</h3>
                 <p class="landing-trust-body">
-                  State lives in a single SQLite file with schema migrations applied on
-                  startup. Back up the file, and you are done.
+                  Schema migrations run automatically at startup. Use the <a href="/user-guide/settings/database-maintenance#database-backup">built-in database backup</a>, and keep the matching <code>.duplistatus.key</code> file: you need it to restore encrypted settings.
                 </p>
               </div>
             </div>
@@ -599,7 +581,7 @@
             <div class="landing-card landing-stat-card">
               <div class="landing-stat-value">SQLite</div>
               <div class="landing-stat-label">Database</div>
-              <div class="landing-stat-sub">Single file, auto-migrated</div>
+              <div class="landing-stat-sub">Automatically migrated</div>
             </div>
             <div class="landing-card landing-stat-card">
               <div class="landing-stat-value">7</div>
@@ -616,20 +598,20 @@
             <h3 class="landing-arch-title">Architecture at a glance</h3>
             <div>
               <div class="landing-arch-row">
-                <span class="landing-arch-label">Frontend</span>
+                <span class="landing-arch-label">Web app</span>
                 <span class="landing-arch-value">Next.js App Router (standalone output)</span>
               </div>
               <div class="landing-arch-row">
                 <span class="landing-arch-label">Background</span>
-                <span class="landing-arch-value">Separate cron service (internal only)</span>
+                <span class="landing-arch-value">Separate cron service, local-only by default</span>
               </div>
               <div class="landing-arch-row">
                 <span class="landing-arch-label">Database</span>
                 <span class="landing-arch-value">SQLite via better-sqlite3</span>
               </div>
               <div class="landing-arch-row">
-                <span class="landing-arch-label">Encryption</span>
-                <span class="landing-arch-value">bcrypt (login) <br />AES-256-GCM/PBKDF2-SHA256 (secrets)</span>
+                <span class="landing-arch-label">Passwords &amp; secrets</span>
+                <span class="landing-arch-value">bcrypt password hashing <br />AES-256-GCM encryption for stored secrets</span>
               </div>
               <div class="landing-arch-row">
                 <span class="landing-arch-label">Deploy</span>
@@ -648,7 +630,7 @@
               <span class="landing-pill">Version refresh</span>
               <span class="landing-pill">Daily Summary dispatch</span>
               <span class="landing-pill">Audit-log cleanup</span>
-              <span class="landing-pill">Weekly DB compact</span>
+              <span class="landing-pill">Weekly database compaction</span>
             </div>
           </div>
           <p class="landing-note">
@@ -665,7 +647,7 @@
       <div class="landing-centered">
         <h2 id="install" class="landing-section-title">Get started in minutes</h2>
         <p class="landing-section-lead">
-          Pull the image, mount a data volume, and open port 9666. 
+          Pull the image, mount a data volume, and open the web UI on port 9666.
         </p>
       </div>
       <div class="landing-card landing-install-card">
@@ -744,19 +726,19 @@ podman run -d \
             <ol class="landing-post-list">
               <li class="landing-post-item">
                 <span class="landing-post-index">1</span>
-                <span>Open http://localhost:9666 in your browser</span>
+                <span>Open http://localhost:9666 in your browser.</span>
               </li>
               <li class="landing-post-item">
                 <span class="landing-post-index">2</span>
-                <span>Log in with the default admin account. You are asked to change the default admin password at first login.</span>
+                <span>Log in as <code>admin</code> with the password <code>Duplistatus09</code>. You are asked to change it at first login.</span>
               </li>
               <li class="landing-post-item">
                 <span class="landing-post-index">3</span>
-                <span>Connect your Duplicati servers <a href="/installation/duplicati-server-configuration">following these instructions</a>, then use <a href="/user-guide/collect-backup-logs">Collect Backup Logs</a> to import history</span>
+                <span>Open <strong>Settings → Servers</strong> and click <a href="/user-guide/settings/server-settings#set-up-new-server"><strong>Set up new server</strong></a>, or <a href="/installation/duplicati-server-configuration">configure Duplicati manually</a>. If you configured Duplicati manually, use <a href="/user-guide/collect-backup-logs">Collect Backup Logs</a> to import past runs.</span>
               </li>
               <li class="landing-post-item">
                 <span class="landing-post-index">4</span>
-                <span>Exposing it to the internet? <a href="/installation/security-configuration">Add more protection</a> by enabling API keys and IP allowlists, and put it behind a reverse proxy with HTTPS.</span>
+                <span>If duplistatus is reachable from the internet, run it behind a reverse proxy with HTTPS and <a href="/installation/security-configuration">enable API keys and IP allowlists</a>.</span>
               </li>
             </ol>
           </div>

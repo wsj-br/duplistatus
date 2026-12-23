@@ -100,7 +100,7 @@
 
 同时检查容器内的 DNS 配置（更多信息请参阅 [DNS Configuration for Podman Containers](../installation/installation.md#configuring-dns-for-podman-containers))
 
-- 在 **Duplicati 2.4 及更高版本** 上，`/api/v1/systeminfo` 列出了 `machine-id` 且默认值为空。**duplistatus** 从 Duplicati 服务器设置中读取配置的 ID。如果收集功能仍然无法识别服务器，请设置 **Duplicati → 设置 → 高级选项 → Machine-id** 并重试。
+- 在 **duplicati 2.4 及更高版本** 中，`/api/v1/systeminfo` 会列出 `machine-id`（默认值为空），且仅在明确覆盖时才会公开 `--machine-id` `/api/v1/serversettings`。**设置新服务器** 和 **收集备份日志** 会在存在时读取 `--machine-id` 的服务器设置；否则，它们会使用临时 ID (`pending-*`) 在其报告的 `MachineName` 下注册服务器，并在首次备份上传到达时自动将其替换为 duplicati 的真实 `machine-id`。
 
 ### 从早期版本（0.9.x 之前）升级后无法登录 {/* #upgrade-from-an-earlier-version-before-09x-and-cant-login */}
 

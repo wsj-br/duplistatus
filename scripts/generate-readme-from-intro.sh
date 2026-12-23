@@ -2,7 +2,7 @@
 # generate-readme-from-intro.sh
 # Generates README.md from documentation/docs/intro.md for GitHub
 # Adds version badge, banner, TOC, and converts links to absolute GitHub docs URLs
-# Also generates GitHub release notes from documentation/docs/release-notes/VERSION.md
+# Also generates GitHub release notes from release-notes/VERSION.md
 # Also generates README_dockerhub.md with Docker Hub compatible formatting
 
 set -e  # Exit on any error
@@ -220,7 +220,7 @@ echo ""
 echo "🔧 Generating GitHub release notes for version: $VERSION"
 
 # Check if release notes file exists
-RELEASE_NOTES_FILE="documentation/docs/release-notes/${VERSION}.md"
+RELEASE_NOTES_FILE="release-notes/${VERSION}.md"
 if [ ! -f "$RELEASE_NOTES_FILE" ]; then
     echo "❌ Error: $RELEASE_NOTES_FILE not found"
     exit 1

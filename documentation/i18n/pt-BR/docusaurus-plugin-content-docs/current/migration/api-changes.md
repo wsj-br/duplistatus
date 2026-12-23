@@ -251,8 +251,8 @@ Os seguintes endpoints da API externa são mantidos para compatibilidade com ver
 
 Se você precisar de assistência para atualizar sua integração:
 
-- **Referência da API**: Verificar a [Referência da API](../api-reference/overview.md) para a documentação atual dos endpoints
-- **APIs externas**: Consulte [APIs externas](../api-reference/external-apis.md) para obter a documentação detalhada dos endpoints
-- **Guia de migração**: Analise o [Guia de migração](version_upgrade.md) para informações gerais sobre migração
-- **Notas de versão**: Analise as [Notas de versão](../release-notes/0.8.x.md) específicas da Versão para obter contexto adicional
+- **Referência da API**: Verificar a [Referência da API](../api-reference/overview.md) para a documentação do endpoint Atual
+- **APIs externas**: Consulte [APIs externas](../api-reference/external-apis.md) para documentação detalhada do endpoint
+- **Guia de migração**: Revise o [Guia de migração](version_upgrade.md) para informações gerais sobre migração
+- **Notas de versão**: Revise as [Notas de versão](../release-notes.md) para contexto adicional
 - **Support**: Abra um issue no [GitHub](https://github.com/wsj-br/duplistatus/issues) para obter suporte

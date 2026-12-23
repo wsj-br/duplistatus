@@ -8,7 +8,7 @@ La documentation utilise Docusaurus i18n avec l'anglais comme langue par défaut
 
 La **traduction par IA** pour l'interface utilisateur de l'application, le markdown/JSON de Docusaurus, les ressources SVG et les **Modèles de notification par défaut** est gérée par [**ai-i18n-tools**](https://www.npmjs.com/package/ai-i18n-tools) depuis la **racine du dépôt**, configurée dans `ai-i18n-tools.config.json` (pas à l'intérieur de `documentation/`). Définissez `OPENROUTER_API_KEY` lors de l'exécution des commandes de traduction.
 
-Pour essayer une version non publiée sur la même machine (`../ai-i18n-tools` par défaut), basculez la dépendance avec `pnpm i18n:tools --local` ou `./scripts/link-ai-i18n-tools.sh --local`. Cela lie à la fois la CLI (`pnpm i18n:*`) et l'importation `ai-i18n-tools/runtime`. Reconstruisez le package d'outils après des modifications de la source (`pnpm build` dans cette version). Restaurez le dernier package npm avec `--remote`. Ne validez pas le spécificateur `link:`.
+Pour essayer un checkout non publié sur la même machine (`../ai-i18n-tools` par défaut), basculez la dépendance avec `pnpm i18n:tools --local` ou `./scripts/link-ai-i18n-tools.sh --local`. Cela lie à la fois la CLI (`pnpm i18n:*`) et l'importation `ai-i18n-tools/runtime`. Le serveur de développement Next.js suit automatiquement ce checkout frère ; redémarrez `pnpm dev` après le basculement. Recompilez le package d'outils après des modifications de la source (`pnpm build` dans ce checkout). Restaurez le dernier package npm avec `--remote`. Ne validez pas le spécificateur `link:`.
 
 ## Quand la documentation anglaise change {/* #when-english-documentation-changes */}
 
@@ -46,18 +46,29 @@ Règles :
   `${t("{{count}} failed", { plurals: true, count: failureCount })}`
 ```
 
-- Les interpolations non numériques (noms, étiquettes, etc.) sont acceptables dans la même chaîne de pluriel que `{{count}}`.
-- `pnpm i18n:extract` marque la ligne de catalogue `"plural": true`. `pnpm i18n:translate:ui` remplit les formulaires CLDR et écrit `src/locales/en-GB.json` (clés de pluriel uniquement).
+- Les interpolations non numériques (noms, libellés, etc.) sont acceptables dans la même chaîne plurielle que `{{count}}`.
+- `pnpm i18n:extract` marque la ligne de catalogue `"plural": true`. `pnpm i18n:translate:ui` remplit les formulaires CLDR et écrit `src/locales/en-GB.json` (clés plurielles uniquement).
 - `src/i18n.ts` et `src/lib/i18n-server.ts` chargent ce fichier en tant que `sourcePluralFlatBundle` afin que le singulier/pluriel anglais soit résolu au moment de l'exécution.
 
 ## Modèles de notification par défaut {/* #default-notification-templates */}
 
-Paramètres → Modèles → **Réinitialiser** charge les valeurs par défaut depuis `src/locales/templates/{locale}.json` (câblé dans `src/lib/default-notification-templates.ts`).
+Paramètres → Modèles → **Réinitialiser** charge les valeurs par défaut depuis `src/locales/templates/{locale}.json` (codées en dur dans `src/lib/default-notification-templates.ts`). Les modèles enregistrés résident dans la clé de configuration `notification_templates`. Au chargement, `getNotificationTemplates()` dans `src/lib/db-utils.ts` remplace un modèle enregistré uniquement lorsque son texte correspond encore à un précédent défaut dans `src/lib/previous-defaults.ts`. Les modèles personnalisés sont conservés.
 
-1. Modifier **`src/locales/templates/en-GB.json`** uniquement (source anglaise).
-2. Exécuter **`pnpm i18n:translate:json`** (ou **`pnpm i18n:translate`**) depuis la racine du dépôt.
-3. Examiner les différences — les espaces réservés tels que `{backup_name}` et `{problem_table}` doivent rester inchangés ; `priority` et `tags` sont ignorés par `keyPolicy` dans `ai-i18n-tools.config.json`.
-4. Exécuter **`pnpm i18n:status`** pour voir la couverture du bloc JSON.
+Quand vous modifiez un modèle par défaut, enregistrez d'abord les valeurs **actuelles** par défaut, puis modifiez la source anglaise :
+
+1. Copier les corps de **message** de Succès, Avertissement/Erreur et en retard actuels de chaque fichier dans `src/locales/templates/` vers `previousTemplatesMessages`. Ajouter un objet par locale en haut de ce tableau. Utiliser le libellé `version` `{package.json version}-{locale}`, par exemple `1.6.0-en-GB`, et conserver le même ordre de locale que les entrées `1.5.0-*` existantes : `en-GB`, `de`, `es`, `fr`, `pt-BR`, `hi`, `zh-Hans`. Copier les chaînes exactement, y compris le saut de ligne final. Le nom du champ stocké est `sucess`.
+2. Copier le **message** de Résumé quotidien actuel de chaque fichier de locale vers `previousDailySummaryEmailMessages`. Si l'**objet** de Résumé quotidien par défaut change également, copier les objets actuels dans `previousDailySummaryEmailTitles`.
+3. Modifier **`src/locales/templates/en-GB.json`** uniquement (source anglaise).
+4. Exécuter **`pnpm i18n:translate:json`** (ou **`pnpm i18n:translate`**) depuis la racine du dépôt.
+5. Examiner les diffs — les espaces réservés tels que `{backup_name}`, `{server_group}` et `{problem_table}` doivent rester inchangés ; `priority` et `tags` sont ignorés par `keyPolicy` dans `ai-i18n-tools.config.json`.
+6. Exécuter **`pnpm i18n:status`** pour voir la couverture du bloc JSON.
+
+La mise à niveau des utilisations correspondantes utilise le texte stocké, et non le libellé de version :
+
+- Succès, Avertissement/Erreur et en retard sont comparés par **message** uniquement. Une correspondance remplace l'intégralité du modèle, y compris le titre, par la valeur par défaut actuelle pour la Langue du modèle enregistrée.
+- Le Résumé quotidien est comparé par **message** en premier. Une correspondance remplace l'intégralité du modèle de Résumé quotidien. Si seul l'objet stocké correspond à un Titre par défaut précédent, seul l'objet est remplacé.
+
+Inclure chaque locale. Une valeur par défaut allemande stockée est mise à niveau uniquement lorsque ce corps allemand est listé dans `previous-defaults.ts`.
 
 Consultez le [guide JSON ai-i18n-tools](https://wsj-br.github.io/ai-i18n-tools/guide/json.html) pour les indicateurs (`--locale`, `--force`, etc.).
 

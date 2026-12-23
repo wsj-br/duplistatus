@@ -1,6 +1,6 @@
 # Journal d'audit {/* #audit-logs */}
 
-Le journal d'audit fournit un enregistrement complet de toutes les modifications du système et des actions utilisateur dans **duplistatus**. Cela permet de suivre les modifications de configuration, les activités des utilisateurs et les opérations système à des fins de sécurité et de dépannage.
+Le Journal d'audit enregistre des événements tels que les connexions, les modifications de Groupe de serveurs, les mises à jour de configuration et les envois de Résumé quotidien. Utilisez-le pour examiner les changements et résoudre les problèmes liés aux opérations du Système. Il n'enregistre pas chaque interaction avec l'interface.
 
 ![Journal d'audit](../../assets/screen-settings-audit.png)
 

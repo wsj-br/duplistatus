@@ -60,7 +60,7 @@ Wenn derselbe Server nach dem Sammeln von Sicherungsprotokollen (oder nach einer
 
 Das Sammeln von Sicherungsprotokollen erfordert, dass der duplicati-Server von der **duplistatus**-Installation aus erreichbar ist. Wenn Probleme auftreten, prüfen Sie bitte Folgendes:
 
-- Bestätigen Sie, dass der Hostname (oder die IP-Adresse) und die Port-Nummer korrekt sind. Sie können dies testen, indem Sie die duplicati-Server-Benutzeroberfläche in Ihrem Browser aufrufen (z. B. `http://hostname:port`).
-- Prüfen Sie, ob **duplistatus** eine Verbindung zum duplicati-Server herstellen kann. Ein häufiges Problem ist die DNS-Namensauflösung (das System kann den Server nicht über seinen Hostnamen finden). Weitere Informationen finden Sie im [Abschnitt zur Fehlerbehebung](troubleshooting.md#collect-backup-logs-not-working).
+- Prüfen Sie, ob der Hostname (oder die IP-Adresse) und die Portnummer korrekt sind. Sie können dies testen, indem Sie die duplicati-Server-Benutzeroberfläche in Ihrem Browser aufrufen (z. B. `http://hostname:port`).
+- Prüfen Sie, ob **duplistatus** eine Verbindung zum duplicati-Server herstellen kann. Ein häufiges Problem ist die DNS-Namensauflösung (das System kann den Server nicht über seinen Hostnamen finden). Weitere Informationen finden Sie im [troubleshooting section](troubleshooting.md#collect-backup-logs-not-working).
 - Stellen Sie sicher, dass das von Ihnen angegebene Passwort korrekt ist.
-- Ab duplicati 2.4 liest die Sammlung die machine-id aus den duplicati-Server-Einstellungen, wenn der Standardwert für die Systeminfo-Option leer ist.
+- Bei duplicati 2.4+ lässt `/api/v1/systeminfo` die Option `machine-id` auf Standard leer und `/api/v1/serversettings` enthält `--machine-id` nur, wenn dies explizit überschrieben wird. Wann keine der beiden eine ID bereitstellt, weist **duplistatus** eine vorläufige Server-ID (`pending-*`) unter Verwendung des `MachineName` des Servers zu und führt sie automatisch mit der echten `machine-id` von duplicati zusammen, sobald die erste Sicherung Hochladen eintrifft.

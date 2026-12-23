@@ -1,6 +1,6 @@
 # Groupes de serveurs {/* #server-groups */}
 
-Les administrateurs gèrent les groupes dans **Paramètres → Groupes de serveurs**. Chaque serveur appartient à Un groupe ou reste **Non groupé**. Ces mêmes groupes permettent de filtrer le tableau de bord, de limiter un Utilisateur et peuvent envoyer un Résumé quotidien.
+Les administrateurs gèrent les groupes dans **Paramètres → Groupes de serveurs**. Chaque serveur appartient à Un groupe ou reste **Non groupé**. Utilisez les groupes pour filtrer le tableau de bord, limiter un Utilisateur ou une [clé API](api-keys-settings.md), et envoyer un e-mail de Sauvegarde ou un [Résumé quotidien](daily-summary-settings.md#group-summaries) aux personnes responsables de ce groupe.
 
 ![Groupes de serveurs](../../assets/screen-settings-server-groups.png)
 
@@ -16,8 +16,8 @@ La confirmation indique qui gagne ou perd l'accès, y compris l'accès à l'hist
 
 Chaque groupe nommé comporte à côté de son nom les icônes Renommer, E-mail de sauvegarde et Supprimer. La suppression d’un groupe dissocie ses serveurs et conserve leur historique des sauvegardes. Les utilisateurs qui étaient limités à ce groupe ne voient aucun serveur tant qu’un administrateur ne leur réattribue pas l’accès. Un Résumé quotidien activé pour ce groupe s’arrête, et les envois passés sont conservés. Les clés API de lecture et de téléversement créées pour ce groupe sont désactivées et ne sont pas transformées en clés pour chaque serveur.
 
-**Destinataires des e-mails de sauvegarde** est distinct de la liste des destinataires du Résumé quotidien. Les adresses indiquées ici sont ajoutées aux e-mails de résultat de sauvegarde éligibles et aux e-mails en retard, en plus des destinataires déjà configurés pour ce Serveur ou cette tâche. Une seule Copier est envoyée à la même adresse. Une liste vide ne change rien. NTFY reste inchangé.
+**Destinataires des e-mails de sauvegarde** est distinct de la liste des destinataires du Résumé quotidien. Les adresses saisies ici sont ajoutées aux e-mails éligibles concernant les résultats de sauvegarde et les alertes en retard. Si une adresse reçoit déjà la même alerte via les paramètres de notification existants, le groupe n'ajoute pas de copie supplémentaire. Une liste vide ne modifie rien. NTFY reste inchangé.
 
 ## Page Serveurs {/* #servers-page */}
 
-**Paramètres → Serveurs** affiche la liste des serveurs sous leur groupe dès qu'un groupe contient un serveur. **Gérer les groupes de serveurs**, à côté de **Enregistrer les modifications**, ouvre cette page.
+**Paramètres → Serveurs** répertorie les serveurs sous leur groupe une fois qu'un groupe contient un serveur. **Gérer les groupes de serveurs**, à côté de **Tout collecter**, ouvre cette page.

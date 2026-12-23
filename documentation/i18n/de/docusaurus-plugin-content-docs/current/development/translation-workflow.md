@@ -8,7 +8,7 @@ Die Dokumentation verwendet Docusaurus i18n mit Englisch als Standard-Gebietssch
 
 **KI-Übersetzungen** für die App-Benutzeroberfläche, Docusaurus-Markdown/JSON, SVG-Assets und **Standard-Benachrichtigungsvorlagen** werden durch [**ai-i18n-tools**](https://www.npmjs.com/package/ai-i18n-tools) vom **Repository-Stammverzeichnis** aus gesteuert und in `ai-i18n-tools.config.json` (nicht innerhalb von `documentation/`) konfiguriert. Legen Sie `OPENROUTER_API_KEY` fest, wenn Sie Übersetzungsbefehle ausführen.
 
-Um einen unveröffentlichten Checkout auf demselben Rechner zu testen (Standard `../ai-i18n-tools`), wechseln Sie die Abhängigkeit mit `pnpm i18n:tools --local` oder `./scripts/link-ai-i18n-tools.sh --local`. Dies verknüpft sowohl die CLI (`pnpm i18n:*`) als auch den `ai-i18n-tools/runtime`-Import. Erstellen Sie das Tools-Paket nach Quelländerungen neu (`pnpm build` in diesem Checkout). Stellen Sie das neueste npm-Paket mit `--remote` wieder her. Committen Sie nicht den `link:`-Spezifizierer.
+Um einen unveröffentlichten Checkout auf demselben Rechner zu testen (Standard `../ai-i18n-tools`), wechseln Sie die Abhängigkeit mit `pnpm i18n:tools --local` oder `./scripts/link-ai-i18n-tools.sh --local`. Dies verknüpft sowohl die CLI (`pnpm i18n:*`) als auch den `ai-i18n-tools/runtime` Import. Der Next.js-Entwicklungsserver folgt diesem parallelen Checkout automatisch; starten Sie `pnpm dev` nach dem Wechsel neu. Erstellen Sie das tools-Paket nach Quellcodeänderungen neu (`pnpm build` in diesem Checkout). Stellen Sie das neueste npm-Paket mit `--remote` wieder her. Committen Sie den `link:` Spezifizierer nicht.
 
 ## Wann sich die englische Dokumentation ändert {/* #when-english-documentation-changes */}
 
@@ -46,18 +46,29 @@ Regeln:
   `${t("{{count}} failed", { plurals: true, count: failureCount })}`
 ```
 
-- Nicht-numerische Interpolationen (Namen, Beschriftungen usw.) sind im selben Plural-String wie `{{count}}` zulässig.
+- Nicht-numerische Interpolationen (Namen, Bezeichnungen usw.) sind im selben Plural-String wie `{{count}}` zulässig.
 - `pnpm i18n:extract` markiert die Katalogzeile `"plural": true`. `pnpm i18n:translate:ui` füllt CLDR-Formen aus und schreibt `src/locales/en-GB.json` (nur Plural-Schlüssel).
-- `src/i18n.ts` und `src/lib/i18n-server.ts` laden diese Datei als `sourcePluralFlatBundle`, sodass englische Singular/Plural-Formen zur Laufzeit aufgelöst werden.
+- `src/i18n.ts` und `src/lib/i18n-server.ts` laden diese Datei als `sourcePluralFlatBundle`, sodass englische Singular-/Pluralformen zur Laufzeit aufgelöst werden.
 
 ## Standard-Benachrichtigungsvorlagen {/* #default-notification-templates */}
 
-Einstellungen → Vorlagen → **Zurücksetzen** lädt Standards von `src/locales/templates/{locale}.json` (verdrahtet in `src/lib/default-notification-templates.ts`).
+Einstellungen → Vorlagen → **Reset** lädt Standards von `src/locales/templates/{locale}.json` (fest codiert in `src/lib/default-notification-templates.ts`). Gespeicherte Vorlagen befinden sich im Konfigurationsschlüssel `notification_templates`. Beim Laden ersetzt `getNotificationTemplates()` in `src/lib/db-utils.ts` eine gespeicherte Vorlage nur dann, wenn ihr Text noch mit einem vorherigen Standard in `src/lib/previous-defaults.ts` übereinstimmt. Angepasste Vorlagen bleiben erhalten.
 
-1. Bearbeiten Sie nur **`src/locales/templates/en-GB.json`** (englische Quelle).
-2. Führen Sie **`pnpm i18n:translate:json`** (oder **`pnpm i18n:translate`**) vom Repository-Stammverzeichnis aus.
-3. Überprüfen Sie Diffs — Platzhalter wie `{backup_name}` und `{problem_table}` müssen unverändert bleiben; `priority` und `tags` werden von `keyPolicy` in `ai-i18n-tools.config.json` übersprungen.
-4. Führen Sie **`pnpm i18n:status`** aus, um die JSON-Blockabdeckung zu sehen.
+Wenn Sie eine Standardvorlage ändern, notieren Sie zuerst die **Aktuell**-Standards und bearbeiten Sie dann die englische Quelle:
+
+1. Kopieren Sie die aktuellen **Nachrichten**-Inhalte für Erfolgreich, Warnung/Fehler und überfällig aus jeder Datei in `src/locales/templates/` nach `previousTemplatesMessages`. Fügen Sie oben in diesem Array ein Objekt pro Gebietsschema hinzu. Verwenden Sie das `version`-Label `{package.json version}-{locale}`, zum Beispiel `1.6.0-en-GB`, und behalten Sie die gleiche Reihenfolge der Gebietsschemata wie bei den vorhandenen `1.5.0-*`-Einträgen bei: `en-GB`, `de`, `es`, `fr`, `pt-BR`, `hi`, `zh-Hans`. Kopieren Sie die Zeichenfolgen exakt, einschließlich des abschließenden Zeilenumbruchs. Der gespeicherte Feldname ist `sucess`.
+2. Kopieren Sie die aktuelle **Nachricht** zur Täglichen Zusammenfassung aus jeder Gebietsschema-Datei nach `previousDailySummaryEmailMessages`. Wenn sich auch der Standard-**Betreff** der Täglichen Zusammenfassung ändert, kopieren Sie die aktuellen Betreffzeilen nach `previousDailySummaryEmailTitles`.
+3. Bearbeiten Sie nur **`src/locales/templates/en-GB.json`** (englische Quelle).
+4. Führen Sie **`pnpm i18n:translate:json`** (oder **`pnpm i18n:translate`**) vom Repository-Stammverzeichnis aus.
+5. Überprüfen Sie die Diffs – Platzhalter wie `{backup_name}`, `{server_group}` und `{problem_table}` müssen unverändert bleiben; `priority` und `tags` werden von `keyPolicy` in `ai-i18n-tools.config.json` Übersprungen.
+6. Führen Sie **`pnpm i18n:status`** aus, um die JSON-Blockabdeckung zu sehen.
+
+Der Upgrade-Abgleich verwendet den gespeicherten Text, nicht das Versionslabel:
+
+- Erfolgreich, Warnung/Fehler und überfällig werden nur anhand der **message** verglichen. Eine Übereinstimmung ersetzt die gesamte Vorlage, einschließlich des Titels, durch den aktuellen Standard für die gespeicherte Vorlagensprache.
+- Tägliche Zusammenfassung wird zuerst anhand der **message** verglichen. Eine Übereinstimmung ersetzt die gesamte Vorlage der Täglichen Zusammenfassung. Wenn nur der gespeicherte Betreff mit einem vorherigen Standard-Titel übereinstimmt, wird nur der Betreff ersetzt.
+
+Beziehen Sie jedes Gebietsschema ein. Ein gespeicherter deutscher Standard wird nur aktualisiert, wenn dieser deutsche Hauptteil in `previous-defaults.ts` aufgeführt ist.
 
 Siehe den [ai-i18n-tools JSON-Leitfaden](https://wsj-br.github.io/ai-i18n-tools/guide/json.html) für Flags (`--locale`, `--force` usw.).
 

@@ -63,10 +63,10 @@ Cliquer sur un badge de statut dans le tableau de bord (vue tableau) ou sur n'im
 - **Statistiques de sauvegarde** : Un résumé des compteurs, des tailles et de la Durée signalés.
 - **Résumé du journal** : Le Nombre de Messages signalés.
 - **Versions disponibles** : Une liste des versions disponibles (affichée uniquement si les informations ont été reçues dans les journaux).
-- **Messages/Avertissements/Erreurs** : Les journaux d'exécution complets. Le sous-titre indique si le journal a été tronqué par le Serveur duplicati.
+- **Messages/Avertissements/Erreurs** : Les entrées du journal d'exécution reçues de duplicati. Le sous-titre indique quand le rapport contient moins d'entrées que le total signalé.
 
 <br/>
 
 :::note
-Consultez les [instructions de Configuration de duplicati](../installation/duplicati-server-configuration.md) pour savoir comment configurer le Serveur duplicati afin d'envoyer des journaux d'exécution complets et éviter la troncature.
+Les [instructions de Configuration de duplicati](../installation/duplicati-server-configuration.md#log-lines-and-available-versions) expliquent comment inclure les entrées de journal et ajuster la limite de rapport. Les versions disponibles sont signalées sur la base de l'exécution sélectionnée ; duplistatus ne vérifie pas si ces versions peuvent encore être restaurées.
 :::

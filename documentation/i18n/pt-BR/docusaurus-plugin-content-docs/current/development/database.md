@@ -9,6 +9,8 @@ O banco de dados é armazenado no diretório de dados do aplicativo:
 - **Volume Docker**: `duplistatus_data:/app/data`
 - **Nome do arquivo**: `backups.db`
 
+O diretório de dados também contém `.duplistatus.key`, que é necessário para restaurar configurações criptografadas. Consulte [Database Backup](../user-guide/settings/database-maintenance.md#database-backup).
+
 ## Sistema de migração de banco de dados {/* #database-migration-system */}
 
 O duplistatus usa um sistema de migração automatizado para lidar com alterações no esquema do banco de dados entre versões.
@@ -25,10 +27,10 @@ A seguir estão as versões históricas de migração que levaram o banco de dad
 - **Esquema v4.1** (Aplicativo v1.5.x): Adicionados `api_keys` e chaves de configuração Padrão para autenticação opcional por chave de API, listas de permissão de IP e limites de Upload
 - **Esquema v4.2** (Aplicativo v1.5.x): Adicionados `daily_summary_deliveries` ledger e configuração Padrão `daily_summary` para Notificações de Resumo diário opcionais
 - **Esquema v4.3** (Aplicativo v1.5.x): Adicionados `users.access_all_servers` e `user_servers` para Acesso ao servidor por Usuário
-- **Esquema v4.4** (Aplicativo v1.5.x): Adicionados `server_groups`, `servers.group_id`, `users.access_group_id`, relatórios de Resumo diário de grupo e linhas de entrega por destinatário
-- **Esquema v4.5** (Aplicativo v1.5.x): Adicionados `server_groups.notification_recipients_json` para Destinatários de e-mail de backup e `api_keys.group_id` para um grupo opcional em uma chave de Leitura ou Upload
+- **Schema v4.4** (Application v1.6.0): Adicionado `server_groups`, `servers.group_id`, `users.access_group_id`, relatórios de Resumo diário de grupo e linhas de entrega por destinatário
+- **Schema v4.5** (Application v1.6.0): Adicionado `server_groups.notification_recipients_json` para Destinatários de e-mail de backup e `api_keys.group_id` para um grupo opcional em uma chave de Leitura ou Upload
 
-A Versão atual do aplicativo (v1.5.x) usa o **Esquema v4.5** como a versão mais recente do esquema do banco de dados.
+Versão 1.6.0 usa **Schema v4.5**.
 
 ### Processo de migração {/* #migration-process */}
 
@@ -167,9 +169,10 @@ Armazena as configurações do aplicativo.
 - `ntfy_config`: Configurações de notificação NTFY
 - `overdue_tolerance`: Configurações de tolerância de Backup atrasado
 - `notification_templates`: Modelos de mensagem de notificação
-- `daily_summary`: Modo de Resumo diário, agendamento, fuso horário, URL do painel público opcional e substituição opcional de Destinatário SMTP (`smtpRecipient`; vazio usa as Configurações de e-mail; uma lista separada por vírgulas substitui esse destinatário e cada endereço recebe o mesmo resumo)
+- `daily_summary`: Modo de Resumo diário, agendamento, fuso horário, URL do painel público opcional e substituição de Destinatário SMTP opcional (`smtpRecipient`; vazio usa Configurações de e-mail; uma lista separada por vírgulas substitui esse destinatário e cada endereço recebe o mesmo resumo)
 - `cron_service`: Agendamentos de tarefas Cron, incluindo `daily-summary-dispatch` (`minute hour * * *` de `daily_summary.utcTime`)
 - `audit_retention_days`: Período de Retenção de log de auditoria (Padrão: 90 dias)
+- `user.<userId>`: Preferências de idioma e exibição por Usuário (JSON). Criado quando o usuário salva ou importa preferências pela primeira vez. Excluído com a conta de usuário.
 
 ### Tabela de Versão do Banco de Dados {/* #database-version-table */}
 
@@ -314,9 +317,9 @@ As sessões são armazenadas no banco de dados com fallback na memória:
 - **Armazenamento principal**: Tabela de sessões baseada em banco de dados
 - **Fallback**: Armazenamento na memória (suporte legado ou casos de erro)
 - **ID da sessão**: String aleatória criptograficamente segura
-- **Expiração**: Tempo limite de sessão configurável
+- **Expiração**: 90 dias a partir da criação da sessão; o login inicia uma nova sessão. A inicialização em produção e a Restauração de banco de dados limpam as sessões existentes.
 - **Proteção CSRF**: Proteção contra falsificação de solicitação entre sites
-- **Limpeza automática**: Sessões expiradas são removidas automaticamente
+- **Limpeza automática**: Sessões Expirado são removidas automaticamente
 
 ### Endpoints da API de sessão {/* #session-api-endpoints */}
 

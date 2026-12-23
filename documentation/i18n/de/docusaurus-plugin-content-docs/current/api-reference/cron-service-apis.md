@@ -9,7 +9,7 @@
 
   ```json
   {
-    "cronExpression": "*/20 * * * *",
+    "cronExpression": "*/10 * * * *",
     "enabled": true
   }
   ```
@@ -30,7 +30,7 @@
 
   ```json
   {
-    "interval": "20min"
+    "interval": "10min"
   }
   ```
 
@@ -69,10 +69,10 @@
   ```
 
 - **Hinweise**:
-  - Leitet Anfragen an den Cron-Dienst auf `127.0.0.1` weiter
-  - Leitet `CRON_SERVICE_SECRET` als `X-Cron-Service-Secret` weiter, wenn festgelegt
+  - Leitet Anfragen an den Cron-Dienst unter `127.0.0.1` weiter
+  - Leitet `CRON_SERVICE_SECRET` als `X-Cron-Service-Secret` weiter, sofern festgelegt
   - Gibt 503 zurück, wenn der Cron-Dienst nicht verfügbar ist
   - Unterstützt sowohl GET- als auch POST-Methoden
-  - Wird für die Cron-Dienstverwaltung über die Weboberfläche verwendet
+  - Wird für die Verwaltung des Cron-Dienstes über die Weboberfläche verwendet
   - `POST /trigger/daily-summary-dispatch` wird vom Cron-Dienst abgelehnt; verwenden Sie stattdessen `/api/configuration/daily-summary/send`
-  - `POST /trigger/database-compact` führt die wöchentliche Komprimierung sofort aus (verwaiste Backups/Server und Benachrichtigungseinstellungen, sowie SQLite `VACUUM`)
+  - `POST /trigger/database-compact` führt die wöchentliche Komprimierung sofort aus (verwaiste Backups/Server, Benachrichtigungs-Einstellungen und verbleibende Benutzer-Präferenzzeilen sowie SQLite `VACUUM`)

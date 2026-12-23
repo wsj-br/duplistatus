@@ -22,7 +22,7 @@ Wenn **Tägliche Zusammenfassung** aktiviert ist, werden E-Mails an den Standard
 
 Verwenden Sie das Feld **Nach Servername filtern**, um Backups nach Servername oder Alias zu finden.
 
-Administratoren können **Gruppenempfänger verwalten** öffnen, um die unter [Servergruppen](server-groups-settings.md#group-actions) gespeicherten Adressen zu bearbeiten. Diese Adressen werden zu berechtigten Backup- und überfällig-E-Mails hinzugefügt. Empfänger auf dieser Seite bleiben bestehen, und dieselbe Adresse erhält eine Kopie.
+Administratoren können **Gruppenempfänger verwalten** öffnen, um die unter [Servergruppen](server-groups-settings.md#group-actions) gespeicherten Adressen zu bearbeiten. Diese Adressen werden zu berechtigten Sicherungs- und überfälligen E-Mails hinzugefügt, ohne eine weitere Kopie für Adressen zu erstellen, die den Alarm bereits erhalten. Empfänger auf dieser Seite bleiben bestehen.
 
 <br/>
 
@@ -49,11 +49,11 @@ Zusätzliche Benachrichtigungsziele ermöglichen es Ihnen, Benachrichtigungen an
 
 Die Konfiguration zusätzlicher Ziele wird durch kontextbezogene Symbole neben Server- und Backup-Namen angezeigt:
 
-- **Server-Symbol** <IconButton icon="lucide:settings-2" style={{border: 'none', padding: 0, color: 'inherit', background: 'transparent'}} />: Erscheint neben Servernamen, wenn auf Serverebene zusätzliche Standardziele konfiguriert sind.
+- **Server-Symbol** <IconButton icon="lucide:settings-2" style={{border: 'none', padding: 0, color: 'inherit', background: 'transparent'}} />: Erscheint neben Servernamen, wenn standardmäßige zusätzliche Ziele auf Serverebene konfiguriert sind.
 
-- **Backup icon** <IconButton icon="lucide:external-link" style={{border: 'none', padding: 0, color: '#60a5fa', background: 'transparent'}} /> (blau): Erscheint neben Sicherungsnamen, wenn benutzerdefinierte Zusätzliche Ziele konfiguriert sind (und die Server-Standards überschreiben).
+- **Backup-Symbol** <IconButton icon="lucide:external-link" style={{border: 'none', padding: 0, color: '#60a5fa', background: 'transparent'}} /> (blau): Erscheint neben Backup-Namen, wenn benutzerdefinierte zusätzliche Ziele konfiguriert sind (und die Server-Standards überschreiben).
 
-- **Backup icon** <IconButton icon="lucide:external-link" style={{border: 'none', padding: 0, color: '#64748b', background: 'transparent'}} /> (grau): Erscheint neben Sicherungsnamen, wenn die Sicherung Zusätzliche Ziele von den Server-Standards erbt.
+- **Backup-Symbol** <IconButton icon="lucide:external-link" style={{border: 'none', padding: 0, color: '#64748b', background: 'transparent'}} /> (grau): Erscheint neben Backup-Namen, wenn das Backup zusätzliche Ziele von den Server-Standards erbt.
 
 Wenn kein Symbol angezeigt wird, sind für den Server oder die Sicherung keine Zusätzlichen Ziele konfiguriert.
 
@@ -65,12 +65,12 @@ Sie können auf Serverebene Standardmäßige zusätzliche Ziele für diesen Serv
 
 1. Navigieren Sie zu [Einstellungen → Backup-Benachrichtigungen](backup-notifications-settings.md).
 2. Die Tabelle ist nach Server gruppiert, wobei separate Server-Kopfzeilen den Servernamen, Alias und die Anzahl Backups anzeigen.
-   - **Notiz**: Bei Servern mit nur einem Backup wird anstelle einer separaten Server-Kopfzeile eine zusammengeführte Zeile angezeigt. Server-Standard können nicht direkt über zusammengeführte Zeilen konfiguriert werden. Wenn Sie Server-Standard für einen Server mit nur einem Backup konfigurieren müssen, können Sie dies tun, indem Sie vorübergehend ein weiteres Backup zu diesem Server hinzufügen, oder die Zusätzliche Ziele des Backups erben automatisch von allen vorhandenen Server-Standards.
+   - **Notiz**: Bei Servern mit nur einem Backup wird anstelle einer separaten Server-Kopfzeile eine zusammengeführte Zeile angezeigt. Standardeinstellungen auf Serverebene können nicht direkt über zusammengeführte Zeilen konfiguriert werden. Wenn Sie Server-Standards für einen Server mit nur einem Backup konfigurieren müssen, können Sie dies tun, indem Sie vorübergehend ein weiteres Backup zu diesem Server hinzufügen, oder die Zusätzliche Ziele des Backups erben automatisch alle vorhandenen Server-Standards.
 3. Klicken Sie auf eine beliebige Stelle in einer Serverzeile, um den Bereich **Standardmäßige zusätzliche Ziele für diesen Server** zu erweitern.
 4. Konfigurieren Sie die folgenden Standardeinstellungen:
-   - **Benachrichtigungsereignis**: Wählen Sie aus, welche Ereignisse Benachrichtigungen an die Zusätzliche Ziele auslösen (**Alle**, **Warnungen**, **Fehler** oder **Aus**).
-   - **Zusätzliche E-Mails**: Geben Sie eine oder mehrere E-Mail-Adressen (durch Kommas getrennt) ein, die Benachrichtigungen für alle Sicherungen auf diesem Server erhalten sollen. Klicken Sie auf die Schaltfläche mit dem Symbol <IconButton icon="lucide:send-horizontal" style={{border: 'none', padding: 0, color: 'inherit', background: 'transparent'}} />, um eine Test-E-Mail an die Adressen im Feld zu senden.
-   - **Zusätzliches NTFY-Thema**: Geben Sie einen benutzerdefinierten Namen für das NTFY-Thema ein, unter dem Benachrichtigungen für alle Sicherungen auf diesem Server veröffentlicht werden. Klicken Sie auf die Schaltfläche mit dem Symbol <IconButton icon="lucide:send-horizontal" style={{border: 'none', padding: 0, color: 'inherit', background: 'transparent'}} />, um eine Test-Benachrichtigung an das Thema zu senden, oder klicken Sie auf die Schaltfläche mit dem Symbol <IconButton icon="lucide:qr-code" style={{border: 'none', padding: 0, color: 'inherit', background: 'transparent'}} />, um einen QR-Code für das Thema anzuzeigen, damit Sie Ihr Gerät konfigurieren können, um Benachrichtigungen zu empfangen.
+   - **Benachrichtigungsereignis**: Wählen Sie aus, welche Ereignisse Benachrichtigungen an die zusätzlichen Ziele auslösen (**Alle**, **Warnungen**, **Fehler** oder **Aus**).
+   - **Zusätzliche E-Mails**: Geben Sie eine oder mehrere E-Mail-Adressen (durch Kommas getrennt) ein, die Benachrichtigungen für alle Backups auf diesem Server erhalten sollen. Klicken Sie auf die Schaltfläche mit dem Symbol <IconButton icon="lucide:send-horizontal" style={{border: 'none', padding: 0, color: 'inherit', background: 'transparent'}} />, um eine Test-E-Mail an die Adressen im Feld zu senden.
+   - **Zusätzliches NTFY-Thema**: Geben Sie einen benutzerdefinierten NTFY-Thema-Namen ein, unter dem Benachrichtigungen für alle Backups auf diesem Server veröffentlicht werden. Klicken Sie auf die Schaltfläche mit dem Symbol <IconButton icon="lucide:send-horizontal" style={{border: 'none', padding: 0, color: 'inherit', background: 'transparent'}} />, um eine Test-Benachrichtigung an das Thema zu senden, oder klicken Sie auf die Schaltfläche mit dem Symbol <IconButton icon="lucide:qr-code" style={{border: 'none', padding: 0, color: 'inherit', background: 'transparent'}} />, um einen QR-Code für das Thema anzuzeigen, um Ihr Gerät konfigurieren zu können, damit es Benachrichtigungen empfängt.
 
 **Verwaltung der Server-Standard:**
 
@@ -83,13 +83,13 @@ Einzelne Sicherungen erben automatisch die Server-Standards, Sie können diese j
 
 1. Klicken Sie auf eine beliebige Stelle in einer Backup-Zeile, um deren Bereich **Zusätzliche Ziele** zu erweitern.
 2. Konfigurieren Sie die folgenden Einstellungen:
-   - **Benachrichtigungsereignis**: Wählen Sie aus, welche Ereignisse Benachrichtigungen an die Zusätzliche Ziele auslösen (**Alle**, **Warnungen**, **Fehler** oder **Aus**).
+   - **Benachrichtigungsereignis**: Wählen Sie aus, welche Ereignisse Benachrichtigungen an die zusätzlichen Ziele auslösen (**Alle**, **Warnungen**, **Fehler** oder **Aus**).
    - **Zusätzliche E-Mails**: Geben Sie eine oder mehrere E-Mail-Adressen (durch Kommas getrennt) ein, die zusätzlich zum globalen Empfänger Benachrichtigungen erhalten sollen. Klicken Sie auf die Schaltfläche mit dem Symbol <IconButton icon="lucide:send-horizontal" style={{border: 'none', padding: 0, color: 'inherit', background: 'transparent'}} />, um eine Test-E-Mail an die Adressen im Feld zu senden.
-   - **Zusätzliches NTFY-Thema**: Geben Sie einen benutzerdefinierten Namen für das NTFY-Thema ein, unter dem Benachrichtigungen zusätzlich zum Standardthema veröffentlicht werden. Klicken Sie auf die Schaltfläche mit dem Symbol <IconButton icon="lucide:send-horizontal" style={{border: 'none', padding: 0, color: 'inherit', background: 'transparent'}} />, um eine Test-Benachrichtigung an das Thema zu senden, oder klicken Sie auf die Schaltfläche mit dem Symbol <IconButton icon="lucide:qr-code" style={{border: 'none', padding: 0, color: 'inherit', background: 'transparent'}} />, um einen QR-Code für das Thema anzuzeigen, damit Sie Ihr Gerät konfigurieren können, um Benachrichtigungen zu empfangen.
+   - **Zusätzliches NTFY-Thema**: Geben Sie einen benutzerdefinierten NTFY-Thema-Namen ein, unter dem Benachrichtigungen zusätzlich zum Standardthema veröffentlicht werden. Klicken Sie auf die Schaltfläche mit dem Symbol <IconButton icon="lucide:send-horizontal" style={{border: 'none', padding: 0, color: 'inherit', background: 'transparent'}} />, um eine Test-Benachrichtigung an das Thema zu senden, oder klicken Sie auf die Schaltfläche mit dem Symbol <IconButton icon="lucide:qr-code" style={{border: 'none', padding: 0, color: 'inherit', background: 'transparent'}} />, um einen QR-Code für das Thema anzuzeigen, um Ihr Gerät konfigurieren zu können, damit es Benachrichtigungen empfängt.
 
 **Vererbungsindikatoren:**
 
-- **Link-Symbol** <IconButton icon="lucide:link" style={{border: 'none', padding: 0, color: '#3b82f6', background: 'transparent'}} /> in Blau: Zeigt an, dass der Wert von den Server-Standards geerbt wurde. Ein Klick auf das Feld erstellt eine Überschreibung zur Bearbeitung.
+- **Link-Symbol** <IconButton icon="lucide:link" style={{border: 'none', padding: 0, color: '#3b82f6', background: 'transparent'}} /> in Blau: Zeigt an, dass der Wert von den Server-Standards geerbt wird. Ein Klick auf das Feld erstellt eine Überschreibung zur Bearbeitung.
 - **Symbol für unterbrochenen Link** <IconButton icon="lucide:link-2-off" style={{border: 'none', padding: 0, color: '#3b82f6', background: 'transparent'}} /> in Blau: Zeigt an, dass der Wert überschrieben wurde. Klicken Sie auf das Symbol, um zur Vererbung zurückzukehren.
 
 **Verhalten der Zusätzlichen Ziele:**

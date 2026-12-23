@@ -719,8 +719,11 @@ export function ManageServerGroupsLink() {
     return null;
   }
   return (
-    <Button type="button" variant="outline" size="sm" asChild>
-      <Link href="/settings?tab=server-groups">{t('Manage server groups')}</Link>
+    <Button type="button" variant="outline" asChild>
+      <Link href="/settings?tab=server-groups">
+        <FolderTree className="h-4 w-4" />
+        {t('Manage server groups')}
+      </Link>
     </Button>
   );
 }

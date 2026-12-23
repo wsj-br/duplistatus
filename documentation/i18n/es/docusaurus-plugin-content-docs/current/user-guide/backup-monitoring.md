@@ -14,11 +14,11 @@ En la interfaz de usuario, las copias de seguridad atrasadas se muestran con un 
 |:--------:|:---------------------------|:--------------------------------------------------|:-------------------|
 |    1     | **Últ. copia de seguridad**            | La Marca de tiempo de la última copia de seguridad correcta.      | `2024-01-01 08:00` |
 |    2     | **Intervalo esperado**      | La frecuencia de copia de seguridad configurada.                  | `1 day`            |
-|    3     | **Copia de seguridad siguiente calculada** | `Last Backup` + `Expected Interval`               | `2024-01-02 08:00` |
+|    3     | **Copia de seguridad siguiente calculada** | **Últ. copia de seguridad** + **Intervalo esperado**           | `2024-01-02 08:00` |
 |    4     | **Tolerancia**              | El periodo de gracia configurado (hora adicional permitida). | `1 hour`           |
-|    5     | **Expected Next Backup**   | `Calculated Next Backup` + `Tolerance`            | `2024-01-02 09:00` |
+|    5     | **Copia de seguridad siguiente esperada**   | **Copia de seguridad siguiente calculada** + **Tolerancia**        | `2024-01-02 09:00` |
 
-Una copia de seguridad se considera **atrasada** si la Hora Actual es posterior a la hora de `Expected Next Backup`.
+Una copia de seguridad se considera **atrasada** si la hora actual es posterior a la hora de la **Copia de seguridad siguiente esperada**.
 
 <ZoomMermaid>
 
@@ -46,13 +46,13 @@ gantt
 
 **Ejemplos basados en la línea de tiempo anterior:**
 
-- En `2024-01-01 21:00` (🔹Check 1), la copia de seguridad está **a tiempo**.
-- En `2024-01-02 08:30` (🔹Check 2), la copia de seguridad está **a tiempo**, ya que todavía se encuentra dentro del periodo de tolerancia.
-- En `2024-01-02 10:00` (🔹Check 3), la copia de seguridad está **atrasada**, ya que es posterior a la hora de `Expected Next Backup`.
+- A las `2024-01-01 21:00` (🔹Check 1), la copia de seguridad está **a tiempo**.
+- A las `2024-01-02 08:30` (🔹Check 2), la copia de seguridad está **a tiempo**, ya que todavía se encuentra dentro del periodo de tolerancia.
+- A las `2024-01-02 10:00` (🔹Check 3), la copia de seguridad está **atrasada**, ya que es posterior a la hora de la **Copia de seguridad siguiente esperada**.
 
 ## Comprobaciones periódicas {/* #periodic-checks */}
 
-**duplistatus** realiza comprobaciones periódicas de copias de seguridad atrasadas a intervalos configurables. El intervalo Predeterminada es 20 minutos, pero puede Configurar esto en [Configuración → Supervisión de copia de seguridad](settings/backup-monitoring-settings.md).
+**duplistatus** realiza comprobaciones periódicas de las copias de seguridad atrasadas a intervalos configurables. El intervalo predeterminado es 10 minutos, pero puede configurarlo en [Configuración → Supervisión de copia de seguridad](settings/backup-monitoring-settings.md).
 
 ## Configuración automática {/* #automatic-configuration */}
 

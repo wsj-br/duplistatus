@@ -22,6 +22,8 @@ Erstellen Sie eine Sicherung Ihrer gesamten Datenbank zur Aufbewahrung oder für
 - **.db-Format**: Empfohlen für regelmäßige Sicherungen. Erstellt eine exakte Kopie der Datenbankdatei unter Verwendung der Backup-API von SQLite, was die Konsistenz auch während der Verwendung der Datenbank sicherstellt.
 - **.sql-Format**: Nützlich für Migrationen, Überprüfungen oder wenn Sie die Daten vor der Wiederherstellung bearbeiten müssen. Enthält alle SQL-Anweisungen, die zur Neuerstellung der Datenbank erforderlich sind.
 
+Keines der Formate enthält `/app/data/.duplistatus.key`. Erstellen Sie auch eine `0400` dieser Datei, falls Sie verschlüsselte Einstellungen auf einer anderen Instanz wiederherstellen müssen. Bewahren Sie den Schlüssel privat auf und behalten Sie dessen Berechtigungen bei.
+
 **Bewährte Methoden:**
 
 - Erstellen Sie regelmäßige Sicherungen vor größeren Vorgängen (Bereinigung, Zusammenführung usw.)
@@ -64,7 +66,8 @@ Eine Sicherheitskopie wird automatisch erstellt, es wird jedoch empfohlen, vor d
 **Fehlerbehebung:**
 
 - Wenn die Wiederherstellung fehlschlägt, wird die ursprüngliche Datenbank automatisch aus der Sicherung wiederhergestellt
-- Stellen Sie sicher, dass die Backup-Datei nicht beschädigt ist und dem erwarteten Format entspricht
+- Stellen Sie sicher, dass die Sicherungsdatei nicht beschädigt ist und dem erwarteten Format entspricht
+- Für einen Umzug auf eine andere Instanz stellen Sie den passenden `.duplistatus.key` im Datenverzeichnis wieder her, bevor Sie die Anwendung mit der wiederhergestellten Datenbank starten. Ohne den passenden Schlüssel müssen Sie verschlüsselte Einstellungen wie SMTP- und duplicati Server-Passwörter erneut eingeben.
 - Bei großen Datenbanken kann der Wiederherstellungsprozess mehrere Minuten dauern
 
 <br/>

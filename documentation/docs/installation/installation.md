@@ -254,9 +254,9 @@ podman pod rm -f duplistatus-pod
 
 ## Essential Configuration {/* #essential-configuration */}
 
-1. Configure your [Duplicati servers](duplicati-server-configuration.md) to send backup log messages to duplistatus (required). On Duplicati 2.0.9.106 and later, use `--send-http-json-urls` as described in that guide.
+1. Configure your [Duplicati servers](duplicati-server-configuration.md) to send backup log messages to duplistatus (required). Administrators can apply the settings from [**Set up new server**](../user-guide/settings/server-settings.md#set-up-new-server). On Duplicati 2.0.9.106 and later, the manual alternative is `--send-http-json-urls` as described in that guide.
 2. Log in to duplistatus – see instructions in the [User Guide](../user-guide/overview.md#accessing-the-dashboard).
-3. Collect initial backup logs – use the [Collect Backup Logs](../user-guide/collect-backup-logs.md) feature to populate the database with historical backup data from all your Duplicati servers. This also automatically updates the backup monitoring intervals based on each server’s configuration.
+3. Collect initial backup logs – **Set up new server** can collect them immediately. You can also use [Collect Backup Logs](../user-guide/collect-backup-logs.md) to populate the database with historical backup data from all your Duplicati servers. This also automatically updates the backup monitoring intervals based on each server’s configuration.
 4. Configure server settings – set up server aliases and notes in [Settings → Server](../user-guide/settings/server-settings.md) to make your dashboard more informative.
 5. Configure NTFY settings – set up notifications via NTFY in [Settings → NTFY](../user-guide/settings/ntfy-settings.md).
 6. Configure email settings – set up email notifications in [Settings → Email](../user-guide/settings/email-settings.md).

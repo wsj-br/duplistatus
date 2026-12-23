@@ -3,9 +3,11 @@
 
 In order for this application to work properly, each of your Duplicati servers needs to be configured to send HTTP reports for each backup run to the **duplistatus** server.
 
-Apply this configuration to each of your Duplicati servers:
+Administrators can apply this configuration from **duplistatus**: open **Settings → Servers**, click [Set up new server](../user-guide/settings/server-settings.md#set-up-new-server), enter the Duplicati hostname, port, and password, confirm the **duplistatus** URL, and leave **Collect backup logs now** on if you want existing history imported immediately. **duplistatus** connects to Duplicati, writes the reporting options for that Duplicati version, and registers the server. You can also select an already registered server to update its reporting settings.
 
-1. **Configure backup result reporting:** On the Duplicati configuration page, select `Settings` and, in the `Default Options` section, include the following options.
+To configure Duplicati yourself, apply this configuration to each of your Duplicati servers:
+
+1. **Configure backup result reporting:** On the Duplicati configuration page, select **Settings** and, in the **Default Options** section, include the following options.
 
 ![Duplicati configuration](/img/duplicati-options.png)
 
@@ -24,7 +26,7 @@ See Duplicati's [HTTP notifications](https://docs.duplicati.com/monitoring-and-n
     | `send-http-max-log-lines`    | `500`                                    |
     | `allow-paths-in-log-messages` | `true`                                  |
 
-Alternatively, you can click on `Edit as text` and copy the lines below, replacing `my.local.server` with your actual server address.
+Alternatively, you can click on **Edit as text** and copy the lines below, replacing `my.local.server` with your actual server address.
 
 ```bash
 --send-http-json-urls=http://my.local.server:9666/api/upload
@@ -112,7 +114,7 @@ The upload URL must be reachable **from the Duplicati process**, not from your b
 Collect Backup Logs is the reverse direction: from the **duplistatus** container, `localhost:8200` is not Duplicati on the host. Use the host IP, `host.docker.internal` (Docker Desktop, or an extra host you configured), or the Duplicati container name.
 
 
-2. **Optional - Allow remote UI access:** If you want to access the Duplicati web interface directly from the **duplistatus** dashboard links, log in to [Duplicati's UI](https://docs.duplicati.com/getting-started/set-up-a-backup-in-the-ui), select `Settings`, and allow remote access, including a list of hostnames (or use `*`). If you skip this, **duplistatus** will still receive backup reports, but the direct links to the Duplicati UI will not work.
+2. **Optional - Allow remote UI access:** If you want to access the Duplicati web interface directly from the **duplistatus** dashboard links, log in to [Duplicati's UI](https://docs.duplicati.com/getting-started/set-up-a-backup-in-the-ui), select **Settings**, and allow remote access, including a list of hostnames (or use `*`). If you skip this, **duplistatus** will still receive backup reports, but the direct links to the Duplicati UI will not work.
 
 
 :::info

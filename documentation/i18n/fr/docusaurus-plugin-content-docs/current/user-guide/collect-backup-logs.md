@@ -60,7 +60,7 @@ Si le même serveur apparaît plus d'une fois après la collecte des journaux de
 
 La collecte des journaux de sauvegarde nécessite que le serveur Duplicati soit accessible depuis l'installation de **duplistatus**. Si vous rencontrez des problèmes, veuillez vérifier les points suivants :
 
-- Vérifier que le Nom d'hôte (ou l'Adresse IP) et le Port sont corrects. Vous pouvez Tester cela en accédant à l'interface utilisateur du Serveur duplicati dans votre navigateur (par ex. `http://hostname:port`).
-- Vérifier que **duplistatus** peut se connecter au Serveur duplicati. Un problème courant est la résolution de nom DNS (le Système ne parvient pas à trouver le serveur via son Nom d'hôte). Voir plus dans la [section de dépannage](troubleshooting.md#collect-backup-logs-not-working).
+- Vérifier que le Nom d'hôte (ou l'Adresse IP) et le Port sont corrects. Vous pouvez Tester cela en accédant à l'interface utilisateur du serveur duplicati dans votre navigateur (par ex. `http://hostname:port`).
+- Vérifier que **duplistatus** peut se connecter au serveur duplicati. Un problème courant est la résolution de nom DNS (le Système ne parvient pas à trouver le serveur via son Nom d'hôte). Voir plus dans la [section de dépannage](troubleshooting.md#collect-backup-logs-not-working).
 - S'assurer que le Mot de passe fourni est correct.
-- Sur Duplicati 2.4+, la collecte lit le machine-id depuis les Paramètres du Serveur duplicati quand l'option systeminfo Par défaut est vide.
+- Sur duplicati 2.4+, `/api/v1/systeminfo` laisse l'option `machine-id` Par défaut vide et `/api/v1/serversettings` inclut uniquement `--machine-id` lorsqu'il est explicitement remplacé. Quand aucun des deux ne fournit d'id, **duplistatus** attribue un ID du serveur provisoire (`pending-*`) en utilisant le `MachineName` du serveur et le fusionne automatiquement dans le véritable `machine-id` de duplicati dès que la première Sauvegarde arrive après un Téléverser.

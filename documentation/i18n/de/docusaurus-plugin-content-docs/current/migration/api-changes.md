@@ -251,8 +251,8 @@ Die folgenden externen API-Endpunkte werden zur Abwärtskompatibilität beibehal
 
 Wenn Sie Unterstützung bei der Aktualisierung Ihrer Integration benötigen:
 
-- **API-Referenz**: Prüfen Sie die [API-Referenz](../api-reference/overview.md) für die aktuelle Endpunkt-Dokumentation
-- **Externe APIs**: Siehe [Externe APIs](../api-reference/external-apis.md) für eine detaillierte Endpunkt-Dokumentation
+- **API-Referenz**: Prüfen Sie die [API-Referenz](../api-reference/overview.md) für die Dokumentation der Aktuell-Endpunkte
+- **Externe APIs**: Siehe [Externe APIs](../api-reference/external-apis.md) für eine detaillierte Endpunktdokumentation
 - **Migrationsleitfaden**: Lesen Sie den [Migrationsleitfaden](version_upgrade.md) für allgemeine Migrationsinformationen
-- **Versionshinweise**: Lesen Sie die versionsspezifischen [Versionshinweise](../release-notes/0.8.x.md) für zusätzlichen Kontext
+- **Versionshinweise**: Lesen Sie die [Versionshinweise](../release-notes.md) für zusätzlichen Kontext
 - **Support**: Erstellen Sie ein Issue auf [GitHub](https://github.com/wsj-br/duplistatus/issues) für Support

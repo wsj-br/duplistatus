@@ -21,6 +21,7 @@ import { ColoredIcon } from '@/components/ui/colored-icon';
 interface GroupOption {
   id: string;
   name: string;
+  serverCount: number;
 }
 
 interface GroupReport {
@@ -221,7 +222,9 @@ export function DailySummaryGroupReports() {
                 </SelectTrigger>
                 <SelectContent>
                   {(editing ? groups : groups.filter((group) => !reports.some((report) => report.groupId === group.id))).map((group) => (
-                    <SelectItem key={group.id} value={group.id}>{group.name}</SelectItem>
+                    <SelectItem key={group.id} value={group.id}>
+                      {t('{{groupName}} ({{count}})', { groupName: group.name, count: group.serverCount })}
+                    </SelectItem>
                   ))}
                 </SelectContent>
               </Select>

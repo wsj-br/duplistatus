@@ -14,11 +14,11 @@ In der Benutzeroberfläche werden überfällige Backups mit einem Warnsymbol ang
 |:--------:|:---------------------------|:--------------------------------------------------|:-------------------|
 |    1     | **Letztes Backup**            | Der Zeitstempel der letzten erfolgreichen Sicherung.      | `2024-01-01 08:00` |
 |    2     | **Erwartetes Intervall**      | Die konfigurierte Sicherungshäufigkeit.                  | `1 day`            |
-|    3     | **Berechnete nächste Sicherung** | `Last Backup` + `Expected Interval`               | `2024-01-02 08:00` |
+|    3     | **Berechnete nächste Sicherung** | **Letztes Backup** + **Erwartetes Intervall**           | `2024-01-02 08:00` |
 |    4     | **Toleranz**              | Der konfigurierte Kulanzzeitraum (zusätzliche erlaubte Zeit). | `1 hour`           |
-|    5     | **Erwartetes nächstes Backup**   | `Calculated Next Backup` + `Tolerance`            | `2024-01-02 09:00` |
+|    5     | **Erwartete nächste Sicherung**   | **Berechnete nächste Sicherung** + **Toleranz**        | `2024-01-02 09:00` |
 
-Ein Backup gilt als **überfällig**, wenn die aktuelle Zeit nach der `Expected Next Backup` Zeit liegt.
+Eine Sicherung gilt als **überfällig**, wenn die aktuelle Zeit nach der Zeit für die **Nächste erwartete Sicherung** liegt.
 
 <ZoomMermaid>
 
@@ -46,13 +46,13 @@ gantt
 
 **Beispiele basierend auf der obigen Zeitleiste:**
 
-- Um `2024-01-01 21:00` (🔹Prüfen 1) ist das Backup **pünktlich**.
-- Um `2024-01-02 08:30` (🔹Prüfen 2) ist das Backup **pünktlich**, da es sich noch innerhalb des Toleranzzeitraums befindet.
-- Um `2024-01-02 10:00` (🔹Prüfen 3) ist das Backup **überfällig**, da dies nach der `Expected Next Backup` Zeit liegt.
+- Bei `2024-01-01 21:00` (🔹Check 1) ist die Sicherung **fristgerecht**.
+- Bei `2024-01-02 08:30` (🔹Check 2) ist die Sicherung **fristgerecht**, da sie sich noch innerhalb des Toleranzzeitraums befindet.
+- Bei `2024-01-02 10:00` (🔹Check 3) ist die Sicherung **überfällig**, da dies nach der **Zeit** für die nächste erwartete Sicherung ist.
 
 ## Periodische Prüfungen {/* #periodic-checks */}
 
-**duplistatus** führt in konfigurierbaren Abständen periodische Prüfungen auf überfällige Backups durch. Das Standard-Intervall beträgt 20 Minuten, Sie können es jedoch unter [Einstellungen → Backup-Überwachung](settings/backup-monitoring-settings.md) konfigurieren.
+**duplistatus** führt in konfigurierbaren Abständen regelmäßige Prüfungen auf Überfällige Backups durch. Das Standard-Intervall beträgt 10 Minuten, Sie können es jedoch unter [Einstellungen → Backup-Überwachung](settings/backup-monitoring-settings.md) Konfigurieren.
 
 ## Automatische Konfiguration {/* #automatic-configuration */}
 

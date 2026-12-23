@@ -4,6 +4,8 @@
 
 Esta seção exibe estatísticas agregadas para os servidores que o usuário conectado pode ver. Usuários administradores veem todos os servidores. Um usuário que não é administrador vê todos os servidores, a menos que um administrador limite essa conta em [Usuários](settings/user-management-settings.md#server-visibility). Um filtro de grupo limita ainda mais os totais, cartões, tabela e gráficos para aquele grupo.
 
+Se nenhum servidor estiver registrado ainda, o painel exibirá **Nenhum servidor encontrado** com instruções para abrir **Configurações → Servidores** e clicar em [**Configurar novo servidor**](settings/server-settings.md#set-up-new-server), ou para usar **Coletar logs de backup** na barra de ferramentas. **Abrir configurações do servidor** direciona para Configurações → Servidores.
+
 ![Resumo do painel - visão geral](../assets/screen-dashboard-summary.png)
 ![Resumo do painel - tabela](../assets/screen-dashboard-summary-table.png)
 
@@ -15,6 +17,8 @@ Esta seção exibe estatísticas agregadas para os servidores que o usuário con
 - **Tam. total enviado**: A quantidade total de dados enviados do servidor duplicati para o destino (por exemplo, armazenamento local, FTP, provedor de nuvem).
 - **Backups atrasados** (tabela): O número de backups que estão atrasados. Consulte [Configurações de notificações de backup](settings/backup-notifications-settings.md).
 - **Alternância de layout**: Alterna entre o layout de Cartões (padrão) e o layout de Tabela.
+
+Esses títulos mantêm **Total** quando **Todos os servidores visíveis** está selecionado, inclusive quando o filtro de grupo está oculto porque nenhum grupo contém um servidor. Quando um grupo ou **Sem grupo** é selecionado, **Total** é substituído por esse nome, por exemplo, **Servidores do Escritório** e **Tarefas de Backup do Escritório**. Uma conta limitada a um grupo usa o nome desse grupo. **Backups atrasados** permanece o mesmo.
 
 :::tip Vendo servidores duplicados?
 Se o mesmo servidor aparecer mais de uma vez no painel, use [Configurações → Manutenção do banco de dados → Mesclar servidores duplicados](settings/database-maintenance.md#merge-duplicate-servers) para consolidá-los. Duplicatas podem ocorrer quando você reinstala ou atualiza o duplicati, pois o `machine_id` do servidor pode mudar e o **duplistatus** então o trata como um novo servidor.
@@ -62,7 +66,7 @@ A visualização do painel oferece duas exibições informativas, acessíveis cl
 
 ![painel de status](../assets/screen-overview-side-status.png)
 
-- Métricas: Exibe gráficos com duração, tam. do arquivo e tam. do Arm. ao longo do tempo para o servidor agregado ou selecionado. Sem nenhum servidor selecionado, a legenda é **Todos os servidores** para cada servidor visível, e **Todos os servidores em {group name\}** quando um grupo ou **Sem grupo** é selecionado. Uma conta limitada a um grupo vê **Todos os servidores em {group name\}**. O layout da tabela usa a mesma legenda abaixo da lista de servidores.
+- Métricas: Exibir gráficos com duração, tam. do arquivo e tam. do Arm. ao longo do tempo. Sem nenhum servidor individual selecionado, a legenda é **Todos os servidores** para todos os servidores visíveis ou inclui o nome do grupo, por exemplo, **Todos os servidores em Office** ou **Todos os servidores em Sem grupo**. Usuários limitados a um grupo veem o nome desse grupo. O layout da tabela usa a mesma legenda abaixo da lista de servidores.
 
 ![painel de gráficos](../assets/screen-overview-side-charts.png)
 
@@ -114,12 +118,12 @@ Os gráficos de Métricas abaixo da tabela usam a mesma legenda que o painel lat
 
 ### Ícones de Notificações {/* #notifications-icons */}
 
-| Ícone                                                                                                                               | Opção de Notificação | Descrição                                                                                         |
+| Ícone                                                                                                                              | Opção de Notificação | Descrição                                                                                           |
 |------------------------------------------------------------------------------------------------------------------------------------|---------------------|-----------------------------------------------------------------------------------------------------|
 | <IconButton icon="lucide:message-square-off" style={{border: 'none', padding: 0, color: '#9ca3af', background: 'transparent'}} />  | Desativado                 | Nenhuma notificação será enviada quando um novo log de backup for recebido                                     |
 | <IconButton icon="lucide:message-square-more" style={{border: 'none', padding: 0, color: '#60a5fa', background: 'transparent'}} /> | Todos                 | Notificações serão enviadas para cada novo log de backup, independentemente do seu status.                      |
-| <IconButton icon="lucide:message-square-more" style={{border: 'none', padding: 0, color: '#fbbf24', background: 'transparent'}} /> | Avisos            | Notificações serão enviadas apenas para logs de backup com status de Aviso, Desconhecido, Erro ou Fatal. |
-| <IconButton icon="lucide:message-square-more" style={{border: 'none', padding: 0, color: '#f87171', background: 'transparent'}} /> | Erros              | Notificações serão enviadas apenas para logs de backup com status de Erro ou Fatal.                    |
+| <IconButton icon="lucide:message-square-more" style={{border: 'none', padding: 0, color: '#fbbf24', background: 'transparent'}} /> | Avisos            | Notificações serão enviadas apenas para logs de backup com um status de Aviso, Desconhecido, Erro ou Fatal. |
+| <IconButton icon="lucide:message-square-more" style={{border: 'none', padding: 0, color: '#f87171', background: 'transparent'}} /> | Erros              | Notificações serão enviadas apenas para logs de backup com um status de Erro ou Fatal.                    |
 
 :::note
 Esta configuração de notificação aplica-se apenas quando o **duplistatus** recebe um novo log de backup de um servidor duplicati. Notificações de backup atrasado são configuradas separadamente e serão enviadas independentemente desta configuração.

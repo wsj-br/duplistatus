@@ -253,10 +253,10 @@ podman pod rm -f duplistatus-pod
 
 ## Configuración esencial {/* #essential-configuration */}
 
-1. Configure sus [servidores duplicati](duplicati-server-configuration.md) para enviar mensajes de registro de copia de seguridad a duplistatus (obligatorio). En duplicati 2.0.9.106 y versiones posteriores, utilice `--send-http-json-urls` como se describe en esa guía.
+1. Configure sus [servidores duplicati](duplicati-server-configuration.md) para enviar mensajes de registro de copia de seguridad a duplistatus (obligatorio). Los administradores pueden aplicar la configuración desde [**Configurar nuevo servidor**](../user-guide/settings/server-settings.md#set-up-new-server). En duplicati 2.0.9.106 y versiones posteriores, la alternativa manual es `--send-http-json-urls` tal como se describe en esa guía.
 2. Iniciar sesión en duplistatus: consulte las instrucciones en la [Guía del usuario](../user-guide/overview.md#accessing-the-dashboard).
-3. Recopilar registros de copia de seguridad iniciales: utilice la función [Recopilar registros de copia de seguridad](../user-guide/collect-backup-logs.md) para completar la base de datos con datos históricos de copia de seguridad de todos sus servidores duplicati. Esto también actualiza automáticamente los intervalos de Supervisión de copia de seguridad según la configuración de cada servidor.
-4. Configurar ajustes del servidor: establezca alias y notas del servidor en [Configuración → Servidor](../user-guide/settings/server-settings.md) para que su panel sea más informativo.
+3. Recopilar registros de copia de seguridad iniciales: **Configurar nuevo servidor** puede recopilarlos de inmediato. También puede usar [Recopilar registros de copia de seguridad](../user-guide/collect-backup-logs.md) para completar la base de datos con datos históricos de copia de seguridad de todos sus servidores duplicati. Esto también actualiza automáticamente los intervalos de Supervisión de copia de seguridad según la configuración de cada servidor.
+4. Configurar ajustes del servidor: configure alias y notas del servidor en [Configuración → servidor](../user-guide/settings/server-settings.md) para que su panel sea más informativo.
 5. Configurar ajustes de NTFY: establezca notificaciones a través de NTFY en [Configuración → NTFY](../user-guide/settings/ntfy-settings.md).
 6. Configurar configuración de correo electrónico: establezca Notificaciones por correo electrónico en [Configuración → Correo electrónico](../user-guide/settings/email-settings.md).
 7. Configurar notificaciones de copia de seguridad: establezca notificaciones por copia de seguridad o por servidor en [Configuración → Notificaciones de copia de seguridad](../user-guide/settings/backup-notifications-settings.md).

@@ -4,17 +4,17 @@
 
 ## Recursos {/* #features */}
 
-- **Configuração Rápida**: Implantação simples em contêiner, com imagens disponíveis no Docker Hub e GitHub.
-- **Painel Unificado**: Visualize o status de backup, histórico, versão do Duplicati e detalhes de todos os servidores em um só lugar.
-- **Grupos de servidores**: Coloque cada servidor em um grupo nomeado ou deixe-o sem grupo. Filtre o painel, limite uma conta de usuário a um grupo, envie o Resumo diário desse grupo e defina o Escopo de uma nova chave de API para o grupo.
+- **Configuração rápida**: Implantação conteinerizada simples, com imagens disponíveis no Docker Hub e GitHub.
+- **Painel unificado**: Visualize o status do backup, histórico, versão do duplicati e detalhes de todos os servidores em um só lugar.
+- **Grupos de servidores**: Coloque cada servidor em um grupo nomeado ou deixe-o sem grupo. Filtre o painel, conceda a uma conta de usuário ou a uma nova chave de API acesso a um grupo e defina destinatários separados para alertas de backup do grupo e resumos diários.
 - **Monitoramento de backup**: Verificação e alerta automatizados para backups agendados atrasados.
-- **Visualização de Dados e Logs**: Gráficos interativos e coleta automática de logs dos servidores Duplicati.
-- **Notificações e Alertas**: Suporte integrado ao NTFY e e-mail SMTP para alertas de backup, incluindo notificações de backup atrasado.
+- **Visualização de dados e logs**: Gráficos e logs de relatórios recebidos do duplicati, com coleta sob demanda de logs históricos.
+- **Notificações e alertas**: Suporte integrado a NTFY e e-mail SMTP para alertas de backup, incluindo notificações de backup atrasado.
 - **Gerenciamento de usuários**: Login com funções de Admin e Usuário, políticas de senha configuráveis, bloqueio de conta e administração de usuários.
-- **Configuração de Segurança**: Proteção extra opcional, Chaves de API para uploads do Duplicati e widgets do Homepage (com limites de tamanho e taxa de upload), listas de permissão de IP independentes para a Interface de administração e as APIs externas, proteção anti-spoofing e orientações de proxy reverso HTTPS.
-- **Log de Auditoria**: Trilha de auditoria completa de todas as alterações do sistema e Ações de usuário com filtragem avançada, capacidades de exportação e períodos de retenção configuráveis.
-- **Visualizador de logs do aplicativo**: Interface exclusiva para Admin para visualizar, Pesquisar e exportar logs do aplicativo diretamente da interface web com capacidades de monitoramento em tempo real.
-- **Suporte a vários idiomas**: Interface e documentação disponíveis em inglês, francês, alemão, espanhol, português brasileiro, hindi e chinês simplificado.
+- **Configuração de segurança**: Proteção extra opcional, Chaves de API para uploads do duplicati e widgets do Homepage (com limites de tamanho e taxa de upload), listas de permissão de IP independentes para a interface de administração e as APIs externas, proteção contra spoofing e orientação para proxy reverso HTTPS.
+- **Log de auditoria**: Revise eventos registrados, como logins, alterações de configuração e entregas de notificações, com filtragem, exportação e retenção configurável.
+- **Visualizador de logs do aplicativo**: Interface exclusiva para Admin para visualizar, pesquisar e exportar logs do aplicativo diretamente da interface web com recursos de monitoramento em tempo real.
+- **Suporte a vários idiomas**: Interface e documentação disponíveis em inglês, francês, alemão, espanhol, português do Brasil, hindi e chinês simplificado.
 
 ## Instalação {/* #installation */}
 
@@ -30,9 +30,7 @@ os servidores DNS e domínios de pesquisa. Consulte o guia de instalação para 
 
 ## Configuração de Servidores Duplicati (obrigatório) {/* #duplicati-servers-configuration-required */}
 
-Assim que seu servidor **duplistatus** estiver em execução, você precisará configurar seus servidores **Duplicati** para 
-enviar logs de backup para o **duplistatus**, conforme descrito na seção [Configuração do duplicati](installation/duplicati-server-configuration.md) 
-do Guia de Instalação. Sem essa configuração, o painel não receberá dados de backup de seus servidores Duplicati.
+Assim que o seu servidor **duplistatus** estiver em execução, os administradores podem conectar cada servidor duplicati a partir de [Configurar novo servidor](user-guide/settings/server-settings.md). Você também pode realizar a Configuração do duplicati por conta própria, conforme descrito na seção [Configuração do duplicati](installation/duplicati-server-configuration.md) do Guia de Instalação. Sem essa configuração, o painel não receberá dados de Backup dos seus servidores duplicati.
 
 ## Guia do Usuário {/* #user-guide */}
 

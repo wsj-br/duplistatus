@@ -1,7 +1,7 @@
 
 # Display {/* #display */}
 
-Configure user interface and display preferences.
+Configure user interface and display preferences. These choices are saved on the signed-in account, so they follow the user across browsers and stay in place after logout, after clearing site data, and after the container restarts.
 
 ![Display Settings](../../assets/screen-settings-display.png)
 
@@ -23,6 +23,7 @@ Configure user interface and display preferences.
 | **Start of Week**         | Configure when the week starts.                     | Based on locale    |
 
 <br/>
+
 
 :::tip
 **Quick Access**: You can quickly access this page by right-clicking on the auto-refresh button in the application toolbar.

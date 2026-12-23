@@ -1,6 +1,6 @@
 # Anzeige {/* #display */}
 
-Konfigurieren Sie die Benutzeroberfläche und die Anzeigeeinstellungen.
+Konfigurieren Sie die Benutzeroberfläche und die Anzeigeeinstellungen. Diese Auswahl wird im angemeldeten Konto Gespeichert, sodass sie dem Benutzer über verschiedene Browser hinweg folgt und auch nach dem Abmelden, nach dem Löschen von Websitedaten und nach dem Neustart des Containers erhalten bleibt.
 
 ![Anzeigeeinstellungen](../../assets/screen-settings-display.png)
 

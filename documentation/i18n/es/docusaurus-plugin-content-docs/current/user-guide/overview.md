@@ -35,6 +35,8 @@ Utilice estas credenciales para el primer uso (o después de una actualización 
 
 Seleccione el Idioma de la interfaz de usuario en la esquina superior derecha <IconButton icon="lucide:languages" label="Idioma" />, o en <IconButton icon="lucide:user" label="Nombre de usuario" /> después de iniciar sesión (véase más abajo).
 
+Un inicio de sesión correcto comienza una sesión que caduca después de 90 días. Reiniciar una instancia de producción o restaurar su base de datos borra las sesiones, por lo que deberá iniciar sesión de nuevo. **Recordarme** solo almacena el nombre de usuario en el navegador.
+
 4. Después de iniciar sesión, el panel de control principal se mostrará automáticamente (sin datos en el primer uso)
 
 ## Resumen de la interfaz de usuario {/* #user-interface-overview */}
@@ -69,6 +71,10 @@ La barra de herramientas de la aplicación proporciona un acceso cómodo a las f
   </thead>
   <tbody>
     <tr>
+      <td style={{whiteSpace: 'nowrap'}}><IconButton label="Todos los servidores visibles" /></td>
+      <td>Filtrar servidores por grupo de servidores. Consulte [Grupos de servidores](settings/server-groups-settings.md). <br/> _No visible si no hay grupos de servidores configurados o si todos los grupos están vacíos._</td>
+    </tr>
+    <tr>
       <td style={{whiteSpace: 'nowrap'}}><IconButton icon="lucide:search" /> &nbsp; Filtrar</td>
       <td>Buscar y filtrar servidores por ID, URL o nombre del trabajo de copia de seguridad.</td>
     </tr>
@@ -78,23 +84,23 @@ La barra de herramientas de la aplicación proporciona un acceso cómodo a las f
     </tr>
     <tr>
       <td style={{whiteSpace: 'nowrap'}}><IconButton label="Actualización automática" /></td>
-      <td>Habilitar o deshabilitar la funcionalidad de actualización automática. Configurar en [Configuración de pantalla](settings/display-settings.md) <br/> _Haga clic derecho_ para abrir la página de Configuración de pantalla</td>
+      <td>Habilitar o deshabilitar la funcionalidad de actualización automática. Configurar en [Configuración de pantalla](settings/display-settings.md) <br/> _Clic derecho_ para abrir la página de Configuración de pantalla</td>
     </tr>
     <tr>
       <td style={{whiteSpace: 'nowrap'}}><SvgButton svgFilename="ntfy.svg" /> &nbsp; Abrir NTFY</td>
-      <td>Abrir el servidor NTFY configurado para su tema de notificaciones. <br/> _Haga clic derecho_ para mostrar un código QR para configurar su dispositivo para recibir notificaciones de duplistatus.</td>
+      <td>Abrir el servidor NTFY configurado para su tema de notificaciones. <br/> _Clic derecho_ para mostrar un código QR con el que configurar su dispositivo para recibir notificaciones de duplistatus.</td>
     </tr>
     <tr>
       <td style={{whiteSpace: 'nowrap'}}><SvgButton svgFilename="duplicati_logo.svg" href="duplicati-configuration" /> &nbsp; [Configuración de duplicati](duplicati-configuration.md)</td>
-      <td>Abrir la interfaz web del servidor duplicati seleccionado <br/> _Haga clic derecho_ para abrir la interfaz heredada de duplicati (`/ngax`) en una nueva pestaña</td>
+      <td>Abrir la interfaz web del servidor de Duplicati seleccionado <br/> _Clic derecho_ para abrir la interfaz de usuario heredada de Duplicati (`/ngax`) en una nueva pestaña</td>
     </tr>
     <tr>
       <td style={{whiteSpace: 'nowrap'}}><IconButton icon="lucide:download" href="collect-backup-logs" /> &nbsp; [Recopilar registros](collect-backup-logs.md)</td>
-      <td>Conectarse a los servidores duplicati y recuperar los registros de copia de seguridad <br/> _Haga clic derecho_ para recopilar registros de todos los servidores configurados</td>
+      <td>Conectarse a los servidores de Duplicati y recuperar los registros de copia de seguridad <br/> _Clic derecho_ para recopilar registros de todos los servidores configurados</td>
     </tr>
     <tr>
       <td style={{whiteSpace: 'nowrap'}}><IconButton icon="lucide:siren" tone="alert" href="delivery-failures" /> &nbsp; [Errores de entrega](delivery-failures.md)</td>
-      <td>Se muestra a los administradores cuando falla la entrega por correo electrónico o NTFY. Si no hay errores registrados, el botón se oculta. Consulte [Errores de entrega](delivery-failures.md).</td>
+      <td>Se muestra a los administradores cuando falla la entrega por correo electrónico o ntfy. Si no hay errores registrados, el botón se oculta. Consulte [Errores de entrega](delivery-failures.md).</td>
     </tr>
     <tr>
       <td style={{whiteSpace: 'nowrap'}}><IconButton icon="lucide:settings" href="settings/backup-notifications-settings" /> &nbsp; [Configuración](settings/backup-notifications-settings.md)</td>
@@ -102,7 +108,7 @@ La barra de herramientas de la aplicación proporciona un acceso cómodo a las f
     </tr>
     <tr>
       <td style={{whiteSpace: 'nowrap'}}><IconButton icon="lucide:user" label="nombre de usuario" /></td>
-      <td>Mostrar el usuario conectado, tipo de usuario (`Admin`, `User`), haga clic para ver el menú de usuario (incluye selección de idioma). Consulte más en [Gestión de usuarios](settings/user-management-settings.md)</td>
+      <td>Mostrar el usuario conectado, tipo de usuario (**Administración**, **Usuario**), haga clic para ver el menú de usuario (incluye selección de idioma). Consulte más en [Gestión de usuarios](settings/user-management-settings.md)</td>
     </tr>
     <tr>
       <td style={{whiteSpace: 'nowrap'}}><IconButton icon="lucide:book-open-text" href="overview" /> &nbsp; Guía del usuario</td>
@@ -113,7 +119,7 @@ La barra de herramientas de la aplicación proporciona un acceso cómodo a las f
 
 ### Menú de usuario {/* #user-menu */}
 
-Al hacer clic en el botón de usuario se abre un menú desplegable con opciones específicas del usuario. Las opciones del menú difieren según si ha iniciado sesión como Administración o como usuario normal. Ambos roles pueden cambiar el idioma de la interfaz a través del submenú **Idioma**. El idioma seleccionado se guarda por usuario en este navegador (no como una configuración de todo el sistema), por lo que diferentes cuentas pueden mantener diferentes idiomas. Idiomas admitidos: inglés, francés, alemán, español, portugués brasileño, hindi y chino simplificado.
+Al hacer clic en el botón de Usuario se abre un menú desplegable con opciones específicas para el usuario. Las opciones del menú varían según si ha iniciado sesión como administrador o como usuario normal. Ambos roles pueden cambiar el idioma de la interfaz a través del submenú **Idioma**. El idioma seleccionado se queda Guardado en la cuenta con la que se inició sesión (no como una configuración de todo el Sistema), por lo que diferentes cuentas pueden mantener idiomas distintos y la elección sigue al usuario a otro navegador. Idiomas admitidos: inglés, francés, alemán, español, portugués brasileño, hindi y chino simplificado.
 
 <table>
   <tr>
@@ -128,10 +134,10 @@ Al hacer clic en el botón de usuario se abre un menú desplegable con opciones 
 
 ## Configuración esencial {/* #essential-configuration */}
 
-1. Configure sus [servidores duplicati](../installation/duplicati-server-configuration.md) para enviar mensajes de registro de copia de seguridad a duplistatus (obligatorio).
-2. Recopilar registros iniciales de copia de seguridad: utilice la función [Recopilar registros de copia de seguridad](collect-backup-logs.md) para completar la base de datos con datos históricos de copia de seguridad de todos sus servidores duplicati. Esto también actualiza automáticamente los intervalos de supervisión de copia de seguridad según la configuración de cada servidor.
+1. Configure sus [servidores duplicati](../installation/duplicati-server-configuration.md) para enviar mensajes de registro de copia de seguridad a duplistatus (obligatorio). Los administradores pueden hacerlo desde [Configuración → Servidores](settings/server-settings.md) con [**Configurar nuevo servidor**](settings/server-settings.md#set-up-new-server).
+2. Recopilar registros de copia de seguridad iniciales: **Configurar nuevo servidor** puede recopilarlos de inmediato. También puede usar [Recopilar registros de copia de seguridad](collect-backup-logs.md) para rellenar la base de datos con datos históricos de copia de seguridad de todos sus servidores duplicati. Esto también actualiza automáticamente los intervalos de Supervisión de copia de seguridad según la configuración de cada servidor.
 3. Configurar ajustes del servidor: configure alias y notas del servidor en [Configuración → Servidor](settings/server-settings.md) para que su panel sea más informativo.
-4. Configurar ajustes de NTFY: configure las notificaciones a través de NTFY en [Configuración → NTFY](settings/ntfy-settings.md).
+4. Configurar ajustes de NTFY: configure las Notificaciones a través de NTFY en [Configuración → NTFY](settings/ntfy-settings.md).
 5. Configurar la configuración de correo electrónico: configure las notificaciones por correo electrónico en [Configuración → Correo electrónico](settings/email-settings.md).
 6. Configurar notificaciones de copia de seguridad: configure las notificaciones por copia de seguridad o por servidor en [Configuración → Notificaciones de copia de seguridad](settings/backup-notifications-settings.md).
 7. Opcionalmente, restrinja el acceso: cree [Claves API](settings/api-keys-settings.md) y/o [listas de permitidos de IP](settings/ip-allowlist-settings.md) si desea proteger `/api/upload` y la interfaz de administración. Ambas están en Desactivado de forma Predeterminada.

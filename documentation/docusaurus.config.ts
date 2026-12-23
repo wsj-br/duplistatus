@@ -71,7 +71,28 @@ const config: Config = {
     v4: true, // Improve compatibility with the upcoming Docusaurus v4
   },
 
-  clientModules: [path.resolve(process.cwd(), 'src/client-modules/scroll-to-hash.ts')],
+  clientModules: [
+    path.resolve(process.cwd(), 'src/client-modules/scroll-to-hash.ts'),
+    path.resolve(process.cwd(), 'src/client-modules/prevent-auto-translate.ts'),
+  ],
+
+  // The docs already ship locale versions. Stop Chrome and similar browsers
+  // from auto-translating a chosen language back into the browser UI language.
+  headTags: [
+    {
+      tagName: 'meta',
+      attributes: {
+        name: 'google',
+        content: 'notranslate',
+      },
+    },
+    {
+      tagName: 'script',
+      attributes: {},
+      innerHTML:
+        "document.documentElement.setAttribute('translate','no');document.documentElement.classList.add('notranslate');",
+    },
+  ],
 
   // Set the production url of your site here
   url: 'https://wsj-br.github.io/',
@@ -180,6 +201,27 @@ const config: Config = {
           {
             from: ['/installation/https-setup', '/installation/harden-duplistatus-security', '/installation/security-hardening'],
             to: '/installation/security-configuration',
+          },
+          {
+            from: [
+              '/release-notes/1.6.0',
+              '/release-notes/1.5.3',
+              '/release-notes/1.5.2',
+              '/release-notes/1.5.1',
+              '/release-notes/1.5.0',
+              '/release-notes/1.4.2',
+              '/release-notes/1.4.1',
+              '/release-notes/1.3.2',
+              '/release-notes/1.3.1',
+              '/release-notes/1.3.0',
+              '/release-notes/1.2.1',
+              '/release-notes/1.1.x',
+              '/release-notes/1.0.x',
+              '/release-notes/0.9.x',
+              '/release-notes/0.8.x',
+              '/release-notes/0.7.x',
+            ],
+            to: '/release-notes',
           },
         ],
       },

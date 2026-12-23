@@ -253,10 +253,10 @@ podman pod rm -f duplistatus-pod
 
 ## 基本配置 {/* #essential-configuration */}
 
-1. 配置您的 [Duplicati 服务器](duplicati-server-configuration.md) 以将备份日志消息发送到 duplistatus（必需）。在 Duplicati 2.0.9.106 及更高版本中，请按照该指南中的说明使用 `--send-http-json-urls`。
+1. 配置您的 [Duplicati servers](duplicati-server-configuration.md) 以将备份日志消息发送至 duplistatus（必需）。管理员可以应用来自 [**设置新服务器**](../user-guide/settings/server-settings.md#set-up-new-server) 的设置。在 Duplicati 2.0.9.106 及更高版本中，手动替代方法是 `--send-http-json-urls`，如该指南中所述。
 2. 登录到 duplistatus – 请参阅 [用户指南](../user-guide/overview.md#accessing-the-dashboard) 中的说明。
-3. 收集初始备份日志 – 使用 [收集备份日志](../user-guide/collect-backup-logs.md) 功能，将所有 Duplicati 服务器的历史备份数据填充到数据库中。这还会根据每台服务器的配置自动更新备份监控间隔。
-4. 配置服务器设置 – 在 [设置 → 服务器](../user-guide/settings/server-settings.md) 中设置服务器别名和备注，使您的仪表板信息更丰富。
+3. 收集初始备份日志 – **设置新服务器** 可以立即收集它们。您还可以使用 [收集备份日志](../user-guide/collect-backup-logs.md) 来填充数据库，其中包含来自您全部 Duplicati 服务器的历史备份数据。这还会根据每台服务器的配置自动更新备份监控间隔。
+4. 配置服务器设置 – 在 [设置 → 服务器](../user-guide/settings/server-settings.md) 中设置服务器别名和备注，以使您的仪表板信息更丰富。
 5. 配置 NTFY 设置 – 在 [设置 → NTFY](../user-guide/settings/ntfy-settings.md) 中设置通过 NTFY 发送的通知。
 6. 配置电子邮件设置 – 在 [设置 → 电子邮件](../user-guide/settings/email-settings.md) 中设置电子邮件通知。
 7. 配置备份通知 – 在 [设置 → 备份通知](../user-guide/settings/backup-notifications-settings.md) 中设置针对每个备份或每台服务器的通知。

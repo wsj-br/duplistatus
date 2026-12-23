@@ -124,6 +124,7 @@ export function DashboardLayout({
           <DashboardSummaryCards 
             summary={summary} 
             onViewModeChange={handleViewModeChange}
+            groupName={chartGroupName}
           />
         </div>
         <div className="mt-2 mb-2">
@@ -165,6 +166,7 @@ export function DashboardLayout({
         <DashboardSummaryCards 
           summary={summary} 
           onViewModeChange={handleViewModeChange}
+          groupName={chartGroupName}
         />
       </div>
       

@@ -12,4 +12,16 @@ export const cronIntervalMap: Record<CronInterval, { expression: string; enabled
   '30min':    { expression: '*/30   *    *            *     *',            enabled: true,  label: '30 minutes' },
   '1hour':    { expression: '0      *    *            *     *',            enabled: true,  label: '1 hour'     },
   '2hours':   { expression: '0      */2  *            *     *',            enabled: true,  label: '2 hours'    },
-};  
+};
+
+function normalizeCronExpression(expression: string): string {
+  return expression.replace(/\s+/g, ' ').trim();
+}
+
+export function findCronIntervalBySchedule(cronExpression: string, enabled: boolean): CronInterval | undefined {
+  const normalizedExpression = normalizeCronExpression(cronExpression);
+  return (Object.keys(cronIntervalMap) as CronInterval[]).find((interval) => {
+    const config = cronIntervalMap[interval];
+    return config.enabled === enabled && normalizeCronExpression(config.expression) === normalizedExpression;
+  });
+}  

@@ -1,20 +1,24 @@
 "use client";
 
-import React, { createContext, useContext, useEffect, useState, useRef, useCallback } from 'react';
+import React, { createContext, useContext, useEffect, useState, useCallback } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { defaultUIConfig, defaultOverdueTolerance } from '@/lib/default-config';
 import type { OverdueTolerance, StartOfWeek, FormatLocaleOverride } from '@/lib/types';
 import { authenticatedRequestWithRecovery } from '@/lib/client-session-csrf';
-import { getUserLocalStorageItem, setUserLocalStorageItem, removeUserLocalStorageItem } from '@/lib/user-local-storage';
+import { getUserLocalStorageItem, setUserLocalStorageItem } from '@/lib/user-local-storage';
 import { useCurrentUser } from '@/hooks/use-current-user';
 import { useLocale } from '@/contexts/locale-context';
+import { useUserPreferences } from '@/contexts/user-preferences-context';
+import type {
+  AutoRefreshInterval,
+  ChartStyle,
+  ChartTimeRange,
+  DashboardCardsSortOrder,
+  TablePageSize,
+} from '@/lib/user-preferences';
 
 type DatabaseCleanupPeriod = 'Delete all data' | '6 months' | '1 year' | '2 years';
-export type TablePageSize = 5 | 10 | 15 | 20 | 25 | 30 | 40 | 50;
-export type ChartTimeRange = '1 week' | '2 weeks' | '1 month' | '3 months';
-export type ChartStyle = 'smooth-line' | 'bar';
-type AutoRefreshInterval = 0.25 | 0.5 | 1 | 2 | 3 | 4 | 5 | 10;
-export type DashboardCardsSortOrder = 'Server name (a-z)' | 'Status (error>warnings>success)' | 'Last backup received (new>old)';
+export type { TablePageSize, ChartTimeRange, ChartStyle, DashboardCardsSortOrder };
 
 interface ConfigContextProps {
   databaseCleanupPeriod: DatabaseCleanupPeriod;
@@ -70,13 +74,13 @@ export const ConfigProvider = ({ children }: { children: React.ReactNode }) => {
   const pathname = usePathname();
   const router = useRouter();
   const currentUser = useCurrentUser();
-  // Use a ref to always access the latest currentUser value in callbacks
-  const currentUserRef = useRef(currentUser);
-  useEffect(() => {
-    currentUserRef.current = currentUser;
-  }, [currentUser]);
+  const { preferences, ready: preferencesReady, updatePreferences } = useUserPreferences();
 
-  const hasLoadedUserConfigRef = useRef(false);
+  // Track which authenticated user the in-memory display settings belong to.
+  // Login uses client-side navigation, so this provider stays mounted across
+  // /login → dashboard. A boolean "already loaded" flag would stick after the
+  // login page saw currentUser === null and then skip localStorage.
+  const [loadedUserId, setLoadedUserId] = useState<string | null>(null);
 
   useEffect(() => {
     // Load saved settings from localStorage (only in browser environment)
@@ -87,39 +91,43 @@ export const ConfigProvider = ({ children }: { children: React.ReactNode }) => {
 
     // Wait for user to be loaded before loading settings.
     // undefined = still loading; null = loaded but unauthenticated.
-    if (currentUser === undefined || hasLoadedUserConfigRef.current) {
+    if (currentUser === undefined || !preferencesReady) {
       return;
     }
 
-    // If not authenticated, just mark loading as done with defaults.
+    // If not authenticated, allow a later login to load that user's settings.
     if (currentUser === null) {
-      hasLoadedUserConfigRef.current = true;
+      setLoadedUserId(null);
       setIsLoading(false);
       return;
     }
 
-    hasLoadedUserConfigRef.current = true;
+    if (loadedUserId === currentUser.id) {
+      return;
+    }
+
+    // Start from defaults so a previous user's in-memory values cannot leak.
+    setDatabaseCleanupPeriod(defaultUIConfig.databaseCleanupPeriod);
+    setTablePageSize(preferences.tablePageSize);
+    setChartTimeRange(preferences.chartTimeRange);
+    setChartStyle(preferences.chartStyle);
+    setAutoRefreshInterval(preferences.autoRefreshInterval);
+    setAutoRefreshEnabled(preferences.autoRefreshEnabled);
+    setDashboardCardsSortOrder(preferences.dashboardCardsSortOrder);
+    setDashboardCardsSortByGroup(preferences.dashboardCardsSortByGroup);
+    setStartOfWeek(preferences.startOfWeek);
+    setFormatLocale(preferences.formatLocale);
+    setRelativeTimeInUiLocale(preferences.relativeTimeInUiLocale);
+    setShowDashboardVersion(preferences.showDashboardVersion);
+    setShowDashboardGroup(preferences.showDashboardGroup);
+
     const savedConfig = getUserLocalStorageItem('duplistatus-config', currentUser.id);
     if (savedConfig && savedConfig.trim() !== '') {
       try {
         const config = JSON.parse(savedConfig);
         if (config.databaseCleanupPeriod) setDatabaseCleanupPeriod(config.databaseCleanupPeriod);
-        if (config.tablePageSize) setTablePageSize(config.tablePageSize);
-        if (config.chartTimeRange) setChartTimeRange(config.chartTimeRange);
-        if (config.chartStyle) setChartStyle(config.chartStyle);
-        if (config.autoRefreshInterval) setAutoRefreshInterval(config.autoRefreshInterval);
-        if (config.autoRefreshEnabled !== undefined) setAutoRefreshEnabled(config.autoRefreshEnabled);
-        if (config.dashboardCardsSortOrder) setDashboardCardsSortOrder(config.dashboardCardsSortOrder);
-        if (config.dashboardCardsSortByGroup !== undefined) setDashboardCardsSortByGroup(config.dashboardCardsSortByGroup === true);
-        if (config.startOfWeek) setStartOfWeek(config.startOfWeek);
-        if (config.formatLocale) setFormatLocale(config.formatLocale);
-        if (config.relativeTimeInUiLocale !== undefined) setRelativeTimeInUiLocale(config.relativeTimeInUiLocale === true);
-        if (config.showDashboardVersion !== undefined) setShowDashboardVersion(config.showDashboardVersion === true);
-        if (config.showDashboardGroup !== undefined) setShowDashboardGroup(config.showDashboardGroup === true);
       } catch (error) {
-        console.error('Failed to parse saved config from localStorage:', error);
-        // Clear the invalid config from localStorage
-        removeUserLocalStorageItem('duplistatus-config', currentUser.id);
+        console.error('Failed to parse saved cleanup period from localStorage:', error);
       }
     }
     
@@ -141,31 +149,38 @@ export const ConfigProvider = ({ children }: { children: React.ReactNode }) => {
     };
     
     loadTolerance();
-    
+
+    setLoadedUserId(currentUser.id);
     setIsLoading(false);
-  }, [currentUser]);
+  }, [currentUser, loadedUserId, preferences, preferencesReady]);
 
   useEffect(() => {
-    // Save settings to localStorage whenever they change (only in browser environment)
-    // Only save when user is authenticated (not null/undefined)
-    if (typeof window !== 'undefined' && currentUser) {
+    if (typeof window !== 'undefined' && currentUser && loadedUserId === currentUser.id) {
       setUserLocalStorageItem('duplistatus-config', currentUser.id, JSON.stringify({
         databaseCleanupPeriod,
-        tablePageSize,
-        chartTimeRange,
-        chartStyle,
-        autoRefreshInterval,
-        autoRefreshEnabled,
-        dashboardCardsSortOrder,
-        dashboardCardsSortByGroup,
-        startOfWeek,
-        formatLocale,
-        relativeTimeInUiLocale,
-        showDashboardVersion,
-        showDashboardGroup,
       }));
     }
-  }, [databaseCleanupPeriod, tablePageSize, chartTimeRange, chartStyle, autoRefreshInterval, autoRefreshEnabled, dashboardCardsSortOrder, dashboardCardsSortByGroup, startOfWeek, formatLocale, relativeTimeInUiLocale, showDashboardVersion, showDashboardGroup, currentUser]);
+  }, [databaseCleanupPeriod, currentUser, loadedUserId]);
+
+  useEffect(() => {
+    if (!currentUser || loadedUserId !== currentUser.id) {
+      return;
+    }
+    updatePreferences({
+      tablePageSize,
+      chartTimeRange,
+      chartStyle,
+      autoRefreshInterval,
+      autoRefreshEnabled,
+      dashboardCardsSortOrder,
+      dashboardCardsSortByGroup,
+      startOfWeek,
+      formatLocale,
+      relativeTimeInUiLocale,
+      showDashboardVersion,
+      showDashboardGroup,
+    });
+  }, [tablePageSize, chartTimeRange, chartStyle, autoRefreshInterval, autoRefreshEnabled, dashboardCardsSortOrder, dashboardCardsSortByGroup, startOfWeek, formatLocale, relativeTimeInUiLocale, showDashboardVersion, showDashboardGroup, currentUser, loadedUserId, updatePreferences]);
 
   const cleanupDatabase = async () => {
     try {
@@ -223,42 +238,12 @@ export const ConfigProvider = ({ children }: { children: React.ReactNode }) => {
   // This avoids race conditions where the user changes a setting before
   // currentUser has resolved, causing the change to not be persisted.
   const persistChartTimeRange = useCallback((range: ChartTimeRange) => {
-    // Use ref to get latest currentUser value, avoiding closure staleness
-    const latestUser = currentUserRef.current;
     setChartTimeRange(range);
-    if (typeof window !== 'undefined') {
-      const userId = latestUser?.id;
-      if (userId) {
-        try {
-          const existing = getUserLocalStorageItem('duplistatus-config', userId);
-          const config = existing ? JSON.parse(existing) : {};
-          config.chartTimeRange = range;
-          setUserLocalStorageItem('duplistatus-config', userId, JSON.stringify(config));
-        } catch (error) {
-          console.error('Failed to persist chartTimeRange:', error);
-        }
-      }
-    }
-  }, []); // No dependencies - uses ref for latest value
+  }, []);
 
   const persistChartStyle = useCallback((style: ChartStyle) => {
-    // Use ref to get latest currentUser value, avoiding closure staleness
-    const latestUser = currentUserRef.current;
     setChartStyle(style);
-    if (typeof window !== 'undefined') {
-      const userId = latestUser?.id;
-      if (userId) {
-        try {
-          const existing = getUserLocalStorageItem('duplistatus-config', userId);
-          const config = existing ? JSON.parse(existing) : {};
-          config.chartStyle = style;
-          setUserLocalStorageItem('duplistatus-config', userId, JSON.stringify(config));
-        } catch (error) {
-          console.error('Failed to persist chartStyle:', error);
-        }
-      }
-    }
-  }, []); // No dependencies - uses ref for latest value
+  }, []);
 
   return (
     <ConfigContext.Provider

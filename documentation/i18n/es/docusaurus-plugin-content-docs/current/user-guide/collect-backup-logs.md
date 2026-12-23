@@ -60,7 +60,7 @@ Si el mismo servidor aparece más de una vez después de recopilar registros de 
 
 La recopilación de registros de Copia de seguridad requiere que el servidor de duplicati sea accesible desde la instalación de **duplistatus**. Si encuentra problemas, compruebe lo siguiente:
 
-- Confirme que el Nombre de host (o Dirección IP) y el Número de Puerto son correctos. Puede Comprobar esto accediendo a la interfaz de usuario del servidor de duplicati en su navegador (p. ej., `http://hostname:port`).
-- Compruebe que **duplistatus** puede conectarse al servidor de duplicati. Un problema común es la resolución de nombres DNS (el Sistema no puede encontrar el servidor por su Nombre de host). Consulte más información en la [sección de solución de problemas](troubleshooting.md#collect-backup-logs-not-working).
+- Compruebe que el Nombre de host (o Dirección IP) y el Número de puerto sean correctos. Puede Probar esto accediendo a la interfaz de usuario del servidor duplicati en su navegador (p. ej., `http://hostname:port`).
+- Comprobar que **duplistatus** puede conectarse al servidor duplicati. Un problema común es la resolución de nombres DNS (el Sistema no puede encontrar el servidor por su Nombre de host). Consulte más información en la [sección de solución de problemas](troubleshooting.md#collect-backup-logs-not-working).
 - Asegúrese de que la Contraseña que proporcionó sea correcta.
-- En duplicati 2.4+, la recopilación lee el machine-id de la Configuración del servidor de duplicati cuando la opción Predeterminada de systeminfo está vacía.
+- En Duplicati 2.4+, `/api/v1/systeminfo` deja la opción `machine-id` Predeterminada vacía y `/api/v1/serversettings` solo incluye `--machine-id` cuando se anula explícitamente. Cuándo ninguno proporciona un id, **duplistatus** asigna un ID de servidor provisional (`pending-*`) utilizando el `MachineName` del servidor y lo fusiona automáticamente en el `machine-id` real de Duplicati tan pronto como llega la primera Copia de seguridad Subir.

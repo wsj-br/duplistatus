@@ -62,6 +62,7 @@ The `upgrade-dependencies.sh` script automates the entire dependency upgrade pro
 - Updates the workspace pnpm lockfile and installs dependencies
 - Updates the browserslist database
 - Checks for vulnerabilities (`pnpm audit`) and applies non-breaking fixes (`pnpm audit --fix`)
+- Runs `pnpm check:domutils-compat` when that script is present, and prints whether the temporary `packages/domutils-compat` wrapper can be removed
 - **Prioritises security**: if a vulnerable direct dependency can only be fixed by a build-breaking upgrade, the safe version is force-applied and the build errors are reported so the code can be updated for compatibility
 - Prints a summary (upgraded vs. build-breaking packages skipped, vulnerabilities fixed/remaining, and a manifest snapshot path for manual rollback)
 - Copies `package.json` and lockfiles with `/usr/bin/cp` so a sourced interactive `cp` alias (for example `cp -i`) does not prompt to overwrite those files
@@ -167,7 +168,7 @@ pnpm i18n:tools --local
 pnpm i18n:tools --remote
 ```
 
-Points this repo at a sibling [ai-i18n-tools](https://github.com/wsj-br/ai-i18n-tools) checkout or back at the published npm package, then prints the resolved version. `--local` writes `link:../ai-i18n-tools` (override the path with `--path` or `AI_I18N_TOOLS_PATH`) so `pnpm i18n:*` and `ai-i18n-tools/runtime` both use that tree. `--remote` installs the latest npm version as `^x.y.z`. Do not commit the `link:` specifier.
+Points this repo at a sibling [ai-i18n-tools](https://github.com/wsj-br/ai-i18n-tools) checkout or back at the published npm package, then prints the resolved version. `--local` writes `link:../ai-i18n-tools` (override the path with `--path` or `AI_I18N_TOOLS_PATH`) so `pnpm i18n:*` and `ai-i18n-tools/runtime` both use that tree. The Next.js dev server follows that checkout while the link is present; restart `pnpm dev` after switching. `--remote` installs the latest npm version as `^x.y.z`. Do not commit the `link:` specifier.
 
 ## Compare versions between development and Docker {/* #compare-versions-between-development-and-docker */}
 

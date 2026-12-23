@@ -62,11 +62,11 @@
 - **备份信息**：备份的时间戳及其 ID。
 - **备份统计信息**：已报告计数器、大小和持续时间的摘要。
 - **日志摘要**：已报告消息的数量。
-- **可用版本**：可用版本列表（仅在日志中接收到该信息时显示）。
-- **消息/警告/错误**：完整的执行日志。副标题指示日志是否已被 duplicati 服务器截断。
+- **可用版本**：可用版本列表（仅在日志中接收到相关信息时显示）。
+- **消息/警告/错误**：从 duplicati 接收到的执行日志条目。副标题指示报告包含的条目数少于报告总数时的情况。
 
 <br/>
 
 :::note
-请参阅 [duplicati 配置说明](../installation/duplicati-server-configuration.md) 以了解如何配置 duplicati 服务器以发送完整的执行日志并避免截断。
+[duplicati 配置说明](../installation/duplicati-server-configuration.md#log-lines-and-available-versions)解释了如何包含日志条目并调整报告限制。可用版本报告为所选运行页，共；duplistatus 不会验证这些版本是否仍可恢复。
 :::

@@ -60,7 +60,7 @@ Se o mesmo servidor aparecer mais de uma vez após a coleta de logs de Backup (o
 
 A coleta de logs de Backup requer que o servidor duplicati esteja acessível a partir da instalação do **duplistatus**. Se você encontrar problemas, verifique o seguinte:
 
-- Confirme se o Nome de host (ou Endereço IP) e o Número da Porta estão corretos. Você pode Verificar isso acessando a interface do usuário do servidor duplicati no seu navegador (por exemplo, `http://hostname:port`).
-- Verifique se o **duplistatus** consegue se conectar ao servidor duplicati. Um problema comum é a resolução de nomes DNS (o Sistema não consegue encontrar o servidor pelo seu Nome de host). Veja mais na [seção de solução de problemas](troubleshooting.md#collect-backup-logs-not-working).
-- Certifique-se de que a Senha fornecida está correta.
-- No duplicati 2.4+, a coleta lê o machine-id das Configurações do servidor duplicati Quando a opção Padrão de systeminfo está vazia.
+- Verifique se o Nome de host (ou Endereço IP) e o Número da Porta estão corretos. Você pode Testar isso acessando a interface do servidor duplicati no seu navegador (por exemplo, `http://hostname:port`).
+- Verificar se o **duplistatus** consegue se conectar ao servidor duplicati. Um problema comum é a resolução de nomes DNS (o Sistema não consegue encontrar o servidor pelo seu Nome de host). Veja mais na [seção de solução de problemas](troubleshooting.md#collect-backup-logs-not-working).
+- Garanta que a Senha fornecida esteja correta.
+- No Duplicati 2.4+, `/api/v1/systeminfo` deixa a opção `machine-id` como Padrão vazia e `/api/v1/serversettings` apenas inclui `--machine-id` quando explicitamente substituído. Quando nenhum fornece um id, o **duplistatus** atribui um ID do servidor provisório (`pending-*`) usando o `MachineName` do servidor e o mescla automaticamente ao `machine-id` real do Duplicati assim que o primeiro Upload de Backup chegar.

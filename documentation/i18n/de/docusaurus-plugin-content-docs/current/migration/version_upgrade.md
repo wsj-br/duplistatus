@@ -30,6 +30,8 @@ Verwenden Sie die integrierte Datenbank-Backup-Funktion:
 
 Weitere Details finden Sie in der Dokumentation zur [Datenbankwartung](../user-guide/settings/database-maintenance.md#database-backup).
 
+Für eine vollständige Wiederherstellung auf einer anderen Instanz müssen Sie auch die zugehörige `/app/data/.duplistatus.key`-Datei aufbewahren. Der Datenbankexport enthält diese nicht. Halten Sie den Schlüssel privat und behalten Sie dessen `0400`-Berechtigungen bei. Ohne diesen Schlüssel müssen Sie verschlüsselte Einstellungen wie SMTP- und duplicati-Server-Passwörter erneut eingeben.
+
 ### Wenn Sie eine Version vor 1.2.1 verwenden {/* #if-youre-running-a-version-before-121 */}
 
 #### Sicherung {/* #backup */}
@@ -156,6 +158,17 @@ Suchen Sie nach Meldungen wie:
 - `"All migrations completed successfully"`
 
 ## Versionsspezifische Migrationshinweise {/* #version-specific-migration-notes */}
+
+### Upgrade auf Version 1.6.0 (Schema v4.5) {/* #upgrading-to-version-160-schema-v45 */}
+
+- Die Migrationen 4.4 und 4.5 werden beim Start automatisch ausgeführt. Bestehende Server starten als Nicht gruppiert; Backup-Verlauf, Benutzerzugriff und API-Key-Bereiche bleiben erhalten. Eine Neugruppierung oder ein Austausch der Schlüssel ist nicht erforderlich.
+- Wenn Sie [group-scoped upload keys](../user-guide/settings/api-keys-settings.md) verwenden, verschieben Sie bereits registrierte Server in die entsprechende Gruppe, bevor Sie diese auf die neuen Schlüssel umstellen. Ein neuer Server tritt der Gruppe des Schlüssels bei seinem ersten Hochladen bei; ein Server, der bereits über **Backup-Protokolle sammeln** registriert wurde, wird durch einen Upload nicht verschoben.
+- Der Produktionsstart löscht bestehende Sitzungen. Melden Sie sich nach dem Upgrade erneut an. Neue authentifizierte Sitzungen laufen nach 90 Tagen ab, sofern sie nicht vorher ungültig gemacht werden.
+- Nach der nächsten Anmeldung werden bestehende Browser-Werte für Sprache, Design, Format-Gebietsschema und die anderen Anzeigeeinstellungen einmalig in das angemeldete Konto importiert.
+- Ein bestehendes gespeichertes Intervall für die Überprüfung auf überfällige Backups bleibt unverändert. Neue Installationen prüfen alle 10 Minuten auf Überfällige Backups.
+- Unveränderte gespeicherte Benachrichtigungsvorlagen werden automatisch aktualisiert, um `{server_group}` einzuschließen. Wenn Sie eine Vorlage angepasst haben, fügen Sie `{server_group}` selbst hinzu oder setzen Sie diese Vorlage bzw. Alle Vorlagen auf den Standard unter [Einstellungen → Vorlagen](../user-guide/settings/notification-templates.md) zurück.
+
+Siehe die [release notes](../release-notes.md) für die Änderungen.
 
 ### Upgrade auf Version 0.9.x oder höher (Schema v4.0) {/* #upgrading-to-version-09x-or-later-schema-v40 */}
 
@@ -291,10 +304,10 @@ Wenn Sie ein Rollback auf eine vorherige Version durchführen müssen:
 1. **Container stoppen**: `docker stop <container-name>` (oder `podman stop <container-name>`)
 2. **Sicherung finden**: 
    - Wenn Sie eine Sicherung über die Weboberfläche (Version 1.2.1+) erstellt haben, verwenden Sie diese heruntergeladene Sicherungsdatei
-   - Wenn Sie eine manuelle Volume-Sicherung erstellt haben, entpacken Sie diese zuerst
-   - Automatische Migrationssicherungen befinden sich im Datenverzeichnis (mit Zeitstempel versehene `.db`-Dateien)
+   - Wenn Sie eine manuelle Volumesicherung erstellt haben, entpacken Sie diese zuerst
+   - Automatische Migrationssicherungen befinden sich im Datenverzeichnis (mit Zeitstempel versehene `.db` Dateien)
 3. **Datenbank wiederherstellen**: 
-   - **Für Sicherungen über die Weboberfläche (Version 1.2.1+)**: Verwenden Sie die Wiederherstellungsfunktion in `Settings → Database Maintenance` (siehe [Datenbankwartung](../user-guide/settings/database-maintenance.md#database-restore))
+   - **Für Sicherungen über die Weboberfläche (Version 1.2.1+)**: Verwenden Sie die Wiederherstellungsfunktion unter **Einstellungen → Datenbankwartung** (siehe [Datenbankwartung](../user-guide/settings/database-maintenance.md#database-restore))
    - **Für manuelle Sicherungen**: Ersetzen Sie `backups.db` in Ihrem Datenverzeichnis/Volume durch die Sicherungsdatei
 4. **Vorherige Image-Version verwenden**: Laden Sie das vorherige Container-Image herunter und führen Sie es aus
 5. **Container starten**: Starten Sie mit der vorherigen Version
@@ -355,13 +368,15 @@ docker inspect duplistatus --format '{{.Config.Image}}'
 | 0.6.x und früher           | v1.0           | Ursprüngliches Schema                              |
 | 0.7.x                      | v2.0, v3.0     | Konfigurationen hinzugefügt, Maschinen → Server umbenannt |
 | 0.8.x                      | v3.1           | Erweiterte Sicherungsfelder, Verschlüsselungsunterstützung |
-| 0.9.x, 1.0.x, 1.1.x, 1.2.x, 1.3.x | v4.0           | Benutzerzugriffskontrolle, Authentifizierung, Audit-Logging |
+| 0.9.x–1.4.x                | v4.0           | Benutzerzugriffssteuerung, Authentifizierung, Audit-Protokollierung |
+| 1.5.x                      | v4.1–v4.3      | API-Schlüssel, Tägliche Zusammenfassung und benutzerspezifischer Serverzugriff |
+| 1.6.0                      | v4.4, v4.5     | Servergruppen, Tägliche Zusammenfassung für Gruppen und E-Mail-Empfänger für Backups sowie API-Schlüssel mit Gruppenbereich |
 
 ## Hilfe erhalten {/* #getting-help */}
 
-- **Dokumentation**: [Benutzerhandbuch](../user-guide/overview.md)
-- **API-Referenz**: [API-Dokumentation](../api-reference/overview.md)
-- **API-Änderungen**: [Rückwärtsinkompatible API-Änderungen](api-changes.md)
-- **Versionshinweise**: Prüfen Sie die versionsspezifischen Versionshinweise auf detaillierte Änderungen
+- **Dokumentation**: [User Guide](../user-guide/overview.md)
+- **API-Referenz**: [API Documentation](../api-reference/overview.md)
+- **API-Änderungen**: [Backward-incompatible API changes](api-changes.md)
+- **Release-Hinweise**: Prüfen Sie die [release notes](../release-notes.md) für detaillierte Änderungen
 - **Community**: [GitHub Discussions](https://github.com/wsj-br/duplistatus/discussions)
 - **Probleme**: [GitHub Issues](https://github.com/wsj-br/duplistatus/issues)

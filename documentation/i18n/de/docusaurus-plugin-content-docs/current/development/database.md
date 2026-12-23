@@ -9,6 +9,8 @@ Die Datenbank wird im Anwendungsdatenverzeichnis gespeichert:
 - **Docker-Volume**: `duplistatus_data:/app/data`
 - **Dateiname**: `backups.db`
 
+Das Datenverzeichnis enthält auch `.duplistatus.key`, das zum Wiederherstellen verschlüsselter Einstellungen benötigt wird. Siehe [Database Backup](../user-guide/settings/database-maintenance.md#database-backup).
+
 ## Datenbank-Migrationssystem {/* #database-migration-system */}
 
 duplistatus verwendet ein automatisiertes Migrationssystem, um Änderungen am Datenbankschema zwischen Versionen zu verwalten.
@@ -25,10 +27,10 @@ Im Folgenden sind die historischen Migrationsversionen aufgeführt, die die Date
 - **Schema v4.1** (Anwendung v1.5.x): `api_keys` und Standardkonfigurationsschlüssel für optionale API-Schlüssel-Authentifizierung, IP-Allowlists und Upload-Limits hinzugefügt
 - **Schema v4.2** (Anwendung v1.5.x): `daily_summary_deliveries`-Ledger und Standard-`daily_summary`-Konfiguration für optionale Benachrichtigungen zur täglichen Zusammenfassung hinzugefügt
 - **Schema v4.3** (Anwendung v1.5.x): `users.access_all_servers` und `user_servers` für benutzerbezogenen Serverzugriff hinzugefügt
-- **Schema v4.4** (Anwendung v1.5.x): `server_groups`, `servers.group_id`, `users.access_group_id`, Gruppierung der Tägliche Zusammenfassung-Berichte sowie Zeilen für die Zustellung an Empfänger hinzugefügt
-- **Schema v4.5** (Anwendung v1.5.x): `server_groups.notification_recipients_json` für E-Mail-Empfänger für Backups und `api_keys.group_id` für eine optionale Gruppe für einen Lesen- oder Hochladen-Schlüssel hinzugefügt
+- **Schema v4.4** (Anwendung v1.6.0): `server_groups`, `servers.group_id`, `users.access_group_id`, Tägliche Zusammenfassung-Berichte für Gruppen und Zustellungszeilen pro Empfänger hinzugefügt
+- **Schema v4.5** (Anwendung v1.6.0): `server_groups.notification_recipients_json` für E-Mail-Empfänger für Backups und `api_keys.group_id` für eine optionale Gruppe für einen Lesen- oder Hochladen-Schlüssel hinzugefügt
 
-Die aktuelle Anwendungsversion (v1.5.x) verwendet **Schema v4.5** als neueste Version des Datenbankschemas.
+Version 1.6.0 verwendet **Schema v4.5**.
 
 ### Migrationsprozess {/* #migration-process */}
 
@@ -167,9 +169,10 @@ Speichert die Konfigurationseinstellungen der Anwendung.
 - `ntfy_config`: NTFY-Benachrichtigungseinstellungen
 - `overdue_tolerance`: Toleranzeinstellungen für Überfälliges Backup
 - `notification_templates`: Vorlagen für Benachrichtigungsnachrichten
-- `daily_summary`: Modus für Tägliche Zusammenfassung, Zeitplan, Zeitzone, optionale Öffentliche Dashboard-URL und optionaler SMTP-Empfänger-Override (`smtpRecipient`; leer verwendet E-Mail-Einstellungen; eine durch Kommas getrennte Liste ersetzt diesen Empfänger und jede Adresse erhält dieselbe Zusammenfassung)
+- `daily_summary`: Modus „Tägliche Zusammenfassung“, Zeitplan, Zeitzone, optionale „Öffentliche Dashboard-URL“ und optionaler „SMTP-Empfänger“-Override (`smtpRecipient`; leer bedeutet Verwendung der „E-Mail-Einstellungen“; eine durch Kommas getrennte Liste ersetzt diesen Empfänger, und jede Adresse erhält dieselbe Zusammenfassung)
 - `cron_service`: Cron-Task-Zeitpläne, einschließlich `daily-summary-dispatch` (`minute hour * * *` von `daily_summary.utcTime`)
-- `audit_retention_days`: Aufbewahrungszeitraum für Audit-Protokolle (Standard: 90 Tage)
+- `audit_retention_days`: Aufbewahrungszeitraum für die „Aufbewahrung der Audit-Protokolle“ (Standard: 90 Tage)
+- `user.<userId>`: Anzeige- und Sprachpräferenzen pro „Benutzer“ (JSON). „Erstellt“, wenn der „Benutzer“ seine Präferenzen zum ersten Mal speichert oder importiert. Wird mit dem Benutzerkonto gelöscht.
 
 ### Datenbank-Versionstabelle {/* #database-version-table */}
 
@@ -314,9 +317,9 @@ Sitzungen werden in der Datenbank mit In-Memory-Fallback gespeichert:
 - **Primärer Speicher**: Datenbankgestützte Sitzungstabelle
 - **Fallback**: In-Memory-Speicher (Legacy-Unterstützung oder Fehlerfälle)
 - **Sitzungs-ID**: Kryptografisch sichere zufällige Zeichenfolge
-- **Expiration**: Konfigurierbares Sitzungs-Timeout
-- **CSRF Protection**: Schutz vor Cross-Site Request Forgery
-- **Automatic Cleanup**: Abgelaufene Sitzungen werden automatisch entfernt
+- **Ablauf**: 90 Tage ab Sitzungserstellung; die Anmeldung startet eine neue Sitzung. Der Start der Produktion und Datenbank wiederherstellen löschen vorhandene Sitzungen.
+- **CSRF-Schutz**: Schutz vor Cross-Site Request Forgery
+- **Automatische Bereinigung**: Abgelaufen Sitzungen werden automatisch entfernt
 
 ### Session API Endpoints {/* #session-api-endpoints */}
 

@@ -64,10 +64,11 @@ O script `upgrade-dependencies.sh` automatiza todo o processo de atualização d
 - Realiza atualizações **build-safe** para cada pacote: `npm-check-updates` resolve as versões mais recentes, então a instalação e `typecheck`/`lint` são executados a partir da raiz do workspace. Atualizações que falham na verificação são divididas editando `package.json` (não `pnpm add`, que o pnpm rejeita na raiz do workspace). Gates de peer integrados fixam `eslint` e `typescript` Quando `eslint-plugin-react` / `typescript-eslint` ainda não permitem a versão major mais recente.
 - Atualiza o arquivo de bloqueio do pnpm do workspace e instala as dependências
 - Atualiza o banco de dados browserslist
-- Verifica Erros de vulnerabilidades (`pnpm audit`) e aplica correções que não quebram o build (`pnpm audit --fix`)
-- **Prioriza a segurança**: se uma dependência direta vulnerável só puder ser corrigida por uma atualização que quebra o build, a versão segura é aplicada à força e os Erros de build são relatados para que o código possa ser atualizado para compatibilidade
-- Imprime um resumo (pacotes atualizados vs. pacotes Ignorado que quebram o build, vulnerabilidades corrigidas/restantes e um caminho de snapshot de manifesto para reversão manual)
-- Copia `package.json` e arquivos de bloqueio com `/usr/bin/cp` para que um Alias `cp` interativo (por exemplo, `cp -i`) não solicite a substituição desses arquivos
+- Verifica vulnerabilidades (`pnpm audit`) e aplica correções que não quebram a compatibilidade (`pnpm audit --fix`)
+- Executa `pnpm check:domutils-compat` quando esse script está presente e imprime se o wrapper temporário `packages/domutils-compat` pode ser removido
+- **Prioriza a segurança**: se uma dependência direta vulnerável só puder ser corrigida por uma atualização que quebra o build, a versão segura é aplicada forçadamente e os Erros de build são relatados para que o código possa ser atualizado para compatibilidade
+- Imprime um resumo (pacotes atualizados vs. pacotes que quebram o build que foram Ignorado, vulnerabilidades corrigidas/restantes e um caminho de snapshot do manifesto para reversão manual)
+- Copia `package.json` e arquivos de bloqueio com `/usr/bin/cp` para que um Alias `cp` interativo (por exemplo, `cp -i`) não solicite a substituição desses Arquivos
 
 Este script fornece um fluxo de trabalho completo para manter as dependências atualizadas e seguras.
 
@@ -87,8 +88,8 @@ Este script atualiza automaticamente as informações de Versão em vários Arqu
 - Extrai a versão de `package.json`
 - Atualiza o arquivo `.env` com a variável `VERSION` (cria o arquivo caso ele não exista)
 - Atualiza o `Dockerfile` com a variável `VERSION` (se ele existir)
-- Atualiza o campo de {{Versão}} `documentation/package.json` (se existir)
-- Atualiza apenas se a {{Versão}} tiver mudado
+- Atualiza o campo de `documentation/package.json` Versão (se existir)
+- Atualiza apenas se a versão tiver mudado
 - Fornece feedback sobre cada operação
 
 ## Publicar um release no GitHub {/* #publish-a-github-release */}
@@ -98,7 +99,7 @@ pnpm release:github:dry
 pnpm release:github
 ```
 
-`pnpm release:github:dry` reescreve `README.md` e `RELEASE_NOTES_github_<version>.md` ignorados pelo git, e para se arquivos rastreados mudarem para que você possa confirmá-los primeiro. `pnpm release:github` atualiza apenas esse arquivo de notas, marca a {{Versão}} `v<package.json version>` no HEAD, publica o release no GitHub e implanta o site Docusaurus. Veja [Gerenciamento de Release](./release-management.md).
+`pnpm release:github:dry` reescreve `README.md` e `RELEASE_NOTES_github_<version>.md` ignorados pelo git, e para se arquivos rastreados mudarem para que você possa confirmá-los primeiro. `pnpm release:github` atualiza apenas esse arquivo de notas, marca `v<package.json version>` no HEAD, publica o release do GitHub e implanta o site Docusaurus. Veja [Release Management](./release-management.md).
 
 ## Script de pré-verificações {/* #pre-checks-script */}
 
@@ -171,7 +172,7 @@ pnpm i18n:tools --local
 pnpm i18n:tools --remote
 ```
 
-Aponta este repositório para um checkout irmão [ai-i18n-tools](https://github.com/wsj-br/ai-i18n-tools) ou Voltar para o pacote npm Publicado, e então imprime a Versão resolvida. `--local` escreve `link:../ai-i18n-tools` (substitua o caminho com `--path` ou `AI_I18N_TOOLS_PATH`) para que `pnpm i18n:*` e `ai-i18n-tools/runtime` usem essa árvore. `--remote` instala a versão mais recente do npm como `^x.y.z`. Não faça commit do especificador `link:`.
+Aponta este repositório para um checkout irmão [ai-i18n-tools](https://github.com/wsj-br/ai-i18n-tools) ou de volta para o pacote npm Publicado, e então imprime a Versão resolvida. `--local` grava `link:../ai-i18n-tools` (substitua o caminho com `--path` ou `AI_I18N_TOOLS_PATH`) para que `pnpm i18n:*` e `ai-i18n-tools/runtime` usem essa árvore. O servidor de desenvolvimento do Next.js segue esse checkout enquanto o link estiver presente; reinicie o `pnpm dev` após alternar. `--remote` instala a versão npm mais recente como `^x.y.z`. Não faça commit do especificador `link:`.
 
 ## Comparar versões entre o ambiente de desenvolvimento e o Docker {/* #compare-versions-between-development-and-docker */}
 

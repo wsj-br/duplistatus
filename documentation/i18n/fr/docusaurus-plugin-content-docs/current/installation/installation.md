@@ -253,10 +253,10 @@ podman pod rm -f duplistatus-pod
 
 ## Configuration essentielle {/* #essential-configuration */}
 
-1. Configurez vos [serveurs duplicati](duplicati-server-configuration.md) pour envoyer les messages de journal de sauvegarde à duplistatus (requis). Sur duplicati 2.0.9.106 et versions ultérieures, utilisez `--send-http-json-urls` comme décrit dans ce guide.
-2. Connexion à duplistatus – voir les instructions dans le [Guide de l'utilisateur](../user-guide/overview.md#accessing-the-dashboard).
-3. Collecter les journaux de sauvegarde – utilisez la fonctionnalité [Collecter les journaux de sauvegarde](../user-guide/collect-backup-logs.md) pour remplir la base de données avec les données de sauvegarde historiques de tout vos serveurs duplicati. Cela met également à jour automatiquement les intervalles de Surveillance des sauvegardes en fonction de la configuration de chaque serveur.
-4. Configurer les paramètres du serveur – définissez des alias et des notes de serveur dans [Paramètres → Serveur](../user-guide/settings/server-settings.md) pour rendre votre tableau de bord plus informatif.
+1. Configurez vos [serveurs duplicati](duplicati-server-configuration.md) pour envoyer les messages de journal de sauvegarde à duplistatus (requis). Les administrateurs peuvent appliquer les paramètres depuis [**Configurer un nouveau serveur**](../user-guide/settings/server-settings.md#set-up-new-server). Sur duplicati 2.0.9.106 et versions ultérieures, l'alternative manuelle est `--send-http-json-urls` comme décrit dans ce guide.
+2. Connexion à duplistatus – consultez les instructions dans le [Guide de l'utilisateur](../user-guide/overview.md#accessing-the-dashboard).
+3. Collecter les journaux de sauvegarde initiaux – **Configurer un nouveau serveur** peut les collecter immédiatement. Vous pouvez également utiliser [Collecter les journaux de sauvegarde](../user-guide/collect-backup-logs.md) pour remplir la base de données avec les données de sauvegarde historiques de tous vos serveurs duplicati. Cela met également à jour automatiquement les intervalles de Surveillance des sauvegardes en fonction de la configuration de chaque serveur.
+4. Configurer les paramètres du serveur – configurez les alias et les notes du serveur dans [Paramètres → Serveur](../user-guide/settings/server-settings.md) pour rendre votre tableau de bord plus informatif.
 5. Configurer les paramètres NTFY – configurez les notifications via NTFY dans [Paramètres → NTFY](../user-guide/settings/ntfy-settings.md).
 6. Configurer les paramètres e-mail – configurez les Notifications par e-mail dans [Paramètres → E-mail](../user-guide/settings/email-settings.md).
 7. Configurer les notifications de sauvegarde – configurez les notifications par sauvegarde ou par serveur dans [Paramètres → Notifications de sauvegarde](../user-guide/settings/backup-notifications-settings.md).

@@ -1,6 +1,6 @@
 # Servergruppen {/* #server-groups */}
 
-Administratoren verwalten Gruppen unter **Einstellungen → Servergruppen**. Jeder Server gehört zu einer Gruppe oder bleibt **Nicht gruppiert**. Dieselben Gruppen filtern das Dashboard, schränken einen Benutzer ein und können eine Tägliche Zusammenfassung senden.
+Administratoren verwalten Gruppen unter **Einstellungen → Servergruppen**. Jeder Server gehört zu einer Gruppe oder bleibt **Nicht gruppiert**. Verwenden Sie Gruppen, um das Dashboard zu filtern, einen Benutzer oder einen [API-Schlüssel](api-keys-settings.md) einzuschränken und eine Sicherungs-E-Mail oder eine [Tägliche Zusammenfassung](daily-summary-settings.md#group-summaries) an die für diese Gruppe verantwortlichen Personen zu senden.
 
 ![Servergruppen](../../assets/screen-settings-server-groups.png)
 
@@ -16,8 +16,8 @@ Die Bestätigung listet auf, wer Zugriff erhält oder verliert, einschließlich 
 
 Jede benannte Gruppe hat neben ihrem Namen Symbole zum Umbenennen, für Backup-E-Mail und zum Löschen. Beim Löschen einer Gruppe werden die Server aus der Gruppierung entfernt und ihr Backup-Verlauf bleibt erhalten. Benutzer, die auf diese Gruppe beschränkt waren, sehen keine Server, bis ein Administrator ihnen wieder Zugriff zuweist. Eine aktivierte Tägliche Zusammenfassung für diese Gruppe wird beendet, frühere Zustellungen bleiben jedoch erhalten. Lese- und Hochlade-API-Schlüssel, die für diese Gruppe erstellt wurden, werden deaktiviert und nicht in Schlüssel für jeden einzelnen Server umgewandelt.
 
-**E-Mail-Empfänger für Backups** sind von der Empfängerliste für die Tägliche Zusammenfassung getrennt. Die hier eingetragenen Adressen werden zu berechtigten E-Mails über Sicherungsergebnisse und überfällige Sicherungen hinzugefügt, zusammen mit den Empfängern, die bereits für diesen Server oder Job konfiguriert sind. An dieselbe Adresse wird eine Kopie gesendet. Eine leere Liste ändert nichts. NTFY bleibt unverändert.
+**E-Mail-Empfänger für Backups** sind getrennt von der Empfängerliste für die Tägliche Zusammenfassung. Adressen hier werden zu berechtigten E-Mails für Sicherungsergebnisse und überfällige Benachrichtigungen hinzugefügt. Wenn eine Adresse denselben Alarm bereits über die bestehenden Benachrichtigungseinstellungen erhält, fügt die Gruppe keine weitere Kopie hinzu. Eine leere Liste bewirkt keine Änderung. NTFY bleibt unverändert.
 
 ## Server-Seite {/* #servers-page */}
 
-**Einstellungen → Server** listet Server unter ihrer jeweiligen Gruppe auf, sobald eine Gruppe einen Server enthält. **Servergruppen verwalten**, neben **Änderungen speichern**, öffnet diese Seite.
+**Einstellungen → Server** listet Server unter ihrer jeweiligen Gruppe auf, sobald eine Gruppe einen Server enthält. **Servergruppen verwalten**, neben **Alle abrufen**, öffnet diese Seite.

@@ -7,13 +7,13 @@
 | Configuración                 | Descripción                                                      |
 |:------------------------|:-----------------------------------------------------------------|
 | **Nombre de host del servidor SMTP**    | El servidor SMTP de su proveedor de correo electrónico (p. ej., `smtp.gmail.com`).      |
-| **Puerto del servidor SMTP**    | Número de puerto (normalmente `25` para SMTP simple, `587` para STARTTLS o `465` para SSL/TLS directo). |
+| **Puerto del servidor SMTP** | Número de puerto (normalmente `25` para SMTP simple, `587` para STARTTLS o `465` para SSL/TLS directo). El campo conserva los dígitos que escribe y comienza vacío hasta que se guarda un valor. |
 | **Tipo de conexión**     | Seleccione entre SMTP simple, STARTTLS o SSL/TLS directo. El valor predeterminado es SSL/TLS directo para configuraciones nuevas. |
 | **Autenticación SMTP** | Alternar para habilitar o deshabilitar la autenticación SMTP. Cuando está deshabilitado, los campos de nombre de usuario y contraseña no son necesarios. |
 | **Nombre de usuario SMTP**       | Su dirección de correo electrónico o nombre de usuario (obligatorio cuando la autenticación está habilitada). |
 | **Contraseña SMTP**       | Su contraseña de correo electrónico o contraseña específica de la aplicación (obligatorio cuando la autenticación está habilitada). |
 | **Nombre del remitente**         | Nombre para mostrar que aparece como remitente en las notificaciones por correo electrónico (opcional, el valor predeterminado es "duplistatus"). |
-| **Dirección del remitente**        | Dirección de correo electrónico que se muestra como remitente. Obligatorio para conexiones SMTP simple o cuando la autenticación está deshabilitada. Toma como valor predeterminado el nombre de usuario SMTP cuando la autenticación está habilitada. Nota: algunos proveedores de correo electrónico sobrescribirán el `From Address` con el `SMTP Server Username`. |
+| **Dirección del remitente**        | Dirección de correo electrónico que se muestra como remitente. Obligatorio para conexiones SMTP simple o cuando la autenticación está deshabilitada. Se establece por defecto en el nombre de usuario SMTP cuando la autenticación está habilitada. Nota: algunos proveedores de correo electrónico sobrescribirán la **Dirección del remitente** con el **Nombre de usuario del servidor SMTP**. |
 | **Correo electrónico del destinatario**     | La dirección de correo electrónico para recibir notificaciones. Debe tener un formato de dirección de correo electrónico válido. |
 
 Un icono verde <IIcon2 icon="lucide:mail" color="green"/> junto a **Correo electrónico** en la barra lateral significa que su configuración es válida. Si el icono es amarillo <IIcon2 icon="lucide:mail" color="yellow"/>, su configuración no es válida o no está configurada.

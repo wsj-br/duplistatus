@@ -1,12 +1,17 @@
 import MarkdownIt from 'markdown-it';
 import sanitizeHtml from 'sanitize-html';
-import juice from 'juice';
-import { convert } from 'html-to-text';
+import { inline } from '@css-inline/css-inline';
+import {
+  convert,
+  type DomNode,
+  type FormatCallback,
+} from 'html-to-text';
 import {
   EMAIL_HTML_MAX_BYTES,
   sanitizePlainSubject,
   utf8ByteLength,
 } from '@/lib/notification-template-validation';
+import { displayWidth, padEndDisplay } from '@/lib/unicode-display-width';
 
 const TOKEN_START = '\uE000';
 const TOKEN_END = '\uE001';
@@ -142,10 +147,13 @@ export function renderMarkdownEmail(
   const markdownHtml = markdown.render(tokenizedBody);
   const withValues = replaceTokens(markdownHtml, values);
   const sanitized = sanitizeHtml(decorateTables(withValues), SANITIZE_OPTIONS);
-  const inlined = juice.inlineContent(wrapEmailShell(sanitized), EMAIL_CSS, {
-    removeStyleTags: true,
-    preserveMediaQueries: false,
-    preserveFontFaces: false,
+  const inlined = inline(wrapEmailShell(sanitized), {
+    extraCss: EMAIL_CSS,
+    styleTags: 'inline',
+    linkTags: 'remove',
+    keepUninlinedCss: 'none',
+    cssToAttributes: true,
+    keepClasses: true,
   });
 
   let html = inlined;
@@ -155,9 +163,12 @@ export function renderMarkdownEmail(
 
   const text = convert(sanitized, {
     wordwrap: 80,
+    formatters: {
+      alignedDataTable: formatAlignedDataTable,
+    },
     selectors: [
       { selector: 'a', options: { hideLinkHrefIfSameAsText: true } },
-      { selector: 'table', format: 'dataTable' },
+      { selector: 'table', format: 'alignedDataTable' },
     ],
   }).trim();
 
@@ -260,6 +271,107 @@ export function substitutePlainTemplate(template: string, values: PlaceholderVal
     return match;
   });
 }
+
+interface PlainTableCell {
+  colspan: number;
+  rowspan: number;
+  text: string;
+}
+
+function cellColspan(cellNode: DomNode): number {
+  const raw = cellNode.attribs?.colspan;
+  const parsed = typeof raw === 'string' ? Number.parseInt(raw, 10) : 1;
+  return Number.isFinite(parsed) && parsed > 0 ? parsed : 1;
+}
+
+function alignedTableToString(tableRows: PlainTableCell[][], colSpacing: number): string {
+  const grid = tableRows.map((row) => {
+    const cells: string[] = [];
+    for (const cell of row) {
+      cells.push(cell.text.replace(/\n/g, ' '));
+      for (let span = 1; span < cell.colspan; span += 1) {
+        cells.push('');
+      }
+    }
+    return cells;
+  });
+  const columnCount = grid.reduce((max, row) => Math.max(max, row.length), 0);
+  const widths = Array.from({ length: columnCount }, () => 0);
+  for (const row of grid) {
+    for (let column = 0; column < row.length; column += 1) {
+      widths[column] = Math.max(widths[column], displayWidth(row[column] ?? ''));
+    }
+  }
+  const spacing = ' '.repeat(colSpacing);
+  return grid
+    .map((row) => row
+      .map((cell, column) => (
+        column === row.length - 1 ? cell : padEndDisplay(cell, widths[column] ?? 0)
+      ))
+      .join(spacing)
+      .trimEnd())
+    .join('\n');
+}
+
+const formatAlignedDataTable: FormatCallback = (elem, walk, builder, formatOptions) => {
+  builder.openTable();
+  for (const child of elem.children ?? []) {
+    walkTable(child);
+  }
+  builder.closeTable({
+    tableToString: (rows) => alignedTableToString(rows, formatOptions.colSpacing ?? 3),
+    leadingLineBreaks: formatOptions.leadingLineBreaks,
+    trailingLineBreaks: formatOptions.trailingLineBreaks,
+  });
+
+  function formatCell(cellNode: DomNode): void {
+    builder.openTableCell({ maxColumnWidth: formatOptions.maxColumnWidth });
+    walk(cellNode.children ?? [], builder);
+    builder.closeTableCell({ colspan: cellColspan(cellNode), rowspan: 1 });
+  }
+
+  function walkTable(node: DomNode): void {
+    if (node.type !== 'tag') {
+      return;
+    }
+
+    const formatHeaderCell = (formatOptions.uppercaseHeaderCells !== false)
+      ? (cellNode: DomNode) => {
+        builder.pushWordTransform((str) => str.toUpperCase());
+        formatCell(cellNode);
+        builder.popWordTransform();
+      }
+      : formatCell;
+
+    switch (node.name) {
+      case 'thead':
+      case 'tbody':
+      case 'tfoot':
+      case 'center':
+        for (const child of node.children ?? []) {
+          walkTable(child);
+        }
+        return;
+      case 'tr': {
+        builder.openTableRow();
+        for (const child of node.children ?? []) {
+          if (child.type !== 'tag') {
+            continue;
+          }
+          if (child.name === 'th') {
+            formatHeaderCell(child);
+          } else if (child.name === 'td') {
+            formatCell(child);
+          }
+        }
+        builder.closeTableRow();
+        return;
+      }
+      default:
+        return;
+    }
+  }
+};
 
 export function htmlTable(headers: string[], rows: string[][]): string {
   const head = headers

@@ -251,8 +251,8 @@
 
 如果您在更新集成时需要协助：
 
-- **API 参考**：查看 [API 参考](../api-reference/overview.md) 以获取当前端点文档
-- **外部 API**：参阅 [外部 API](../api-reference/external-apis.md) 以获取详细的端点文档
+- **API 参考**：查看 [API 参考](../api-reference/overview.md) 以获取最新的端点文档
+- **外部 API**：请参阅 [外部 API](../api-reference/external-apis.md) 以获取详细的端点文档
 - **迁移指南**：查看 [迁移指南](version_upgrade.md) 以获取常规迁移信息
-- **发行说明**：查看特定版本的 [发行说明](../release-notes/0.8.x.md) 以获取更多背景信息
+- **发行说明**：查看 [发行说明](../release-notes.md) 以获取更多背景信息
 - **支持**：在 [GitHub](https://github.com/wsj-br/duplistatus/issues) 上提交问题以获取支持

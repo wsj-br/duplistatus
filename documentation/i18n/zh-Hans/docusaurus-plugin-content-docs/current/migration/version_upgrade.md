@@ -30,6 +30,8 @@ duplistatus 在升级时会自动迁移你的数据库架构。系统会：
 
 有关更多详细信息，请参阅 [数据库维护](../user-guide/settings/database-maintenance.md#database-backup) 文档。
 
+若要在另一个实例上进行完整还原，请同时保留匹配的 `/app/data/.duplistatus.key` 文件。数据库导出不包含该文件。请保持密钥私密并保留其 `0400` 权限。如果没有该密钥，您将需要重新输入加密设置，例如 SMTP 和 duplicati 服务器密码。
+
 ### 如果你运行的是 1.2.1 之前的版本 {/* #if-youre-running-a-version-before-121 */}
 
 #### 备份 {/* #backup */}
@@ -156,6 +158,17 @@ docker logs <container-name>
 - `"All migrations completed successfully"`
 
 ## 版本特定迁移说明 {/* #version-specific-migration-notes */}
+
+### 升级到 1.6.0 版本 (Schema v4.5) {/* #upgrading-to-version-160-schema-v45 */}
+
+- 迁移 4.4 和 4.5 会在启动时自动运行。现有服务器将以未分组状态启动；备份历史、用户访问权限和 API 密钥范围均会保留。无需重新分组或更换密钥。
+- 如果您使用 [group-scoped upload keys](../user-guide/settings/api-keys-settings.md)，请先将已注册的服务器移至匹配的组中，然后再将其切换为这些密钥。新服务器会在首次上传时加入密钥所属的组；通过 **收集备份日志** 已经注册的服务器不会因上传操作而移动。
+- 生产环境启动会清除现有会话。升级后请重新登录。新的已验证会话在 90 天后过期，除非提前失效。
+- 下次登录后，现有的浏览器语言、主题、格式区域设置以及其他显示设置值将一次性导入到已登录的账户中。
+- 现有的已存储的逾期检查间隔保持不变。新安装的程序每 10 分钟检查一次逾期备份。
+- 未修改的已存储通知模板会自动更新以包含 `{server_group}`。如果您自定义了模板，请自行添加 `{server_group}`，或者在 [设置 → 模板](../user-guide/settings/notification-templates.md) 中将该模板或所有模板重置为默认值。
+
+有关变更内容，请参阅 [release notes](../release-notes.md)。
 
 ### 升级到版本 0.9.x 或更高版本（架构 v4.0） {/* #upgrading-to-version-09x-or-later-schema-v40 */}
 
@@ -289,14 +302,14 @@ docker exec -it duplistatus /app/admin-recovery admin NewPassword123
 如果您需要回滚到以前的版本：
 
 1. **停止容器**：`docker stop <container-name>`（或 `podman stop <container-name>`）
-2. **查找备份**： 
-   - 如果您使用 Web 界面（1.2.1+ 版本）创建了备份，请使用该下载的备份文件
+2. **查找备份**：
+   - 如果您使用 Web 界面（1.2.1 及以上版本）创建了备份，请使用该下载的备份文件
    - 如果您创建了手动卷备份，请先将其解压
    - 自动迁移备份位于数据目录中（带有时间戳的 `.db` 文件）
-3. **还原数据库**： 
-   - **对于 Web 界面备份（1.2.1+ 版本）**：使用 `Settings → Database Maintenance` 中的还原功能（请参阅 [数据库维护](../user-guide/settings/database-maintenance.md#database-restore)）
+3. **恢复数据库**：
+   - **对于 Web 界面备份（1.2.1 及以上版本）**：使用 **设置 → 数据库维护** 中的恢复功能（请参阅 [数据库维护](../user-guide/settings/database-maintenance.md#database-restore)）
    - **对于手动备份**：将数据目录/卷中的 `backups.db` 替换为备份文件
-4. **使用以前的镜像版本**：拉取并运行以前的容器镜像
+4. **使用之前的镜像版本**：拉取并运行之前的容器镜像
 5. **启动容器**：使用以前的版本启动
 
 :::warning
@@ -355,13 +368,15 @@ docker inspect duplistatus --format '{{.Config.Image}}'
 | 0.6.x 和更早版本 | v1.0 | 初始架构 |
 | 0.7.x | v2.0, v3.0 | 添加了配置，将 machines 重命名为 servers |
 | 0.8.x | v3.1 | 增强了备份字段，支持加密 |
-| 0.9.x, 1.0.x, 1.1.x, 1.2.x, 1.3.x | v4.0 | 用户访问控制、身份验证、审计日志 |
+| 0.9.x–1.4.x                | v4.0           | 用户访问控制、身份验证、审计日志 |
+| 1.5.x                      | v4.1–v4.3      | API 密钥、每日摘要和按用户分配的服务器访问权限 |
+| 1.6.0                      | v4.4, v4.5     | 服务器组、组每日摘要和备份邮件收件人，以及组范围的 API 密钥 |
 
 ## 获取帮助 {/* #getting-help */}
 
-- **文档**: [用户指南](../user-guide/overview.md)
-- **API 参考**: [API 文档](../api-reference/overview.md)
-- **API 变更**: [不兼容的 API 变更](api-changes.md)
-- **发行说明**: 查看特定版本的发行说明以了解详细变更
+- **文档**: [User Guide](../user-guide/overview.md)
+- **API 参考**: [API Documentation](../api-reference/overview.md)
+- **API 变更**: [Backward-incompatible API changes](api-changes.md)
+- **发行说明**: 查看 [release notes](../release-notes.md) 以获取详细变更
 - **社区**：[GitHub 讨论](https://github.com/wsj-br/duplistatus/discussions)
 - **问题**：[GitHub 问题](https://github.com/wsj-br/duplistatus/issues)

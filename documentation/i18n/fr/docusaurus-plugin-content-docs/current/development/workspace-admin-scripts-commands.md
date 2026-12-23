@@ -64,9 +64,10 @@ Le script `upgrade-dependencies.sh` automatise l'intégralité du processus de m
 - Effectue des mises à niveau **build-safe** pour chaque paquet : `npm-check-updates` résout les dernières versions, puis l'installation et `typecheck`/`lint` s'exécutent depuis la racine de l'espace de travail. Les mises à niveau qui échouent à la Vérification sont divisées par édition de `package.json` (pas `pnpm add`, que pnpm rejette à la racine de l'espace de travail). Les verrous de pairs intégrés épinglent `eslint` et `typescript` quand `eslint-plugin-react` / `typescript-eslint` ne permettent pas encore la dernière version majeure.
 - Met à jour le fichier de verrouillage pnpm de l'espace de travail et installe les dépendances
 - Met à jour la base de données browserslist
-- Vérifier les vulnérabilités (`pnpm audit`) et applique les correctifs sans rupture (`pnpm audit --fix`)
-- **Priorise la sécurité** : si une dépendance directe vulnérable ne peut être corrigée que par une mise à niveau rompant le build, la version sûre est appliquée de force et les Erreurs de build sont signalées afin que le code puisse être mis à jour pour la compatibilité
-- Imprime un résumé (paquets mis à niveau vs paquets Ignoré car rompant le build, vulnérabilités corrigées/restantes, et un chemin de capture de manifeste pour une restauration manuelle)
+- Vérifie les vulnérabilités (`pnpm audit`) et applique des correctifs sans rupture de compatibilité (`pnpm audit --fix`)
+- Exécute `pnpm check:domutils-compat` quand ce script est présent, et indique si le wrapper temporaire `packages/domutils-compat` peut être supprimé
+- **Priorise la sécurité** : si une dépendance directe vulnérable ne peut être corrigée que par une mise à niveau provoquant une rupture de build, la version sécurisée est appliquée de force et les Erreurs de build sont signalées afin que le code puisse être mis à jour pour assurer la compatibilité
+- Affiche un résumé (paquets mis à niveau vs paquets ignorés pour rupture de build, vulnérabilités corrigées/restantes, et un chemin d'instantané du manifeste pour une restauration manuelle)
 - Copie `package.json` et les fichiers de verrouillage avec `/usr/bin/cp` afin qu'un Alias `cp` interactif sourcé (par exemple `cp -i`) ne demande pas de remplacer ces Fichiers
 
 Ce script fournit un flux de travail complet pour maintenir les dépendances à jour et sécurisées.
@@ -171,7 +172,7 @@ pnpm i18n:tools --local
 pnpm i18n:tools --remote
 ```
 
-Pointe ce dépôt vers un checkout [ai-i18n-tools](https://github.com/wsj-br/ai-i18n-tools) frère ou revient au package npm Publié, puis affiche la version résolue. `--local` écrit `link:../ai-i18n-tools` (remplacez le chemin avec `--path` ou `AI_I18N_TOOLS_PATH`) afin que `pnpm i18n:*` et `ai-i18n-tools/runtime` utilisent tous deux cette arborescence. `--remote` installe la dernière version npm en tant que `^x.y.z`. Ne validez pas le spécificateur `link:`.
+Pointe ce dépôt vers un checkout frère [ai-i18n-tools](https://github.com/wsj-br/ai-i18n-tools) ou de nouveau vers le package npm Publié, puis affiche la Version résolue. `--local` écrit `link:../ai-i18n-tools` (remplacez le chemin avec `--path` ou `AI_I18N_TOOLS_PATH`) afin que `pnpm i18n:*` et `ai-i18n-tools/runtime` utilisent tous deux cette arborescence. Le serveur de développement Next.js suit ce checkout tant que le lien est présent ; redémarrez `pnpm dev` après avoir effectué le changement. `--remote` installe la dernière version npm en tant que `^x.y.z`. Ne validez pas le spécificateur `link:`.
 
 ## Comparer les versions entre le développement et Docker {/* #compare-versions-between-development-and-docker */}
 

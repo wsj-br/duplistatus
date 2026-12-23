@@ -26,6 +26,8 @@ Create a backup of your entire database for safekeeping or migration purposes.
 - **.db format**: Recommended for regular backups. Creates an exact copy of the database file using SQLite's backup API, ensuring consistency even while the database is in use.
 - **.sql format**: Useful for migration, inspection, or when you need to edit the data before restoring. Contains all SQL statements needed to recreate the database.
 
+Neither format includes `/app/data/.duplistatus.key`. Back up that file as well if you need to restore encrypted settings on another instance. Keep the key private and preserve its `0400` permissions.
+
 **Best Practices:**
 
 - Create regular backups before major operations (cleanup, merge, etc.)
@@ -69,6 +71,7 @@ A safety backup is created automatically, but it's recommended to create your ow
 
 - If restore fails, the original database is automatically restored from the safety backup
 - Ensure the backup file is not corrupted and matches the expected format
+- For a move to another instance, restore the matching `.duplistatus.key` to the data directory before starting the application with the restored database. Without the matching key, you will need to re-enter encrypted settings such as SMTP and Duplicati server passwords.
 - For large databases, the restore process may take several minutes
 
 <br/>

@@ -1162,58 +1162,55 @@ mark {
   }
 
   /* Flag emojis for locale dropdown */
-  /* Force a color-emoji font so flags render even where the OS lacks flag glyphs */
-  .dropdown__menu .dropdown__link::before {
+  /* Match the link lang so every locale keeps its own flag, including English
+     URLs that have no /en-GB/ prefix. Force a color-emoji font so flags render
+     even where the OS lacks flag glyphs. */
+  .dropdown__menu .dropdown__link[lang]::before,
+  .menu__link[lang]::before {
     font-family: "Noto Color Emoji", "Apple Color Emoji", "Segoe UI Emoji",
       "Segoe UI Symbol", sans-serif;
+    font-size: 1.2em;
   }
 
-  /* English: default locale has no /en-GB/ in URL; use lang attribute (e.g. en-GB) */
-  .dropdown__menu .dropdown__link[lang^="en-GB"]::before,
-  .dropdown__menu .dropdown__link[href*="/en-GB/"]::before,
-  .dropdown__menu .dropdown__link[href*="/en-GB"]::before {
+  .dropdown__menu .dropdown__link[lang="en-GB"]::before,
+  .dropdown__menu .dropdown__link[lang^="en"]::before,
+  .menu__link[lang="en-GB"]::before,
+  .menu__link[lang^="en"]::before {
     content: "🇬🇧";
-    font-size: 1.2em;
   }
 
-  .dropdown__menu .dropdown__link[href*="/fr/"]::before,
-  .dropdown__menu .dropdown__link[href*="/fr"]::before {
+  .dropdown__menu .dropdown__link[lang="fr"]::before,
+  .menu__link[lang="fr"]::before {
     content: "🇫🇷";
-    font-size: 1.2em;
   }
 
-  .dropdown__menu .dropdown__link[href*="/de/"]::before,
-  .dropdown__menu .dropdown__link[href*="/de"]::before {
+  .dropdown__menu .dropdown__link[lang="de"]::before,
+  .menu__link[lang="de"]::before {
     content: "🇩🇪";
-    font-size: 1.2em;
   }
 
-  .dropdown__menu .dropdown__link[href*="/es/"]::before,
-  .dropdown__menu .dropdown__link[href*="/es"]::before {
+  .dropdown__menu .dropdown__link[lang="es"]::before,
+  .menu__link[lang="es"]::before {
     content: "🇪🇸";
-    font-size: 1.2em;
   }
 
-  .dropdown__menu .dropdown__link[href*="/pt-BR/"]::before,
-  .dropdown__menu .dropdown__link[href*="/pt-BR"]::before,
-  .dropdown__menu .dropdown__link[href*="/pt-br/"]::before,
-  .dropdown__menu .dropdown__link[href*="/pt-br"]::before {
+  .dropdown__menu .dropdown__link[lang="pt-BR"]::before,
+  .dropdown__menu .dropdown__link[lang="pt-br"]::before,
+  .menu__link[lang="pt-BR"]::before,
+  .menu__link[lang="pt-br"]::before {
     content: "🇧🇷";
-    font-size: 1.2em;
   }
 
-  .dropdown__menu .dropdown__link[href*="/hi/"]::before,
-  .dropdown__menu .dropdown__link[href*="/hi"]::before {
+  .dropdown__menu .dropdown__link[lang="hi"]::before,
+  .menu__link[lang="hi"]::before {
     content: "🇮🇳";
-    font-size: 1.2em;
   }
 
-  .dropdown__menu .dropdown__link[href*="/zh-Hans/"]::before,
-  .dropdown__menu .dropdown__link[href*="/zh-Hans"]::before,
-  .dropdown__menu .dropdown__link[href*="/zh-hans/"]::before,
-  .dropdown__menu .dropdown__link[href*="/zh-hans"]::before {
+  .dropdown__menu .dropdown__link[lang="zh-Hans"]::before,
+  .dropdown__menu .dropdown__link[lang="zh-hans"]::before,
+  .menu__link[lang="zh-Hans"]::before,
+  .menu__link[lang="zh-hans"]::before {
     content: "🇨🇳";
-    font-size: 1.2em;
   }
 
   /* Landing navbar: section links, Documentation, and Get Started are centred

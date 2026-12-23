@@ -6,8 +6,8 @@ Vous pouvez sélectionner un serveur dans la liste déroulante. Si vous avez dé
 
 ![Configuration de duplicati](../assets/screen-duplicati-configuration.png)
 
-- La liste des serveurs affichera `server name` ou `server alias (server name)`.
-- Les adresses des serveurs sont configurées dans [Paramètres → Serveur](settings/server-settings.md).
+- La liste des serveurs affichera le **Nom du serveur** ou l'**Alias du serveur (Nom du serveur)**.
+- Les Adresses des serveurs sont configurées dans [Paramètres → Serveur](settings/server-settings.md).
 - L'application enregistre automatiquement l'URL d'un serveur lorsque vous utilisez la fonctionnalité <IconButton icon="lucide:download" height="16" href="collect-backup-logs" /> [Collecter les journaux de sauvegarde](collect-backup-logs.md).
 - Les serveurs n'apparaîtront pas dans la liste des serveurs si leur adresse n'a pas été configurée.
 

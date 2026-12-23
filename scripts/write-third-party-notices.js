@@ -39,7 +39,7 @@ const requireFromRoot = createRequire(path.join(root, "package.json"));
  * `pnpm --filter <name> licenses list` scan and to drop the packages themselves
  * from the output. The Docusaurus docs package (`docs`) is intentionally excluded.
  */
-const FIRST_PARTY_PACKAGES = ["duplistatus"];
+const FIRST_PARTY_PACKAGES = ["duplistatus", "domutils-compat"];
 const FIRST_PARTY = new Set(FIRST_PARTY_PACKAGES);
 
 /** Real license files (incl. suffixed variants like `LICENSE.MIT`, `COPYING.LESSER`). */

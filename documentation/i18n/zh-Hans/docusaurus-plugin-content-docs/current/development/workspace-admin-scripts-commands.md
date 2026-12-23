@@ -65,9 +65,10 @@ source ./scripts/upgrade-dependencies.sh
 - 更新工作区 pnpm 锁定文件并安装依赖项
 - 更新 browserslist 数据库
 - 检查漏洞 (`pnpm audit`) 并应用非破坏性修复 (`pnpm audit --fix`)
-- **优先考虑安全性**：如果存在漏洞的直接依赖项只能通过破坏构建的升级来修复，则会强制应用安全版本并报告构建错误，以便更新代码以实现兼容性
-- 打印摘要（已升级与跳过的破坏构建的软件包、已修复/剩余的漏洞，以及用于手动回滚的清单快照路径）
-- 使用 `/usr/bin/cp` 复制 `package.json` 和锁定文件，以便引入的交互式 `cp` 别名（例如 `cp -i`）不会提示覆盖这些文件
+- 当存在该脚本时运行 `pnpm check:domutils-compat`，并打印是否可以移除临时 `packages/domutils-compat` 包装器
+- **优先考虑安全性**：如果某个易受攻击的直接依赖项只能通过破坏构建的升级来修复，则会强制应用安全版本并报告构建错误，以便更新代码以实现兼容性
+- 打印摘要（已升级与跳过的破坏构建包、已修复/剩余的漏洞，以及用于手动回滚的清单快照路径）
+- 复制 `package.json` 和带有 `/usr/bin/cp` 的锁文件，以便源交互式 `cp` 别名（例如 `cp -i`）不会提示覆盖这些文件
 
 此脚本提供了一个完整的工作流程，用于保持依赖项的最新和安全。
 
@@ -171,7 +172,7 @@ pnpm i18n:tools --local
 pnpm i18n:tools --remote
 ```
 
-将此仓库指向同级的 [ai-i18n-tools](https://github.com/wsj-br/ai-i18n-tools) 检出版本或返回已发布的 npm 包，然后打印解析后的版本。`--local` 会写入 `link:../ai-i18n-tools`（使用 `--path` 或 `AI_I18N_TOOLS_PATH` 覆盖路径），以便 `pnpm i18n:*` 和 `ai-i18n-tools/runtime` 都使用该树。`--remote` 将最新的 npm 版本安装为 `^x.y.z`。请勿提交 `link:` 说明符。
+将此仓库指向同级的 [ai-i18n-tools](https://github.com/wsj-br/ai-i18n-tools) 检出或回退到已发布的 npm 包，然后打印解析出的版本。`--local` 会写入 `link:../ai-i18n-tools`（使用 `--path` 或 `AI_I18N_TOOLS_PATH` 覆盖路径），以便 `pnpm i18n:*` 和 `ai-i18n-tools/runtime` 均使用该树。Next.js 开发服务器在链接存在时会跟随该检出；切换后请重启 `pnpm dev`。`--remote` 会将最新的 npm 版本安装为 `^x.y.z`。请勿提交 `link:` 说明符。
 
 ## 比较开发环境与 Docker 之间的版本 {/* #compare-versions-between-development-and-docker */}
 

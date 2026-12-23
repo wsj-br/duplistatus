@@ -22,6 +22,8 @@ Crie um backup de todo o seu banco de dados para fins de segurança ou migraçã
 - **Formato .db**: Recomendado para backups regulares. Cria uma cópia exata do arquivo de banco de dados usando a API de backup do SQLite, garantindo consistência mesmo enquanto o banco de dados está em uso.
 - **Formato .sql**: Útil para migração, inspeção ou quando você precisa editar os dados antes de restaurar. Contém todas as instruções SQL necessárias para recriar o banco de dados.
 
+Nenhum dos formatos inclui o `/app/data/.duplistatus.key`. Faça o Backup desse arquivo também se precisar restaurar configurações criptografadas em outra instância. Mantenha a chave privada e preserve suas permissões `0400`.
+
 **Melhores práticas:**
 
 - Crie backups regulares antes de operações importantes (limpeza, mesclagem, etc.)
@@ -65,6 +67,7 @@ Um backup de segurança é criado automaticamente, mas é recomendável criar se
 
 - Se a restauração falhar, o banco de dados original será restaurado automaticamente a partir do backup de segurança
 - Certifique-se de que o arquivo de backup não esteja corrompido e corresponda ao formato esperado
+- Para uma migração para outra instância, restaure o `.duplistatus.key` correspondente no diretório de dados antes de iniciar a aplicação com o banco de dados restaurado. Sem a chave correspondente, você precisará inserir novamente as configurações criptografadas, como senhas de SMTP e do servidor duplicati.
 - Para bancos de dados grandes, o processo de restauração pode levar vários minutos
 
 <br/>

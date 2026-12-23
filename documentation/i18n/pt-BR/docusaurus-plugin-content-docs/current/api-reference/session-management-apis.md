@@ -3,7 +3,7 @@
 ## Criar Sessão - `/api/session` {/* #create-session---apisession */}
 - **Endpoint**: `/api/session`
 - **Método**: POST
-- **Descrição**: Cria uma nova sessão para o Usuário.
+- **Descrição**: Cria uma sessão não autenticada. Use [o fluxo de login](authentication-security.md#session-management) para autenticar um Usuário.
 - **Resposta**:
 
   ```json
@@ -16,14 +16,13 @@
 - **Respostas de Erro**:
   - `500`: Falha ao criar sessão
 - **Notas**:
-  - Cria uma nova sessão com expiração de 24 horas
-  - Define um cookie de sessão HTTP-only
-  - Necessário para acessar endpoints protegidos
+  - Define o cookie legado HTTP-only `session` com uma Idade máxima de 90 dias
+  - Não concede acesso a endpoints que exigem um usuário conectado
 
 ## Validar Sessão - `/api/session` {/* #validate-session---apisession */}
 - **Endpoint**: `/api/session`
 - **Método**: GET
-- **Descrição**: Valida uma sessão existente.
+- **Descrição**: Valida uma sessão existente. Ele não faz Verificar se um usuário está conectado; use `GET /api/auth/me` para isso.
 - **Resposta** (válida):
 
   ```json
@@ -52,7 +51,7 @@
 ## Excluir Sessão - `/api/session` {/* #delete-session---apisession */}
 - **Endpoint**: `/api/session`
 - **Método**: DELETE
-- **Descrição**: Exclui a sessão Atual (logout).
+- **Descrição**: Invalida a sessão Atual. Para logout de conta normal, use [`POST /api/auth/logout`](authentication-security.md#logout---apiauthlogout).
 - **Resposta**:
 
   ```json
@@ -65,25 +64,24 @@
   - `500`: Falha ao excluir sessão
 - **Notas**:
   - Limpa a sessão do Servidor e do cliente
-  - Remove o cookie de sessão
+  - Limpa o cookie legado `session`
 
 ## Obter Token CSRF - `/api/csrf` {/* #get-csrf-token---apicsrf */}
 - **Endpoint**: `/api/csrf`
 - **Método**: GET
-- **Descrição**: Gera um token CSRF para a sessão Atual.
+- **Descrição**: Obtém um token CSRF para a sessão Atual. Se nenhum cookie de sessão estiver presente, este endpoint cria uma sessão pré-login.
 - **Resposta**:
 
   ```json
   {
-    "csrfToken": "csrf-token-string",
+    "token": "csrf-token-string",
     "message": "CSRF token generated successfully"
   }
   ```
 
 - **Respostas de Erro**:
-  - `401`: Nenhuma sessão encontrada ou sessão inválida/Expirado
   - `500`: Falha ao gerar token CSRF
 - **Notas**:
-  - Requer uma sessão válida
-  - O token CSRF é necessário para Todos as operações que alteram estado
-  - O token está vinculado à sessão Atual
+  - Não requer um usuário conectado
+  - O token está vinculado à sessão Atual. Solicite outro após o login criar uma nova sessão.
+  - A resposta define `sessionId`; atualizar o cookie não estende a expiração do lado do Servidor de uma sessão existente.

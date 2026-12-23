@@ -1,6 +1,6 @@
 # Überwachungsprotokolle {/* #audit-logs */}
 
-Das Überwachungsprotokoll bietet eine umfassende Aufzeichnung aller Systemänderungen und Benutzeraktionen in **duplistatus**. Dies hilft bei der Nachverfolgung von Konfigurationsänderungen, Benutzeraktivitäten und Systemvorgängen zu Sicherheits- und Fehlerbehebungszwecken.
+Das Überwachungsprotokoll zeichnet Ereignisse wie Anmeldungen, Änderungen an der Servergruppe, Konfigurationsaktualisierungen und die Zustellung der Täglichen Zusammenfassung auf. Verwenden Sie es, um Änderungen zu untersuchen und Systemvorgänge zu beheben. Es zeichnet nicht jede Interaktion mit der Benutzeroberfläche auf.
 
 ![Überwachungsprotokoll](../../assets/screen-settings-audit.png)
 

@@ -5,7 +5,7 @@
 ## Create Session - `/api/session` {/* #create-session---apisession */}
 - **Endpoint**: `/api/session`
 - **Method**: POST
-- **Description**: Creates a new session for the user.
+- **Description**: Creates an unauthenticated session. Use [the login flow](authentication-security.md#session-management) to authenticate a user.
 - **Response**:
   ```json
   {
@@ -16,14 +16,13 @@
 - **Error Responses**:
   - `500`: Failed to create session
 - **Notes**:
-  - Creates a new session with 24-hour expiration
-  - Sets HTTP-only session cookie
-  - Required for accessing protected endpoints
+  - Sets the legacy HTTP-only `session` cookie with a 90-day maximum age
+  - Does not grant access to endpoints that require a signed-in user
 
 ## Validate Session - `/api/session` {/* #validate-session---apisession */}
 - **Endpoint**: `/api/session`
 - **Method**: GET
-- **Description**: Validates an existing session.
+- **Description**: Validates an existing session. It does not check whether a user is signed in; use `GET /api/auth/me` for that.
 - **Response** (valid):
   ```json
   {
@@ -48,7 +47,7 @@
 ## Delete Session - `/api/session` {/* #delete-session---apisession */}
 - **Endpoint**: `/api/session`
 - **Method**: DELETE
-- **Description**: Deletes the current session (logout).
+- **Description**: Invalidates the current session. For normal account logout, use [`POST /api/auth/logout`](authentication-security.md#logout---apiauthlogout).
 - **Response**:
   ```json
   {
@@ -59,23 +58,22 @@
   - `500`: Failed to delete session
 - **Notes**:
   - Clears the session from server and client
-  - Removes session cookie
+  - Clears the legacy `session` cookie
 
 ## Get CSRF Token - `/api/csrf` {/* #get-csrf-token---apicsrf */}
 - **Endpoint**: `/api/csrf`
 - **Method**: GET
-- **Description**: Generates a CSRF token for the current session.
+- **Description**: Gets a CSRF token for the current session. If no session cookie is present, this endpoint creates a pre-login session.
 - **Response**:
   ```json
   {
-    "csrfToken": "csrf-token-string",
+    "token": "csrf-token-string",
     "message": "CSRF token generated successfully"
   }
   ```
 - **Error Responses**:
-  - `401`: No session found or invalid/expired session
   - `500`: Failed to generate CSRF token
 - **Notes**:
-  - Requires a valid session
-  - CSRF token is required for all state-changing operations
-  - Token is tied to the current session
+  - Does not require a signed-in user
+  - The token is tied to the current session. Request another after login creates a new session.
+  - The response sets `sessionId`; refreshing the cookie does not extend an existing session's server-side expiry.

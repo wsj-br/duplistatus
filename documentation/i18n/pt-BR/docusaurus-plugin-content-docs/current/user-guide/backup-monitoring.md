@@ -14,11 +14,11 @@ Na interface do usuário, os backups atrasados são exibidos com um ícone de av
 |:--------:|:---------------------------|:--------------------------------------------------|:-------------------|
 |    1     | **Últ. backup**            | O timestamp do último backup bem-sucedido.      | `2024-01-01 08:00` |
 |    2     | **Intervalo esperado**      | A frequência de Backup configurada.                  | `1 day`            |
-|    3     | **Próximo Backup Calculado** | `Last Backup` + `Expected Interval`               | `2024-01-02 08:00` |
+|    3     | **Próximo backup calculado** | **Últ. backup** + **Intervalo esperado**           | `2024-01-02 08:00` |
 |    4     | **Tolerância**              | O período de carência configurado (hora extra permitida). | `1 hour`           |
-|    5     | **Próximo backup esperado**   | `Calculated Next Backup` + `Tolerance`            | `2024-01-02 09:00` |
+|    5     | **Próximo backup esperado**   | **Próximo backup calculado** + **Tolerância**        | `2024-01-02 09:00` |
 
-Um backup é considerado **atrasado** se a hora atual for posterior à hora de `Expected Next Backup`.
+Um backup é considerado **atrasado** se a hora atual for posterior à hora do **Próximo backup esperado**.
 
 <ZoomMermaid>
 
@@ -46,13 +46,13 @@ gantt
 
 **Exemplos baseados na linha do tempo acima:**
 
-- Às `2024-01-01 21:00` (🔹Check 1), o backup está **no prazo**.
-- Às `2024-01-02 08:30` (🔹Check 2), o backup está **no prazo**, pois ainda está dentro do período de tolerância.
-- Às `2024-01-02 10:00` (🔹Check 3), o backup está **atrasado**, pois é após a hora de `Expected Next Backup`.
+- Em `2024-01-01 21:00` (🔹Verificação 1), o backup está **no prazo**.
+- Em `2024-01-02 08:30` (🔹Verificação 2), o backup está **no prazo**, pois ainda está dentro do período de tolerância.
+- Em `2024-01-02 10:00` (🔹Verificação 3), o backup está **atrasado**, pois ocorre após a hora do **Próximo backup esperado**.
 
 ## Verificações periódicas {/* #periodic-checks */}
 
-O **duplistatus** realiza verificações periódicas de backups atrasados em intervalos configuráveis. O intervalo padrão é 20 minutos, mas você pode configurá-lo em [Configurações → Monitoramento de backup](settings/backup-monitoring-settings.md).
+**duplistatus** realiza verificações periódicas de backups atrasados em intervalos configuráveis. O intervalo padrão é 10 minutos, mas você pode configurá-lo em [Configurações → Monitoramento de backup](settings/backup-monitoring-settings.md).
 
 ## Configuração automática {/* #automatic-configuration */}
 

@@ -1,12 +1,14 @@
 # Dados do gráfico {/* #chart-data */}
 
-## Obter dados agregados do gráfico - `/api/chart-data/aggregated` {/* #get-aggregated-chart-data---apichart-dataaggregated */}
+## Obter dados de gráfico agregados - `/api/chart-data/aggregated` {/* #get-aggregated-chart-data---apichart-dataaggregated */}
 - **Endpoint**: `/api/chart-data/aggregated`
 - **Método**: GET
-- **Descrição**: Recupera dados agregados do gráfico com filtragem de intervalo de tempo (opcional).
+- **Descrição**: Recupera dados de gráfico agregados em todos os servidores visíveis para o usuário conectado.
+- **Autenticação**: Requer uma sessão autenticada. Nenhum token CSRF é necessário para este GET.
 - **Parâmetros de consulta**:
   - `startDate` (opcional): Data de início para filtragem (formato ISO)
   - `endDate` (opcional): Data de término para filtragem (formato ISO)
+  - `group` (opcional): Um ID de grupo de servidores, `ungrouped`, ou `all`. Omita-o ou use `all` para incluir todos os servidores visíveis. Um grupo solicitado ausente ou inacessível retorna uma matriz vazia.
 - **Resposta**:
 
   ```json
@@ -26,12 +28,11 @@
 
 - **Respostas de erro**:
   - `400`: Data inválida
-  - `500`: Erro do servidor ao buscar dados do gráfico
+  - `401`: Sessão autenticada ausente ou inválida
+  - `500`: Erro de servidor ao buscar dados de gráfico
 - **Notas**:
-  - Suporta filtragem de intervalo de tempo com os parâmetros startDate e endDate
-  - Quando startDate e endDate são omitidos, os últimos 3 meses são retornados (o intervalo mais amplo do gráfico do painel)
-  - Valida o formato da data antes do processamento
-  - Retorna dados agregados de Todos os servidores
+  - A data de início padrão é 90 dias atrás; a data de término padrão é agora.
+  - O parâmetro `group` usa as mesmas regras de visibilidade que [dados do painel](core-operations.md#get-dashboard-data-consolidated---apidashboard).
 
 ## Obter dados do gráfico do servidor - `/api/chart-data/server/:serverId` {/* #get-server-chart-data---apichart-dataserverserverid */}
 - **Endpoint**: `/api/chart-data/server/:serverId`

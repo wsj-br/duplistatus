@@ -52,7 +52,7 @@ Les réponses d'Erreur incluent :
 Les champs `messages_array`, `warnings_array` et `errors_array` sont stockés sous forme de chaînes JSON dans la base de données et renvoyés sous forme de tableaux dans les réponses de l'API. Ceux-ci contiennent les messages de journal réels, les Avertissements et les Erreurs des opérations de sauvegarde duplicati.
 
 ### Sauvegardes disponibles {/* #available-backups */}
-Le champ `available_backups` contient un tableau d'horodatages de Version de sauvegarde (au format ISO) disponibles pour la restauration. Ceci est extrait des messages de journal de sauvegarde.
+Le champ `available_backups` contient les horodatages des versions de sauvegarde (au format ISO) extraits du journal pour cette exécution. Il reflète ce que duplicati a signalé à ce moment-là et ne vérifie pas si ces versions peuvent encore être restaurées. Si le rapport n'incluait pas les lignes de journal pertinentes, la liste détaillée est Indisponible.
 
 ### Champs de Durée {/* #duration-fields */}
 - `duration` : Format lisible par l'humain (par ex. « 00:38:31 »)

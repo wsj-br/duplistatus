@@ -4,17 +4,17 @@
 
 ## Fonctionnalités {/* #features */}
 
-- **Configuration rapide** : Déploiement simple via conteneur, avec des images disponibles sur Docker Hub et GitHub.
-- **Tableau de bord unifié** : Visualisez l'état des sauvegardes, l'historique, la version de Duplicati et les détails de tous les serveurs en un seul endroit.
-- **Groupes de serveurs** : Placez chaque serveur dans un groupe nommé ou laissez-le non groupé. Filtrez le tableau de bord, limitez un compte utilisateur à un groupe, envoyez le Résumé quotidien de ce groupe et définissez la portée d'une nouvelle clé API sur le groupe.
-- **Surveillance des sauvegardes** : Vérification et alertes automatisées pour les sauvegardes planifiées en retard.
-- **Visualisation des données et journaux** : Graphiques interactifs et collecte automatique des journaux depuis les serveurs Duplicati.
-- **Notifications et alertes** : Support intégré de NTFY et de l'e-mail SMTP pour les alertes de sauvegarde, y compris les notifications de sauvegarde en retard.
-- **Gestion des utilisateurs** : Connexion avec des rôles Administration et Utilisateur, politiques de mots de passe configurables, verrouillage de compte et administration des utilisateurs.
-- **Configuration de la sécurité** : Protection supplémentaire optionnelle, clés API pour les téléversements Duplicati et les widgets Homepage (avec limites de taille de téléversement et de débit), listes d'autorisation IP indépendantes pour l'Interface d'administration et les API externes, protection anti-spoofing et guide pour le reverse-proxy HTTPS.
-- **Journalisation d'audit** : Piste d'audit complète de tous les changements du système et des Actions utilisateur avec filtrage avancé, capacités d'exportation et périodes de rétention configurables.
-- **Visionneuse de journaux d'application** : Interface réservée à l'Administration pour visualiser, rechercher et exporter les Journaux de l'application directement depuis l'interface web avec des capacités de surveillance en temps réel.
-- **Support multilingue** : Interface et documentation disponibles en anglais, français, allemand, espagnol, portugais brésilien, hindi et chinois simplifié.
+- **Configuration rapide** : déploiement conteneurisé simple, avec des images disponibles sur Docker Hub et GitHub.
+- **Tableau de bord unifié** : consultez l'état des sauvegardes, l'historique, la version de duplicati et les Détails pour tous les serveurs au même endroit.
+- **Groupes de serveurs** : placez chaque Serveur dans Un groupe nommé ou laissez-le Non groupé. Filtrez le tableau de bord, donnez à un compte Utilisateur ou à une nouvelle clé API l'accès à un groupe, et définissez des Destinataires distincts pour les alertes de Sauvegarde de groupe et les résumés quotidiens.
+- **Surveillance des sauvegardes** : vérification automatisée et alertes pour les sauvegardes planifiées en retard.
+- **Visualisation des données et journaux** : graphiques et journaux issus des rapports entrants de duplicati, avec collecte à la demande des journaux historiques.
+- **Notifications et alertes** : prise en charge intégrée de NTFY et de l'e-mail SMTP pour les alertes de sauvegarde, y compris les notifications de sauvegarde en retard.
+- **Gestion des utilisateurs** : connexion avec des rôles Administration et Utilisateur, politiques de mot de passe configurables, verrouillage de compte et administration des utilisateurs.
+- **Configuration de sécurité** : protection supplémentaire optionnelle, Clés API pour les téléversements duplicati et les widgets Homepage (avec limites de Taille et de débit), listes d'autorisation IP indépendantes pour l'interface d'administration et les API externes, protection anti-usurpation et conseils pour le proxy inverse HTTPS.
+- **Journalisation d'audit** : examinez les événements enregistrés tels que les connexions, les modifications de configuration et les envois de notifications, avec des options de filtrage, d'exportation et de rétention configurable.
+- **Visionneuse de journaux d'application** : interface réservée à l'Administration pour afficher, Rechercher et exporter les Journaux de l'application directement depuis l'interface web, avec des fonctionnalités de surveillance en temps réel.
+- **Prise en charge multilingue** : interface et documentation disponibles en anglais, français, allemand, espagnol, portugais brésilien, hindi et chinois simplifié.
 
 ## Installation {/* #installation */}
 
@@ -30,9 +30,7 @@ les serveurs DNS et les domaines de recherche. Consultez le guide d'installation
 
 ## Configuration des serveurs Duplicati (requis) {/* #duplicati-servers-configuration-required */}
 
-Une fois votre serveur **duplistatus** opérationnel, vous devez configurer vos serveurs **Duplicati** pour 
-envoyer les journaux de sauvegarde à **duplistatus**, comme décrit dans la section [Configuration de duplicati](installation/duplicati-server-configuration.md) 
-du Guide d'installation. Sans cette configuration, le tableau de bord ne recevra pas les données de sauvegarde de vos serveurs Duplicati.
+Une fois votre serveur **duplistatus** opérationnel, les administrateurs peuvent connecter chaque serveur duplicati depuis [Configurer un nouveau serveur](user-guide/settings/server-settings.md). Vous pouvez également configurer duplicati vous-même, comme indiqué dans la section [Configuration de duplicati](installation/duplicati-server-configuration.md) du Guide d'installation. Sans cette configuration, le tableau de bord ne recevra pas les données de Sauvegarde de vos serveurs duplicati.
 
 ## Guide de l'utilisateur {/* #user-guide */}
 

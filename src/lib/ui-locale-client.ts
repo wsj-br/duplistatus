@@ -1,8 +1,8 @@
 /**
  * Client-side helpers for the UI language preference.
  *
- * The active locale still uses the NEXT_LOCALE cookie for SSR, but the durable
- * preference is stored per authenticated user in localStorage (same pattern as theme).
+ * The active locale still uses the NEXT_LOCALE cookie for SSR. The durable
+ * preference is stored per authenticated user in the database.
  */
 
 import i18n, { loadLocale } from '@/i18n';

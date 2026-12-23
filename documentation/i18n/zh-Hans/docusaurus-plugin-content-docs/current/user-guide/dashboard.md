@@ -4,6 +4,8 @@
 
 本节显示已登录用户可见服务器的汇总统计信息。管理员用户可以看到所有服务器。非管理员用户可以看到所有服务器，除非管理员在 [用户](settings/user-management-settings.md#server-visibility) 中限制了该账户。组筛选器会进一步将总数、卡片、表格和图表限制在该组内。
 
+如果尚未注册任何服务器，仪表板将显示 **未找到服务器**，并附有说明，提示您打开 **设置 → 服务器** 并点击 [**设置新服务器**](settings/server-settings.md#set-up-new-server)，或者使用位于工具栏中。**收集备份日志**。**打开服务器设置** 将跳转至“设置 → 服务器”。
+
 ![仪表板摘要 - 概览](../assets/screen-dashboard-summary.png)
 ![仪表板摘要 - 表格](../assets/screen-dashboard-summary-table.png)
 
@@ -15,6 +17,8 @@
 - **已上传总量**：从 duplicati 服务器上传到目标（例如本地存储、FTP、云服务提供商）的数据总量。
 - **逾期备份**（表格）：逾期的备份数量。请参阅 [备份通知设置](settings/backup-notifications-settings.md)
 - **布局切换**：在卡片布局（默认）和表格布局之间切换。
+
+当选中 **所有可见服务器** 时，这些标题将保留为 **总计**，即使在因为没有组包含服务器而隐藏组筛选器时也是如此。当选中一个组或 **未分组** 时，**总计** 将被该名称替换，例如 **办公服务器** 和 **办公备份作业**。仅限于一个组的账户会使用该组的名称。**逾期备份** 保持不变。
 
 :::tip 看到重复的服务器了吗？
 如果同一台服务器在仪表板上出现多次，请使用 [设置 → 数据库维护 → 合并重复服务器](settings/database-maintenance.md#merge-duplicate-servers) 来合并它们。当您重新安装或升级 duplicati 时可能会出现重复项，因为服务器的 `machine_id` 可能会发生变化，而 **duplistatus** 会将其视为新服务器。
@@ -62,7 +66,7 @@
 
 ![状态面板](../assets/screen-overview-side-status.png)
 
-- 指标：显示所选服务器或聚合服务器随时间变化的持续时间、文件大小和存储大小图表。未选择服务器时，标题为 **所有服务器**（针对每个可见服务器），当选择一个组或 **未分组** 时，标题为 **所有服务器在 {group name\}**。仅限于一个组的账户会看到 **所有服务器在 {group name\}**。表格布局在服务器列表下方使用相同的标题。
+- 指标：显示随时间变化的持续时间、文件大小和存储大小图表。如果未选择单个服务器，标题为**所有服务器**（针对所有可见服务器），或者包含组名称，例如**所有服务器在 Office** 或**所有服务器在 Ungrouped**。仅限于一个组的用户会看到该组的名称。表格布局在服务器列表下方使用相同的标题。
 
 ![图表面板](../assets/screen-overview-side-charts.png)
 
@@ -114,12 +118,12 @@
 
 ### 通知图标 {/* #notifications-icons */}
 
-| 图标                                                                                                                               | 通知选项 | 描述                                                                                         |
+| 图标                                                                                                                               | 通知选项 | 说明                                                                                         |
 |------------------------------------------------------------------------------------------------------------------------------------|---------------------|-----------------------------------------------------------------------------------------------------|
-| <IconButton icon="lucide:message-square-off" style={{border: 'none', padding: 0, color: '#9ca3af', background: 'transparent'}} />  | 关闭                 | 接收到新备份日志时不会发送任何通知                                     |
-| <IconButton icon="lucide:message-square-more" style={{border: 'none', padding: 0, color: '#60a5fa', background: 'transparent'}} /> | 全部                 | 将针对每条新备份日志发送通知，无论其状态如何。                      |
-| <IconButton icon="lucide:message-square-more" style={{border: 'none', padding: 0, color: '#fbbf24', background: 'transparent'}} /> | 警告            | 仅针对状态为警告、未知、错误或 Fatal 的备份日志发送通知。 |
-| <IconButton icon="lucide:message-square-more" style={{border: 'none', padding: 0, color: '#f87171', background: 'transparent'}} /> | 错误              | 仅针对状态为错误或 Fatal 的备份日志发送通知。                    |
+| <IconButton icon="lucide:message-square-off" style={{border: 'none', padding: 0, color: '#9ca3af', background: 'transparent'}} />  | 关闭                 | 收到新的备份日志时，不会发送任何通知                                     |
+| <IconButton icon="lucide:message-square-more" style={{border: 'none', padding: 0, color: '#60a5fa', background: 'transparent'}} /> | 全部                 | 无论状态如何，都会针对每条新的备份日志发送通知。                      |
+| <IconButton icon="lucide:message-square-more" style={{border: 'none', padding: 0, color: '#fbbf24', background: 'transparent'}} /> | 警告            | 仅针对状态为“警告”、“未知”、“错误”或“Fatal”的备份日志发送通知。 |
+| <IconButton icon="lucide:message-square-more" style={{border: 'none', padding: 0, color: '#f87171', background: 'transparent'}} /> | 错误              | 仅针对状态为“错误”或“Fatal”的备份日志发送通知。                    |
 
 :::note
 此通知设置仅在 **duplistatus** 从 duplicati 服务器接收到新备份日志时适用。备份逾期通知是单独配置的，无论此设置如何，都会发送这些通知。

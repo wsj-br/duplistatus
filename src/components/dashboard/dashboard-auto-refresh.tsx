@@ -190,14 +190,6 @@ export function DashboardAutoRefresh({ initialData, groupScope }: DashboardAutoR
         ? liveScope.groupName
         : null;
 
-  const assignedLabel = liveScope.status === 'group'
-    ? t('Totals and charts include {{groupName}}', { groupName: liveScope.groupName ?? t('this group') })
-    : liveScope.status === 'ungrouped'
-      ? t('Totals and charts include ungrouped servers')
-      : liveScope.status === 'all' && liveScope.groupName
-        ? t('Showing {{groupName}}', { groupName: liveScope.groupName })
-        : null;
-
   return (
     <div className="flex flex-col">
       {liveScope.status === 'unavailable' && (
@@ -206,9 +198,6 @@ export function DashboardAutoRefresh({ initialData, groupScope }: DashboardAutoR
           {' '}
           <Link href="/" className="font-medium underline">{t('Clear filter')}</Link>
         </div>
-      )}
-      {assignedLabel && liveScope.status !== 'unavailable' && (
-        <p className="px-2 pb-1 text-sm text-muted-foreground">{assignedLabel}</p>
       )}
     <DashboardLayout
       data={{

@@ -100,7 +100,7 @@ Si la collecte manuelle des journaux de sauvegarde échoue :
 
 Vérifiez également la configuration DNS à l'intérieur du conteneur (voir plus sur [DNS Configuration for Podman Containers](../installation/installation.md#configuring-dns-for-podman-containers))
 
-- Sur **duplicati 2.4 et ultérieur**, `/api/v1/systeminfo` liste `machine-id` avec une valeur Par défaut vide. **duplistatus** lit l'identifiant configuré à partir des Paramètres du serveur duplicati. Si la collecte ne parvient toujours pas à identifier le serveur, définissez **duplicati → Paramètres → Options avancées → Machine-id** et réessayez.
+- Sur **duplicati 2.4 et ultérieur**, `/api/v1/systeminfo` liste `machine-id` avec une valeur Par défaut vide et `/api/v1/serversettings` n'expose `--machine-id` que lorsqu'il est explicitement remplacé. **Configurer un nouveau serveur** et **Collecter les journaux de sauvegarde** lisent `--machine-id` depuis les Paramètres du serveur lorsqu'ils sont présents ; sinon, ils enregistrent le serveur avec un identifiant provisoire (`pending-*`) sous son `MachineName` signalé et le remplacent automatiquement par le véritable `machine-id` de duplicati lors de l'arrivée du premier Téléverser de Sauvegarde.
 
 ### Mise à niveau depuis une version antérieure (avant 0.9.x) et impossible de se connecter {/* #upgrade-from-an-earlier-version-before-09x-and-cant-login */}
 

@@ -23,6 +23,7 @@ import {
 } from '@/lib/db-utils';
 import type { ServerAccess } from '@/lib/server-access';
 import { filterBackupSettings } from '@/lib/server-access';
+import { templateServerGroupNameForServers } from '@/lib/server-groups';
 import {
   buildDailySummarySnapshot,
   isProblemJob,
@@ -211,6 +212,7 @@ async function snapshotPlaceholderValues(
     summary_date: snapshot.summaryDate,
     generated_at: formatDateTime(snapshot.generatedAt, locale, snapshot.timeZone),
     time_zone: snapshot.timeZone,
+    server_group: templateServerGroupNameForServers(snapshot.jobs.map((job) => job.serverId)),
     server_count: formatInteger(snapshot.serverCount, locale),
     job_count: formatInteger(snapshot.jobCount, locale),
     success_count: formatInteger(snapshot.successCount, locale),

@@ -37,7 +37,7 @@ A **Template Language** selector at the top of the page lets you choose the lang
 
 Email bodies are Markdown. Headings, lists, links, and tables are supported. Placeholder values are inserted as escaped text and cannot introduce Markdown or HTML. Previously embedded raw HTML in customized templates is now escaped. NTFY receives the same Markdown, except GFM tables: the header row is omitted and body rows are sent as plain text, for any column layout.
 
-The default Success, Warning/Error, and Overdue bodies use the same Markdown style as Daily Summary: a heading, bold values, and an overview table. Unmodified stored defaults are upgraded on load; customized templates are kept.
+The default Success, Warning/Error, and Overdue titles end with `{server_group}`, and their bodies use the same Markdown style as Daily Summary: a heading, bold values, and an overview table that includes a Group row. Unmodified stored defaults are upgraded on load; customized templates are kept.
 
 All Success, Warning/Error, and Overdue templates support variables that will be replaced with actual values. The following table shows the available variables:
 
@@ -46,6 +46,7 @@ All Success, Warning/Error, and Overdue templates support variables that will be
 | `{server_name}`        | Name of the server.                             | Success, Warning, Overdue |
 | `{server_alias}`       | Alias of the server.                            | Success, Warning, Overdue |
 | `{server_note}`        | Note for the server.                            | Success, Warning, Overdue |
+| `{server_group}`       | Name of the server group. `-` when no group contains a server, or when the server is ungrouped. | Success, Warning, Overdue |
 | `{server_url}`         | URL of the Duplicati Server web configuration   | Success, Warning, Overdue |
 | `{backup_name}`        | Name of the backup.                             | Success, Warning, Overdue |
 | `{status}`             | Backup status (Success, Warning, Error, Fatal). | Success, Warning |
@@ -74,6 +75,7 @@ Daily Summary templates use a different set of variables for the current-status 
 | `{summary_date}` | Local calendar date of the snapshot |
 | `{generated_at}` | Date and time the snapshot was generated |
 | `{time_zone}` | Saved IANA timezone |
+| `{server_group}` | Name of the server group. `-` unless every server in the snapshot belongs to the same named group. |
 | `{server_count}` / `{job_count}` | Servers and known jobs |
 | `{success_count}` / `{warning_count}` / `{error_count}` / `{fatal_count}` / `{unknown_count}` / `{no_report_count}` | Mutually exclusive status buckets |
 | `{overdue_count}` | Overdue jobs (orthogonal to status; can overlap the buckets above) |
@@ -90,7 +92,9 @@ Daily Backup Summary — {summary_date} — ✅ {success_count} Success, ⚠️ 
 
 Unmodified stored default subjects are upgraded to this format. Customized subjects are left unchanged. `{unknown_count}` and `{no_report_count}` stay in the email body, not the default subject.
 
-Use **Preview** to render the email subject, HTML, and plain text without sending. Success, Warning/Error, and Overdue previews also include the NTFY Markdown payload. The preview opens in a dialog. Email HTML / plain text / NTFY buttons sit above the subject. Email HTML follows the current light or dark theme.
+The default Daily Summary body heading and overview table include `{server_group}`. Unmodified stored default bodies are upgraded to this format; customized bodies are kept.
+
+Use **Preview** to render the email subject, HTML, and plain text without sending. Success, Warning/Error, and Overdue previews also include the NTFY Markdown payload. The preview opens in a dialog. Email HTML / plain text / NTFY buttons sit above the subject. Email HTML follows the current light or dark theme. Plain-text tables pad each column by display width, so emoji and other wide characters stay aligned in a monospaced view.
 
 
 

@@ -7,13 +7,13 @@
 | Paramètre                 | Description                                                      |
 |:------------------------|:-----------------------------------------------------------------|
 | **Nom d'hôte du serveur SMTP**    | Le serveur SMTP de votre fournisseur d'e-mail (par ex. `smtp.gmail.com`).      |
-| **Port du serveur SMTP**    | Numéro de port (généralement `25` pour SMTP standard, `587` pour STARTTLS, ou `465` pour SSL/TLS direct). |
+| **Port du serveur SMTP**    | Nombre (généralement `25` pour SMTP standard, `587` pour STARTTLS, ou `465` pour SSL/TLS direct). Le champ conserve les chiffres que vous saisissez et reste vide jusqu'à ce qu'une valeur soit Enregistré. |
 | **Type de connexion**     | Choisissez entre SMTP standard, STARTTLS ou SSL/TLS direct. Par défaut sur SSL/TLS direct pour les nouvelles configurations. |
 | **Authentification SMTP** | Activez ou désactivez l'authentification SMTP. Lorsqu'elle est désactivée, les champs nom d'utilisateur et mot de passe ne sont pas requis. |
 | **Nom d'utilisateur SMTP**       | Votre adresse e-mail ou nom d'utilisateur (requis lorsque l'authentification est activée). |
 | **Mot de passe SMTP**       | Votre mot de passe e-mail ou mot de passe spécifique à l'application (requis lorsque l'authentification est activée). |
 | **Nom de l'expéditeur**         | Nom d'affichage indiqué comme expéditeur dans les notifications par e-mail (facultatif, par défaut sur "duplistatus"). |
-| **Adresse de l'expéditeur**        | Adresse e-mail affichée comme expéditeur. Requise pour les connexions SMTP standard ou quand l'authentification est désactivée. Par défaut, utilise le nom d'utilisateur SMTP quand l'authentification est activée. Notez que certains fournisseurs de messagerie remplaceront le `From Address` par le `SMTP Server Username`. |
+| **Adresse de l'expéditeur** | Adresse e-mail affichée comme expéditeur. Requise pour les connexions SMTP standard ou quand l'authentification est désactivée. Par défaut, utilise le nom d'utilisateur SMTP quand l'authentification est activée. Notez que certains fournisseurs d'e-mails peuvent remplacer l'**Adresse de l'expéditeur** par le **Nom d'utilisateur du serveur SMTP**. |
 | **E-mail du destinataire**     | L'adresse e-mail qui recevra les notifications. Doit être au format d'adresse e-mail valide. |
 
 Une icône verte <IIcon2 icon="lucide:mail" color="green"/> à côté d'**E-mail** dans la barre latérale signifie que vos paramètres sont valides. Si l'icône est jaune <IIcon2 icon="lucide:mail" color="yellow"/>, vos paramètres ne sont pas valides ou sont non configurés.

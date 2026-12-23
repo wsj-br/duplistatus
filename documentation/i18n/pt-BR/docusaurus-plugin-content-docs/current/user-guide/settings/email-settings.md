@@ -7,13 +7,13 @@ O **duplistatus** oferece suporte ao envio de notificações por e-mail via SMTP
 | Configuração                 | Descrição                                                      |
 |:------------------------|:-----------------------------------------------------------------|
 | **SMTP Server Hostname**    | O servidor SMTP do seu provedor de e-mail (por exemplo, `smtp.gmail.com`).      |
-| **Porta do servidor SMTP**    | Número da porta (normalmente `25` para SMTP simples, `587` para STARTTLS ou `465` para SSL/TLS direto). |
+| **Porta do servidor SMTP**    | Número da porta (normalmente `25` para SMTP simples, `587` para STARTTLS ou `465` para SSL/TLS direto). O campo mantém os dígitos que você digita e começa vazio até que um valor seja Salvo. |
 | **Tipo de conexão**     | Selecione entre SMTP simples, STARTTLS ou SSL/TLS direto. O padrão é SSL/TLS direto para novas configurações. |
 | **Autenticação SMTP** | Alterne para ativar ou desativar a autenticação SMTP. Quando desabilitado, os campos de nome de usuário e senha não são necessários. |
 | **Nome de usuário SMTP**       | Seu endereço de e-mail ou nome de usuário (obrigatório quando a autenticação está ativada). |
 | **Senha SMTP**       | Sua senha de e-mail ou senha específica do aplicativo (obrigatório quando a autenticação está ativada). |
 | **Nome do remetente**         | Nome de exibição mostrado como remetente nas notificações por e-mail (opcional, o padrão é "duplistatus"). |
-| **Endereço de remetente**        | Endereço de e-mail exibido como remetente. Obrigatório para conexões SMTP simples ou quando a autenticação está desabilitada. Assume como padrão o nome de usuário SMTP quando a autenticação está habilitada. Nota: alguns provedores de e-mail substituirão o `From Address` pelo `SMTP Server Username`. |
+| **Endereço de remetente** | Endereço de e-mail exibido como o remetente. Obrigatório para conexões SMTP simples ou quando a autenticação está desabilitada. O padrão é o nome de usuário do SMTP quando a autenticação está habilitada. Nota que alguns provedores de e-mail substituirão o **Endereço de remetente** pelo **Nome de usuário do servidor SMTP**. |
 | **E-mail do destinatário**     | O endereço de e-mail para receber notificações. Deve estar em um formato de endereço de e-mail válido.
 
 Um ícone verde <IIcon2 icon="lucide:mail" color="green"/> ao lado de **E-mail** na barra lateral significa que suas configurações são válidas. Se o ícone estiver amarelo <IIcon2 icon="lucide:mail" color="yellow"/>, suas configurações não são válidas ou estão não configurado.

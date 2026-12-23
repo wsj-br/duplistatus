@@ -11,10 +11,12 @@ import {
 } from '@/lib/db-utils';
 import { pruneConfigurationRecord } from '@/lib/orphaned-configuration';
 import { pruneOrphanedBackupAndServerRows } from '@/lib/orphaned-table-rows';
+import { pruneOrphanedUserPreferences } from '@/lib/user-preferences-store';
 
 export interface DatabaseCompactResult {
   backupSettingsRemoved: number;
   overdueNotificationsRemoved: number;
+  userPreferencesRemoved: number;
   dailySummaryDeliveriesRemoved: number;
   orphanedBackupsRemoved: number;
   orphanedServersRemoved: number;
@@ -79,6 +81,7 @@ export async function compactDatabase(): Promise<DatabaseCompactResult> {
   try {
     const tableRows = pruneOrphanedBackupAndServerRows(db);
     const pruned = pruneOrphanedNotificationConfiguration();
+    const userPreferencesRemoved = pruneOrphanedUserPreferences();
     const dailySummaryDeliveriesRemoved = pruneOldDeliveries(db);
     invalidateDataCache();
     clearRequestCache();
@@ -87,6 +90,7 @@ export async function compactDatabase(): Promise<DatabaseCompactResult> {
     const result: DatabaseCompactResult = {
       ...pruned,
       ...tableRows,
+      userPreferencesRemoved,
       dailySummaryDeliveriesRemoved,
       pageCountBefore: vacuum.pageCountBefore,
       pageCountAfter: vacuum.pageCountAfter,

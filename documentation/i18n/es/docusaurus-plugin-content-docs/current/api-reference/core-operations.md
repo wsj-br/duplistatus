@@ -3,7 +3,10 @@
 ## Obtener datos del panel (consolidado) - `/api/dashboard` {/* #get-dashboard-data-consolidated---apidashboard */}
 - **Endpoint**: `/api/dashboard`
 - **Método**: GET
-- **Descripción**: Recupera todos los datos del panel en una única respuesta consolidada, incluyendo resúmenes de servidores, resumen general y datos de gráficos.
+- **Descripción**: Devuelve los resúmenes y totales de los servidores visibles para el usuario que ha iniciado sesión, además del ámbito del grupo activo. Los datos del gráfico se obtienen por separado.
+- **Autenticación**: Requiere una sesión autenticada. No se necesita un token CSRF para este GET.
+- **Parámetros de consulta**:
+  - `group` (opcional): Un ID de grupo de servidores, `ungrouped` o `all`. Omítalo o utilice `all` para incluir todos los servidores visibles para el usuario que ha iniciado sesión. Seleccionar un grupo Nunca expande el acceso al servidor de ese Usuario.
 - **Respuesta**:
 
   ```json
@@ -12,65 +15,100 @@
       {
         "id": "server-id",
         "name": "Server Name",
+        "server_url": "https://duplicati.example.com",
+        "alias": "",
+        "note": "",
+        "groupId": "group-id",
+        "groupName": "Office",
+        "hasPassword": false,
+        "backupInfo": [
+          {
+            "name": "Backup Name",
+            "lastBackupDate": "2024-03-20T10:00:00Z",
+            "lastBackupId": "backup-id",
+            "lastBackupStatus": "Success",
+            "lastBackupDuration": "00:38:31",
+            "lastBackupListCount": 1,
+            "backupCount": 15,
+            "statusHistory": ["Warning", "Success"],
+            "fileCount": 1500,
+            "fileSize": 126089687807,
+            "storageSize": 43346796938,
+            "uploadedSize": 2397229507,
+            "warnings": 0,
+            "errors": 0,
+            "isBackupOverdue": false,
+            "notificationEvent": "warnings",
+            "expectedBackupDate": "2024-03-21T10:00:00Z",
+            "expectedBackupElapsed": "22 hours",
+            "lastNotificationSent": "N/A",
+            "availableBackups": ["2024-03-20T10:00:00Z"],
+            "duplicatiVersion": {
+              "raw": "2.4.0.0",
+              "versionNumber": "2.4.0.0",
+              "channel": null,
+              "latestVersionNumber": null,
+              "comparison": "unavailable"
+            }
+          }
+        ],
+        "totalBackupCount": 15,
+        "totalStorageSize": 43346796938,
+        "totalFileCount": 1500,
+        "totalFileSize": 126089687807,
+        "totalUploadedSize": 2397229507,
+        "haveOverdueBackups": false,
         "lastBackupDate": "2024-03-20T10:00:00Z",
         "lastBackupStatus": "Success",
         "lastBackupDuration": "00:38:31",
-        "lastBackupListCount": 10,
+        "lastBackupListCount": 1,
         "lastBackupName": "Backup Name",
         "lastBackupId": "backup-id",
-        "backupCount": 15,
-        "totalWarnings": 5,
-        "totalErrors": 0,
-        "availableBackups": ["v1", "v2", "v3"],
-        "isBackupOverdue": false,
-        "notificationEvent": "all",
-        "expectedBackupDate": "2024-03-21T10:00:00Z",
-        "expectedBackupElapsed": "2 hours ago",
         "lastOverdueCheck": "2024-03-20T12:00:00Z",
-        "lastNotificationSent": "N/A"
+        "backupNames": ["Backup Name"],
+        "backendVersion": "2.4.0.0",
+        "duplicatiVersion": {
+          "raw": "2.4.0.0",
+          "versionNumber": "2.4.0.0",
+          "channel": null,
+          "latestVersionNumber": null,
+          "comparison": "unavailable"
+        }
       }
     ],
     "overallSummary": {
-      "totalServers": 3,
-      "totalBackups": 9,
+      "totalServers": 1,
+      "totalBackups": 1,
+      "totalBackupsRuns": 15,
       "totalUploadedSize": 2397229507,
       "totalStorageUsed": 43346796938,
       "totalBackupSize": 126089687807,
-      "overdueBackupsCount": 2,
+      "overdueBackupsCount": 0,
       "secondsSinceLastBackup": 7200
     },
-    "chartData": [
-      {
-        "date": "20/03/2024",
-        "isoDate": "2024-03-20T10:00:00Z",
-        "uploadedSize": 1024000,
-        "duration": 45,
-        "fileCount": 1500,
-        "fileSize": 2048000,
-        "storageSize": 3072000,
-        "backupVersions": 5
-      }
-    ]
+    "groupScope": {
+      "status": "group",
+      "groupId": "group-id",
+      "groupName": "Office"
+    }
   }
   ```
 
 - **Respuestas de error**:
-  - `500`: Error del servidor al obtener los datos del panel
+  - `401`: Sesión autenticada no válida o ausente
+  - `500`: Error del servidor al recuperar los datos del panel
 - **Notas**:
-  - Este endpoint consolida el endpoint `/api/servers-summary` anterior (que ha sido eliminado)
-  - El campo `overallSummary` contiene los mismos datos que `/api/summary` (que se mantiene para aplicaciones externas)
-  - El campo `chartData` contiene los mismos datos que `/api/chart-data/aggregated` (que sigue existiendo para acceso directo)
-  - Proporciona un mejor rendimiento al reducir múltiples llamadas a la API a una sola solicitud
-  - Todos los datos se obtienen en paralelo para un rendimiento óptimo
-  - El campo `secondsSinceLastBackup` muestra la hora en segundos desde la última Copia de seguridad en todos los Servidores
+  - `groupScope.status` es `all`, `group`, `ungrouped` o `unavailable`. Un grupo solicitado ausente o inaccesible devuelve `unavailable` con una lista de servidores vacía y totales en cero.
+  - `secondsSinceLastBackup` se mide dentro del ámbito actual y es `null` cuando no contiene ninguna copia de seguridad.
+  - Utilice [datos de gráfico agregados](chart-data-apis.md#get-aggregated-chart-data---apichart-dataaggregated) para gráficos y [resumen externo](external-apis.md) para integraciones.
 
-## Obtener todos los Servidores - `/api/servers` {/* #get-all-servers---apiservers */}
+## Obtener Todos los servidores - `/api/servers` {/* #get-all-servers---apiservers */}
 - **Endpoint**: `/api/servers`
-- **Método**: GET
-- **Descripción**: Recupera una lista de todos los Servidores con su información básica. Opcionalmente incluye Información de la copia de seguridad.
-- **Autenticación**: Requiere una sesión válida y un token CSRF
+- **Method**: GET
+- **Description**: Enumera los Servidores visibles para el Usuario que ha iniciado sesión. Opcionalmente, incluye la Información de la copia de seguridad.
+- **Autenticación**: Requiere una sesión autenticada. No se necesita un token CSRF para este GET.
 - **Parámetros de consulta**:
-  - `includeBackups` (opcional): Establecer en `true` para incluir Información de la copia de seguridad para cada servidor
+  - `includeBackups` (opcional): Establézcalo en `true` para incluir la Información de la copia de seguridad de cada Servidor
 - **Respuesta** (sin parámetros):
 
   ```json
@@ -79,7 +117,9 @@
       "id": "server-id",
       "name": "Server Name",
       "alias": "Server Alias",
-      "note": "Additional notes about the server"
+      "note": "Additional notes about the server",
+      "groupId": "group-id",
+      "groupName": "Office"
     }
   ]
   ```
@@ -95,20 +135,22 @@
       "server_url": "http://localhost:8200",
       "alias": "Server Alias",
       "note": "Additional notes about the server",
+      "groupId": "group-id",
+      "groupName": "Office",
       "hasPassword": true
     }
   ]
   ```
 
-- **Respuestas de error**:
-  - `401`: No autorizado - Sesión o token CSRF no válido
-  - `500`: Error del servidor al obtener los Servidores
+- **Respuestas de Error**:
+  - `401`: Sesión autenticada no válida o ausente
+  - `500`: Error del Servidor al obtener servidores
 - **Notas**:
-  - Devuelve información del servidor incluyendo los campos Alias y Descripción
-  - Cuando `includeBackups=true`, devuelve combinaciones de servidor y Copia de seguridad con URLs y estado de la Contraseña
-  - Consolida el endpoint `/api/servers-with-backups` anterior (que ha sido eliminado)
-  - Se utiliza para la selección, visualización y Configuración de servidores
-  - Incluye el campo `hasPassword` para indicar si el servidor tiene una Contraseña almacenada
+  - `groupId` y `groupName` son `null` para servidores Sin agrupar.
+  - Cuándo `includeBackups=true`, devuelve combinaciones de copia de seguridad del servidor con URLs y estado de la contraseña
+  - Consolida el endpoint `/api/servers-with-backups` Anterior (que ha sido eliminado)
+  - Se utiliza para fines de selección, visualización y configuración de servidores
+  - Incluye el campo `hasPassword` para indicar si el servidor tiene una contraseña almacenada
 
 ## Obtener Detalles del servidor - `/api/servers/:id` {/* #get-server-details---apiserversid */}
 - **Endpoint**: `/api/servers/:id`

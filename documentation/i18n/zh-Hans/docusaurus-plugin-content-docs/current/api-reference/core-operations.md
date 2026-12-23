@@ -1,9 +1,12 @@
 # 核心操作 {/* #core-operations */}
 
-## 获取仪表板数据（合并） - `/api/dashboard` {/* #get-dashboard-data-consolidated---apidashboard */}
+## 获取仪表板数据（汇总） - `/api/dashboard` {/* #get-dashboard-data-consolidated---apidashboard */}
 - **端点**: `/api/dashboard`
 - **方法**: GET
-- **描述**: 在单个合并响应中检索所有仪表板数据，包括服务器摘要、总体摘要和图表数据。
+- **描述**: 返回当前登录用户可见的服务器摘要和总计，以及活动服务器组范围。图表数据需单独获取。
+- **身份验证**: 需要已验证的会话。此 GET 请求无需 CSRF 令牌。
+- **查询参数**:
+  - `group` (可选): 服务器组 ID、`ungrouped` 或 `all`。省略此参数或使用 `all` 以包含当前登录用户可见的全部服务器。选择组不会扩大该用户的服务器访问权限。
 - **响应**:
 
   ```json
@@ -12,63 +15,98 @@
       {
         "id": "server-id",
         "name": "Server Name",
+        "server_url": "https://duplicati.example.com",
+        "alias": "",
+        "note": "",
+        "groupId": "group-id",
+        "groupName": "Office",
+        "hasPassword": false,
+        "backupInfo": [
+          {
+            "name": "Backup Name",
+            "lastBackupDate": "2024-03-20T10:00:00Z",
+            "lastBackupId": "backup-id",
+            "lastBackupStatus": "Success",
+            "lastBackupDuration": "00:38:31",
+            "lastBackupListCount": 1,
+            "backupCount": 15,
+            "statusHistory": ["Warning", "Success"],
+            "fileCount": 1500,
+            "fileSize": 126089687807,
+            "storageSize": 43346796938,
+            "uploadedSize": 2397229507,
+            "warnings": 0,
+            "errors": 0,
+            "isBackupOverdue": false,
+            "notificationEvent": "warnings",
+            "expectedBackupDate": "2024-03-21T10:00:00Z",
+            "expectedBackupElapsed": "22 hours",
+            "lastNotificationSent": "N/A",
+            "availableBackups": ["2024-03-20T10:00:00Z"],
+            "duplicatiVersion": {
+              "raw": "2.4.0.0",
+              "versionNumber": "2.4.0.0",
+              "channel": null,
+              "latestVersionNumber": null,
+              "comparison": "unavailable"
+            }
+          }
+        ],
+        "totalBackupCount": 15,
+        "totalStorageSize": 43346796938,
+        "totalFileCount": 1500,
+        "totalFileSize": 126089687807,
+        "totalUploadedSize": 2397229507,
+        "haveOverdueBackups": false,
         "lastBackupDate": "2024-03-20T10:00:00Z",
         "lastBackupStatus": "Success",
         "lastBackupDuration": "00:38:31",
-        "lastBackupListCount": 10,
+        "lastBackupListCount": 1,
         "lastBackupName": "Backup Name",
         "lastBackupId": "backup-id",
-        "backupCount": 15,
-        "totalWarnings": 5,
-        "totalErrors": 0,
-        "availableBackups": ["v1", "v2", "v3"],
-        "isBackupOverdue": false,
-        "notificationEvent": "all",
-        "expectedBackupDate": "2024-03-21T10:00:00Z",
-        "expectedBackupElapsed": "2 hours ago",
         "lastOverdueCheck": "2024-03-20T12:00:00Z",
-        "lastNotificationSent": "N/A"
+        "backupNames": ["Backup Name"],
+        "backendVersion": "2.4.0.0",
+        "duplicatiVersion": {
+          "raw": "2.4.0.0",
+          "versionNumber": "2.4.0.0",
+          "channel": null,
+          "latestVersionNumber": null,
+          "comparison": "unavailable"
+        }
       }
     ],
     "overallSummary": {
-      "totalServers": 3,
-      "totalBackups": 9,
+      "totalServers": 1,
+      "totalBackups": 1,
+      "totalBackupsRuns": 15,
       "totalUploadedSize": 2397229507,
       "totalStorageUsed": 43346796938,
       "totalBackupSize": 126089687807,
-      "overdueBackupsCount": 2,
+      "overdueBackupsCount": 0,
       "secondsSinceLastBackup": 7200
     },
-    "chartData": [
-      {
-        "date": "20/03/2024",
-        "isoDate": "2024-03-20T10:00:00Z",
-        "uploadedSize": 1024000,
-        "duration": 45,
-        "fileCount": 1500,
-        "fileSize": 2048000,
-        "storageSize": 3072000,
-        "backupVersions": 5
-      }
-    ]
+    "groupScope": {
+      "status": "group",
+      "groupId": "group-id",
+      "groupName": "Office"
+    }
   }
   ```
 
 - **错误响应**:
-  - `500`: 获取仪表板数据时服务器出错
-- **说明**:
-  - 此端点合并了之前的 `/api/servers-summary` 端点（该端点已被移除）
-  - `overallSummary` 字段包含与 `/api/summary` 相同的数据（为外部应用程序保留）
-  - `chartData` 字段包含与 `/api/chart-data/aggregated` 相同的数据（仍可直接访问）
-  - 通过将多个 API 调用减少为单个请求来提供更好的性能
-  - 所有数据均并行获取以实现最佳性能
-  - `secondsSinceLastBackup` 字段显示自所有服务器上次备份以来的时间（秒）
+  - `401`: 缺少或无效的已验证会话
+  - `500`: 获取仪表板数据时发生服务器错误
+- **备注**:
+  - `groupScope.status` 为 `all`、`group`、`ungrouped` 或 `unavailable`。请求的组如果缺失或无法访问，将返回 `unavailable`，其中包含空的服务器列表和零总计。
+  - `secondsSinceLastBackup` 在当前范围内进行测量，当不包含任何备份时为 `null`。
+  - 使用 [聚合图表数据](chart-data-apis.md#get-aggregated-chart-data---apichart-dataaggregated) 获取图表，使用 [外部摘要](external-apis.md) 进行集成。
 
 ## 获取所有服务器 - `/api/servers` {/* #get-all-servers---apiservers */}
 - **端点**: `/api/servers`
 - **方法**: GET
-- **描述**: 检索所有服务器及其基本信息的列表。可选择包含备份信息。
-- **身份验证**: 需要有效的会话和 CSRF 令牌
+- **描述**: 列出当前登录用户可见的服务器。可选择包含备份信息。
+- **身份验证**: 需要已验证的会话。此 GET 请求无需 CSRF 令牌。
 - **查询参数**:
   - `includeBackups` (可选): 设置为 `true` 以包含每台服务器的备份信息
 - **响应** (无参数):
@@ -79,7 +117,9 @@
       "id": "server-id",
       "name": "Server Name",
       "alias": "Server Alias",
-      "note": "Additional notes about the server"
+      "note": "Additional notes about the server",
+      "groupId": "group-id",
+      "groupName": "Office"
     }
   ]
   ```
@@ -95,19 +135,21 @@
       "server_url": "http://localhost:8200",
       "alias": "Server Alias",
       "note": "Additional notes about the server",
+      "groupId": "group-id",
+      "groupName": "Office",
       "hasPassword": true
     }
   ]
   ```
 
 - **错误响应**:
-  - `401`: 未经授权 - 会话或 CSRF 令牌无效
-  - `500`: 获取服务器时服务器出错
-- **说明**:
-  - 返回服务器信息，包括服务器别名和备注字段
-  - 当 `includeBackups=true` 时，返回服务器-备份组合以及 URL 和密码状态
-  - 合并了之前的 `/api/servers-with-backups` 端点（该端点已被移除）
-  - 用于服务器选择、显示和配置
+  - `401`: 缺少或无效的已验证会话
+  - `500`: 获取服务器时发生服务器错误
+- **备注**:
+  - `groupId` 和 `groupName` 对于未分组的服务器为 `null`。
+  - 当 `includeBackups=true` 时，返回包含 URL 和密码状态的服务器-备份组合
+  - 整合了之前的 `/api/servers-with-backups` 端点（该端点已被移除）
+  - 用于服务器选择、显示和配置目的
   - 包含 `hasPassword` 字段以指示服务器是否存储了密码
 
 ## 获取服务器详情 - `/api/servers/:id` {/* #get-server-details---apiserversid */}

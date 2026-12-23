@@ -35,6 +35,8 @@ Verwenden Sie diese Anmeldedaten für die erste Verwendung (oder nach einem Upgr
 
 Wählen Sie die Sprache der Benutzeroberfläche in der oberen rechten Ecke <IconButton icon="lucide:languages" label="Sprache" /> oder in <IconButton icon="lucide:user" label="Benutzername" /> nach der Anmeldung (siehe unten).
 
+Eine erfolgreiche Anmeldung startet eine Sitzung, die nach 90 Tagen abläuft. Ein Neustart einer Produktionsinstanz oder die Wiederherstellung ihrer Datenbank löscht Sitzungen, sodass Sie sich erneut anmelden müssen. **Angemeldet bleiben** speichert nur den Benutzernamen im Browser.
+
 4. Nach der Anmeldung wird das Haupt-Dashboard automatisch angezeigt (bei der ersten Verwendung ohne Daten)
 
 ## Übersicht der Benutzeroberfläche {/* #user-interface-overview */}
@@ -69,8 +71,12 @@ Die Anwendungs-Symbolleiste bietet bequemen Zugriff auf wichtige Funktionen und 
   </thead>
   <tbody>
     <tr>
-      <td style={{whiteSpace: 'nowrap'}}><IconButton icon="lucide:search" /> &nbsp; Filter</td>
-      <td>Server nach ID, URL oder Backup-Job-Name suchen und filtern.</td>
+      <td style={{whiteSpace: 'nowrap'}}><IconButton label="Alle sichtbaren Server" /></td>
+      <td>Server nach Servergruppe filtern. Siehe [Servergruppen](settings/server-groups-settings.md). <br/> _Nicht sichtbar, wenn keine Servergruppen konfiguriert sind oder alle Gruppen leer sind._</td>
+    </tr>
+    <tr>
+      <td style={{whiteSpace: 'nowrap'}}><IconButton icon="lucide:search" /> &nbsp; Filtern</td>
+      <td>Server nach ID, URL oder Sicherungsjob-Name suchen und filtern.</td>
     </tr>
     <tr>
       <td style={{whiteSpace: 'nowrap'}}><IconButton icon="lucide:rotate-ccw" /> &nbsp; Bildschirm aktualisieren</td>
@@ -78,18 +84,18 @@ Die Anwendungs-Symbolleiste bietet bequemen Zugriff auf wichtige Funktionen und 
     </tr>
     <tr>
       <td style={{whiteSpace: 'nowrap'}}><IconButton label="Automatische Aktualisierung" /></td>
-      <td>Automatische Aktualisierungsfunktion aktivieren oder deaktivieren. Konfigurieren unter [Anzeigeeinstellungen](settings/display-settings.md) <br/> _Rechtsklick_, um die Seite Anzeigeeinstellungen zu öffnen</td>
+      <td>Automatische Aktualisierungsfunktion aktivieren oder deaktivieren. Konfigurieren in [Anzeigeeinstellungen](settings/display-settings.md) <br/> _Rechtsklick_, um die Seite Anzeigeeinstellungen zu öffnen</td>
     </tr>
     <tr>
       <td style={{whiteSpace: 'nowrap'}}><SvgButton svgFilename="ntfy.svg" /> &nbsp; NTFY öffnen</td>
-      <td>Den konfigurierten NTFY-Server für Ihr Benachrichtigungsthema öffnen. <br/> _Rechtsklick_, um einen QR-Code anzuzeigen, mit dem Sie Ihr Gerät konfigurieren können, um Benachrichtigungen von duplistatus zu empfangen.</td>
+      <td>Den konfigurierten NTFY-Server für Ihr Benachrichtigungsthema öffnen. <br/> _Rechtsklick_, um einen QR-Code anzuzeigen, mit dem Sie Ihr Gerät für den Empfang von Benachrichtigungen von duplistatus konfigurieren können.</td>
     </tr>
     <tr>
       <td style={{whiteSpace: 'nowrap'}}><SvgButton svgFilename="duplicati_logo.svg" href="duplicati-configuration" /> &nbsp; [duplicati-Konfiguration](duplicati-configuration.md)</td>
       <td>Die Weboberfläche des ausgewählten duplicati-Servers öffnen <br/> _Rechtsklick_, um die duplicati-Legacy-UI (`/ngax`) in einem neuen Tab zu öffnen</td>
     </tr>
     <tr>
-      <td style={{whiteSpace: 'nowrap'}}><IconButton icon="lucide:download" href="collect-backup-logs" /> &nbsp; [Backup-Protokolle sammeln](collect-backup-logs.md)</td>
+      <td style={{whiteSpace: 'nowrap'}}><IconButton icon="lucide:download" href="collect-backup-logs" /> &nbsp; [Protokolle sammeln](collect-backup-logs.md)</td>
       <td>Mit duplicati-Servern verbinden und Sicherungsprotokolle abrufen <br/> _Rechtsklick_, um Protokolle für alle konfigurierten Server zu sammeln</td>
     </tr>
     <tr>
@@ -98,27 +104,27 @@ Die Anwendungs-Symbolleiste bietet bequemen Zugriff auf wichtige Funktionen und 
     </tr>
     <tr>
       <td style={{whiteSpace: 'nowrap'}}><IconButton icon="lucide:settings" href="settings/backup-notifications-settings" /> &nbsp; [Einstellungen](settings/backup-notifications-settings.md)</td>
-      <td>Benachrichtigungen, Backup-Überwachung, SMTP-Server und Benachrichtigungsvorlagen konfigurieren</td>
+      <td>Benachrichtigungen, Überwachung, SMTP-Server und Benachrichtigungsvorlagen konfigurieren</td>
     </tr>
     <tr>
       <td style={{whiteSpace: 'nowrap'}}><IconButton icon="lucide:user" label="Benutzername" /></td>
-      <td>Den verbundenen Benutzer und Benutzertyp (`Admin`, `User`) anzeigen; klicken für das Benutzermenü (enthält Sprachauswahl). Weitere Informationen unter [Benutzerverwaltung](settings/user-management-settings.md)</td>
+      <td>Den verbundenen Benutzer anzeigen, Benutzertyp (**Admin**, **Benutzer**), klicken für Benutzermenü (enthält Sprachauswahl). Mehr dazu unter [Benutzerverwaltung](settings/user-management-settings.md)</td>
     </tr>
     <tr>
       <td style={{whiteSpace: 'nowrap'}}><IconButton icon="lucide:book-open-text" href="overview" /> &nbsp; Benutzerhandbuch</td>
-      <td>Das [Benutzerhandbuch](overview.md) für den Bereich öffnen, den Sie gerade betrachten. Der Tooltip zeigt „Hilfe für [Page Name]“ an, um anzuzeigen, welche Dokumentation geöffnet wird.</td>
+      <td>Das [Benutzerhandbuch](overview.md) für den Abschnitt öffnen, der für die aktuell angezeigte Seite relevant ist. Der Tooltip zeigt „Hilfe für [Seite]“ an, um anzugeben, welche Dokumentation geöffnet wird.</td>
     </tr>
   </tbody>
 </table>
 
 ### Benutzerverwaltung {/* #user-menu */}
 
-Ein Klick auf die Benutzerschaltfläche öffnet ein Dropdown-Menü mit benutzerspezifischen Optionen. Die Menüoptionen unterscheiden sich je nachdem, ob Sie als Admin oder als normaler Benutzer angemeldet sind. Beide Rollen können die Sprache der Benutzeroberfläche über das Untermenü **Sprache** ändern. Die ausgewählte Sprache wird pro Benutzer in diesem Browser gespeichert (nicht als systemweite Einstellung), sodass verschiedene Konten unterschiedliche Sprachen beibehalten können. Unterstützte Sprachen: Englisch, Französisch, Deutsch, Spanisch, brasilianisches Portugiesisch, Hindi und vereinfachtes Chinesisch.
+Ein Klick auf die Benutzer-Schaltfläche öffnet ein Dropdown-Menü mit benutzerspezifischen Optionen. Die Menüoptionen unterscheiden sich je nachdem, ob Sie als Administrator oder als normaler Benutzer angemeldet sind. Beide Rollen können die Oberflächensprache über das Untermenü **Sprache** ändern. Die ausgewählte Sprache wird im angemeldeten Konto gespeichert (nicht als systemweite Einstellung), sodass verschiedene Konten unterschiedliche Sprachen beibehalten können und die Auswahl dem Benutzer auf einen anderen Browser folgt. Unterstützte Sprachen: Englisch, Französisch, Deutsch, Spanisch, brasilianisches Portugiesisch, Hindi und vereinfachtes Chinesisch.
 
 <table>
   <tr>
     <th>Admin</th>
-    <th>Benutzer</th>
+    <th>Regulärer Benutzer</th>
   </tr>
   <tr>
     <td style={{verticalAlign: 'top'}}>![Benutzermenü - Admin](../assets/screen-user-menu-admin.png)</td>
@@ -128,8 +134,8 @@ Ein Klick auf die Benutzerschaltfläche öffnet ein Dropdown-Menü mit benutzers
 
 ## Essential Configuration {/* #essential-configuration */}
 
-1. Konfigurieren Sie Ihre [duplicati-Server](../installation/duplicati-server-configuration.md), um Backup-Protokollmeldungen an duplistatus zu senden (erforderlich).
-2. Backup-Protokolle sammeln – verwenden Sie die Funktion [Backup-Protokolle sammeln](collect-backup-logs.md), um die Datenbank mit historischen Sicherungsdaten von all Ihren duplicati-Servern zu füllen. Dies aktualisiert auch automatisch die Intervalle der Backup-Überwachung basierend auf der Konfiguration jedes Servers.
+1. Konfigurieren Sie Ihre [Duplicati-Server](../installation/duplicati-server-configuration.md), um Backup-Protokollmeldungen an duplistatus zu senden (erforderlich). Administratoren können dies unter [Einstellungen → Server](settings/server-settings.md) mit [**Neuen Server einrichten**](settings/server-settings.md#set-up-new-server) tun.
+2. Backup-Protokolle sammeln – **Neuen Server einrichten** kann diese sofort sammeln. Sie können auch [Backup-Protokolle sammeln](collect-backup-logs.md) verwenden, um die Datenbank mit historischen Sicherungsdaten von all Ihren duplicati-Servern zu füllen. Dies aktualisiert auch automatisch die Intervalle der Backup-Überwachung basierend auf der Konfiguration jedes Servers.
 3. Servereinstellungen konfigurieren – richten Sie Server-Aliase und Notizen unter [Einstellungen → Server](settings/server-settings.md) ein, um Ihr Dashboard informativer zu gestalten.
 4. NTFY-Einstellungen konfigurieren – richten Sie Benachrichtigungen über NTFY unter [Einstellungen → NTFY](settings/ntfy-settings.md) ein.
 5. E-Mail-Einstellungen konfigurieren – richten Sie E-Mail-Benachrichtigungen unter [Einstellungen → E-Mail](settings/email-settings.md) ein.

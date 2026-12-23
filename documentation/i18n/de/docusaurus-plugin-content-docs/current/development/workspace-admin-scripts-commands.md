@@ -65,9 +65,10 @@ Das `upgrade-dependencies.sh` Skript automatisiert den gesamten Prozess der Abh�
 - Aktualisiert die Workspace-pnpm-Lockdatei und installiert Abhängigkeiten
 - Aktualisiert die browserslist-Datenbank
 - Prüft auf Sicherheitslücken (`pnpm audit`) und wendet nicht-breaking Fixes an (`pnpm audit --fix`)
+- Führt `pnpm check:domutils-compat` aus, wenn dieses Skript vorhanden ist, und gibt aus, ob der temporäre `packages/domutils-compat`-Wrapper entfernt werden kann
 - **Priorisiert Sicherheit**: Wenn eine anfällige direkte Abhängigkeit nur durch ein Build-breaking Upgrade behoben werden kann, wird die sichere Version erzwungen und die Build-Fehler werden gemeldet, damit der Code auf Kompatibilität aktualisiert werden kann
-- Gibt eine Zusammenfassung aus (aktualisierte vs. übersprungene Build-breaking Pakete, behobene/verbleibende Sicherheitslücken und einen Manifest-Snapshot-Pfad für manuelles Rollback)
-- Kopiert `package.json` und Lockdateien mit `/usr/bin/cp`, damit ein geladener interaktiver `cp` Alias (zum Beispiel `cp -i`) nicht zum Überschreiben dieser Dateien auffordert
+- Gibt eine Zusammenfassung aus (upgegradete vs. übersprungene Build-breaking Pakete, behobene/verbleibende Sicherheitslücken und einen Pfad zum Manifest-Snapshot für ein manuelles Rollback)
+- Kopiert `package.json` und Lockfiles mit `/usr/bin/cp`, damit ein gesourcter interaktiver `cp`-Alias (zum Beispiel `cp -i`) nicht zum Überschreiben dieser Dateien auffordert
 
 Dieses Skript bietet einen vollständigen Workflow, um Abhängigkeiten aktuell und sicher zu halten.
 
@@ -171,7 +172,7 @@ pnpm i18n:tools --local
 pnpm i18n:tools --remote
 ```
 
-Richtet dieses Repo auf ein benachbartes [ai-i18n-tools](https://github.com/wsj-br/ai-i18n-tools)-Checkout oder zurück auf das veröffentlichte npm-Paket aus und gibt dann die aufgelöste Version aus. `--local` schreibt `link:../ai-i18n-tools` (Pfad mit `--path` oder `AI_I18N_TOOLS_PATH` überschreiben)}, sodass sowohl `pnpm i18n:*` als auch `ai-i18n-tools/runtime` diesen Baum verwenden. `--remote` installiert die neueste npm-Version als `^x.y.z`. Committen Sie den `link:`-Spezifizierer nicht.
+Richtet dieses Repo auf ein benachbartes [ai-i18n-tools](https://github.com/wsj-br/ai-i18n-tools) Checkout oder zurück auf das veröffentlichte npm-Paket aus und gibt dann die aufgelöste Version aus. `--local` schreibt `link:../ai-i18n-tools` (überschreiben Sie den Pfad mit `--path` oder `AI_I18N_TOOLS_PATH`), sodass `pnpm i18n:*` und `ai-i18n-tools/runtime` beide diesen Tree verwenden. Der Next.js Dev-Server folgt diesem Checkout, solange der Link vorhanden ist; starten Sie `pnpm dev` nach dem Wechsel neu. `--remote` installiert die neueste npm-Version als `^x.y.z`. Committen Sie den `link:`-Specifier nicht.
 
 ## Versionen zwischen Entwicklung und Docker vergleichen {/* #compare-versions-between-development-and-docker */}
 

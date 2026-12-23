@@ -282,4 +282,4 @@ pnpm test-entrypoint
 pnpm validate-daily-summary
 ```
 
-Executa verificações determinísticas para o agendamento do Resumo diário (incluindo horário de verão), agregação de snapshots (apenas os Jobs de Backup mais recentes), limpeza de Configurações de notificação obsoletas, linhas de Backup/Servidor órfãs, higienização de Markdown, reivindicações de registro de entrega e migração do esquema 4.1 → 4.2 com Modelos personalizados. Não envia E-mail ou NTFY.
+Executa verificações determinísticas para o agendamento do Resumo diário (incluindo horário de verão), agregação de snapshots (apenas as Tarefas de Backup mais recentes), limpeza de configurações de notificação obsoletas, linhas órfãs de backup/servidor, higienização de Markdown, alinhamento de colunas de tabelas em texto simples, reivindicações de registro de entrega e migração do esquema 4.1 → 4.2 com Modelos personalizados. Não envia E-mail ou NTFY.

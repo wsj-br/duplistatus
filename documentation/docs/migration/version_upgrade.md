@@ -32,6 +32,8 @@ Use the built-in database backup function:
 
 For more details, see the [Database Maintenance](../user-guide/settings/database-maintenance.md#database-backup) documentation.
 
+For a complete restore on another instance, also preserve the matching `/app/data/.duplistatus.key` file. The database export does not include it. Keep the key private and retain its `0400` permissions. Without that key, you will need to re-enter encrypted settings such as SMTP and Duplicati server passwords.
+
 ### If You're Running a Version Before 1.2.1 {/* #if-youre-running-a-version-before-121 */}
 
 #### Backup {/* #backup */}
@@ -160,6 +162,17 @@ Look for messages like:
 - `"All migrations completed successfully"`
 
 ## Version-Specific Migration Notes {/* #version-specific-migration-notes */}
+
+### Upgrading to Version 1.6.0 (Schema v4.5) {/* #upgrading-to-version-160-schema-v45 */}
+
+- Migrations 4.4 and 4.5 run automatically at startup. Existing servers start ungrouped; backup history, user access, and API-key scopes are preserved. No regrouping or key replacement is required.
+- If you use [group-scoped upload keys](../user-guide/settings/api-keys-settings.md), move already registered servers into the matching group before switching them to those keys. A new server joins the key's group on its first upload; a server already registered by **Collect Backup Logs** is not moved by an upload.
+- Production startup clears existing sessions. Log in again after upgrading. New authenticated sessions expire after 90 days unless invalidated sooner.
+- After the next login, existing browser values for language, theme, Format Locale, and the other display settings are imported once onto the signed-in account.
+- An existing stored overdue-check interval is unchanged. New installations check for overdue backups every 10 minutes.
+- Unmodified stored notification templates are updated automatically to include `{server_group}`. If you customised a template, add `{server_group}` yourself, or reset that template or all templates to the default on [Settings → Templates](../user-guide/settings/notification-templates.md).
+
+See the [release notes](../release-notes.md) for what changed.
 
 ### Upgrading to Version 0.9.x or Later (Schema v4.0) {/* #upgrading-to-version-09x-or-later-schema-v40 */}
 
@@ -298,7 +311,7 @@ If you need to rollback to a previous version:
    - If you created a manual volume backup, extract it first
    - Automatic migration backups are located in the data directory (timestamped `.db` files)
 3. **Restore the database**: 
-   - **For web interface backups (version 1.2.1+)**: Use the restore function in `Settings → Database Maintenance` (see [Database Maintenance](../user-guide/settings/database-maintenance.md#database-restore))
+   - **For web interface backups (version 1.2.1+)**: Use the restore function in **Settings → Database Maintenance** (see [Database Maintenance](../user-guide/settings/database-maintenance.md#database-restore))
    - **For manual backups**: Replace `backups.db` in your data directory/volume with the backup file
 4. **Use previous image version**: Pull and run the previous container image
 5. **Start the container**: Start with the previous version
@@ -362,13 +375,15 @@ docker inspect duplistatus --format '{{.Config.Image}}'
 | 0.6.x and earlier          | v1.0           | Initial schema                                     |
 | 0.7.x                      | v2.0, v3.0     | Added configurations, renamed machines → servers   |
 | 0.8.x                      | v3.1           | Enhanced backup fields, encryption support         |
-| 0.9.x, 1.0.x, 1.1.x, 1.2.x, 1.3.x | v4.0           | User access control, authentication, audit logging |
+| 0.9.x–1.4.x                | v4.0           | User access control, authentication, audit logging |
+| 1.5.x                      | v4.1–v4.3      | API keys, Daily Summary, and per-user server access |
+| 1.6.0                      | v4.4, v4.5     | Server groups, group Daily Summaries and backup email recipients, and group-scoped API keys |
 
 ## Getting Help {/* #getting-help */}
 
 - **Documentation**: [User Guide](../user-guide/overview.md)
 - **API Reference**: [API Documentation](../api-reference/overview.md)
 - **API Changes**: [Backward-incompatible API changes](api-changes.md)
-- **Release Notes**: Check version-specific release notes for detailed changes
+- **Release Notes**: Check the [release notes](../release-notes.md) for detailed changes
 - **Community**: [GitHub Discussions](https://github.com/wsj-br/duplistatus/discussions)
 - **Issues**: [GitHub Issues](https://github.com/wsj-br/duplistatus/issues)

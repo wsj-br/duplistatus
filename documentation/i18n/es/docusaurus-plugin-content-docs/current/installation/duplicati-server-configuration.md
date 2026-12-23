@@ -2,9 +2,11 @@
 
 Para que esta aplicación funcione correctamente, cada uno de sus servidores duplicati debe configurarse para enviar informes HTTP de cada ejecución de copia de seguridad al servidor **duplistatus**.
 
-Aplique esta configuración a cada uno de sus servidores duplicati:
+Los administradores pueden aplicar esta configuración desde **duplistatus**: abra **Configuración → Servidores**, haga clic en [Configurar nuevo servidor](../user-guide/settings/server-settings.md#set-up-new-server), introduzca el Nombre de host, Puerto y Contraseña de duplicati, confirme la URL de **duplistatus** y deje **Recopilar registros de copia de seguridad ahora** en Activado si desea que el historial existente se importe inmediatamente. **duplistatus** se conecta a duplicati, escribe las opciones de informes para esa Versión de duplicati y registra el servidor. También puede seleccionar un servidor ya registrado para actualizar su configuración de informes.
 
-1. **Configurar** el informe de resultados de la copia de seguridad: En la página de Configuración de duplicati, seleccione `Settings` y, en la sección `Default Options`, incluya las siguientes opciones.
+Para configurar duplicati usted mismo, aplique esta configuración a cada uno de sus Servidores de duplicati:
+
+1. **Configurar informes de resultados de la Copia de seguridad:** En la Página de Configuración de duplicati, seleccione **Configuración** y, en la sección **Opciones Predeterminada**, incluya las siguientes opciones.
 
 ![Configuración de duplicati](/img/duplicati-options.png)
 
@@ -23,7 +25,7 @@ Consulte la documentación de [HTTP notifications](https://docs.duplicati.com/mo
     | `send-http-max-log-lines`        | `500`                                    |
     | `allow-paths-in-log-messages` | `true`                                  |
 
-Alternativamente, puede hacer clic en `Edit as text` y Copiar las líneas a continuación, reemplazando `my.local.server` con la dirección de su servidor real.
+Alternativamente, puede hacer clic en **Editar** como texto y Copiar las líneas siguientes, reemplazando `my.local.server` con su Dirección del servidor real.
 
 ```bash
 --send-http-json-urls=http://my.local.server:9666/api/upload
@@ -110,7 +112,7 @@ La URL de Subir debe ser accesible **desde el proceso de Duplicati**, no desde s
 
 Recopilar registros de copia de seguridad es la dirección inversa: desde el contenedor **duplistatus**, `localhost:8200` no es Duplicati en el host. Utilice la IP del host, `host.docker.internal` (Docker Desktop o un host adicional que haya configurado) o el nombre del contenedor de Duplicati.
 
-2. **Opcional - Habilitar acceso remoto a la interfaz de usuario:** Si desea acceder a la interfaz web de duplicati directamente desde los enlaces del panel de **duplistatus**, inicie sesión en [Duplicati's UI](https://docs.duplicati.com/getting-started/set-up-a-backup-in-the-ui), seleccione `Settings` y habilite el acceso remoto, incluyendo una lista de nombres de host (o utilice `*`). Si omite este paso, **duplistatus** seguirá recibiendo informes de Copia de seguridad, pero los enlaces directos a la interfaz de usuario de duplicati no funcionarán.
+2. **Opcional - Permitir acceso remoto a la IU:** Si desea acceder a la interfaz web de duplicati directamente desde los enlaces del panel de **duplistatus**, Iniciar sesión en [Duplicati's UI](https://docs.duplicati.com/getting-started/set-up-a-backup-in-the-ui), seleccione **Configuración** y permita el acceso remoto, incluyendo una lista de nombres de host (o utilice `*`). Si omite esto, **duplistatus** seguirá recibiendo informes de Copia de seguridad, pero los enlaces directos a la IU de duplicati no funcionarán.
 
 :::info
 Si no habilita el acceso remoto en duplicati, los enlaces en **Duplistatus** para acceder a la __Duplicati UI__ no funcionarán.

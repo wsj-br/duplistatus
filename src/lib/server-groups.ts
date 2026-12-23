@@ -186,6 +186,64 @@ export function getServerGroup(id: string): ServerGroupRecord | null {
   return mapGroup(row, counts.get(row.id) ?? 0);
 }
 
+function groupsContainAServer(): boolean {
+  for (const count of serverCounts().values()) {
+    if (count > 0) {
+      return true;
+    }
+  }
+  return false;
+}
+
+const TEMPLATE_SERVER_GROUP_FALLBACK = '-';
+
+function lookupTemplateServerGroupName(serverId: string): string {
+  if (!groupsContainAServer()) {
+    return '';
+  }
+  const assignment = dbOps.getServerGroupAssignment.get(serverId) as { group_id: string | null } | undefined;
+  if (!assignment?.group_id) {
+    return '';
+  }
+  return getServerGroup(assignment.group_id)?.name.trim() ?? '';
+}
+
+/**
+ * Group name for notification templates.
+ * Returns "-" when no group contains a server, or when this server is ungrouped.
+ */
+export function templateServerGroupName(serverId: string): string {
+  return lookupTemplateServerGroupName(serverId) || TEMPLATE_SERVER_GROUP_FALLBACK;
+}
+
+/**
+ * Shared group name for a Daily Summary snapshot.
+ * Returns "-" unless every listed server belongs to the same named group.
+ */
+export function templateServerGroupNameForServers(serverIds: readonly string[]): string {
+  if (serverIds.length === 0 || !groupsContainAServer()) {
+    return TEMPLATE_SERVER_GROUP_FALLBACK;
+  }
+  let shared: string | null = null;
+  const seen = new Set<string>();
+  for (const serverId of serverIds) {
+    if (seen.has(serverId)) {
+      continue;
+    }
+    seen.add(serverId);
+    const name = lookupTemplateServerGroupName(serverId);
+    if (name === '') {
+      return TEMPLATE_SERVER_GROUP_FALLBACK;
+    }
+    if (shared === null) {
+      shared = name;
+    } else if (shared !== name) {
+      return TEMPLATE_SERVER_GROUP_FALLBACK;
+    }
+  }
+  return shared ?? TEMPLATE_SERVER_GROUP_FALLBACK;
+}
+
 function assertUniqueName(name: string, ignoreId?: string): void {
   const existing = (dbOps.listServerGroups.all() as GroupRow[])
     .find((row) => row.name.localeCompare(name, undefined, { sensitivity: 'base' }) === 0 && row.id !== ignoreId);
